@@ -8,7 +8,7 @@
   // Blocks follow the spec (section 4). Bars are 1-based in the text, 0-based here.
   const BLOCKS = [
     { name: 'A', zoom: 1, layout: 'wrap', count: 40, bars: [0, 15] },
-    { name: 'B', zoom: 0.75, layout: 'wrap', count: 20, bars: [0, 15] },
+    { name: 'B', zoom: 1.5, layout: 'wrap', count: 20, bars: [0, 15] },
     { name: 'C', zoom: 1.5, layout: 'wrap', count: 20, bars: [0, 15] },
     { name: 'D', zoom: 1, layout: 'line', count: 20, bars: [5, 15], scroll: true },
   ];
@@ -68,7 +68,7 @@
     app.redraw();
     state.taskStartedAt = performance.now(); state.cancelsInTask = 0; state.outsideInTask = 0;
     const lenName = { 3840: '全音符', 1920: '2分音符', 960: '4分音符', 480: '8分音符', 240: '16分音符' }[t.len];
-    $('#taskText').innerHTML = `課題 ${t.n}/${state.tasks.length}（${blk.name}：倍率${blk.zoom * 100}%・${blk.layout === 'wrap' ? '折返し' : '一段'}）　<b>${t.bar + 1}小節 ${app.describe(t.at).split(' ')[1]}</b> に <b>${app.pitchJa(t.pitch)}</b> の${lenName}` + (blk.scroll ? '　→ 横にスクロールしてから入力' : '') + '　<small>（オレンジの枠）</small>';
+    $('#taskText').innerHTML = `課題 ${t.n}/${state.tasks.length}（${blk.name}：倍率${blk.zoom * 100}%・${blk.layout === 'wrap' ? '折返し' : '一段'}）　<b>${t.bar + 1}小節 ${app.describe(t.at).split(' ')[1]}</b> に <b>${app.pitchJa(t.pitch)}</b> の${lenName}` + (blk.scroll ? '　→ 横にスクロールしてから入力' : '') + '　<small>（オレンジの枠。上の表示で音名を確かめ、違えば長押しで直してから離す）</small>';
   }
   function drawTarget() {
     const t = state.tasks[state.index]; if (!t || !app.layout) return;
