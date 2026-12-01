@@ -5,6 +5,7 @@
   const MOVE_LIMIT = 10; // CSS px; more than this between down and up is a scroll, not a tap
   const HOLD_MS = 250;   // finger kept still this long -> slide up/down to adjust the pitch
   const SLIDE_PX = 15;   // CSS px of vertical slide per staff step while adjusting
+  const SLIDE_X_PX = 30; // CSS px of horizontal slide per input position while adjusting
 
   const examples = {
     '空の16小節': () => M.create({ meters: Array(16).fill('4/4') }),
@@ -108,12 +109,26 @@
   function hideGhost() { app.layout?.clearOverlay('ghost'); ghostLabel.hidden = true; }
   const pitchOf = step => ui.rest ? 'R' : M.pitchForStep(app.score.clef, step, ui.acc);
   // Ghost note in the staff plus a large label well above the finger (the finger hides the staff).
+  // Ghost note in the staff plus a magnifier beside the finger (the finger hides the staff).
+  const MAG_W = 230, MAG_H = 250, MAG_SCALE = 2.2; // CSS px; magnification relative to 100%
   function showGhost(a) {
     const L = app.layout, h = a.hit; L.clearOverlay('ghost');
-    L.marker(h.bar, h.tick, ui.rest ? 4 : h.step, 'ghost' + (a.adjust ? ' adjusting' : ''));
-    ghostLabel.textContent = PITCH_JA(pitchOf(h.step)) + '　' + describe(h.tick) + (a.adjust ? '　↕' : '');
+    const step = ui.rest ? 4 : h.step;
+    L.marker(h.bar, h.tick, step, 'ghost' + (a.adjust ? ' adjusting' : ''));
+    ghostLabel.querySelector('.name').textContent = PITCH_JA(pitchOf(h.step));
+    ghostLabel.querySelector('.where').textContent = describe(h.tick) + (a.adjust ? '　↕↔' : '');
     ghostLabel.classList.toggle('adjusting', !!a.adjust);
-    ghostLabel.style.left = a.x + 'px'; ghostLabel.style.top = (a.y - 90) + 'px'; ghostLabel.hidden = false;
+    // Zoomed copy of the staff around the ghost note.
+    const x = L.xForTick(h.bar, h.tick), y = L.yForStep(h.bar, step), mid = h.bar.top + h.bar.half * 4;
+    const vw = (MAG_W - 4) / MAG_SCALE, vh = (MAG_H - 64) / MAG_SCALE, cy = Math.max(Math.min((mid + y) / 2, y + vh / 2 - 14), y - vh / 2 + 14);
+    const clone = L.svg.cloneNode(true);
+    clone.removeAttribute('style'); clone.setAttribute('width', MAG_W - 4); clone.setAttribute('height', MAG_H - 64);
+    clone.setAttribute('viewBox', `${x - vw / 2} ${cy - vh / 2} ${vw} ${vh}`);
+    ghostLabel.querySelector('.lens').replaceChildren(clone);
+    // Beside the finger (right if there is room, else left), a little above it, inside the window.
+    const left = a.x + 60 + MAG_W < innerWidth - 8 ? a.x + 60 : a.x - 60 - MAG_W;
+    const top = Math.max(8, Math.min(innerHeight - MAG_H - 8, a.y - MAG_H + 40));
+    ghostLabel.style.left = Math.max(8, left) + 'px'; ghostLabel.style.top = top + 'px'; ghostLabel.hidden = false;
   }
   function cancel(reason) { if (!active) return; clearTimeout(active.timer); app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason }); app.listeners.forEach(f => f('cancel', reason, active)); active = null; hideGhost(); }
   function scrollPos() { return [port.scrollLeft, port.scrollTop, window.scrollX, window.scrollY]; }
@@ -127,17 +142,21 @@
     const glyph = ui.tool === 'select' ? L.nearestGlyph(e.clientX, e.clientY) : null;
     const a = active = { id: e.pointerId, x: e.clientX, y: e.clientY, down: e.timeStamp, scroll: scrollPos(), hit, glyph };
     if (hit && !hit.outside) {
-      a.firstStep = hit.step; showGhost(a);
+      a.firstStep = hit.step; a.firstTick = hit.tick; showGhost(a);
       // Hold still -> adjust mode: vertical slides change the pitch instead of scrolling.
-      if (!ui.rest) a.timer = setTimeout(() => { if (active !== a) return; a.adjust = true; a.baseY = a.lastY ?? a.y; a.baseStep = hit.step; showGhost(a); }, HOLD_MS);
+      if (!ui.rest) a.timer = setTimeout(() => { if (active !== a) return; a.adjust = true; a.baseY = a.lastY ?? a.y; a.baseX = a.lastX ?? a.x; a.baseStep = hit.step;
+        a.ticks = candidates(hit.bar).sort((p, q) => p - q); a.baseIndex = a.ticks.indexOf(hit.tick); showGhost(a); }, HOLD_MS);
     }
   });
   port.addEventListener('pointermove', e => {
     if (!active || e.pointerId !== active.id) return;
-    const a = active; a.lastY = e.clientY;
+    const a = active; a.lastY = e.clientY; a.lastX = e.clientX;
     if (a.adjust) {
+      // Vertical: one staff step per SLIDE_PX. Horizontal: one input position per SLIDE_X_PX, within the bar.
       const step = Math.max(R.STEP_MIN, Math.min(R.STEP_MAX, a.baseStep + Math.round((e.clientY - a.baseY) / SLIDE_PX)));
-      if (step !== a.hit.step) { a.hit = { ...a.hit, step }; showGhost(a); }
+      const i = Math.max(0, Math.min(a.ticks.length - 1, a.baseIndex + Math.round((e.clientX - a.baseX) / SLIDE_X_PX)));
+      const tick = a.ticks[i];
+      if (step !== a.hit.step || tick !== a.hit.tick) { a.hit = { ...a.hit, step, tick }; a.movedTime = a.movedTime || tick !== a.firstTick; showGhost(a); }
       return;
     }
     if (Math.hypot(e.clientX - a.x, e.clientY - a.y) > MOVE_LIMIT) cancel('moved');
@@ -156,7 +175,7 @@
       if (!a.hit || a.hit.outside) { app.pointerStats.outside++; setStatus('五線の範囲外です（加線3本まで）'); app.listeners.forEach(f => f('outside', tap)); return; }
       app.pointerStats.commits++;
       const pitch = ui.rest ? 'R' : M.pitchForStep(app.score.clef, a.hit.step, ui.acc);
-      enter(a.hit.tick, pitch, startedAt, { source: 'tap', tap: { ...tap, step: a.hit.step, firstStep: a.firstStep, adjusted: !!a.adjust, dx: +(a.hit.dx * ui.zoom).toFixed(1) } });
+      enter(a.hit.tick, pitch, startedAt, { source: 'tap', tap: { ...tap, step: a.hit.step, firstStep: a.firstStep, firstTick: a.firstTick, adjusted: !!a.adjust, dx: +(a.hit.dx * ui.zoom).toFixed(1) } });
     } else {
       const g = a.glyph;
       ui.selected = g ? g.id : null;

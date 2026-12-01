@@ -15,7 +15,7 @@
     <button data-edit="overwrite" class="on">上書き</button><button data-edit="insert">挿入</button>
   </div>
   <div class="group" role="group" aria-label="音価">
-    <button data-len="3840" title="全音符">𝅝</button><button data-len="1920" title="2分音符">𝅗𝅥</button><button data-len="960" class="on" title="4分音符">♩</button><button data-len="480" title="8分音符">♪</button><button data-len="240" title="16分音符">𝅘𝅥𝅯</button><button data-len="120" title="32分音符">𝅘𝅥𝅰</button><button id="dot" title="付点">付点</button><button id="restBtn" title="休符を入力">休符</button>
+    <button data-len="3840" title="全音符">全</button><button data-len="1920" title="2分音符">2分</button><button data-len="960" class="on" title="4分音符">4分</button><button data-len="480" title="8分音符">8分</button><button data-len="240" title="16分音符">16分</button><button data-len="120" title="32分音符">32分</button><button id="dot" title="付点">付点</button><button id="restBtn" title="休符を入力">休符</button>
   </div>
   <div class="group" role="group" aria-label="臨時記号">
     <button data-acc="" class="on">なし</button><button data-acc="#">♯</button><button data-acc="b">♭</button><button data-acc="n">♮</button>
@@ -42,7 +42,7 @@
 </section>
 <main>
   <div id="port"><div id="sheet"></div></div>
-  <div id="ghostLabel" hidden></div>
+  <div id="ghostLabel" hidden><div class="head"><span class="name"></span><span class="where"></span></div><div class="lens"></div></div>
 </main>
 <footer>
   <div id="status" aria-live="polite">準備中</div>
