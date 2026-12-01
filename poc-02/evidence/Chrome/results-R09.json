@@ -1,0 +1,23 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "viewport": [
+    1418,
+    846
+  ],
+  "dpr": 1,
+  "visibility": "visible",
+  "version": {
+    "VERSION": "4.2.5",
+    "ID": "5b5b43b18254cc5cf607a0977823900a375b48ed",
+    "DATE": "2024-05-12T08:56:23.690Z"
+  },
+  "results": [
+    {
+      "id": "R09",
+      "checks": 9,
+      "errors": []
+    }
+  ],
+  "hits": [],
+  "samples": []
+}

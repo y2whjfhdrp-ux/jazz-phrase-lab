@@ -323,7 +323,7 @@ SupabaseではAuthとPostgreSQLのRow Level Security（RLS）を組み合わせ�
 | 言語 | TypeScript | 暫定採用 |
 | UI | React | 暫定採用 |
 | ビルド | Vite | 暫定採用 |
-| 楽譜描画 | VexFlow | 検証必須 |
+| 楽譜描画 | VexFlow 4.2.5 | 採用（POC-02、2026-12-02） |
 | 楽譜編集 | 独自編集層 | 検証必須 |
 | 音楽理論 | Tonal＋独自処理 | 検証必須 |
 | 音声再生 | Tone.js | 検証必須 |

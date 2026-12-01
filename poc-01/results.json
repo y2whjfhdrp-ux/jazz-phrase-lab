@@ -1,0 +1,1170 @@
+{
+  "spec": "0.2",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1360P"
+  },
+  "results": [
+    {
+      "id": "M01",
+      "method": "rational",
+      "checks": 216,
+      "matchedLeaves": 2439,
+      "comparedLeaves": 2439,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "overwrite",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1219,
+          "compared": 1219
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M01",
+      "method": "tick960",
+      "checks": 216,
+      "matchedLeaves": 2439,
+      "comparedLeaves": 2439,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "overwrite",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1219,
+          "compared": 1219
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "method": "rational",
+      "checks": 319,
+      "matchedLeaves": 3660,
+      "comparedLeaves": 3660,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "rejected attempt 1",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "rejected attempt 2",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        }
+      ],
+      "outcome": "rejected twice: normal measure limit",
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "method": "tick960",
+      "checks": 319,
+      "matchedLeaves": 3660,
+      "comparedLeaves": 3660,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "rejected attempt 1",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        },
+        {
+          "label": "rejected attempt 2",
+          "bars": 17,
+          "endTick": 61920,
+          "attacks": 65,
+          "matched": 1220,
+          "compared": 1220
+        }
+      ],
+      "outcome": "rejected twice: normal measure limit",
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "method": "rational",
+      "checks": 264,
+      "matchedLeaves": 2266,
+      "comparedLeaves": 2266,
+      "stages": [
+        {
+          "label": "input 2/2",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "save 2/2",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "input 2/4",
+          "bars": 1,
+          "endTick": 1920,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "save 2/4",
+          "bars": 1,
+          "endTick": 1920,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "input 3/4",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "save 3/4",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "input 4/4",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "save 4/4",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "input 5/4",
+          "bars": 1,
+          "endTick": 4800,
+          "attacks": 5,
+          "matched": 101,
+          "compared": 101
+        },
+        {
+          "label": "save 5/4",
+          "bars": 1,
+          "endTick": 4800,
+          "attacks": 5,
+          "matched": 101,
+          "compared": 101
+        },
+        {
+          "label": "input 7/4",
+          "bars": 1,
+          "endTick": 6720,
+          "attacks": 7,
+          "matched": 135,
+          "compared": 135
+        },
+        {
+          "label": "save 7/4",
+          "bars": 1,
+          "endTick": 6720,
+          "attacks": 7,
+          "matched": 135,
+          "compared": 135
+        },
+        {
+          "label": "input 6/8",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 6,
+          "matched": 118,
+          "compared": 118
+        },
+        {
+          "label": "save 6/8",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 6,
+          "matched": 118,
+          "compared": 118
+        },
+        {
+          "label": "input 7/8",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "save 7/8",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "input 9/8",
+          "bars": 1,
+          "endTick": 4320,
+          "attacks": 9,
+          "matched": 169,
+          "compared": 169
+        },
+        {
+          "label": "save 9/8",
+          "bars": 1,
+          "endTick": 4320,
+          "attacks": 9,
+          "matched": 169,
+          "compared": 169
+        },
+        {
+          "label": "input 12/8",
+          "bars": 1,
+          "endTick": 5760,
+          "attacks": 12,
+          "matched": 220,
+          "compared": 220
+        },
+        {
+          "label": "save 12/8",
+          "bars": 1,
+          "endTick": 5760,
+          "attacks": 12,
+          "matched": 220,
+          "compared": 220
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "method": "tick960",
+      "checks": 264,
+      "matchedLeaves": 2266,
+      "comparedLeaves": 2266,
+      "stages": [
+        {
+          "label": "input 2/2",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "save 2/2",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "input 2/4",
+          "bars": 1,
+          "endTick": 1920,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "save 2/4",
+          "bars": 1,
+          "endTick": 1920,
+          "attacks": 2,
+          "matched": 50,
+          "compared": 50
+        },
+        {
+          "label": "input 3/4",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "save 3/4",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "input 4/4",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "save 4/4",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "input 5/4",
+          "bars": 1,
+          "endTick": 4800,
+          "attacks": 5,
+          "matched": 101,
+          "compared": 101
+        },
+        {
+          "label": "save 5/4",
+          "bars": 1,
+          "endTick": 4800,
+          "attacks": 5,
+          "matched": 101,
+          "compared": 101
+        },
+        {
+          "label": "input 7/4",
+          "bars": 1,
+          "endTick": 6720,
+          "attacks": 7,
+          "matched": 135,
+          "compared": 135
+        },
+        {
+          "label": "save 7/4",
+          "bars": 1,
+          "endTick": 6720,
+          "attacks": 7,
+          "matched": 135,
+          "compared": 135
+        },
+        {
+          "label": "input 6/8",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 6,
+          "matched": 118,
+          "compared": 118
+        },
+        {
+          "label": "save 6/8",
+          "bars": 1,
+          "endTick": 2880,
+          "attacks": 6,
+          "matched": 118,
+          "compared": 118
+        },
+        {
+          "label": "input 7/8",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "save 7/8",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "input 9/8",
+          "bars": 1,
+          "endTick": 4320,
+          "attacks": 9,
+          "matched": 169,
+          "compared": 169
+        },
+        {
+          "label": "save 9/8",
+          "bars": 1,
+          "endTick": 4320,
+          "attacks": 9,
+          "matched": 169,
+          "compared": 169
+        },
+        {
+          "label": "input 12/8",
+          "bars": 1,
+          "endTick": 5760,
+          "attacks": 12,
+          "matched": 220,
+          "compared": 220
+        },
+        {
+          "label": "save 12/8",
+          "bars": 1,
+          "endTick": 5760,
+          "attacks": 12,
+          "matched": 220,
+          "compared": 220
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "method": "rational",
+      "checks": 33,
+      "matchedLeaves": 280,
+      "comparedLeaves": 280,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "regroup",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 141,
+          "compared": 141
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "method": "tick960",
+      "checks": 33,
+      "matchedLeaves": 280,
+      "comparedLeaves": 280,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 139,
+          "compared": 139
+        },
+        {
+          "label": "regroup",
+          "bars": 1,
+          "endTick": 3360,
+          "attacks": 7,
+          "matched": 141,
+          "compared": 141
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M05",
+      "method": "rational",
+      "checks": 64,
+      "matchedLeaves": 354,
+      "comparedLeaves": 354,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 4,
+          "matched": 96,
+          "compared": 96
+        },
+        {
+          "label": "3/4",
+          "bars": 4,
+          "endTick": 12480,
+          "attacks": 4,
+          "matched": 120,
+          "compared": 120
+        },
+        {
+          "label": "7/8",
+          "bars": 4,
+          "endTick": 13440,
+          "attacks": 4,
+          "matched": 138,
+          "compared": 138
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "M05",
+      "method": "tick960",
+      "checks": 64,
+      "matchedLeaves": 354,
+      "comparedLeaves": 354,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 4,
+          "matched": 96,
+          "compared": 96
+        },
+        {
+          "label": "3/4",
+          "bars": 4,
+          "endTick": 12480,
+          "attacks": 4,
+          "matched": 120,
+          "compared": 120
+        },
+        {
+          "label": "7/8",
+          "bars": 4,
+          "endTick": 13440,
+          "attacks": 4,
+          "matched": 138,
+          "compared": 138
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N01",
+      "method": "rational",
+      "checks": 387,
+      "matchedLeaves": 2264,
+      "comparedLeaves": 2264,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 5,
+          "matched": 142,
+          "compared": 142
+        },
+        {
+          "label": "repeat first bar 16 times",
+          "bars": 16,
+          "endTick": 61440,
+          "attacks": 80,
+          "matched": 2122,
+          "compared": 2122
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N01",
+      "method": "tick960",
+      "checks": 387,
+      "matchedLeaves": 2264,
+      "comparedLeaves": 2264,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 5,
+          "matched": 142,
+          "compared": 142
+        },
+        {
+          "label": "repeat first bar 16 times",
+          "bars": 16,
+          "endTick": 61440,
+          "attacks": 80,
+          "matched": 2122,
+          "compared": 2122
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N02",
+      "method": "rational",
+      "checks": 34,
+      "matchedLeaves": 180,
+      "comparedLeaves": 180,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 2,
+          "matched": 89,
+          "compared": 89
+        },
+        {
+          "label": "chord inside tie",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 2,
+          "matched": 91,
+          "compared": 91
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N02",
+      "method": "tick960",
+      "checks": 34,
+      "matchedLeaves": 180,
+      "comparedLeaves": 180,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 2,
+          "matched": 89,
+          "compared": 89
+        },
+        {
+          "label": "chord inside tie",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 2,
+          "matched": 91,
+          "compared": 91
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N03",
+      "method": "rational",
+      "checks": 24,
+      "matchedLeaves": 200,
+      "comparedLeaves": 200,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 100,
+          "compared": 100
+        },
+        {
+          "label": "ornaments and slur",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 100,
+          "compared": 100
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N03",
+      "method": "tick960",
+      "checks": 24,
+      "matchedLeaves": 200,
+      "comparedLeaves": 200,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 100,
+          "compared": 100
+        },
+        {
+          "label": "ornaments and slur",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 100,
+          "compared": 100
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N04",
+      "method": "rational",
+      "checks": 31,
+      "matchedLeaves": 186,
+      "comparedLeaves": 186,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 93,
+          "compared": 93
+        },
+        {
+          "label": "respell",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 93,
+          "compared": 93
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "N04",
+      "method": "tick960",
+      "checks": 31,
+      "matchedLeaves": 186,
+      "comparedLeaves": 186,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 93,
+          "compared": 93
+        },
+        {
+          "label": "respell",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 93,
+          "compared": 93
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E01",
+      "method": "rational",
+      "checks": 22,
+      "matchedLeaves": 151,
+      "comparedLeaves": 151,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "overwrite",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E01",
+      "method": "tick960",
+      "checks": 22,
+      "matchedLeaves": 151,
+      "comparedLeaves": 151,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 3,
+          "matched": 67,
+          "compared": 67
+        },
+        {
+          "label": "overwrite",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 4,
+          "matched": 84,
+          "compared": 84
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E02",
+      "method": "rational",
+      "checks": 27,
+      "matchedLeaves": 167,
+      "comparedLeaves": 167,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 64,
+          "compared": 64
+        },
+        {
+          "label": "insert",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 103,
+          "compared": 103
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E02",
+      "method": "tick960",
+      "checks": 27,
+      "matchedLeaves": 167,
+      "comparedLeaves": 167,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 64,
+          "compared": 64
+        },
+        {
+          "label": "insert",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 103,
+          "compared": 103
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E03",
+      "method": "rational",
+      "checks": 46,
+      "matchedLeaves": 231,
+      "comparedLeaves": 231,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 51,
+          "compared": 51
+        },
+        {
+          "label": "insert 3",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 90,
+          "compared": 90
+        },
+        {
+          "label": "insert 1",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 90,
+          "compared": 90
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "E03",
+      "method": "tick960",
+      "checks": 46,
+      "matchedLeaves": 231,
+      "comparedLeaves": 231,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 1,
+          "endTick": 3840,
+          "attacks": 2,
+          "matched": 51,
+          "compared": 51
+        },
+        {
+          "label": "insert 3",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 90,
+          "compared": 90
+        },
+        {
+          "label": "insert 1",
+          "bars": 2,
+          "endTick": 7680,
+          "attacks": 3,
+          "matched": 90,
+          "compared": 90
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "K01",
+      "method": "rational",
+      "checks": 70,
+      "matchedLeaves": 338,
+      "comparedLeaves": 338,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 82,
+          "compared": 82
+        },
+        {
+          "label": "edit 1",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "edit 2",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 86,
+          "compared": 86
+        },
+        {
+          "label": "edit 3",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 86,
+          "compared": 86
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "K01",
+      "method": "tick960",
+      "checks": 70,
+      "matchedLeaves": 338,
+      "comparedLeaves": 338,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 82,
+          "compared": 82
+        },
+        {
+          "label": "edit 1",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 84,
+          "compared": 84
+        },
+        {
+          "label": "edit 2",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 86,
+          "compared": 86
+        },
+        {
+          "label": "edit 3",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 86,
+          "compared": 86
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "K02",
+      "method": "rational",
+      "checks": 45,
+      "matchedLeaves": 264,
+      "comparedLeaves": 264,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        },
+        {
+          "label": "temporary transpose",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        },
+        {
+          "label": "original",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    },
+    {
+      "id": "K02",
+      "method": "tick960",
+      "checks": 45,
+      "matchedLeaves": 264,
+      "comparedLeaves": 264,
+      "stages": [
+        {
+          "label": "input",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        },
+        {
+          "label": "temporary transpose",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        },
+        {
+          "label": "original",
+          "bars": 3,
+          "endTick": 11520,
+          "attacks": 3,
+          "matched": 88,
+          "compared": 88
+        }
+      ],
+      "outcome": "success",
+      "pass": true
+    }
+  ],
+  "benchmark": {
+    "warmupPerMethod": 50,
+    "samplesPerMethod": 300,
+    "performanceResults": [
+      {
+        "method": "rational",
+        "bytes": 3702,
+        "medianMs": 0.40030000000001564,
+        "p95Ms": 0.5975999999999999
+      },
+      {
+        "method": "tick960",
+        "bytes": 3476,
+        "medianMs": 0.1268000000000029,
+        "p95Ms": 0.16749999999998977
+      }
+    ]
+  }
+}
