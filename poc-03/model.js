@@ -185,7 +185,21 @@
   const MIDI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   function midi(p) { const m = /^([A-G])([#bn]?)(\d)$/.exec(p); return 12 * (+m[3] + 1) + MIDI[m[1]] + ({ '#': 1, b: -1 }[m[2]] || 0); }
 
-  const api = { MAX_BARS, EditError, create, bars, total, overwrite, insert, remove, setPitch, setLength, addBar, deleteBar, validate,
+  // One semitone up (dir=1, spelled with sharps) or down (dir=-1, flats): C→C#→D, E→F, D→Db→C.
+  function semitone(p, dir) {
+    const m = /^([A-G])([#bn]?)(\d)$/.exec(p), d = diatonic(p);
+    const acc = m[2] === 'n' ? '' : m[2];
+    if (dir > 0) {
+      if (acc === 'b') return m[1] + m[3];
+      if (acc === '#' || 'EB'.includes(m[1])) return fromDiatonic(d + 1, acc === '#' && 'EB'.includes(m[1]) ? '#' : '');
+      return m[1] + '#' + m[3];
+    }
+    if (acc === '#') return m[1] + m[3];
+    if (acc === 'b' || 'CF'.includes(m[1])) return fromDiatonic(d - 1, acc === 'b' && 'CF'.includes(m[1]) ? 'b' : '');
+    return m[1] + 'b' + m[3];
+  }
+
+  const api = { semitone, MAX_BARS, EditError, create, bars, total, overwrite, insert, remove, setPitch, setLength, addBar, deleteBar, validate,
     diatonic, fromDiatonic, pitchForStep, stepForPitch, midi, barLength, clone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.JPLModel = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

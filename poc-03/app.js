@@ -3,6 +3,8 @@
   const M = JPLModel, R = JPLRender, $ = s => document.querySelector(s);
   const port = $('#port'), sheet = $('#sheet'), statusBox = $('#status');
   const MOVE_LIMIT = 10; // CSS px; more than this between down and up is a scroll, not a tap
+  const HOLD_MS = 250;   // finger kept still this long -> slide up/down to adjust the pitch
+  const SLIDE_PX = 15;   // CSS px of vertical slide per staff step while adjusting
 
   const examples = {
     '空の16小節': () => M.create({ meters: Array(16).fill('4/4') }),
@@ -104,7 +106,16 @@
   let active = null;
   const ghostLabel = $('#ghostLabel');
   function hideGhost() { app.layout?.clearOverlay('ghost'); ghostLabel.hidden = true; }
-  function cancel(reason) { if (!active) return; app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason }); app.listeners.forEach(f => f('cancel', reason, active)); active = null; hideGhost(); }
+  const pitchOf = step => ui.rest ? 'R' : M.pitchForStep(app.score.clef, step, ui.acc);
+  // Ghost note in the staff plus a large label well above the finger (the finger hides the staff).
+  function showGhost(a) {
+    const L = app.layout, h = a.hit; L.clearOverlay('ghost');
+    L.marker(h.bar, h.tick, ui.rest ? 4 : h.step, 'ghost' + (a.adjust ? ' adjusting' : ''));
+    ghostLabel.textContent = PITCH_JA(pitchOf(h.step)) + '　' + describe(h.tick) + (a.adjust ? '　↕' : '');
+    ghostLabel.classList.toggle('adjusting', !!a.adjust);
+    ghostLabel.style.left = a.x + 'px'; ghostLabel.style.top = (a.y - 90) + 'px'; ghostLabel.hidden = false;
+  }
+  function cancel(reason) { if (!active) return; clearTimeout(active.timer); app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason }); app.listeners.forEach(f => f('cancel', reason, active)); active = null; hideGhost(); }
   function scrollPos() { return [port.scrollLeft, port.scrollTop, window.scrollX, window.scrollY]; }
 
   port.addEventListener('pointerdown', e => {
@@ -114,28 +125,38 @@
     const L = app.layout;
     const hit = ui.tool === 'input' ? L.locate(e.clientX, e.clientY, candidates) : null;
     const glyph = ui.tool === 'select' ? L.nearestGlyph(e.clientX, e.clientY) : null;
-    active = { id: e.pointerId, x: e.clientX, y: e.clientY, down: e.timeStamp, scroll: scrollPos(), hit, glyph };
+    const a = active = { id: e.pointerId, x: e.clientX, y: e.clientY, down: e.timeStamp, scroll: scrollPos(), hit, glyph };
     if (hit && !hit.outside) {
-      const pitch = ui.rest ? 'R' : M.pitchForStep(app.score.clef, hit.step, ui.acc);
-      L.marker(hit.bar, hit.tick, ui.rest ? 4 : hit.step, 'ghost', PITCH_JA(pitch) + '・' + describe(hit.tick));
+      a.firstStep = hit.step; showGhost(a);
+      // Hold still -> adjust mode: vertical slides change the pitch instead of scrolling.
+      if (!ui.rest) a.timer = setTimeout(() => { if (active !== a) return; a.adjust = true; a.baseY = a.lastY ?? a.y; a.baseStep = hit.step; showGhost(a); }, HOLD_MS);
     }
   });
   port.addEventListener('pointermove', e => {
-    if (active && e.pointerId === active.id && Math.hypot(e.clientX - active.x, e.clientY - active.y) > MOVE_LIMIT) cancel('moved');
+    if (!active || e.pointerId !== active.id) return;
+    const a = active; a.lastY = e.clientY;
+    if (a.adjust) {
+      const step = Math.max(R.STEP_MIN, Math.min(R.STEP_MAX, a.baseStep + Math.round((e.clientY - a.baseY) / SLIDE_PX)));
+      if (step !== a.hit.step) { a.hit = { ...a.hit, step }; showGhost(a); }
+      return;
+    }
+    if (Math.hypot(e.clientX - a.x, e.clientY - a.y) > MOVE_LIMIT) cancel('moved');
   });
+  // While adjusting, keep Safari from scrolling (needs a non-passive touchmove listener).
+  port.addEventListener('touchmove', e => { if (active?.adjust) e.preventDefault(); }, { passive: false });
   port.addEventListener('pointercancel', e => { if (active && e.pointerId === active.id) cancel('pointercancel'); });
   port.addEventListener('scroll', () => { if (active) cancel('scroll'); }, { passive: true });
   port.addEventListener('pointerup', e => {
     if (!active || e.pointerId !== active.id) return;
-    const a = active; active = null; hideGhost();
-    if (scrollPos().some((v, i) => Math.abs(v - a.scroll[i]) > 1)) { app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason: 'scrolled' }); app.listeners.forEach(f => f('cancel', 'scrolled', a)); return; }
+    const a = active; active = null; clearTimeout(a.timer); hideGhost();
+    if (!a.adjust && scrollPos().some((v, i) => Math.abs(v - a.scroll[i]) > 1)) { app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason: 'scrolled' }); app.listeners.forEach(f => f('cancel', 'scrolled', a)); return; }
     const startedAt = e.timeStamp || performance.now();
     const tap = { x: a.x, y: a.y, holdMs: +(e.timeStamp - a.down).toFixed(0), pointerType: e.pointerType };
     if (ui.tool === 'input') {
       if (!a.hit || a.hit.outside) { app.pointerStats.outside++; setStatus('五線の範囲外です（加線3本まで）'); app.listeners.forEach(f => f('outside', tap)); return; }
       app.pointerStats.commits++;
       const pitch = ui.rest ? 'R' : M.pitchForStep(app.score.clef, a.hit.step, ui.acc);
-      enter(a.hit.tick, pitch, startedAt, { source: 'tap', tap: { ...tap, step: a.hit.step, dx: +(a.hit.dx * ui.zoom).toFixed(1) } });
+      enter(a.hit.tick, pitch, startedAt, { source: 'tap', tap: { ...tap, step: a.hit.step, firstStep: a.firstStep, adjusted: !!a.adjust, dx: +(a.hit.dx * ui.zoom).toFixed(1) } });
     } else {
       const g = a.glyph;
       ui.selected = g ? g.id : null;
@@ -167,9 +188,9 @@
   }
   function movePitch(dir, t) {
     const n = app.score.notes.find(x => x.id === ui.selected); if (!n || n.pitch === 'R') return;
-    const step = M.stepForPitch(app.score.clef, n.pitch) - dir;
+    const next = M.semitone(n.pitch, dir), step = M.stepForPitch(app.score.clef, next);
     if (step < R.STEP_MIN || step > R.STEP_MAX) return;
-    apply('pitch', s => M.setPitch(s, n.id, M.pitchForStep(s.clef, step)), t, { source: 'button' });
+    apply('pitch', s => M.setPitch(s, n.id, next), t, { source: 'button', pitch: next });
   }
   $('#up').onclick = e => movePitch(1, e.timeStamp); $('#down').onclick = e => movePitch(-1, e.timeStamp);
   function del(t) {

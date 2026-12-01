@@ -17,7 +17,7 @@
     'F01 上書き：4分音符の上に8分音符を入れると、残りが休符になる',
     'F02 挿入：音符の頭に挿入すると後続が右へずれ、小節線をまたぐ音がタイで結ばれる',
     'F03 小節境界：3拍目裏から2分音符を入れると、次の小節へ分割されタイで結ばれる',
-    'F04 選択：選択モードで音符をタップすると青くなり、▲▼で音高が1段ずつ変わる',
+    'F04 選択：選択モードで音符をタップすると青くなり、▲▼で音高が半音ずつ変わる（C→C♯→D）',
     'F05 音価変更：選択した音符の音価・付点を変えると、上書き／挿入の規則どおりに後続が変わる',
     'F06 削除：上書きでは休符に、挿入では後続が詰まる',
     'F07 戻す／やり直す：上の操作を順に戻し、やり直せる',
@@ -26,6 +26,7 @@
     'F10 臨時記号：♯・♭・♮を付けて入力でき、同じ小節の後続には必要なときだけ臨時記号が付く',
     'F11 倍率75/150%と一段表示：スクロールした後もタップした位置に入る',
     'F12 2本指の拡大や長押しで、意図しない入力・選択が起きない',
+    'F13 長押ししてなぞる：0.25秒置くとオレンジに変わり、上下になぞると1段ずつ音高が変わり、離すと確定する。その間スクロールしない',
   ];
 
   // Deterministic PRNG so every device gets the same task list.
@@ -179,6 +180,7 @@
     const ops = app.log.filter(e => e.ms !== undefined);
     return {
       tasks: { planned: state.tasks.length, done: state.results.length, ok: state.results.filter(r => r.ok).length, rate: state.results.length ? +(state.results.filter(r => r.ok).length / state.results.length * 100).toFixed(1) : null, blocks, byLength: byLen, ledger: { n: ledger.length, ok: ledger.filter(r => r.ok).length } },
+      adjusted: { n: state.results.filter(r => r.tap?.adjusted).length, ok: state.results.filter(r => r.tap?.adjusted && r.ok).length, firstGuessOk: state.results.filter(r => r.tap && r.tap.firstStep === r.step).length },
       tapLatency: stats(done.filter(r => r.ms !== undefined).map(r => r.ms)),
       allOpsLatency: stats(ops.map(e => e.ms)), over100ms: ops.filter(e => e.ms > 100).length,
       scroll: state.scrollRuns.map(s => ({ swipes: s.swipes, unintended: s.unintended, cancels: s.cancels })),

@@ -136,3 +136,12 @@ test('M15 500 random edits keep the score valid', () => {
   }
   assert.ok(refused < 500);
 });
+
+test('M16 semitone steps for the up/down buttons', () => {
+  const up = ['C4'], down = ['C5'];
+  for (let i = 0; i < 12; i++) { up.push(M.semitone(up.at(-1), 1)); down.push(M.semitone(down.at(-1), -1)); }
+  assert.deepEqual(up, ['C4', 'C#4', 'D4', 'D#4', 'E4', 'F4', 'F#4', 'G4', 'G#4', 'A4', 'A#4', 'B4', 'C5']);
+  assert.deepEqual(down, ['C5', 'B4', 'Bb4', 'A4', 'Ab4', 'G4', 'Gb4', 'F4', 'E4', 'Eb4', 'D4', 'Db4', 'C4']);
+  for (const p of up) assert.equal(M.midi(M.semitone(p, 1)), M.midi(p) + 1);
+  assert.equal(M.semitone('Bb4', 1), 'B4'); assert.equal(M.semitone('C#4', -1), 'C4'); assert.equal(M.semitone('Fn4', 1), 'F#4');
+});

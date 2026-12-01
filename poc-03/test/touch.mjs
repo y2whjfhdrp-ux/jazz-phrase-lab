@@ -92,6 +92,19 @@ const fx = await page.evaluate(async () => {
   document.querySelector('#redo').click(); await sleep(60); out.push(['F07 redo', view()]);
   return out;
 });
+// 4) Hold-and-slide pitch adjustment: hold 350 ms, slide 30 px down = 2 steps lower (B4 -> G4), no scrolling.
+const slide = await (async () => {
+  await page.evaluate(() => { JPL.load(JPLModel.create({ meters: Array(16).fill('4/4') })); JPL.ui.zoom = 1; JPL.ui.layout = 'wrap'; JPL.ui.edit = 'overwrite'; JPL.ui.tool = 'input'; JPL.ui.len = 960; JPL.redraw(); });
+  const p = await page.evaluate(() => { const L = JPL.layout, b = L.bars[1]; return L.toClient(L.xForTick(b, 4800), L.yForStep(b, 4)); });
+  const before = await page.evaluate(() => [document.querySelector('#port').scrollLeft, document.querySelector('#port').scrollTop]);
+  await touch('touchStart', [[p.x, p.y]]); await page.waitForTimeout(350);
+  for (let i = 1; i <= 10; i++) { await touch('touchMove', [[p.x, p.y + 3 * i]]); await page.waitForTimeout(16); }
+  const label = await page.evaluate(() => document.querySelector('#ghostLabel').textContent);
+  await page.screenshot({ path: join(out, 'slide-adjust.png') });
+  await touch('touchEnd', []); await page.waitForTimeout(150);
+  return await page.evaluate((before) => { const n = JPL.score.notes.find(x => x.at === 4800); const port = document.querySelector('#port'); return { pitch: n?.pitch, expected: 'G4', scrollUnchanged: port.scrollLeft === before[0] && port.scrollTop === before[1], tap: JPL.log.at(-1).tap }; }, before).then(r => ({ ...r, label }));
+})();
+fx.push(['slide adjust', slide]);
 await page.evaluate(() => { document.querySelector('#panel').open = false; JPL.ui.zoom = 1.5; JPL.ui.layout = 'wrap'; JPL.redraw(); }); await page.waitForTimeout(200);
 await page.screenshot({ path: join(out, 'insert-150.png') });
 await mkdir(out, { recursive: true });
