@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POC-03 タッチ入力・編集</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="group" role="group" aria-label="操作">
+    <button data-tool="input" class="on">入力</button><button data-tool="select">選択</button>
+  </div>
+  <div class="group" role="group" aria-label="入力方式">
+    <button data-edit="overwrite" class="on">上書き</button><button data-edit="insert">挿入</button>
+  </div>
+  <div class="group" role="group" aria-label="音価">
+    <button data-len="3840" title="全音符">𝅝</button><button data-len="1920" title="2分音符">𝅗𝅥</button><button data-len="960" class="on" title="4分音符">♩</button><button data-len="480" title="8分音符">♪</button><button data-len="240" title="16分音符">𝅘𝅥𝅯</button><button data-len="120" title="32分音符">𝅘𝅥𝅰</button><button id="dot" title="付点">付点</button><button id="restBtn" title="休符を入力">休符</button>
+  </div>
+  <div class="group" role="group" aria-label="臨時記号">
+    <button data-acc="" class="on">なし</button><button data-acc="#">♯</button><button data-acc="b">♭</button><button data-acc="n">♮</button>
+  </div>
+  <div class="group">
+    <button id="up" title="選択音を上へ">▲</button><button id="down" title="選択音を下へ">▼</button><button id="del">削除</button>
+  </div>
+  <div class="group">
+    <button id="undo">戻す</button><button id="redo">やり直す</button>
+  </div>
+  <div class="group">
+    <button id="barAdd">小節＋</button><button id="barDel">小節−</button>
+  </div>
+  <div class="group">
+    <select id="layoutSel" aria-label="表示"><option value="wrap">折返し</option><option value="line">一段</option></select>
+    <select id="zoomSel" aria-label="倍率"><option>75</option><option selected>100</option><option>150</option></select>
+    <select id="clefSel" aria-label="音部記号"><option value="treble">ト音</option><option value="bass">ヘ音</option></select>
+    <select id="exampleSel" aria-label="譜例"></select>
+  </div>
+</header>
+<section id="task" hidden>
+  <div id="taskText"></div>
+  <div class="taskButtons"><button id="taskSkip">この課題を飛ばす</button><button id="taskStop">中断</button></div>
+</section>
+<main>
+  <div id="port"><div id="sheet"></div></div>
+  <div id="ghostLabel" hidden></div>
+</main>
+<footer>
+  <div id="status" aria-live="polite">準備中</div>
+  <div id="keyboard" aria-label="画面鍵盤">
+    <div class="octave"><button id="octDown">オクターブ−</button><span id="octLabel"></span><button id="octUp">オクターブ＋</button><button id="flatSpell">黒鍵：♯</button></div>
+    <div id="keys"></div>
+  </div>
+  <details id="panel">
+    <summary>検証（課題・スクロール試験・確認項目・結果保存）</summary>
+    <div class="panelBody">
+      <p><button id="taskStart">入力課題を開始（100回）</button> <button id="scrollStart">スクロール試験を開始（20回）</button> <button id="save">結果JSONを保存</button></p>
+      <p>端末メモ：<input id="deviceNote" size="50" placeholder="例：iPad Air M2 13インチ／iPadOS 27.2.1／横向き"></p>
+      <ol id="checks"></ol>
+      <pre id="summary"></pre>
+    </div>
+  </details>
+</footer>
+<script src="vendor/vexflow.js"></script>
+<script src="model.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+<script src="trial.js"></script>
+</body>
+</html>
