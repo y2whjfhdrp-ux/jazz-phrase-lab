@@ -1,0 +1,8090 @@
+{
+ "poc": "POC-03",
+ "version": 1,
+ "savedAt": "2026-12-01T20:48:36.110Z",
+ "seed": 3,
+ "deviceNote": "",
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+ "viewport": [
+  1366,
+  892
+ ],
+ "port": [
+  1366,
+  194
+ ],
+ "dpr": 2,
+ "maxTouchPoints": 5,
+ "vexflow": {
+  "VERSION": "4.2.5",
+  "ID": "5b5b43b18254cc5cf607a0977823900a375b48ed",
+  "DATE": "2024-05-12T08:56:23.690Z"
+ },
+ "summary": {
+  "tasks": {
+   "planned": 100,
+   "done": 100,
+   "ok": 76,
+   "rate": 76,
+   "blocks": {
+    "A": {
+     "n": 40,
+     "ok": 29,
+     "pitchErrors": 11,
+     "timeErrors": 0,
+     "skipped": 0
+    },
+    "B": {
+     "n": 20,
+     "ok": 9,
+     "pitchErrors": 11,
+     "timeErrors": 1,
+     "skipped": 0
+    },
+    "C": {
+     "n": 20,
+     "ok": 20,
+     "pitchErrors": 0,
+     "timeErrors": 0,
+     "skipped": 0
+    },
+    "D": {
+     "n": 20,
+     "ok": 18,
+     "pitchErrors": 1,
+     "timeErrors": 1,
+     "skipped": 0
+    }
+   },
+   "byLength": {
+    "240": {
+     "n": 19,
+     "ok": 15
+    },
+    "480": {
+     "n": 44,
+     "ok": 31
+    },
+    "960": {
+     "n": 33,
+     "ok": 27
+    },
+    "1920": {
+     "n": 4,
+     "ok": 3
+    }
+   },
+   "ledger": {
+    "n": 34,
+    "ok": 27
+   }
+  },
+  "adjusted": {
+   "n": 49,
+   "ok": 45,
+   "firstGuessOk": 61
+  },
+  "tapLatency": {
+   "n": 100,
+   "median": 51,
+   "p95": 67,
+   "max": 68
+  },
+  "allOpsLatency": {
+   "n": 194,
+   "median": 51,
+   "p95": 60,
+   "max": 77
+  },
+  "over100ms": 0,
+  "scroll": [
+   {
+    "swipes": 20,
+    "unintended": 0,
+    "cancels": {
+     "moved": 8,
+     "scroll": 12
+    }
+   }
+  ],
+  "checks": {
+   "pass": 13,
+   "fail": 0,
+   "total": 13
+  },
+  "pointer": {
+   "taps": 289,
+   "commits": 154,
+   "cancelled": 132,
+   "outside": 1
+  }
+ },
+ "tasks": [
+  {
+   "n": 1,
+   "block": "A",
+   "bar": 11,
+   "at": 43200,
+   "len": 960,
+   "step": 11,
+   "pitch": "B3",
+   "got": {
+    "at": 43200,
+    "len": 960,
+    "pitch": "B3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 31,
+   "drawMs": 15,
+   "tap": {
+    "x": 360.5,
+    "y": 637,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 11,
+    "adjusted": false,
+    "dx": 0.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1031
+  },
+  {
+   "n": 2,
+   "block": "A",
+   "bar": 7,
+   "at": 27840,
+   "len": 960,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 27840,
+    "len": 960,
+    "pitch": "F5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 19,
+   "tap": {
+    "x": 630.5,
+    "y": 410.5,
+    "holdMs": 150,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 0.7
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 4139
+  },
+  {
+   "n": 3,
+   "block": "A",
+   "bar": 1,
+   "at": 5520,
+   "len": 240,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 5520,
+    "len": 240,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 42,
+   "drawMs": 13,
+   "tap": {
+    "x": 445.5,
+    "y": 276,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 1.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1090
+  },
+  {
+   "n": 4,
+   "block": "A",
+   "bar": 5,
+   "at": 20160,
+   "len": 480,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 20160,
+    "len": 480,
+    "pitch": "A4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 16,
+   "tap": {
+    "x": 106.5,
+    "y": 433.5,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.7
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 990
+  },
+  {
+   "n": 5,
+   "block": "A",
+   "bar": 13,
+   "at": 49920,
+   "len": 480,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 49920,
+    "len": 480,
+    "pitch": "C5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 14,
+   "tap": {
+    "x": 838.5,
+    "y": 595.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 1.8
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1790
+  },
+  {
+   "n": 6,
+   "block": "A",
+   "bar": 14,
+   "at": 55200,
+   "len": 240,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 55200,
+    "len": 240,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 28,
+   "tap": {
+    "x": 1208,
+    "y": 586,
+    "holdMs": 867,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 3.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 2072
+  },
+  {
+   "n": 7,
+   "block": "A",
+   "bar": 5,
+   "at": 19200,
+   "len": 240,
+   "step": -6,
+   "pitch": "E6",
+   "got": {
+    "at": 19200,
+    "len": 240,
+    "pitch": "E6"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 28,
+   "tap": {
+    "x": 56,
+    "y": 383,
+    "holdMs": 2167,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": true,
+    "dx": 2.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 4387
+  },
+  {
+   "n": 8,
+   "block": "A",
+   "bar": 9,
+   "at": 37440,
+   "len": 480,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 37440,
+    "len": 480,
+    "pitch": "G4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 26,
+   "tap": {
+    "x": 1296,
+    "y": 440.5,
+    "holdMs": 400,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 2.5
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 2754
+  },
+  {
+   "n": 9,
+   "block": "A",
+   "bar": 1,
+   "at": 5760,
+   "len": 480,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 5760,
+    "len": 480,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 18,
+   "tap": {
+    "x": 476,
+    "y": 255,
+    "holdMs": 116,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 1.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1236
+  },
+  {
+   "n": 10,
+   "block": "A",
+   "bar": 7,
+   "at": 28800,
+   "len": 480,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 28800,
+    "len": 480,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 32,
+   "drawMs": 16,
+   "tap": {
+    "x": 690.5,
+    "y": 446.5,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 6.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1260
+  },
+  {
+   "n": 11,
+   "block": "A",
+   "bar": 10,
+   "at": 40800,
+   "len": 480,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 40800,
+    "len": 480,
+    "pitch": "A4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 29,
+   "drawMs": 15,
+   "tap": {
+    "x": 188.5,
+    "y": 605,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 3.7
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1052
+  },
+  {
+   "n": 12,
+   "block": "A",
+   "bar": 15,
+   "at": 60240,
+   "len": 240,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 60240,
+    "len": 240,
+    "pitch": "E4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 34,
+   "tap": {
+    "x": 273,
+    "y": 585,
+    "holdMs": 934,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 0.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 3169
+  },
+  {
+   "n": 13,
+   "block": "A",
+   "bar": 12,
+   "at": 46080,
+   "len": 960,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 46080,
+    "len": 960,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 28,
+   "tap": {
+    "x": 573,
+    "y": 414,
+    "holdMs": 1183,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 3.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 2052
+  },
+  {
+   "n": 14,
+   "block": "A",
+   "bar": 5,
+   "at": 20160,
+   "len": 480,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 20160,
+    "len": 480,
+    "pitch": "B4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 31,
+   "tap": {
+    "x": 140.5,
+    "y": 228,
+    "holdMs": 1617,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 9.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 3635
+  },
+  {
+   "n": 15,
+   "block": "A",
+   "bar": 9,
+   "at": 37440,
+   "len": 480,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 37440,
+    "len": 480,
+    "pitch": "A3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 32,
+   "tap": {
+    "x": 1298,
+    "y": 266,
+    "holdMs": 1900,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 6.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 194,
+   "elapsedMs": 3867
+  },
+  {
+   "n": 16,
+   "block": "A",
+   "bar": 12,
+   "at": 46080,
+   "len": 240,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 46080,
+    "len": 240,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 52,
+   "drawMs": 31,
+   "tap": {
+    "x": 565.5,
+    "y": 398.5,
+    "holdMs": 1666,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 3.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 194,
+   "elapsedMs": 2718
+  },
+  {
+   "n": 17,
+   "block": "A",
+   "bar": 11,
+   "at": 44400,
+   "len": 240,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 44400,
+    "len": 240,
+    "pitch": "E4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 33,
+   "tap": {
+    "x": 435,
+    "y": 444,
+    "holdMs": 816,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 0.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 178,
+   "elapsedMs": 2367
+  },
+  {
+   "n": 18,
+   "block": "A",
+   "bar": 15,
+   "at": 60960,
+   "len": 480,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 60960,
+    "len": 480,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 33,
+   "tap": {
+    "x": 331,
+    "y": 613,
+    "holdMs": 300,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 2.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 171,
+   "elapsedMs": 2116
+  },
+  {
+   "n": 19,
+   "block": "A",
+   "bar": 5,
+   "at": 22560,
+   "len": 480,
+   "step": 9,
+   "pitch": "D4",
+   "got": {
+    "at": 22560,
+    "len": 480,
+    "pitch": "E4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 67,
+   "drawMs": 30,
+   "tap": {
+    "x": 263.5,
+    "y": 280.5,
+    "holdMs": 225,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 5.4
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 171,
+   "elapsedMs": 1233
+  },
+  {
+   "n": 20,
+   "block": "A",
+   "bar": 10,
+   "at": 39360,
+   "len": 480,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 39360,
+    "len": 480,
+    "pitch": "E5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 45,
+   "drawMs": 28,
+   "tap": {
+    "x": 104.5,
+    "y": 414.5,
+    "holdMs": 284,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 2.9
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 171,
+   "elapsedMs": 1236
+  },
+  {
+   "n": 21,
+   "block": "A",
+   "bar": 13,
+   "at": 50880,
+   "len": 960,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 50880,
+    "len": 960,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 33,
+   "tap": {
+    "x": 918.5,
+    "y": 401,
+    "holdMs": 1842,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 1.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 177,
+   "elapsedMs": 4183
+  },
+  {
+   "n": 22,
+   "block": "A",
+   "bar": 10,
+   "at": 39360,
+   "len": 960,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 39360,
+    "len": 960,
+    "pitch": "B4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 68,
+   "drawMs": 33,
+   "tap": {
+    "x": 109,
+    "y": 431,
+    "holdMs": 333,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 1.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 169,
+   "elapsedMs": 3233
+  },
+  {
+   "n": 23,
+   "block": "A",
+   "bar": 2,
+   "at": 7680,
+   "len": 960,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 7680,
+    "len": 960,
+    "pitch": "A4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 42,
+   "drawMs": 23,
+   "tap": {
+    "x": 606.5,
+    "y": 265,
+    "holdMs": 92,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 2301
+  },
+  {
+   "n": 24,
+   "block": "A",
+   "bar": 13,
+   "at": 52800,
+   "len": 480,
+   "step": -1,
+   "pitch": "G5",
+   "got": {
+    "at": 52800,
+    "len": 480,
+    "pitch": "G5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 18,
+   "tap": {
+    "x": 1032,
+    "y": 374.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": false,
+    "dx": 5.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 2035
+  },
+  {
+   "n": 25,
+   "block": "A",
+   "bar": 9,
+   "at": 36480,
+   "len": 480,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 36480,
+    "len": 480,
+    "pitch": "E5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 18,
+   "tap": {
+    "x": 1228.5,
+    "y": 216,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 3.9
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1085
+  },
+  {
+   "n": 26,
+   "block": "A",
+   "bar": 15,
+   "at": 60480,
+   "len": 960,
+   "step": -3,
+   "pitch": "B5",
+   "got": {
+    "at": 60480,
+    "len": 960,
+    "pitch": "C6"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 33,
+   "drawMs": 18,
+   "tap": {
+    "x": 289,
+    "y": 532,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": false,
+    "dx": 2.3
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1209
+  },
+  {
+   "n": 27,
+   "block": "A",
+   "bar": 6,
+   "at": 24000,
+   "len": 480,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 24000,
+    "len": 480,
+    "pitch": "G5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 24,
+   "tap": {
+    "x": 368.5,
+    "y": 206.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": false,
+    "dx": 2.7
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1397
+  },
+  {
+   "n": 28,
+   "block": "A",
+   "bar": 7,
+   "at": 28080,
+   "len": 240,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 28080,
+    "len": 240,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 33,
+   "drawMs": 18,
+   "tap": {
+    "x": 639.5,
+    "y": 225.5,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 0.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1157
+  },
+  {
+   "n": 29,
+   "block": "A",
+   "bar": 15,
+   "at": 57600,
+   "len": 960,
+   "step": -6,
+   "pitch": "E6",
+   "got": {
+    "at": 57600,
+    "len": 960,
+    "pitch": "E6"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 23,
+   "tap": {
+    "x": 52,
+    "y": 521,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": false,
+    "dx": 1.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1263
+  },
+  {
+   "n": 30,
+   "block": "A",
+   "bar": 12,
+   "at": 47520,
+   "len": 240,
+   "step": -2,
+   "pitch": "A5",
+   "got": {
+    "at": 47520,
+    "len": 240,
+    "pitch": "A5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 38,
+   "drawMs": 24,
+   "tap": {
+    "x": 673.5,
+    "y": 368.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -2,
+    "adjusted": false,
+    "dx": 2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 200,
+   "elapsedMs": 1263
+  },
+  {
+   "n": 31,
+   "block": "A",
+   "bar": 2,
+   "at": 8640,
+   "len": 960,
+   "step": -4,
+   "pitch": "C6",
+   "got": {
+    "at": 8640,
+    "len": 960,
+    "pitch": "C6"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 37,
+   "drawMs": 22,
+   "tap": {
+    "x": 660,
+    "y": 186,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": false,
+    "dx": 0.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 2383
+  },
+  {
+   "n": 32,
+   "block": "A",
+   "bar": 7,
+   "at": 30240,
+   "len": 480,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 30240,
+    "len": 480,
+    "pitch": "E4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 36,
+   "drawMs": 22,
+   "tap": {
+    "x": 798.5,
+    "y": 416,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 3.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1083
+  },
+  {
+   "n": 33,
+   "block": "A",
+   "bar": 4,
+   "at": 16320,
+   "len": 960,
+   "step": 9,
+   "pitch": "D4",
+   "got": {
+    "at": 16320,
+    "len": 960,
+    "pitch": "D4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 46,
+   "drawMs": 23,
+   "tap": {
+    "x": 1183,
+    "y": 253.5,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 0.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1086
+  },
+  {
+   "n": 34,
+   "block": "A",
+   "bar": 3,
+   "at": 14880,
+   "len": 480,
+   "step": 9,
+   "pitch": "D4",
+   "got": {
+    "at": 14880,
+    "len": 480,
+    "pitch": "D4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 35,
+   "drawMs": 21,
+   "tap": {
+    "x": 1066.5,
+    "y": 252.5,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 6.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 989
+  },
+  {
+   "n": 35,
+   "block": "A",
+   "bar": 9,
+   "at": 34560,
+   "len": 240,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 34560,
+    "len": 240,
+    "pitch": "D5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 22,
+   "tap": {
+    "x": 1121,
+    "y": 387,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 2.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1034
+  },
+  {
+   "n": 36,
+   "block": "A",
+   "bar": 1,
+   "at": 4800,
+   "len": 960,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 4800,
+    "len": 960,
+    "pitch": "E4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 68,
+   "drawMs": 30,
+   "tap": {
+    "x": 389.5,
+    "y": 245.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 6.1
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1216
+  },
+  {
+   "n": 37,
+   "block": "A",
+   "bar": 8,
+   "at": 33600,
+   "len": 480,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 33600,
+    "len": 480,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 40,
+   "drawMs": 25,
+   "tap": {
+    "x": 993,
+    "y": 413.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 3.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1245
+  },
+  {
+   "n": 38,
+   "block": "A",
+   "bar": 13,
+   "at": 50880,
+   "len": 480,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 50880,
+    "len": 480,
+    "pitch": "E4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 27,
+   "tap": {
+    "x": 931,
+    "y": 588,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 4.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1019
+  },
+  {
+   "n": 39,
+   "block": "A",
+   "bar": 8,
+   "at": 30720,
+   "len": 960,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 30720,
+    "len": 960,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 49,
+   "drawMs": 25,
+   "tap": {
+    "x": 835,
+    "y": 381.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 3.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1063
+  },
+  {
+   "n": 40,
+   "block": "A",
+   "bar": 9,
+   "at": 35040,
+   "len": 240,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 35040,
+    "len": 240,
+    "pitch": "A4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 37,
+   "drawMs": 22,
+   "tap": {
+    "x": 1120.5,
+    "y": 401.5,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 0.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 33,
+   "elapsedMs": 1245
+  },
+  {
+   "n": 41,
+   "block": "B",
+   "bar": 5,
+   "at": 22080,
+   "len": 960,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 22080,
+    "len": 960,
+    "pitch": "A4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 9,
+   "tap": {
+    "x": 1132,
+    "y": 237.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 1.9
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 2795
+  },
+  {
+   "n": 42,
+   "block": "B",
+   "bar": 14,
+   "at": 56640,
+   "len": 480,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 56640,
+    "len": 480,
+    "pitch": "D5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 52,
+   "drawMs": 14,
+   "tap": {
+    "x": 223.5,
+    "y": 481,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 4.2
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1276
+  },
+  {
+   "n": 43,
+   "block": "B",
+   "bar": 12,
+   "at": 48480,
+   "len": 480,
+   "step": 11,
+   "pitch": "B3",
+   "got": {
+    "at": 48480,
+    "len": 480,
+    "pitch": "C4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 15,
+   "tap": {
+    "x": 1099,
+    "y": 384,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": false,
+    "dx": 1.6
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1641
+  },
+  {
+   "n": 44,
+   "block": "B",
+   "bar": 10,
+   "at": 40320,
+   "len": 1920,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 40320,
+    "len": 1920,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 26,
+   "drawMs": 12,
+   "tap": {
+    "x": 685.5,
+    "y": 356.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1039
+  },
+  {
+   "n": 45,
+   "block": "B",
+   "bar": 3,
+   "at": 11520,
+   "len": 960,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 11520,
+    "len": 960,
+    "pitch": "A4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 15,
+   "tap": {
+    "x": 624.5,
+    "y": 239.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 0.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1074
+  },
+  {
+   "n": 46,
+   "block": "B",
+   "bar": 15,
+   "at": 59520,
+   "len": 960,
+   "step": 10,
+   "pitch": "C4",
+   "got": {
+    "at": 59520,
+    "len": 960,
+    "pitch": "E4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 35,
+   "drawMs": 13,
+   "tap": {
+    "x": 428.5,
+    "y": 503.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 3
+   },
+   "stepError": -2,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 940
+  },
+  {
+   "n": 47,
+   "block": "B",
+   "bar": 7,
+   "at": 29760,
+   "len": 480,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 29760,
+    "len": 480,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 18,
+   "tap": {
+    "x": 163,
+    "y": 346,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 5.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1039
+  },
+  {
+   "n": 48,
+   "block": "B",
+   "bar": 13,
+   "at": 52800,
+   "len": 960,
+   "step": 6,
+   "pitch": "G4",
+   "got": {
+    "at": 52800,
+    "len": 960,
+    "pitch": "G4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 18,
+   "tap": {
+    "x": 1316,
+    "y": 370.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 0.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1805
+  },
+  {
+   "n": 49,
+   "block": "B",
+   "bar": 11,
+   "at": 42240,
+   "len": 480,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 42240,
+    "len": 480,
+    "pitch": "G3"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 14,
+   "tap": {
+    "x": 799,
+    "y": 397,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 13,
+    "firstStep": 13,
+    "adjusted": false,
+    "dx": 3
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 988
+  },
+  {
+   "n": 50,
+   "block": "B",
+   "bar": 8,
+   "at": 30720,
+   "len": 480,
+   "step": 6,
+   "pitch": "G4",
+   "got": {
+    "at": 30720,
+    "len": 480,
+    "pitch": "G4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 42,
+   "drawMs": 19,
+   "tap": {
+    "x": 217.5,
+    "y": 371,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 3.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 971
+  },
+  {
+   "n": 51,
+   "block": "B",
+   "bar": 9,
+   "at": 37920,
+   "len": 240,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 37920,
+    "len": 240,
+    "pitch": "F4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 17,
+   "tap": {
+    "x": 560,
+    "y": 375,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 2.9
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1037
+  },
+  {
+   "n": 52,
+   "block": "B",
+   "bar": 13,
+   "at": 50880,
+   "len": 960,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 50880,
+    "len": 960,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 17,
+   "tap": {
+    "x": 1234.5,
+    "y": 348,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 3.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1271
+  },
+  {
+   "n": 53,
+   "block": "B",
+   "bar": 9,
+   "at": 37440,
+   "len": 480,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 37440,
+    "len": 480,
+    "pitch": "D5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 18,
+   "tap": {
+    "x": 517.5,
+    "y": 353.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 1.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1070
+  },
+  {
+   "n": 54,
+   "block": "B",
+   "bar": 8,
+   "at": 31200,
+   "len": 480,
+   "step": -5,
+   "pitch": "D6",
+   "got": {
+    "at": 31200,
+    "len": 480,
+    "pitch": "E6"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 33,
+   "drawMs": 19,
+   "tap": {
+    "x": 243.5,
+    "y": 324,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": false,
+    "dx": 0.7
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 877
+  },
+  {
+   "n": 55,
+   "block": "B",
+   "bar": 5,
+   "at": 21120,
+   "len": 480,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 21120,
+    "len": 480,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 20,
+   "tap": {
+    "x": 1086.5,
+    "y": 224.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 6.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1648
+  },
+  {
+   "n": 56,
+   "block": "B",
+   "bar": 1,
+   "at": 3840,
+   "len": 480,
+   "step": -2,
+   "pitch": "A5",
+   "got": {
+    "at": 3840,
+    "len": 480,
+    "pitch": "A5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 23,
+   "tap": {
+    "x": 250,
+    "y": 211.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -2,
+    "adjusted": false,
+    "dx": 0.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1036
+  },
+  {
+   "n": 57,
+   "block": "B",
+   "bar": 5,
+   "at": 20640,
+   "len": 240,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 20640,
+    "len": 240,
+    "pitch": "A4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 19,
+   "tap": {
+    "x": 1060.5,
+    "y": 238,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.3
+   },
+   "stepError": 1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1193
+  },
+  {
+   "n": 58,
+   "block": "B",
+   "bar": 15,
+   "at": 59520,
+   "len": 1920,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 59520,
+    "len": 1920,
+    "pitch": "A4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 20,
+   "tap": {
+    "x": 421.5,
+    "y": 494,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 9.5
+   },
+   "stepError": -2,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 1013
+  },
+  {
+   "n": 59,
+   "block": "B",
+   "bar": 12,
+   "at": 47760,
+   "len": 240,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 47520,
+    "len": 240,
+    "pitch": "E5"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": false,
+   "ms": 34,
+   "drawMs": 20,
+   "tap": {
+    "x": 1048.5,
+    "y": 352.5,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 0.7
+   },
+   "stepError": -1,
+   "tickError": -240,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 994
+  },
+  {
+   "n": 60,
+   "block": "B",
+   "bar": 5,
+   "at": 20160,
+   "len": 480,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 20160,
+    "len": 480,
+    "pitch": "G4"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 22,
+   "tap": {
+    "x": 1017.5,
+    "y": 243,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 1
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 0.75,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 895
+  },
+  {
+   "n": 61,
+   "block": "C",
+   "bar": 6,
+   "at": 24480,
+   "len": 480,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 24480,
+    "len": 480,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 21,
+   "tap": {
+    "x": 213,
+    "y": 198,
+    "holdMs": 366,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 8.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 593,
+   "elapsedMs": 4186
+  },
+  {
+   "n": 62,
+   "block": "C",
+   "bar": 4,
+   "at": 18240,
+   "len": 480,
+   "step": 8,
+   "pitch": "E4",
+   "got": {
+    "at": 18240,
+    "len": 480,
+    "pitch": "E4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 21,
+   "tap": {
+    "x": 804,
+    "y": 529.5,
+    "holdMs": 1942,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 0.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 3,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 68,
+   "elapsedMs": 5357
+  },
+  {
+   "n": 63,
+   "block": "C",
+   "bar": 8,
+   "at": 33600,
+   "len": 960,
+   "step": -3,
+   "pitch": "B5",
+   "got": {
+    "at": 33600,
+    "len": 960,
+    "pitch": "B5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 24,
+   "tap": {
+    "x": 1235.5,
+    "y": 277,
+    "holdMs": 1216,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 18.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 493,
+   "elapsedMs": 3356
+  },
+  {
+   "n": 64,
+   "block": "C",
+   "bar": 9,
+   "at": 36480,
+   "len": 480,
+   "step": 10,
+   "pitch": "C4",
+   "got": {
+    "at": 36480,
+    "len": 480,
+    "pitch": "C4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 26,
+   "tap": {
+    "x": 272.5,
+    "y": 628,
+    "holdMs": 899,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 493,
+   "elapsedMs": 1923
+  },
+  {
+   "n": 65,
+   "block": "C",
+   "bar": 5,
+   "at": 19440,
+   "len": 240,
+   "step": 10,
+   "pitch": "C4",
+   "got": {
+    "at": 19440,
+    "len": 240,
+    "pitch": "C4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 26,
+   "tap": {
+    "x": 964,
+    "y": 611.5,
+    "holdMs": 866,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 3054
+  },
+  {
+   "n": 66,
+   "block": "C",
+   "bar": 13,
+   "at": 51840,
+   "len": 480,
+   "step": -1,
+   "pitch": "G5",
+   "got": {
+    "at": 51840,
+    "len": 480,
+    "pitch": "G5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 28,
+   "tap": {
+    "x": 684.5,
+    "y": 481,
+    "holdMs": 2050,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 14.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 814,
+   "elapsedMs": 4354
+  },
+  {
+   "n": 67,
+   "block": "C",
+   "bar": 7,
+   "at": 26880,
+   "len": 480,
+   "step": 13,
+   "pitch": "G3",
+   "got": {
+    "at": 26880,
+    "len": 480,
+    "pitch": "G3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 27,
+   "tap": {
+    "x": 491,
+    "y": 550,
+    "holdMs": 2258,
+    "pointerType": "touch",
+    "step": 13,
+    "firstStep": 13,
+    "adjusted": true,
+    "dx": 0.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 3,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 340,
+   "elapsedMs": 5004
+  },
+  {
+   "n": 68,
+   "block": "C",
+   "bar": 5,
+   "at": 20160,
+   "len": 960,
+   "step": -3,
+   "pitch": "B5",
+   "got": {
+    "at": 20160,
+    "len": 960,
+    "pitch": "B5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 28,
+   "tap": {
+    "x": 1099.5,
+    "y": 180,
+    "holdMs": 1158,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 3.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 0,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 340,
+   "elapsedMs": 2187
+  },
+  {
+   "n": 69,
+   "block": "C",
+   "bar": 15,
+   "at": 57600,
+   "len": 960,
+   "step": -4,
+   "pitch": "C6",
+   "got": {
+    "at": 57600,
+    "len": 960,
+    "pitch": "C6"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 27,
+   "tap": {
+    "x": 74.5,
+    "y": 465.5,
+    "holdMs": 1141,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": true,
+    "dx": 6.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 1060,
+   "elapsedMs": 3121
+  },
+  {
+   "n": 70,
+   "block": "C",
+   "bar": 8,
+   "at": 32640,
+   "len": 960,
+   "step": -1,
+   "pitch": "G5",
+   "got": {
+    "at": 32640,
+    "len": 960,
+    "pitch": "G5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 28,
+   "tap": {
+    "x": 1137.5,
+    "y": 459,
+    "holdMs": 1683,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -2,
+    "adjusted": true,
+    "dx": 1.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 323,
+   "elapsedMs": 4519
+  },
+  {
+   "n": 71,
+   "block": "C",
+   "bar": 0,
+   "at": 2880,
+   "len": 480,
+   "step": 10,
+   "pitch": "C4",
+   "got": {
+    "at": 2880,
+    "len": 480,
+    "pitch": "C4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 29,
+   "tap": {
+    "x": 423.5,
+    "y": 356,
+    "holdMs": 1067,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 4503
+  },
+  {
+   "n": 72,
+   "block": "C",
+   "bar": 12,
+   "at": 46080,
+   "len": 960,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 46080,
+    "len": 960,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 29,
+   "tap": {
+    "x": 80.5,
+    "y": 405.5,
+    "holdMs": 4558,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 0.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 920,
+   "elapsedMs": 7752
+  },
+  {
+   "n": 73,
+   "block": "C",
+   "bar": 5,
+   "at": 22320,
+   "len": 240,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 22320,
+    "len": 240,
+    "pitch": "D5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 68,
+   "drawMs": 24,
+   "tap": {
+    "x": 1297.5,
+    "y": 552.5,
+    "holdMs": 241,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 5.1
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 3,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 0,
+   "elapsedMs": 2937
+  },
+  {
+   "n": 74,
+   "block": "C",
+   "bar": 11,
+   "at": 42960,
+   "len": 240,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 42960,
+    "len": 240,
+    "pitch": "A3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 20,
+   "tap": {
+    "x": 1022,
+    "y": 459,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": false,
+    "dx": 2.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 680,
+   "elapsedMs": 2203
+  },
+  {
+   "n": 75,
+   "block": "C",
+   "bar": 13,
+   "at": 51360,
+   "len": 480,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 51360,
+    "len": 480,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 20,
+   "tap": {
+    "x": 617.5,
+    "y": 600,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 6.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 728,
+   "elapsedMs": 1337
+  },
+  {
+   "n": 76,
+   "block": "C",
+   "bar": 4,
+   "at": 18240,
+   "len": 960,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 18240,
+    "len": 960,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 31,
+   "tap": {
+    "x": 708.5,
+    "y": 445.5,
+    "holdMs": 908,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 4.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 96,
+   "elapsedMs": 3302
+  },
+  {
+   "n": 77,
+   "block": "C",
+   "bar": 1,
+   "at": 6240,
+   "len": 480,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 6240,
+    "len": 480,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 33,
+   "tap": {
+    "x": 793.5,
+    "y": 298.5,
+    "holdMs": 950,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 0.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 4,
+   "outsideTaps": 1,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 6,
+   "elapsedMs": 4935
+  },
+  {
+   "n": 78,
+   "block": "C",
+   "bar": 11,
+   "at": 45120,
+   "len": 960,
+   "step": 0,
+   "pitch": "F5",
+   "got": {
+    "at": 45120,
+    "len": 960,
+    "pitch": "F5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 29,
+   "tap": {
+    "x": 1259.5,
+    "y": 329,
+    "holdMs": 1208,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 1.1
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 722,
+   "elapsedMs": 2935
+  },
+  {
+   "n": 79,
+   "block": "C",
+   "bar": 12,
+   "at": 48000,
+   "len": 960,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 48000,
+    "len": 960,
+    "pitch": "B4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 35,
+   "tap": {
+    "x": 246.5,
+    "y": 268,
+    "holdMs": 1691,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 14.5
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 1060,
+   "elapsedMs": 3217
+  },
+  {
+   "n": 80,
+   "block": "C",
+   "bar": 7,
+   "at": 30240,
+   "len": 480,
+   "step": -3,
+   "pitch": "B5",
+   "got": {
+    "at": 30240,
+    "len": 480,
+    "pitch": "B5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 32,
+   "tap": {
+    "x": 869,
+    "y": 342,
+    "holdMs": 966,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 3.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1.5,
+   "layout": "wrap",
+   "scrollLeft": 0,
+   "scrollTop": 427,
+   "elapsedMs": 3251
+  },
+  {
+   "n": 81,
+   "block": "D",
+   "bar": 7,
+   "at": 28800,
+   "len": 960,
+   "step": 9,
+   "pitch": "D4",
+   "got": {
+    "at": 28800,
+    "len": 960,
+    "pitch": "D4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 12,
+   "tap": {
+    "x": 347,
+    "y": 288,
+    "holdMs": 108,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 5.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 3,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1449,
+   "scrollTop": 0,
+   "elapsedMs": 4587
+  },
+  {
+   "n": 82,
+   "block": "D",
+   "bar": 12,
+   "at": 48480,
+   "len": 480,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 48480,
+    "len": 480,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 19,
+   "tap": {
+    "x": 776.5,
+    "y": 255,
+    "holdMs": 258,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 4.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2185,
+   "scrollTop": 0,
+   "elapsedMs": 2840
+  },
+  {
+   "n": 83,
+   "block": "D",
+   "bar": 10,
+   "at": 41760,
+   "len": 240,
+   "step": -5,
+   "pitch": "D6",
+   "got": {
+    "at": 41760,
+    "len": 240,
+    "pitch": "D6"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 21,
+   "tap": {
+    "x": 483.5,
+    "y": 212.5,
+    "holdMs": 3975,
+    "pointerType": "touch",
+    "step": -5,
+    "firstStep": -6,
+    "adjusted": true,
+    "dx": 2.4
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2077,
+   "scrollTop": 0,
+   "elapsedMs": 5824
+  },
+  {
+   "n": 84,
+   "block": "D",
+   "bar": 9,
+   "at": 36480,
+   "len": 480,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 36480,
+    "len": 480,
+    "pitch": "B4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 35,
+   "drawMs": 23,
+   "tap": {
+    "x": 431,
+    "y": 260.5,
+    "holdMs": 816,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 0.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1820,
+   "scrollTop": 0,
+   "elapsedMs": 3440
+  },
+  {
+   "n": 85,
+   "block": "D",
+   "bar": 14,
+   "at": 56640,
+   "len": 960,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 56640,
+    "len": 960,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 22,
+   "tap": {
+    "x": 1088,
+    "y": 245.5,
+    "holdMs": 1500,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 0.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2364,
+   "scrollTop": 0,
+   "elapsedMs": 4388
+  },
+  {
+   "n": 86,
+   "block": "D",
+   "bar": 14,
+   "at": 55680,
+   "len": 1920,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 55680,
+    "len": 1920,
+    "pitch": "B4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 28,
+   "tap": {
+    "x": 1046.5,
+    "y": 263.5,
+    "holdMs": 1916,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 2.6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2364,
+   "scrollTop": 0,
+   "elapsedMs": 4256
+  },
+  {
+   "n": 87,
+   "block": "D",
+   "bar": 7,
+   "at": 27360,
+   "len": 480,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 27360,
+    "len": 480,
+    "pitch": "A3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 25,
+   "tap": {
+    "x": 128.5,
+    "y": 300,
+    "holdMs": 2959,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": true,
+    "dx": 5.8
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1590,
+   "scrollTop": 0,
+   "elapsedMs": 4555
+  },
+  {
+   "n": 88,
+   "block": "D",
+   "bar": 14,
+   "at": 54000,
+   "len": 240,
+   "step": 4,
+   "pitch": "B4",
+   "got": {
+    "at": 54240,
+    "len": 240,
+    "pitch": "B4"
+   },
+   "ok": false,
+   "pitchOk": true,
+   "timeOk": false,
+   "ms": 59,
+   "drawMs": 25,
+   "tap": {
+    "x": 953,
+    "y": 263.5,
+    "holdMs": 4933,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 3.4
+   },
+   "stepError": 0,
+   "tickError": 240,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2374,
+   "scrollTop": 0,
+   "elapsedMs": 7655
+  },
+  {
+   "n": 89,
+   "block": "D",
+   "bar": 8,
+   "at": 32640,
+   "len": 960,
+   "step": 3,
+   "pitch": "C5",
+   "got": {
+    "at": 32640,
+    "len": 960,
+    "pitch": "C5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 26,
+   "tap": {
+    "x": 328.5,
+    "y": 250.5,
+    "holdMs": 2008,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 0.9
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1701,
+   "scrollTop": 0,
+   "elapsedMs": 3654
+  },
+  {
+   "n": 90,
+   "block": "D",
+   "bar": 10,
+   "at": 41280,
+   "len": 960,
+   "step": 7,
+   "pitch": "F4",
+   "got": {
+    "at": 41280,
+    "len": 960,
+    "pitch": "F4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 34,
+   "drawMs": 24,
+   "tap": {
+    "x": 265.5,
+    "y": 274.5,
+    "holdMs": 842,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 4.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2250,
+   "scrollTop": 0,
+   "elapsedMs": 3303
+  },
+  {
+   "n": 91,
+   "block": "D",
+   "bar": 9,
+   "at": 36480,
+   "len": 480,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 36480,
+    "len": 480,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 50,
+   "drawMs": 26,
+   "tap": {
+    "x": 197,
+    "y": 249,
+    "holdMs": 1550,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 7.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2053,
+   "scrollTop": 0,
+   "elapsedMs": 3222
+  },
+  {
+   "n": 92,
+   "block": "D",
+   "bar": 11,
+   "at": 42720,
+   "len": 480,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 42720,
+    "len": 480,
+    "pitch": "A3"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 43,
+   "drawMs": 26,
+   "tap": {
+    "x": 365.5,
+    "y": 299,
+    "holdMs": 3358,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": true,
+    "dx": 1.1
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2276,
+   "scrollTop": 0,
+   "elapsedMs": 5387
+  },
+  {
+   "n": 93,
+   "block": "D",
+   "bar": 8,
+   "at": 30720,
+   "len": 1920,
+   "step": 1,
+   "pitch": "E5",
+   "got": {
+    "at": 30720,
+    "len": 1920,
+    "pitch": "E5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 27,
+   "tap": {
+    "x": 186,
+    "y": 248.5,
+    "holdMs": 1991,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 13.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1754,
+   "scrollTop": 0,
+   "elapsedMs": 3605
+  },
+  {
+   "n": 94,
+   "block": "D",
+   "bar": 14,
+   "at": 55680,
+   "len": 960,
+   "step": -2,
+   "pitch": "A5",
+   "got": {
+    "at": 55680,
+    "len": 960,
+    "pitch": "A5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 51,
+   "drawMs": 28,
+   "tap": {
+    "x": 1041,
+    "y": 235,
+    "holdMs": 2392,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 7.7
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2384,
+   "scrollTop": 0,
+   "elapsedMs": 4969
+  },
+  {
+   "n": 95,
+   "block": "D",
+   "bar": 8,
+   "at": 31680,
+   "len": 960,
+   "step": 2,
+   "pitch": "D5",
+   "got": {
+    "at": 31680,
+    "len": 960,
+    "pitch": "D5"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 28,
+   "tap": {
+    "x": 462,
+    "y": 247.5,
+    "holdMs": 1483,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 2.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1519,
+   "scrollTop": 0,
+   "elapsedMs": 3686
+  },
+  {
+   "n": 96,
+   "block": "D",
+   "bar": 8,
+   "at": 33600,
+   "len": 480,
+   "step": 10,
+   "pitch": "C4",
+   "got": {
+    "at": 33600,
+    "len": 480,
+    "pitch": "C4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 35,
+   "drawMs": 26,
+   "tap": {
+    "x": 207.5,
+    "y": 291,
+    "holdMs": 683,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 0
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 1884,
+   "scrollTop": 0,
+   "elapsedMs": 2170
+  },
+  {
+   "n": 97,
+   "block": "D",
+   "bar": 13,
+   "at": 52320,
+   "len": 480,
+   "step": 6,
+   "pitch": "G4",
+   "got": {
+    "at": 52320,
+    "len": 480,
+    "pitch": "G4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 68,
+   "drawMs": 29,
+   "tap": {
+    "x": 796,
+    "y": 272.5,
+    "holdMs": 983,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 0.3
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2420,
+   "scrollTop": 0,
+   "elapsedMs": 3520
+  },
+  {
+   "n": 98,
+   "block": "D",
+   "bar": 14,
+   "at": 56640,
+   "len": 960,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 56640,
+    "len": 960,
+    "pitch": "A4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 52,
+   "drawMs": 27,
+   "tap": {
+    "x": 1102.5,
+    "y": 265,
+    "holdMs": 749,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 7.2
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2420,
+   "scrollTop": 0,
+   "elapsedMs": 3219
+  },
+  {
+   "n": 99,
+   "block": "D",
+   "bar": 11,
+   "at": 42240,
+   "len": 240,
+   "step": 5,
+   "pitch": "A4",
+   "got": {
+    "at": 42240,
+    "len": 240,
+    "pitch": "A4"
+   },
+   "ok": true,
+   "pitchOk": true,
+   "timeOk": true,
+   "ms": 60,
+   "drawMs": 27,
+   "tap": {
+    "x": 212,
+    "y": 262.5,
+    "holdMs": 1408,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 6
+   },
+   "stepError": 0,
+   "tickError": 0,
+   "cancelled": 1,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2420,
+   "scrollTop": 0,
+   "elapsedMs": 3685
+  },
+  {
+   "n": 100,
+   "block": "D",
+   "bar": 13,
+   "at": 50880,
+   "len": 960,
+   "step": 12,
+   "pitch": "A3",
+   "got": {
+    "at": 50880,
+    "len": 960,
+    "pitch": "B3"
+   },
+   "ok": false,
+   "pitchOk": false,
+   "timeOk": true,
+   "ms": 59,
+   "drawMs": 27,
+   "tap": {
+    "x": 705.5,
+    "y": 297,
+    "holdMs": 825,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 11,
+    "adjusted": true,
+    "dx": 8.6
+   },
+   "stepError": -1,
+   "tickError": 0,
+   "cancelled": 2,
+   "outsideTaps": 0,
+   "zoom": 1,
+   "layout": "line",
+   "scrollLeft": 2420,
+   "scrollTop": 0,
+   "elapsedMs": 3252
+  }
+ ],
+ "scrollRuns": [
+  {
+   "startedAt": "2026-12-01T20:42:41.981Z",
+   "swipes": 20,
+   "unintended": 0,
+   "cancels": {
+    "moved": 8,
+    "scroll": 12
+   },
+   "distance": 54777,
+   "phase": "wrap",
+   "endedAt": "2026-12-01T20:43:04.940Z"
+  }
+ ],
+ "checks": [
+  {
+   "text": "F01 上書き：4分音符の上に8分音符を入れると、残りが休符になる",
+   "result": "pass"
+  },
+  {
+   "text": "F02 挿入：音符の頭に挿入すると後続が右へずれ、小節線をまたぐ音がタイで結ばれる",
+   "result": "pass"
+  },
+  {
+   "text": "F03 小節境界：3拍目裏から2分音符を入れると、次の小節へ分割されタイで結ばれる",
+   "result": "pass"
+  },
+  {
+   "text": "F04 選択：選択モードで音符をタップすると青くなり、▲▼で音高が半音ずつ変わる（C→C♯→D）",
+   "result": "pass"
+  },
+  {
+   "text": "F05 音価変更：選択した音符の音価・付点を変えると、上書き／挿入の規則どおりに後続が変わる",
+   "result": "pass"
+  },
+  {
+   "text": "F06 削除：上書きでは休符に、挿入では後続が詰まる",
+   "result": "pass"
+  },
+  {
+   "text": "F07 戻す／やり直す：上の操作を順に戻し、やり直せる",
+   "result": "pass"
+  },
+  {
+   "text": "F08 小節＋／小節−：16小節を超えて追加できず、削除で後続が詰まる",
+   "result": "pass"
+  },
+  {
+   "text": "F09 画面鍵盤：カーソル位置に入力され、カーソルが次へ進む。黒鍵の♯／♭表記を切り替えられる",
+   "result": "pass"
+  },
+  {
+   "text": "F10 臨時記号：♯・♭・♮を付けて入力でき、同じ小節の後続には必要なときだけ臨時記号が付く",
+   "result": "pass"
+  },
+  {
+   "text": "F11 倍率75/150%と一段表示：スクロールした後もタップした位置に入る",
+   "result": "pass"
+  },
+  {
+   "text": "F12 2本指の拡大や長押しで、意図しない入力・選択が起きない",
+   "result": "pass"
+  },
+  {
+   "text": "F13 長押ししてなぞる：0.25秒置くとオレンジに変わり、上下になぞると1段ずつ音高が変わり、離すと確定する。その間スクロールしない",
+   "result": "pass"
+  }
+ ],
+ "log": [
+  {
+   "kind": "overwrite",
+   "ms": 61,
+   "drawMs": 16,
+   "id": "e3",
+   "at": 0,
+   "len": 960,
+   "pitch": "A5",
+   "cursorAfter": 960,
+   "source": "keyboard"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 21,
+   "id": "e3",
+   "at": 43200,
+   "len": 960,
+   "pitch": "B3",
+   "cursorAfter": 44160,
+   "source": "tap",
+   "tap": {
+    "x": 359,
+    "y": 643.5,
+    "holdMs": 1875,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 13,
+    "adjusted": true,
+    "dx": 1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 22,
+   "id": "e5",
+   "at": 27840,
+   "len": 960,
+   "pitch": "E5",
+   "cursorAfter": 28800,
+   "source": "tap",
+   "tap": {
+    "x": 633,
+    "y": 412.5,
+    "holdMs": 1109,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 1.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 25,
+   "id": "e7",
+   "at": 5520,
+   "len": 240,
+   "pitch": "F4",
+   "cursorAfter": 5760,
+   "source": "tap",
+   "tap": {
+    "x": 448.5,
+    "y": 250.5,
+    "holdMs": 1575,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 1.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 40,
+   "drawMs": 22,
+   "id": "e9",
+   "at": 20640,
+   "len": 480,
+   "pitch": "G4",
+   "cursorAfter": 21120,
+   "source": "tap",
+   "tap": {
+    "x": 123.5,
+    "y": 405.5,
+    "holdMs": 2333,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 13.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 21,
+   "id": "e11",
+   "at": 49920,
+   "len": 480,
+   "pitch": "D5",
+   "cursorAfter": 50400,
+   "source": "tap",
+   "tap": {
+    "x": 841.5,
+    "y": 562.5,
+    "holdMs": 1175,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 1.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 29,
+   "id": "e13",
+   "at": 55200,
+   "len": 240,
+   "pitch": "E5",
+   "cursorAfter": 55440,
+   "source": "tap",
+   "tap": {
+    "x": 1202,
+    "y": 565.5,
+    "holdMs": 1100,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 2.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 27,
+   "id": "e15",
+   "at": 19200,
+   "len": 240,
+   "pitch": "E6",
+   "cursorAfter": 19440,
+   "source": "tap",
+   "tap": {
+    "x": 59,
+    "y": 350,
+    "holdMs": 2742,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -7,
+    "adjusted": true,
+    "dx": 5.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 24,
+   "id": "e17",
+   "at": 37440,
+   "len": 480,
+   "pitch": "A4",
+   "cursorAfter": 37920,
+   "source": "tap",
+   "tap": {
+    "x": 1312.5,
+    "y": 415.5,
+    "holdMs": 1958,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 14
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 31,
+   "id": "e19",
+   "at": 5760,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 6240,
+   "source": "tap",
+   "tap": {
+    "x": 465,
+    "y": 227,
+    "holdMs": 916,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 9.1
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e21",
+   "at": 28800,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 29280,
+   "source": "tap",
+   "tap": {
+    "x": 699,
+    "y": 423,
+    "holdMs": 1116,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 29,
+   "id": "e23",
+   "at": 40800,
+   "len": 480,
+   "pitch": "B4",
+   "cursorAfter": 41280,
+   "source": "tap",
+   "tap": {
+    "x": 189.5,
+    "y": 568,
+    "holdMs": 1425,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 2.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 32,
+   "id": "e25",
+   "at": 60240,
+   "len": 240,
+   "pitch": "E4",
+   "cursorAfter": 60480,
+   "source": "tap",
+   "tap": {
+    "x": 267,
+    "y": 597.5,
+    "holdMs": 3308,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 9,
+    "adjusted": true,
+    "dx": 5.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 31,
+   "id": "e27",
+   "at": 46080,
+   "len": 960,
+   "pitch": "F4",
+   "cursorAfter": 47040,
+   "source": "tap",
+   "tap": {
+    "x": 563,
+    "y": 417,
+    "holdMs": 2200,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 6.1
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 32,
+   "id": "e28",
+   "at": 20160,
+   "len": 480,
+   "pitch": "B4",
+   "cursorAfter": 20640,
+   "source": "tap",
+   "tap": {
+    "x": 116.5,
+    "y": 231,
+    "holdMs": 1875,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 0.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e29",
+   "at": 37440,
+   "len": 480,
+   "pitch": "A3",
+   "cursorAfter": 37920,
+   "source": "tap",
+   "tap": {
+    "x": 1294.5,
+    "y": 270.5,
+    "holdMs": 1434,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": true,
+    "dx": 2.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 31,
+   "id": "e31",
+   "at": 46080,
+   "len": 240,
+   "pitch": "E5",
+   "cursorAfter": 46320,
+   "source": "tap",
+   "tap": {
+    "x": 575,
+    "y": 383,
+    "holdMs": 1258,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 5.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e33",
+   "at": 44400,
+   "len": 240,
+   "pitch": "E4",
+   "cursorAfter": 44640,
+   "source": "tap",
+   "tap": {
+    "x": 443,
+    "y": 418.5,
+    "holdMs": 1092,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 7.1
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 35,
+   "id": "e34",
+   "at": 60960,
+   "len": 480,
+   "pitch": "F4",
+   "cursorAfter": 61440,
+   "source": "tap",
+   "tap": {
+    "x": 330,
+    "y": 583.5,
+    "holdMs": 1117,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 1.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 32,
+   "id": "e36",
+   "at": 22560,
+   "len": 480,
+   "pitch": "D4",
+   "cursorAfter": 23040,
+   "source": "tap",
+   "tap": {
+    "x": 262.5,
+    "y": 257.5,
+    "holdMs": 1317,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": true,
+    "dx": 2.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 35,
+   "id": "e38",
+   "at": 39360,
+   "len": 480,
+   "pitch": "E5",
+   "cursorAfter": 39840,
+   "source": "tap",
+   "tap": {
+    "x": 107,
+    "y": 386.5,
+    "holdMs": 1150,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 5.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e40",
+   "at": 50880,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 51840,
+   "source": "tap",
+   "tap": {
+    "x": 927,
+    "y": 376.5,
+    "holdMs": 1258,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 6.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 34,
+   "id": "e42",
+   "at": 39360,
+   "len": 960,
+   "pitch": "B4",
+   "cursorAfter": 40320,
+   "source": "tap",
+   "tap": {
+    "x": 112.5,
+    "y": 400,
+    "holdMs": 1217,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 4.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 35,
+   "id": "e44",
+   "at": 7680,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 8640,
+   "source": "tap",
+   "tap": {
+    "x": 602.5,
+    "y": 250,
+    "holdMs": 1358,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 6.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 37,
+   "id": "e46",
+   "at": 52800,
+   "len": 480,
+   "pitch": "G5",
+   "cursorAfter": 53280,
+   "source": "tap",
+   "tap": {
+    "x": 1035,
+    "y": 382,
+    "holdMs": 1366,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 2.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 34,
+   "id": "e48",
+   "at": 36480,
+   "len": 480,
+   "pitch": "D5",
+   "cursorAfter": 36960,
+   "source": "tap",
+   "tap": {
+    "x": 1244.5,
+    "y": 230,
+    "holdMs": 1917,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 9.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 36,
+   "id": "e49",
+   "at": 60480,
+   "len": 960,
+   "pitch": "B5",
+   "cursorAfter": 61440,
+   "source": "tap",
+   "tap": {
+    "x": 291.5,
+    "y": 551.5,
+    "holdMs": 1400,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 0.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 37,
+   "id": "e51",
+   "at": 24000,
+   "len": 480,
+   "pitch": "F5",
+   "cursorAfter": 24480,
+   "source": "tap",
+   "tap": {
+    "x": 392.5,
+    "y": 206,
+    "holdMs": 1509,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 4.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 38,
+   "id": "e53",
+   "at": 28080,
+   "len": 240,
+   "pitch": "C5",
+   "cursorAfter": 28320,
+   "source": "tap",
+   "tap": {
+    "x": 651,
+    "y": 225.5,
+    "holdMs": 1217,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 4.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 39,
+   "id": "e55",
+   "at": 57600,
+   "len": 960,
+   "pitch": "E6",
+   "cursorAfter": 58560,
+   "source": "tap",
+   "tap": {
+    "x": 49,
+    "y": 524.5,
+    "holdMs": 1009,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": true,
+    "dx": 4.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 39,
+   "id": "e57",
+   "at": 47520,
+   "len": 240,
+   "pitch": "A5",
+   "cursorAfter": 47760,
+   "source": "tap",
+   "tap": {
+    "x": 676.5,
+    "y": 384,
+    "holdMs": 1616,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 40,
+   "id": "e59",
+   "at": 8640,
+   "len": 960,
+   "pitch": "C6",
+   "cursorAfter": 9600,
+   "source": "tap",
+   "tap": {
+    "x": 652.5,
+    "y": 215.5,
+    "holdMs": 1350,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -5,
+    "adjusted": true,
+    "dx": 8.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 34,
+   "id": "e61",
+   "at": 30240,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 30720,
+   "source": "tap",
+   "tap": {
+    "x": 822.5,
+    "y": 446,
+    "holdMs": 1475,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 8.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 40,
+   "id": "e63",
+   "at": 16320,
+   "len": 960,
+   "pitch": "D4",
+   "cursorAfter": 17280,
+   "source": "tap",
+   "tap": {
+    "x": 1190.5,
+    "y": 289,
+    "holdMs": 1767,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 6.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 40,
+   "id": "e65",
+   "at": 14880,
+   "len": 480,
+   "pitch": "D4",
+   "cursorAfter": 15360,
+   "source": "tap",
+   "tap": {
+    "x": 1082,
+    "y": 274.5,
+    "holdMs": 1867,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 9.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 37,
+   "id": "e67",
+   "at": 34560,
+   "len": 240,
+   "pitch": "D5",
+   "cursorAfter": 34800,
+   "source": "tap",
+   "tap": {
+    "x": 1128.5,
+    "y": 345.5,
+    "holdMs": 1217,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 4.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 43,
+   "id": "e68",
+   "at": 4800,
+   "len": 960,
+   "pitch": "F4",
+   "cursorAfter": 5760,
+   "source": "tap",
+   "tap": {
+    "x": 387,
+    "y": 192,
+    "holdMs": 2142,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 3.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 77,
+   "drawMs": 42,
+   "id": "e70",
+   "at": 33600,
+   "len": 480,
+   "pitch": "F4",
+   "cursorAfter": 34080,
+   "source": "tap",
+   "tap": {
+    "x": 1003.5,
+    "y": 353.5,
+    "holdMs": 1249,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 0.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 26,
+   "id": "e71",
+   "at": 34080,
+   "len": 480,
+   "pitch": "D6",
+   "cursorAfter": 34560,
+   "source": "keyboard"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 41,
+   "id": "e73",
+   "at": 50880,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 51360,
+   "source": "tap",
+   "tap": {
+    "x": 925.5,
+    "y": 418.5,
+    "holdMs": 1208,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 1.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 39,
+   "drawMs": 24,
+   "id": "e75",
+   "at": 30720,
+   "len": 960,
+   "pitch": "E5",
+   "cursorAfter": 31680,
+   "source": "tap",
+   "tap": {
+    "x": 843,
+    "y": 213.5,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 0.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 68,
+   "drawMs": 28,
+   "id": "e77",
+   "at": 35040,
+   "len": 240,
+   "pitch": "A4",
+   "cursorAfter": 35280,
+   "source": "tap",
+   "tap": {
+    "x": 1126,
+    "y": 234.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 0.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 26,
+   "drawMs": 11,
+   "id": "e3",
+   "at": 22080,
+   "len": 960,
+   "pitch": "B4",
+   "cursorAfter": 23040,
+   "source": "tap",
+   "tap": {
+    "x": 1131,
+    "y": 233,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": false,
+    "dx": 0.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 19,
+   "id": "e5",
+   "at": 56640,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 57120,
+   "source": "tap",
+   "tap": {
+    "x": 218,
+    "y": 499,
+    "holdMs": 2450,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 1.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 26,
+   "id": "e7",
+   "at": 48480,
+   "len": 480,
+   "pitch": "B3",
+   "cursorAfter": 48960,
+   "source": "tap",
+   "tap": {
+    "x": 1104.5,
+    "y": 387,
+    "holdMs": 1317,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 11,
+    "adjusted": true,
+    "dx": 3.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 42,
+   "drawMs": 24,
+   "id": "e9",
+   "at": 40320,
+   "len": 1920,
+   "pitch": "C5",
+   "cursorAfter": 42240,
+   "source": "tap",
+   "tap": {
+    "x": 688,
+    "y": 354,
+    "holdMs": 2142,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 2.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "pointercancel"
+  },
+  {
+   "kind": "cancel",
+   "reason": "pointercancel"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 17,
+   "id": "e11",
+   "at": 11520,
+   "len": 960,
+   "pitch": "B4",
+   "cursorAfter": 12480,
+   "source": "tap",
+   "tap": {
+    "x": 627.5,
+    "y": 235.5,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": false,
+    "dx": 2.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "pointercancel"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 36,
+   "drawMs": 13,
+   "id": "e13",
+   "at": 59520,
+   "len": 960,
+   "pitch": "C4",
+   "cursorAfter": 60480,
+   "source": "tap",
+   "tap": {
+    "x": 426.5,
+    "y": 512,
+    "holdMs": 166,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": false,
+    "dx": 1
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 27,
+   "drawMs": 13,
+   "id": "e15",
+   "at": 29760,
+   "len": 480,
+   "pitch": "G5",
+   "cursorAfter": 30240,
+   "source": "tap",
+   "tap": {
+    "x": 155.5,
+    "y": 343,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": false,
+    "dx": 2.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 17,
+   "id": "e17",
+   "at": 52800,
+   "len": 960,
+   "pitch": "G4",
+   "cursorAfter": 53760,
+   "source": "tap",
+   "tap": {
+    "x": 1317.5,
+    "y": 369.5,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 31,
+   "drawMs": 17,
+   "id": "e19",
+   "at": 42240,
+   "len": 480,
+   "pitch": "G3",
+   "cursorAfter": 42720,
+   "source": "tap",
+   "tap": {
+    "x": 793.5,
+    "y": 335.5,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 13,
+    "firstStep": 13,
+    "adjusted": false,
+    "dx": 2.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 42,
+   "drawMs": 22,
+   "id": "e21",
+   "at": 43200,
+   "len": 480,
+   "pitch": "B4",
+   "cursorAfter": 43680,
+   "source": "tap",
+   "tap": {
+    "x": 846,
+    "y": 299.5,
+    "holdMs": 92,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": false,
+    "dx": 1.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "multi"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 31,
+   "drawMs": 15,
+   "id": "e3",
+   "at": 43200,
+   "len": 960,
+   "pitch": "B3",
+   "cursorAfter": 44160,
+   "source": "tap",
+   "tap": {
+    "x": 360.5,
+    "y": 637,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 11,
+    "adjusted": false,
+    "dx": 0.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "multi"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 19,
+   "id": "e5",
+   "at": 27840,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 28800,
+   "source": "tap",
+   "tap": {
+    "x": 630.5,
+    "y": 410.5,
+    "holdMs": 150,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 42,
+   "drawMs": 13,
+   "id": "e7",
+   "at": 5520,
+   "len": 240,
+   "pitch": "F4",
+   "cursorAfter": 5760,
+   "source": "tap",
+   "tap": {
+    "x": 445.5,
+    "y": 276,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 1.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 16,
+   "id": "e9",
+   "at": 20160,
+   "len": 480,
+   "pitch": "A4",
+   "cursorAfter": 20640,
+   "source": "tap",
+   "tap": {
+    "x": 106.5,
+    "y": 433.5,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 14,
+   "id": "e11",
+   "at": 49920,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 50400,
+   "source": "tap",
+   "tap": {
+    "x": 838.5,
+    "y": 595.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 1.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e13",
+   "at": 55200,
+   "len": 240,
+   "pitch": "E5",
+   "cursorAfter": 55440,
+   "source": "tap",
+   "tap": {
+    "x": 1208,
+    "y": 586,
+    "holdMs": 867,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 3.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e15",
+   "at": 19200,
+   "len": 240,
+   "pitch": "E6",
+   "cursorAfter": 19440,
+   "source": "tap",
+   "tap": {
+    "x": 56,
+    "y": 383,
+    "holdMs": 2167,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": true,
+    "dx": 2.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 26,
+   "id": "e17",
+   "at": 37440,
+   "len": 480,
+   "pitch": "G4",
+   "cursorAfter": 37920,
+   "source": "tap",
+   "tap": {
+    "x": 1296,
+    "y": 440.5,
+    "holdMs": 400,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 2.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 18,
+   "id": "e19",
+   "at": 5760,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 6240,
+   "source": "tap",
+   "tap": {
+    "x": 476,
+    "y": 255,
+    "holdMs": 116,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 1.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 32,
+   "drawMs": 16,
+   "id": "e21",
+   "at": 28800,
+   "len": 480,
+   "pitch": "F4",
+   "cursorAfter": 29280,
+   "source": "tap",
+   "tap": {
+    "x": 690.5,
+    "y": 446.5,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 6.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 29,
+   "drawMs": 15,
+   "id": "e23",
+   "at": 40800,
+   "len": 480,
+   "pitch": "A4",
+   "cursorAfter": 41280,
+   "source": "tap",
+   "tap": {
+    "x": 188.5,
+    "y": 605,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 3.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 34,
+   "id": "e25",
+   "at": 60240,
+   "len": 240,
+   "pitch": "E4",
+   "cursorAfter": 60480,
+   "source": "tap",
+   "tap": {
+    "x": 273,
+    "y": 585,
+    "holdMs": 934,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 0.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 28,
+   "id": "e27",
+   "at": 46080,
+   "len": 960,
+   "pitch": "F4",
+   "cursorAfter": 47040,
+   "source": "tap",
+   "tap": {
+    "x": 573,
+    "y": 414,
+    "holdMs": 1183,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 3.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 31,
+   "id": "e28",
+   "at": 20160,
+   "len": 480,
+   "pitch": "B4",
+   "cursorAfter": 20640,
+   "source": "tap",
+   "tap": {
+    "x": 140.5,
+    "y": 228,
+    "holdMs": 1617,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 9.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 32,
+   "id": "e29",
+   "at": 37440,
+   "len": 480,
+   "pitch": "A3",
+   "cursorAfter": 37920,
+   "source": "tap",
+   "tap": {
+    "x": 1298,
+    "y": 266,
+    "holdMs": 1900,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 6.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 52,
+   "drawMs": 31,
+   "id": "e31",
+   "at": 46080,
+   "len": 240,
+   "pitch": "E5",
+   "cursorAfter": 46320,
+   "source": "tap",
+   "tap": {
+    "x": 565.5,
+    "y": 398.5,
+    "holdMs": 1666,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 3.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 33,
+   "id": "e33",
+   "at": 44400,
+   "len": 240,
+   "pitch": "E4",
+   "cursorAfter": 44640,
+   "source": "tap",
+   "tap": {
+    "x": 435,
+    "y": 444,
+    "holdMs": 816,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 0.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e34",
+   "at": 60960,
+   "len": 480,
+   "pitch": "F4",
+   "cursorAfter": 61440,
+   "source": "tap",
+   "tap": {
+    "x": 331,
+    "y": 613,
+    "holdMs": 300,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 2.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 67,
+   "drawMs": 30,
+   "id": "e36",
+   "at": 22560,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 23040,
+   "source": "tap",
+   "tap": {
+    "x": 263.5,
+    "y": 280.5,
+    "holdMs": 225,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 5.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 45,
+   "drawMs": 28,
+   "id": "e38",
+   "at": 39360,
+   "len": 480,
+   "pitch": "E5",
+   "cursorAfter": 39840,
+   "source": "tap",
+   "tap": {
+    "x": 104.5,
+    "y": 414.5,
+    "holdMs": 284,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 2.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e40",
+   "at": 50880,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 51840,
+   "source": "tap",
+   "tap": {
+    "x": 918.5,
+    "y": 401,
+    "holdMs": 1842,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 1.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 68,
+   "drawMs": 33,
+   "id": "e42",
+   "at": 39360,
+   "len": 960,
+   "pitch": "B4",
+   "cursorAfter": 40320,
+   "source": "tap",
+   "tap": {
+    "x": 109,
+    "y": 431,
+    "holdMs": 333,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 1.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 42,
+   "drawMs": 23,
+   "id": "e44",
+   "at": 7680,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 8640,
+   "source": "tap",
+   "tap": {
+    "x": 606.5,
+    "y": 265,
+    "holdMs": 92,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 18,
+   "id": "e46",
+   "at": 52800,
+   "len": 480,
+   "pitch": "G5",
+   "cursorAfter": 53280,
+   "source": "tap",
+   "tap": {
+    "x": 1032,
+    "y": 374.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": false,
+    "dx": 5.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 18,
+   "id": "e48",
+   "at": 36480,
+   "len": 480,
+   "pitch": "E5",
+   "cursorAfter": 36960,
+   "source": "tap",
+   "tap": {
+    "x": 1228.5,
+    "y": 216,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 3.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 33,
+   "drawMs": 18,
+   "id": "e49",
+   "at": 60480,
+   "len": 960,
+   "pitch": "C6",
+   "cursorAfter": 61440,
+   "source": "tap",
+   "tap": {
+    "x": 289,
+    "y": 532,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": false,
+    "dx": 2.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 24,
+   "id": "e51",
+   "at": 24000,
+   "len": 480,
+   "pitch": "G5",
+   "cursorAfter": 24480,
+   "source": "tap",
+   "tap": {
+    "x": 368.5,
+    "y": 206.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": false,
+    "dx": 2.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 33,
+   "drawMs": 18,
+   "id": "e53",
+   "at": 28080,
+   "len": 240,
+   "pitch": "C5",
+   "cursorAfter": 28320,
+   "source": "tap",
+   "tap": {
+    "x": 639.5,
+    "y": 225.5,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 0.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 23,
+   "id": "e55",
+   "at": 57600,
+   "len": 960,
+   "pitch": "E6",
+   "cursorAfter": 58560,
+   "source": "tap",
+   "tap": {
+    "x": 52,
+    "y": 521,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": false,
+    "dx": 1.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 38,
+   "drawMs": 24,
+   "id": "e57",
+   "at": 47520,
+   "len": 240,
+   "pitch": "A5",
+   "cursorAfter": 47760,
+   "source": "tap",
+   "tap": {
+    "x": 673.5,
+    "y": 368.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -2,
+    "adjusted": false,
+    "dx": 2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 37,
+   "drawMs": 22,
+   "id": "e59",
+   "at": 8640,
+   "len": 960,
+   "pitch": "C6",
+   "cursorAfter": 9600,
+   "source": "tap",
+   "tap": {
+    "x": 660,
+    "y": 186,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 36,
+   "drawMs": 22,
+   "id": "e61",
+   "at": 30240,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 30720,
+   "source": "tap",
+   "tap": {
+    "x": 798.5,
+    "y": 416,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 3.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 46,
+   "drawMs": 23,
+   "id": "e63",
+   "at": 16320,
+   "len": 960,
+   "pitch": "D4",
+   "cursorAfter": 17280,
+   "source": "tap",
+   "tap": {
+    "x": 1183,
+    "y": 253.5,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 35,
+   "drawMs": 21,
+   "id": "e65",
+   "at": 14880,
+   "len": 480,
+   "pitch": "D4",
+   "cursorAfter": 15360,
+   "source": "tap",
+   "tap": {
+    "x": 1066.5,
+    "y": 252.5,
+    "holdMs": 41,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 6.4
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 22,
+   "id": "e67",
+   "at": 34560,
+   "len": 240,
+   "pitch": "D5",
+   "cursorAfter": 34800,
+   "source": "tap",
+   "tap": {
+    "x": 1121,
+    "y": 387,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 2.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 68,
+   "drawMs": 30,
+   "id": "e68",
+   "at": 4800,
+   "len": 960,
+   "pitch": "E4",
+   "cursorAfter": 5760,
+   "source": "tap",
+   "tap": {
+    "x": 389.5,
+    "y": 245.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 6.1
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 40,
+   "drawMs": 25,
+   "id": "e70",
+   "at": 33600,
+   "len": 480,
+   "pitch": "F4",
+   "cursorAfter": 34080,
+   "source": "tap",
+   "tap": {
+    "x": 993,
+    "y": 413.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 3.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 27,
+   "id": "e72",
+   "at": 50880,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 51360,
+   "source": "tap",
+   "tap": {
+    "x": 931,
+    "y": 588,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 4.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 49,
+   "drawMs": 25,
+   "id": "e74",
+   "at": 30720,
+   "len": 960,
+   "pitch": "E5",
+   "cursorAfter": 31680,
+   "source": "tap",
+   "tap": {
+    "x": 835,
+    "y": 381.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 3.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 37,
+   "drawMs": 22,
+   "id": "e76",
+   "at": 35040,
+   "len": 240,
+   "pitch": "A4",
+   "cursorAfter": 35280,
+   "source": "tap",
+   "tap": {
+    "x": 1120.5,
+    "y": 401.5,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 0.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 9,
+   "id": "e3",
+   "at": 22080,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 23040,
+   "source": "tap",
+   "tap": {
+    "x": 1132,
+    "y": 237.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 1.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 52,
+   "drawMs": 14,
+   "id": "e5",
+   "at": 56640,
+   "len": 480,
+   "pitch": "D5",
+   "cursorAfter": 57120,
+   "source": "tap",
+   "tap": {
+    "x": 223.5,
+    "y": 481,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 4.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 15,
+   "id": "e7",
+   "at": 48480,
+   "len": 480,
+   "pitch": "C4",
+   "cursorAfter": 48960,
+   "source": "tap",
+   "tap": {
+    "x": 1099,
+    "y": 384,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": false,
+    "dx": 1.6
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 26,
+   "drawMs": 12,
+   "id": "e9",
+   "at": 40320,
+   "len": 1920,
+   "pitch": "C5",
+   "cursorAfter": 42240,
+   "source": "tap",
+   "tap": {
+    "x": 685.5,
+    "y": 356.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 15,
+   "id": "e11",
+   "at": 11520,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 12480,
+   "source": "tap",
+   "tap": {
+    "x": 624.5,
+    "y": 239.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 0.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 35,
+   "drawMs": 13,
+   "id": "e13",
+   "at": 59520,
+   "len": 960,
+   "pitch": "E4",
+   "cursorAfter": 60480,
+   "source": "tap",
+   "tap": {
+    "x": 428.5,
+    "y": 503.5,
+    "holdMs": 42,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": false,
+    "dx": 3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 18,
+   "id": "e15",
+   "at": 29760,
+   "len": 480,
+   "pitch": "F5",
+   "cursorAfter": 30240,
+   "source": "tap",
+   "tap": {
+    "x": 163,
+    "y": 346,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 5.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 18,
+   "id": "e17",
+   "at": 52800,
+   "len": 960,
+   "pitch": "G4",
+   "cursorAfter": 53760,
+   "source": "tap",
+   "tap": {
+    "x": 1316,
+    "y": 370.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 0.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 14,
+   "id": "e19",
+   "at": 42240,
+   "len": 480,
+   "pitch": "G3",
+   "cursorAfter": 42720,
+   "source": "tap",
+   "tap": {
+    "x": 799,
+    "y": 397,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 13,
+    "firstStep": 13,
+    "adjusted": false,
+    "dx": 3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 42,
+   "drawMs": 19,
+   "id": "e21",
+   "at": 30720,
+   "len": 480,
+   "pitch": "G4",
+   "cursorAfter": 31200,
+   "source": "tap",
+   "tap": {
+    "x": 217.5,
+    "y": 371,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 3.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 17,
+   "id": "e23",
+   "at": 37920,
+   "len": 240,
+   "pitch": "F4",
+   "cursorAfter": 38160,
+   "source": "tap",
+   "tap": {
+    "x": 560,
+    "y": 375,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": false,
+    "dx": 2.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 17,
+   "id": "e25",
+   "at": 50880,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 51840,
+   "source": "tap",
+   "tap": {
+    "x": 1234.5,
+    "y": 348,
+    "holdMs": 67,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": false,
+    "dx": 3.2
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 18,
+   "id": "e26",
+   "at": 37440,
+   "len": 480,
+   "pitch": "D5",
+   "cursorAfter": 37920,
+   "source": "tap",
+   "tap": {
+    "x": 517.5,
+    "y": 353.5,
+    "holdMs": 58,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 1.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 33,
+   "drawMs": 19,
+   "id": "e28",
+   "at": 31200,
+   "len": 480,
+   "pitch": "E6",
+   "cursorAfter": 31680,
+   "source": "tap",
+   "tap": {
+    "x": 243.5,
+    "y": 324,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": -6,
+    "firstStep": -6,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 20,
+   "id": "e30",
+   "at": 21120,
+   "len": 480,
+   "pitch": "E5",
+   "cursorAfter": 21600,
+   "source": "tap",
+   "tap": {
+    "x": 1086.5,
+    "y": 224.5,
+    "holdMs": 66,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 6.8
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 23,
+   "id": "e32",
+   "at": 3840,
+   "len": 480,
+   "pitch": "A5",
+   "cursorAfter": 4320,
+   "source": "tap",
+   "tap": {
+    "x": 250,
+    "y": 211.5,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -2,
+    "adjusted": false,
+    "dx": 0.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 19,
+   "id": "e34",
+   "at": 20640,
+   "len": 240,
+   "pitch": "A4",
+   "cursorAfter": 20880,
+   "source": "tap",
+   "tap": {
+    "x": 1060.5,
+    "y": 238,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 2.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 20,
+   "id": "e35",
+   "at": 59520,
+   "len": 1920,
+   "pitch": "A4",
+   "cursorAfter": 61440,
+   "source": "tap",
+   "tap": {
+    "x": 421.5,
+    "y": 494,
+    "holdMs": 49,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 9.5
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 20,
+   "id": "e37",
+   "at": 47520,
+   "len": 240,
+   "pitch": "E5",
+   "cursorAfter": 47760,
+   "source": "tap",
+   "tap": {
+    "x": 1048.5,
+    "y": 352.5,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": false,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 22,
+   "id": "e38",
+   "at": 20160,
+   "len": 480,
+   "pitch": "G4",
+   "cursorAfter": 20640,
+   "source": "tap",
+   "tap": {
+    "x": 1017.5,
+    "y": 243,
+    "holdMs": 50,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": false,
+    "dx": 1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 21,
+   "id": "e3",
+   "at": 24480,
+   "len": 480,
+   "pitch": "F5",
+   "cursorAfter": 24960,
+   "source": "tap",
+   "tap": {
+    "x": 213,
+    "y": 198,
+    "holdMs": 366,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 8.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 21,
+   "id": "e5",
+   "at": 18240,
+   "len": 480,
+   "pitch": "E4",
+   "cursorAfter": 18720,
+   "source": "tap",
+   "tap": {
+    "x": 804,
+    "y": 529.5,
+    "holdMs": 1942,
+    "pointerType": "touch",
+    "step": 8,
+    "firstStep": 8,
+    "adjusted": true,
+    "dx": 0.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 24,
+   "id": "e7",
+   "at": 33600,
+   "len": 960,
+   "pitch": "B5",
+   "cursorAfter": 34560,
+   "source": "tap",
+   "tap": {
+    "x": 1235.5,
+    "y": 277,
+    "holdMs": 1216,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 18.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 26,
+   "id": "e9",
+   "at": 36480,
+   "len": 480,
+   "pitch": "C4",
+   "cursorAfter": 36960,
+   "source": "tap",
+   "tap": {
+    "x": 272.5,
+    "y": 628,
+    "holdMs": 899,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 26,
+   "id": "e11",
+   "at": 19440,
+   "len": 240,
+   "pitch": "C4",
+   "cursorAfter": 19680,
+   "source": "tap",
+   "tap": {
+    "x": 964,
+    "y": 611.5,
+    "holdMs": 866,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 28,
+   "id": "e13",
+   "at": 51840,
+   "len": 480,
+   "pitch": "G5",
+   "cursorAfter": 52320,
+   "source": "tap",
+   "tap": {
+    "x": 684.5,
+    "y": 481,
+    "holdMs": 2050,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 14.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 27,
+   "id": "e15",
+   "at": 26880,
+   "len": 480,
+   "pitch": "G3",
+   "cursorAfter": 27360,
+   "source": "tap",
+   "tap": {
+    "x": 491,
+    "y": 550,
+    "holdMs": 2258,
+    "pointerType": "touch",
+    "step": 13,
+    "firstStep": 13,
+    "adjusted": true,
+    "dx": 0.3
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e17",
+   "at": 20160,
+   "len": 960,
+   "pitch": "B5",
+   "cursorAfter": 21120,
+   "source": "tap",
+   "tap": {
+    "x": 1099.5,
+    "y": 180,
+    "holdMs": 1158,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 3.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 27,
+   "id": "e19",
+   "at": 57600,
+   "len": 960,
+   "pitch": "C6",
+   "cursorAfter": 58560,
+   "source": "tap",
+   "tap": {
+    "x": 74.5,
+    "y": 465.5,
+    "holdMs": 1141,
+    "pointerType": "touch",
+    "step": -4,
+    "firstStep": -4,
+    "adjusted": true,
+    "dx": 6.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e20",
+   "at": 32640,
+   "len": 960,
+   "pitch": "G5",
+   "cursorAfter": 33600,
+   "source": "tap",
+   "tap": {
+    "x": 1137.5,
+    "y": 459,
+    "holdMs": 1683,
+    "pointerType": "touch",
+    "step": -1,
+    "firstStep": -2,
+    "adjusted": true,
+    "dx": 1.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 29,
+   "id": "e22",
+   "at": 2880,
+   "len": 480,
+   "pitch": "C4",
+   "cursorAfter": 3360,
+   "source": "tap",
+   "tap": {
+    "x": 423.5,
+    "y": 356,
+    "holdMs": 1067,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 29,
+   "id": "e24",
+   "at": 46080,
+   "len": 960,
+   "pitch": "C5",
+   "cursorAfter": 47040,
+   "source": "tap",
+   "tap": {
+    "x": 80.5,
+    "y": 405.5,
+    "holdMs": 4558,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 0.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 68,
+   "drawMs": 24,
+   "id": "e26",
+   "at": 22320,
+   "len": 240,
+   "pitch": "D5",
+   "cursorAfter": 22560,
+   "source": "tap",
+   "tap": {
+    "x": 1297.5,
+    "y": 552.5,
+    "holdMs": 241,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 2,
+    "adjusted": false,
+    "dx": 5.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 20,
+   "id": "e28",
+   "at": 42960,
+   "len": 240,
+   "pitch": "A3",
+   "cursorAfter": 43200,
+   "source": "tap",
+   "tap": {
+    "x": 1022,
+    "y": 459,
+    "holdMs": 83,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": false,
+    "dx": 2.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 20,
+   "id": "e29",
+   "at": 51360,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 51840,
+   "source": "tap",
+   "tap": {
+    "x": 617.5,
+    "y": 600,
+    "holdMs": 75,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 6.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 31,
+   "id": "e31",
+   "at": 18240,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 19200,
+   "source": "tap",
+   "tap": {
+    "x": 708.5,
+    "y": 445.5,
+    "holdMs": 908,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 4.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e33",
+   "at": 6240,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 6720,
+   "source": "tap",
+   "tap": {
+    "x": 793.5,
+    "y": 298.5,
+    "holdMs": 950,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 0.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 29,
+   "id": "e34",
+   "at": 45120,
+   "len": 960,
+   "pitch": "F5",
+   "cursorAfter": 46080,
+   "source": "tap",
+   "tap": {
+    "x": 1259.5,
+    "y": 329,
+    "holdMs": 1208,
+    "pointerType": "touch",
+    "step": 0,
+    "firstStep": 0,
+    "adjusted": true,
+    "dx": 1.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 35,
+   "id": "e36",
+   "at": 48000,
+   "len": 960,
+   "pitch": "B4",
+   "cursorAfter": 48960,
+   "source": "tap",
+   "tap": {
+    "x": 246.5,
+    "y": 268,
+    "holdMs": 1691,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 14.5
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 32,
+   "id": "e38",
+   "at": 30240,
+   "len": 480,
+   "pitch": "B5",
+   "cursorAfter": 30720,
+   "source": "tap",
+   "tap": {
+    "x": 869,
+    "y": 342,
+    "holdMs": 966,
+    "pointerType": "touch",
+    "step": -3,
+    "firstStep": -3,
+    "adjusted": true,
+    "dx": 3.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 12,
+   "id": "e3",
+   "at": 28800,
+   "len": 960,
+   "pitch": "D4",
+   "cursorAfter": 29760,
+   "source": "tap",
+   "tap": {
+    "x": 347,
+    "y": 288,
+    "holdMs": 108,
+    "pointerType": "touch",
+    "step": 9,
+    "firstStep": 9,
+    "adjusted": false,
+    "dx": 5.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 19,
+   "id": "e5",
+   "at": 48480,
+   "len": 480,
+   "pitch": "C5",
+   "cursorAfter": 48960,
+   "source": "tap",
+   "tap": {
+    "x": 776.5,
+    "y": 255,
+    "holdMs": 258,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": true,
+    "dx": 4.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 21,
+   "id": "e7",
+   "at": 41760,
+   "len": 240,
+   "pitch": "D6",
+   "cursorAfter": 42000,
+   "source": "tap",
+   "tap": {
+    "x": 483.5,
+    "y": 212.5,
+    "holdMs": 3975,
+    "pointerType": "touch",
+    "step": -5,
+    "firstStep": -6,
+    "adjusted": true,
+    "dx": 2.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 35,
+   "drawMs": 23,
+   "id": "e9",
+   "at": 36480,
+   "len": 480,
+   "pitch": "B4",
+   "cursorAfter": 36960,
+   "source": "tap",
+   "tap": {
+    "x": 431,
+    "y": 260.5,
+    "holdMs": 816,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 0.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 22,
+   "id": "e11",
+   "at": 56640,
+   "len": 960,
+   "pitch": "E5",
+   "cursorAfter": 57600,
+   "source": "tap",
+   "tap": {
+    "x": 1088,
+    "y": 245.5,
+    "holdMs": 1500,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 0.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 28,
+   "id": "e12",
+   "at": 55680,
+   "len": 1920,
+   "pitch": "B4",
+   "cursorAfter": 57600,
+   "source": "tap",
+   "tap": {
+    "x": 1046.5,
+    "y": 263.5,
+    "holdMs": 1916,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 2.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 25,
+   "id": "e14",
+   "at": 27360,
+   "len": 480,
+   "pitch": "A3",
+   "cursorAfter": 27840,
+   "source": "tap",
+   "tap": {
+    "x": 128.5,
+    "y": 300,
+    "holdMs": 2959,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": true,
+    "dx": 5.8
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 25,
+   "id": "e16",
+   "at": 54240,
+   "len": 240,
+   "pitch": "B4",
+   "cursorAfter": 54480,
+   "source": "tap",
+   "tap": {
+    "x": 953,
+    "y": 263.5,
+    "holdMs": 4933,
+    "pointerType": "touch",
+    "step": 4,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 3.4
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 26,
+   "id": "e18",
+   "at": 32640,
+   "len": 960,
+   "pitch": "C5",
+   "cursorAfter": 33600,
+   "source": "tap",
+   "tap": {
+    "x": 328.5,
+    "y": 250.5,
+    "holdMs": 2008,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 0.9
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 34,
+   "drawMs": 24,
+   "id": "e20",
+   "at": 41280,
+   "len": 960,
+   "pitch": "F4",
+   "cursorAfter": 42240,
+   "source": "tap",
+   "tap": {
+    "x": 265.5,
+    "y": 274.5,
+    "holdMs": 842,
+    "pointerType": "touch",
+    "step": 7,
+    "firstStep": 7,
+    "adjusted": true,
+    "dx": 4.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 50,
+   "drawMs": 26,
+   "id": "e21",
+   "at": 36480,
+   "len": 480,
+   "pitch": "E5",
+   "cursorAfter": 36960,
+   "source": "tap",
+   "tap": {
+    "x": 197,
+    "y": 249,
+    "holdMs": 1550,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 7.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 26,
+   "id": "e23",
+   "at": 42720,
+   "len": 480,
+   "pitch": "A3",
+   "cursorAfter": 43200,
+   "source": "tap",
+   "tap": {
+    "x": 365.5,
+    "y": 299,
+    "holdMs": 3358,
+    "pointerType": "touch",
+    "step": 12,
+    "firstStep": 12,
+    "adjusted": true,
+    "dx": 1.1
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 27,
+   "id": "e24",
+   "at": 30720,
+   "len": 1920,
+   "pitch": "E5",
+   "cursorAfter": 32640,
+   "source": "tap",
+   "tap": {
+    "x": 186,
+    "y": 248.5,
+    "holdMs": 1991,
+    "pointerType": "touch",
+    "step": 1,
+    "firstStep": 2,
+    "adjusted": true,
+    "dx": 13.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 51,
+   "drawMs": 28,
+   "id": "e26",
+   "at": 55680,
+   "len": 960,
+   "pitch": "A5",
+   "cursorAfter": 56640,
+   "source": "tap",
+   "tap": {
+    "x": 1041,
+    "y": 235,
+    "holdMs": 2392,
+    "pointerType": "touch",
+    "step": -2,
+    "firstStep": -1,
+    "adjusted": true,
+    "dx": 7.7
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 28,
+   "id": "e27",
+   "at": 31680,
+   "len": 960,
+   "pitch": "D5",
+   "cursorAfter": 32640,
+   "source": "tap",
+   "tap": {
+    "x": 462,
+    "y": 247.5,
+    "holdMs": 1483,
+    "pointerType": "touch",
+    "step": 2,
+    "firstStep": 1,
+    "adjusted": true,
+    "dx": 2.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 35,
+   "drawMs": 26,
+   "id": "e29",
+   "at": 33600,
+   "len": 480,
+   "pitch": "C4",
+   "cursorAfter": 34080,
+   "source": "tap",
+   "tap": {
+    "x": 207.5,
+    "y": 291,
+    "holdMs": 683,
+    "pointerType": "touch",
+    "step": 10,
+    "firstStep": 10,
+    "adjusted": true,
+    "dx": 0
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 68,
+   "drawMs": 29,
+   "id": "e31",
+   "at": 52320,
+   "len": 480,
+   "pitch": "G4",
+   "cursorAfter": 52800,
+   "source": "tap",
+   "tap": {
+    "x": 796,
+    "y": 272.5,
+    "holdMs": 983,
+    "pointerType": "touch",
+    "step": 6,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 0.3
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 52,
+   "drawMs": 27,
+   "id": "e33",
+   "at": 56640,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 57600,
+   "source": "tap",
+   "tap": {
+    "x": 1102.5,
+    "y": 265,
+    "holdMs": 749,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": true,
+    "dx": 7.2
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 60,
+   "drawMs": 27,
+   "id": "e35",
+   "at": 42240,
+   "len": 240,
+   "pitch": "A4",
+   "cursorAfter": 42480,
+   "source": "tap",
+   "tap": {
+    "x": 212,
+    "y": 262.5,
+    "holdMs": 1408,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 4,
+    "adjusted": true,
+    "dx": 6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "cancel",
+   "reason": "scroll"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 27,
+   "id": "e37",
+   "at": 50880,
+   "len": 960,
+   "pitch": "B3",
+   "cursorAfter": 51840,
+   "source": "tap",
+   "tap": {
+    "x": 705.5,
+    "y": 297,
+    "holdMs": 825,
+    "pointerType": "touch",
+    "step": 11,
+    "firstStep": 11,
+    "adjusted": true,
+    "dx": 8.6
+   }
+  },
+  {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
+   "kind": "overwrite",
+   "ms": 35,
+   "drawMs": 18,
+   "id": "e38",
+   "at": 40320,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 41280,
+   "source": "tap",
+   "tap": {
+    "x": 111,
+    "y": 203.5,
+    "holdMs": 59,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 27.9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 25,
+   "id": "e39",
+   "at": 40320,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 41280,
+   "source": "tap",
+   "tap": {
+    "x": 61.5,
+    "y": 205,
+    "holdMs": 150,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 5,
+    "adjusted": false,
+    "dx": 9
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 43,
+   "drawMs": 24,
+   "id": "e40",
+   "at": 40320,
+   "len": 960,
+   "pitch": "C5",
+   "cursorAfter": 41280,
+   "source": "tap",
+   "tap": {
+    "x": 62.5,
+    "y": 196.5,
+    "holdMs": 149,
+    "pointerType": "touch",
+    "step": 3,
+    "firstStep": 3,
+    "adjusted": false,
+    "dx": 8
+   }
+  },
+  {
+   "kind": "select",
+   "id": "e40",
+   "ms": 35,
+   "source": "tap",
+   "tap": {
+    "x": 61,
+    "y": 192,
+    "holdMs": 41,
+    "pointerType": "touch"
+   }
+  },
+  {
+   "kind": "pitch",
+   "ms": 29,
+   "drawMs": 23,
+   "id": "e40",
+   "source": "button",
+   "pitch": "B4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 47,
+   "drawMs": 25,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C#5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 22,
+   "id": "e40",
+   "source": "button",
+   "pitch": "D5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 29,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Db5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C#5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 29,
+   "drawMs": 22,
+   "id": "e40",
+   "source": "button",
+   "pitch": "D5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "D#5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 21,
+   "id": "e40",
+   "source": "button",
+   "pitch": "E5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "F5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "F#5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "G5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "G#5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "A5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Ab5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "G5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Gb5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "F5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 16,
+   "id": "e40",
+   "source": "button",
+   "pitch": "E5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Eb5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "D5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Db5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C5"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "B4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Bb4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 32,
+   "drawMs": 16,
+   "id": "e40",
+   "source": "button",
+   "pitch": "A4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Ab4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "G4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 17,
+   "drawMs": 15,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Gb4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 32,
+   "drawMs": 18,
+   "id": "e40",
+   "source": "button",
+   "pitch": "F4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "E4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Eb4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 31,
+   "drawMs": 19,
+   "id": "e40",
+   "source": "button",
+   "pitch": "D4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 30,
+   "drawMs": 20,
+   "id": "e40",
+   "source": "button",
+   "pitch": "Db4"
+  },
+  {
+   "kind": "pitch",
+   "ms": 32,
+   "drawMs": 14,
+   "id": "e40",
+   "source": "button",
+   "pitch": "C4"
+  },
+  {
+   "kind": "select",
+   "id": "e23",
+   "ms": 27,
+   "source": "tap",
+   "tap": {
+    "x": 233.5,
+    "y": 241,
+    "holdMs": 533,
+    "pointerType": "touch"
+   }
+  },
+  {
+   "kind": "overwrite",
+   "ms": 59,
+   "drawMs": 33,
+   "id": "e42",
+   "at": 45120,
+   "len": 960,
+   "pitch": "A4",
+   "cursorAfter": 46080,
+   "source": "tap",
+   "tap": {
+    "x": 352,
+    "y": 210,
+    "holdMs": 6150,
+    "pointerType": "touch",
+    "step": 5,
+    "firstStep": 6,
+    "adjusted": true,
+    "dx": 8.1
+   }
+  }
+ ]
+}

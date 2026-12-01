@@ -130,7 +130,7 @@ A02は指の精度を測らない。画面座標と音楽上の位置の対応�
 
 ## 7　1回目の実機結果（v0.1、2026年12月2日）
 
-iPad Air（M2）13インチ・iPadOS 27.2.1・Safari・横向き。結果は `evidence/iPad/results.json`。
+iPad Air（M2）13インチ・iPadOS 27.2.1・Safari・横向き。結果は `evidence/iPad/results-v0.1.json`。
 
 | 項目 | 結果 | 判定 |
 |---|---|---|
