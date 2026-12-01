@@ -1,0 +1,23 @@
+# Jazz Phrase Lab ｜ Claudeへの引継ぎ
+
+2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月2日、iPad Safari実機の検証を完了し、VexFlow 4.2.5の採用を決定した。次の検証テーマはPOC-03（タッチ入力・編集）。**
+
+## 現在地
+
+| 工程 | 保存された結果 | 最初に読むファイル |
+|---|---|---|
+| POC-01 音楽データモデル | 有理数・整数Tickとも14/14。後続検証では四分音符＝960 Tickを使用 | [報告書](../poc-01/POC-01_Report.md)、[元データ](../poc-01/fixtures.mjs) |
+| POC-02 楽譜描画・Windows | Chrome・Edgeとも24/24。音符ID照合は各119/119、16小節描画の最大は37.3 ms・49.8 ms | [報告書](../poc-02/POC-02_Report.md)、[仕様書](../poc-02/POC-02_Verification_Spec.md) |
+| POC-02 実機iPad Safari | iPad Air（M2）13インチ・iPadOS 27.2.1で24/24、座標119/119、最大34 ms。実指選択も確認。**VexFlow 4.2.5を採用** | [報告書](../poc-02/POC-02_Report.md)、[結果](../poc-02/evidence/iPad/results.json)、[進捗](../poc-02/PROGRESS.md) |
+| POC-03 タッチ入力・編集 | 次の検証テーマ。POC-02の実指確認は既存の音符を識別するところまで | [PoC計画](poc-plan.md) |
+
+Chromeの当初の結果JSONにはR09の不一致が残っている。幅1280で同一段のタイとして確認した [R09の再検証結果](../poc-02/evidence/Chrome/results-R09.json) がこのケースの最終結果。改段時のタイはR14で検証済み。Edgeは機能と性能の2ファイルに分かれる。生値の対応表はPOC-02報告書にある。
+
+## Claudeが再開するとき
+
+1. 上のPOC-02報告書・引継ぎ・進捗を読み、追加の実機結果が既にあるか確認する。不整合があれば、取得条件を特定できる実際の成果を優先する。
+2. iPad結果が未取得なら、報告書の「iPad Safariの再現手順」に沿って利用者を案内する。PCから `poc-02/index.html` を同一LAN上で配信し、iPadのSafariで「全ケース実行」後にJSONを保存する。R05のタイ両端、R06の小音符、R08の連桁、R14の改段・スクロール後の指での選択は実機で確認し、画像を残す。
+3. 結果を受け取ったら、機種・iPadOS・ブラウザー・向き・幅とともに、例えば `poc-02/evidence/iPad/` に記録する。ケース24件、座標照合119点、折返し・一段各30回の時間を確認する。欠測と不合格を分け、問題があったケースだけ原因を切り分ける。
+4. 報告書の採用判断と `poc-02/PROGRESS.md`、`poc-02/HANDOVER.md` を更新する。各工程で証跡と記録を保存する。実機の操作・結果が得られない間はiPadを未実施と記録する。GitHubへの書き込みは利用者の明示許可を受けてから行う。
+
+要件の正本はリポジトリにある [要件定義書](requirements.md)、[確定事項](requirements-decisions.md)、[受入基準](acceptance-criteria.md)、[検証データ計画](test-data-plan.md)。共通検証データ計画のTD-01〜19は補完案。利用枠の節約のため、通常は報告書から読み、SVGやJSONは該当ケースを調べるときに開く。
