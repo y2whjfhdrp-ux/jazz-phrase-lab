@@ -11,6 +11,7 @@
 | `compare.js` | 意味比較。変換処理とは別に、MusicXMLから比較用の項目を直接取り出す |
 | `vendor/fflate.js` | ZIP処理（fflate 0.8.2、MITライセンス。`LICENSE-fflate`） |
 | `test/make-fixtures.mjs` | 自動検証用のファイルY01〜Y11を `fixtures/generated/` に作る |
+| `test/make-b.mjs` | MuseScoreのファイルから B（`fixtures/roundtrip/X0n_B.musicxml`）を作る |
 | `test/run.mjs` | Chromiumでページを開いて全件を自動実行し、`evidence/results-auto.json` に保存する（Playwrightが必要） |
 
 ## 自動検証

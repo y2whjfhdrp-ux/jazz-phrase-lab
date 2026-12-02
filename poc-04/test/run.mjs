@@ -27,8 +27,9 @@ const result = await page.evaluate(() => window.__auto);
 result.mutations = await page.evaluate(async () => {
   const X = window.PocMusicXML, C = window.PocCompare;
   const out = [];
-  for (const f of ['Y09a.musicxml', 'Y09c.musicxml', 'Y09d.musicxml']) {
-    const bytes = new Uint8Array(await (await fetch('fixtures/generated/' + f)).arrayBuffer());
+  for (const f of ['generated/Y09a.musicxml', 'generated/Y09c.musicxml', 'generated/Y09d.musicxml', 'musescore/X01.musicxml', 'musescore/X03.musicxml', 'musescore/X04.musicxml']) {
+    const r = await fetch('fixtures/' + f); if (!r.ok) continue;
+    const bytes = new Uint8Array(await r.arrayBuffer());
     const res = X.readFile(f, bytes);
     const eA = C.extract(res.sourceText);
     const xmlB = X.writeXml(res.score);
@@ -45,6 +46,7 @@ result.mutations = await page.evaluate(async () => {
       ['前打音の斜線', s => s.replace('<grace slash="yes"/>', '<grace/>')],
       ['臨時記号の表示', s => s.replace(/<accidental>[a-z-]+<\/accidental>/, '')],
       ['コードの種類', s => s.replace(/<kind([^>]*)>dominant<\/kind>/, '<kind$1>major</kind>')],
+      ['コードの記号表示', s => s.replace(' use-symbols="yes"', '')],
       ['コードの表示文字', s => s.replace(/<kind text="[^"]*"/, '<kind text="X"')],
       ['コードの位置', s => s.replace(/<offset>(\d+)<\/offset>/, (m, d) => `<offset>${d * 2}</offset>`)],
       ['テンション', s => s.replace('<degree-alter>-1</degree-alter>', '<degree-alter>0</degree-alter>')],

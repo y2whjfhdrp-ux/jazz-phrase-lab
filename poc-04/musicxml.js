@@ -109,6 +109,7 @@
     if (!parts.length) throw new Reject('J09', 'パートがありません');
 
     const warn = new Warnings();
+    warn.numberOf = bar => score.measures[bar - 1]?.number;
     const score = {
       title: txt(child(child(top, 'work'), 'work-title')) ?? txt(child(top, 'movement-title')) ?? '',
       partName: txt(child(scoreParts[0], 'part-name')) ?? '',
@@ -391,14 +392,15 @@
 
   class Warnings {
     constructor() { this.map = new Map(); }
+    // bar: 1-based position of the measure in the file (0 = score header); numbers: the file's own measure numbers
     add(label, element, bar) {
       const k = label + '\u0000' + element;
-      if (!this.map.has(k)) this.map.set(k, { label, element, bars: [], count: 0 });
+      if (!this.map.has(k)) this.map.set(k, { label, element, bars: [], numbers: [], count: 0 });
       const w = this.map.get(k); w.count++;
-      if (!w.bars.includes(bar)) w.bars.push(bar);
+      if (!w.bars.includes(bar)) { w.bars.push(bar); w.numbers.push(bar ? (this.numberOf?.(bar) ?? String(bar)) : null); }
     }
     list() {
-      return [...this.map.values()].map(w => ({ ...w, message: `${w.label} ${w.count}個（${w.bars.map(b => b ? `第${b}小節` : '曲情報').join('・')}）を読み込みませんでした` }));
+      return [...this.map.values()].map(w => ({ ...w, message: `${w.label} ${w.count}個（${w.numbers.map(n => n === null ? '曲情報' : `第${n}小節`).join('・')}）を読み込みませんでした` }));
     }
   }
 

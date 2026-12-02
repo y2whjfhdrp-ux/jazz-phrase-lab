@@ -1,0 +1,72 @@
+[
+ {
+  "file": "X01.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4"
+ },
+ {
+  "file": "X01.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X01.mxl.mxl）"
+ },
+ {
+  "file": "X02.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4"
+ },
+ {
+  "file": "X02.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X02.mxl.mxl）"
+ },
+ {
+  "file": "X03.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4"
+ },
+ {
+  "file": "X03.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X03.mxl.mxl）"
+ },
+ {
+  "file": "X04.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4"
+ },
+ {
+  "file": "X04.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X04.mxl.mxl）"
+ },
+ {
+  "file": "X05.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4"
+ },
+ {
+  "file": "X05.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X05.mxl.mxl）"
+ },
+ {
+  "file": "X06a.musicxml",
+  "expect": "J02",
+  "note": "2声部"
+ },
+ {
+  "file": "X06b.musicxml",
+  "expect": "J03",
+  "note": "和音"
+ },
+ {
+  "file": "X06c.musicxml",
+  "expect": "J01",
+  "note": "2パート"
+ },
+ {
+  "file": "X06d.musicxml",
+  "expect": "J07",
+  "note": "B♭トランペット"
+ }
+]

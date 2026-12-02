@@ -1,7 +1,7 @@
 {
  "env": {
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
-  "at": "2026-12-02T06:14:27.028Z",
+  "at": "2026-12-02T07:11:31.081Z",
   "viewport": "1280x720"
  },
  "runs": [
@@ -12,7 +12,7 @@
      "file": "Y09a.musicxml",
      "bytes": 20450,
      "status": "ok",
-     "readMs": 6.2,
+     "readMs": 4.9,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 17,
@@ -21,7 +21,7 @@
      "chords": 20,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 8.5,
+     "writeMs": 8.8,
      "R1": {
       "compared": 120,
       "mismatches": []
@@ -46,7 +46,7 @@
      "chords": 20,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 3.7,
+     "writeMs": 4,
      "R1": {
       "compared": 120,
       "mismatches": []
@@ -87,7 +87,7 @@
      "file": "Y09b.mxl",
      "bytes": 1534,
      "status": "ok",
-     "readMs": 4.2,
+     "readMs": 3.6,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 10,
@@ -96,7 +96,7 @@
      "chords": 0,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 2.9,
+     "writeMs": 3.5,
      "R1": {
       "compared": 93,
       "mismatches": []
@@ -112,7 +112,7 @@
      "file": "Y09c.musicxml",
      "bytes": 8584,
      "status": "ok",
-     "readMs": 1.3,
+     "readMs": 1.1,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -137,7 +137,7 @@
      "file": "Y09c.mxl",
      "bytes": 1677,
      "status": "ok",
-     "readMs": 3.4,
+     "readMs": 1.7,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -146,7 +146,7 @@
      "chords": 0,
      "slurs": 2,
      "warnings": [],
-     "writeMs": 1.7,
+     "writeMs": 2.4,
      "R1": {
       "compared": 36,
       "mismatches": []
@@ -162,7 +162,7 @@
      "file": "Y09d.musicxml",
      "bytes": 5707,
      "status": "ok",
-     "readMs": 0.9,
+     "readMs": 0.8,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -171,7 +171,7 @@
      "chords": 9,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 1.3,
+     "writeMs": 1,
      "R1": {
       "compared": 29,
       "mismatches": []
@@ -227,6 +227,9 @@
        "bars": [
         1
        ],
+       "numbers": [
+        "1"
+       ],
        "count": 1,
        "message": "メトロノーム記号 1個（第1小節）を読み込みませんでした"
       },
@@ -236,6 +239,9 @@
        "bars": [
         1
        ],
+       "numbers": [
+        "1"
+       ],
        "count": 2,
        "message": "再生用の指定（テンポなど） 2個（第1小節）を読み込みませんでした"
       },
@@ -244,6 +250,9 @@
        "element": "rehearsal",
        "bars": [
         1
+       ],
+       "numbers": [
+        "1"
        ],
        "count": 1,
        "message": "リハーサルマーク 1個（第1小節）を読み込みませんでした"
@@ -255,6 +264,10 @@
         1,
         2
        ],
+       "numbers": [
+        "1",
+        "2"
+       ],
        "count": 2,
        "message": "強弱記号 2個（第1小節・第2小節）を読み込みませんでした"
       },
@@ -263,6 +276,9 @@
        "element": "lyric",
        "bars": [
         1
+       ],
+       "numbers": [
+        "1"
        ],
        "count": 1,
        "message": "歌詞 1個（第1小節）を読み込みませんでした"
@@ -273,11 +289,14 @@
        "bars": [
         2
        ],
+       "numbers": [
+        "2"
+       ],
        "count": 1,
        "message": "フェルマータ 1個（第2小節）を読み込みませんでした"
       }
      ],
-     "writeMs": 0.3,
+     "writeMs": 0.4,
      "R1": {
       "compared": 15,
       "mismatches": []
@@ -383,7 +402,7 @@
      "file": "Y06c.mxl",
      "bytes": 918,
      "status": "ok",
-     "readMs": 0.8,
+     "readMs": 1.3,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 2,
@@ -524,201 +543,977 @@
     }
    ],
    "R2": []
+  },
+  {
+   "dir": "fixtures/musescore",
+   "cases": [
+    {
+     "file": "X01.musicxml",
+     "bytes": 29113,
+     "status": "ok",
+     "readMs": 3.2,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 17,
+     "events": 61,
+     "graces": 0,
+     "chords": 24,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 5.9,
+     "R1": {
+      "compared": 124,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X01.mxl",
+     "bytes": 2935,
+     "status": "ok",
+     "readMs": 4.1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 17,
+     "events": 61,
+     "graces": 0,
+     "chords": 24,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 3.9,
+     "R1": {
+      "compared": 124,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4（元のファイル名 X01.mxl.mxl）",
+     "verdict": true
+    },
+    {
+     "file": "X02.musicxml",
+     "bytes": 23969,
+     "status": "ok",
+     "readMs": 2.3,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 10,
+     "events": 57,
+     "graces": 0,
+     "chords": 0,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 3.8,
+     "R1": {
+      "compared": 93,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X02.mxl",
+     "bytes": 2728,
+     "status": "ok",
+     "readMs": 2.7,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 10,
+     "events": 57,
+     "graces": 0,
+     "chords": 0,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 2,
+     "R1": {
+      "compared": 93,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4（元のファイル名 X02.mxl.mxl）",
+     "verdict": true
+    },
+    {
+     "file": "X03.musicxml",
+     "bytes": 13946,
+     "status": "ok",
+     "readMs": 2.1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 19,
+     "graces": 4,
+     "chords": 0,
+     "slurs": 2,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 2.2,
+     "R1": {
+      "compared": 36,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X03.mxl",
+     "bytes": 2673,
+     "status": "ok",
+     "readMs": 2.1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 19,
+     "graces": 4,
+     "chords": 0,
+     "slurs": 2,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 1.2,
+     "R1": {
+      "compared": 36,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4（元のファイル名 X03.mxl.mxl）",
+     "verdict": true
+    },
+    {
+     "file": "X04.musicxml",
+     "bytes": 9792,
+     "status": "ok",
+     "readMs": 1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 10,
+     "graces": 0,
+     "chords": 9,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 1.2,
+     "R1": {
+      "compared": 30,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X04.mxl",
+     "bytes": 2380,
+     "status": "ok",
+     "readMs": 1.2,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 10,
+     "graces": 0,
+     "chords": 9,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 0.6,
+     "R1": {
+      "compared": 30,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4（元のファイル名 X04.mxl.mxl）",
+     "verdict": true
+    },
+    {
+     "file": "X05.musicxml",
+     "bytes": 12139,
+     "status": "ok",
+     "readMs": 1.4,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 5,
+     "events": 16,
+     "graces": 0,
+     "chords": 6,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      },
+      {
+       "label": "メトロノーム記号",
+       "element": "metronome",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "メトロノーム記号 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "再生用の指定（テンポなど）",
+       "element": "sound",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 3,
+       "message": "再生用の指定（テンポなど） 3個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "リハーサルマーク",
+       "element": "rehearsal",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "リハーサルマーク 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "強弱記号",
+       "element": "dynamics",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 2,
+       "message": "強弱記号 2個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "フェルマータ",
+       "element": "fermata",
+       "bars": [
+        5
+       ],
+       "numbers": [
+        "4"
+       ],
+       "count": 1,
+       "message": "フェルマータ 1個（第4小節）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 0.7,
+     "R1": {
+      "compared": 37,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X05.mxl",
+     "bytes": 2667,
+     "status": "ok",
+     "readMs": 3,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 5,
+     "events": 16,
+     "graces": 0,
+     "chords": 6,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      },
+      {
+       "label": "メトロノーム記号",
+       "element": "metronome",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "メトロノーム記号 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "再生用の指定（テンポなど）",
+       "element": "sound",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 3,
+       "message": "再生用の指定（テンポなど） 3個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "リハーサルマーク",
+       "element": "rehearsal",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "リハーサルマーク 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "強弱記号",
+       "element": "dynamics",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 2,
+       "message": "強弱記号 2個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "フェルマータ",
+       "element": "fermata",
+       "bars": [
+        5
+       ],
+       "numbers": [
+        "4"
+       ],
+       "count": 1,
+       "message": "フェルマータ 1個（第4小節）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 1.1,
+     "R1": {
+      "compared": 37,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4（元のファイル名 X05.mxl.mxl）",
+     "verdict": true
+    },
+    {
+     "file": "X06a.musicxml",
+     "bytes": 6950,
+     "status": "rejected",
+     "code": "J02",
+     "message": "第1小節に2つ目の声部があります（単旋律だけに対応しています）",
+     "expect": "J02",
+     "note": "2声部",
+     "verdict": true
+    },
+    {
+     "file": "X06b.musicxml",
+     "bytes": 5479,
+     "status": "rejected",
+     "code": "J03",
+     "message": "第1小節に和音があります（単旋律だけに対応しています）",
+     "expect": "J03",
+     "note": "和音",
+     "verdict": true
+    },
+    {
+     "file": "X06c.musicxml",
+     "bytes": 8035,
+     "status": "rejected",
+     "code": "J01",
+     "message": "パートが2つあります。単旋律の1パートだけに対応しています",
+     "expect": "J01",
+     "note": "2パート",
+     "verdict": true
+    },
+    {
+     "file": "X06d.musicxml",
+     "bytes": 6342,
+     "status": "rejected",
+     "code": "J07",
+     "message": "B♭管などの移調楽器のパートです。実音（コンサートピッチ）のパートとして書き出してください",
+     "expect": "J07",
+     "note": "B♭トランペット",
+     "verdict": true
+    }
+   ],
+   "pairs": [
+    {
+     "base": "X01",
+     "same": true
+    },
+    {
+     "base": "X02",
+     "same": true
+    },
+    {
+     "base": "X03",
+     "same": true
+    },
+    {
+     "base": "X04",
+     "same": true
+    },
+    {
+     "base": "X05",
+     "same": true
+    }
+   ],
+   "R2": []
   }
  ],
  "mutations": [
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "音高",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "オクターブ",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "長さ",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "付点",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "タイ",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "コードの種類",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "コードの表示文字",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "コードの位置",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "拍子",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "調号",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "弱起",
    "detected": true
   },
   {
-   "file": "Y09a.musicxml",
+   "file": "generated/Y09a.musicxml",
    "label": "変換でコードを1つ落とす",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "音高",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "変化記号",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "オクターブ",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "長さ",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "付点",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "連符",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "奏法",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "スラー",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "前打音の斜線",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "臨時記号の表示",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "拍子",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "調号",
    "detected": true
   },
   {
-   "file": "Y09c.musicxml",
+   "file": "generated/Y09c.musicxml",
    "label": "変換で前打音を1つ落とす",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "変化記号",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "オクターブ",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "長さ",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "付点",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "タイ",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "臨時記号の表示",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "コードの種類",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "コードの表示文字",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "コードの位置",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "テンション",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "分数コード",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "拍子",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
    "label": "調号",
    "detected": true
   },
   {
-   "file": "Y09d.musicxml",
+   "file": "generated/Y09d.musicxml",
+   "label": "変換でコードを1つ落とす",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "音高",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "変化記号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "オクターブ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "長さ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "付点",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "タイ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "コードの種類",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "コードの表示文字",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "コードの位置",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "テンション",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "拍子",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "調号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "弱起",
+   "detected": true
+  },
+  {
+   "file": "musescore/X01.musicxml",
+   "label": "変換でコードを1つ落とす",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "音高",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "変化記号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "長さ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "付点",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "連符",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "奏法",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "スラー",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "前打音の斜線",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "臨時記号の表示",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "拍子",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "調号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X03.musicxml",
+   "label": "変換で前打音を1つ落とす",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "音高",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "変化記号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "オクターブ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "長さ",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "付点",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "臨時記号の表示",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "コードの種類",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "コードの記号表示",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "コードの表示文字",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "テンション",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "分数コード",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "拍子",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
+   "label": "調号",
+   "detected": true
+  },
+  {
+   "file": "musescore/X04.musicxml",
    "label": "変換でコードを1つ落とす",
    "detected": true
   }

@@ -40,7 +40,9 @@
           const bass = c.querySelector(':scope > bass');
           F(`${B}.chord@${at}`, [
             t(c.querySelector(':scope > root'), 'root-step') + alt(t(c.querySelector(':scope > root'), 'root-alter')),
-            kind?.textContent.trim(), 'text=' + (kind?.getAttribute('text') ?? ''), deg && 'deg=' + deg,
+            kind?.textContent.trim(), 'text=' + (kind?.getAttribute('text') ?? ''),
+            ...['use-symbols', 'parentheses-degrees', 'stack-degrees', 'bracket-degrees'].filter(a => kind?.hasAttribute(a)).map(a => `${a}=${kind.getAttribute(a)}`),
+            deg && 'deg=' + deg,
             bass && 'bass=' + t(bass, 'bass-step') + alt(t(bass, 'bass-alter')),
             c.getAttribute('print-object') === 'no' && 'hidden'
           ].filter(Boolean).join(' '));
