@@ -1,7 +1,7 @@
 {
  "env": {
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
-  "at": "2026-12-02T07:11:31.081Z",
+  "at": "2026-12-02T07:19:44.479Z",
   "viewport": "1280x720"
  },
  "runs": [
@@ -12,7 +12,7 @@
      "file": "Y09a.musicxml",
      "bytes": 20450,
      "status": "ok",
-     "readMs": 4.9,
+     "readMs": 10.3,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 17,
@@ -21,7 +21,7 @@
      "chords": 20,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 8.8,
+     "writeMs": 18.1,
      "R1": {
       "compared": 120,
       "mismatches": []
@@ -37,7 +37,7 @@
      "file": "Y09a.mxl",
      "bytes": 1798,
      "status": "ok",
-     "readMs": 4.3,
+     "readMs": 4.9,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 17,
@@ -46,7 +46,7 @@
      "chords": 20,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 4,
+     "writeMs": 4.7,
      "R1": {
       "compared": 120,
       "mismatches": []
@@ -62,7 +62,7 @@
      "file": "Y09b.musicxml",
      "bytes": 16178,
      "status": "ok",
-     "readMs": 1.9,
+     "readMs": 3.2,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 10,
@@ -71,7 +71,7 @@
      "chords": 0,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 2.8,
+     "writeMs": 4.1,
      "R1": {
       "compared": 93,
       "mismatches": []
@@ -96,7 +96,7 @@
      "chords": 0,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 3.5,
+     "writeMs": 4.1,
      "R1": {
       "compared": 93,
       "mismatches": []
@@ -112,7 +112,7 @@
      "file": "Y09c.musicxml",
      "bytes": 8584,
      "status": "ok",
-     "readMs": 1.1,
+     "readMs": 1.3,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -121,7 +121,7 @@
      "chords": 0,
      "slurs": 2,
      "warnings": [],
-     "writeMs": 1.2,
+     "writeMs": 1.5,
      "R1": {
       "compared": 36,
       "mismatches": []
@@ -137,7 +137,7 @@
      "file": "Y09c.mxl",
      "bytes": 1677,
      "status": "ok",
-     "readMs": 1.7,
+     "readMs": 2.4,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -146,7 +146,7 @@
      "chords": 0,
      "slurs": 2,
      "warnings": [],
-     "writeMs": 2.4,
+     "writeMs": 2.2,
      "R1": {
       "compared": 36,
       "mismatches": []
@@ -162,7 +162,7 @@
      "file": "Y09d.musicxml",
      "bytes": 5707,
      "status": "ok",
-     "readMs": 0.8,
+     "readMs": 1,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -171,7 +171,7 @@
      "chords": 9,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 1,
+     "writeMs": 0.7,
      "R1": {
       "compared": 29,
       "mismatches": []
@@ -187,7 +187,7 @@
      "file": "Y09d.mxl",
      "bytes": 1622,
      "status": "ok",
-     "readMs": 1,
+     "readMs": 1.7,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 3,
@@ -196,7 +196,7 @@
      "chords": 9,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 0.6,
+     "writeMs": 0.8,
      "R1": {
       "compared": 29,
       "mismatches": []
@@ -402,7 +402,7 @@
      "file": "Y06c.mxl",
      "bytes": 918,
      "status": "ok",
-     "readMs": 1.3,
+     "readMs": 0.7,
      "version": "4.0",
      "software": "POC-04 fixture generator (MuseScore-like)",
      "measures": 2,
@@ -411,7 +411,7 @@
      "chords": 0,
      "slurs": 0,
      "warnings": [],
-     "writeMs": 0.6,
+     "writeMs": 0.4,
      "R1": {
       "compared": 16,
       "mismatches": []
@@ -551,7 +551,7 @@
      "file": "X01.musicxml",
      "bytes": 29113,
      "status": "ok",
-     "readMs": 3.2,
+     "readMs": 4.4,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 17,
@@ -573,7 +573,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 5.9,
+     "writeMs": 7.2,
      "R1": {
       "compared": 124,
       "mismatches": []
@@ -589,7 +589,7 @@
      "file": "X01.mxl",
      "bytes": 2935,
      "status": "ok",
-     "readMs": 4.1,
+     "readMs": 3.3,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 17,
@@ -611,7 +611,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 3.9,
+     "writeMs": 3.3,
      "R1": {
       "compared": 124,
       "mismatches": []
@@ -627,7 +627,7 @@
      "file": "X02.musicxml",
      "bytes": 23969,
      "status": "ok",
-     "readMs": 2.3,
+     "readMs": 3.6,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 10,
@@ -649,7 +649,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 3.8,
+     "writeMs": 2.4,
      "R1": {
       "compared": 93,
       "mismatches": []
@@ -665,7 +665,7 @@
      "file": "X02.mxl",
      "bytes": 2728,
      "status": "ok",
-     "readMs": 2.7,
+     "readMs": 2.9,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 10,
@@ -687,7 +687,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 2,
+     "writeMs": 2.5,
      "R1": {
       "compared": 93,
       "mismatches": []
@@ -703,7 +703,7 @@
      "file": "X03.musicxml",
      "bytes": 13946,
      "status": "ok",
-     "readMs": 2.1,
+     "readMs": 1.5,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 3,
@@ -725,7 +725,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 2.2,
+     "writeMs": 1.6,
      "R1": {
       "compared": 36,
       "mismatches": []
@@ -741,7 +741,7 @@
      "file": "X03.mxl",
      "bytes": 2673,
      "status": "ok",
-     "readMs": 2.1,
+     "readMs": 1.6,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 3,
@@ -763,7 +763,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 1.2,
+     "writeMs": 0.8,
      "R1": {
       "compared": 36,
       "mismatches": []
@@ -779,7 +779,7 @@
      "file": "X04.musicxml",
      "bytes": 9792,
      "status": "ok",
-     "readMs": 1,
+     "readMs": 1.1,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 3,
@@ -801,7 +801,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 1.2,
+     "writeMs": 0.7,
      "R1": {
       "compared": 30,
       "mismatches": []
@@ -817,7 +817,7 @@
      "file": "X04.mxl",
      "bytes": 2380,
      "status": "ok",
-     "readMs": 1.2,
+     "readMs": 1.7,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 3,
@@ -839,7 +839,7 @@
        "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
       }
      ],
-     "writeMs": 0.6,
+     "writeMs": 0.5,
      "R1": {
       "compared": 30,
       "mismatches": []
@@ -855,7 +855,109 @@
      "file": "X05.musicxml",
      "bytes": 12139,
      "status": "ok",
-     "readMs": 1.4,
+     "readMs": 1.3,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 5,
+     "events": 16,
+     "graces": 0,
+     "chords": 6,
+     "slurs": 0,
+     "warnings": [
+      {
+       "label": "作曲者などの曲情報",
+       "element": "creator(composer)",
+       "bars": [
+        0
+       ],
+       "numbers": [
+        null
+       ],
+       "count": 1,
+       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
+      },
+      {
+       "label": "メトロノーム記号",
+       "element": "metronome",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "メトロノーム記号 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "再生用の指定（テンポなど）",
+       "element": "sound",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 3,
+       "message": "再生用の指定（テンポなど） 3個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "リハーサルマーク",
+       "element": "rehearsal",
+       "bars": [
+        2
+       ],
+       "numbers": [
+        "1"
+       ],
+       "count": 1,
+       "message": "リハーサルマーク 1個（第1小節）を読み込みませんでした"
+      },
+      {
+       "label": "強弱記号",
+       "element": "dynamics",
+       "bars": [
+        2,
+        4
+       ],
+       "numbers": [
+        "1",
+        "3"
+       ],
+       "count": 2,
+       "message": "強弱記号 2個（第1小節・第3小節）を読み込みませんでした"
+      },
+      {
+       "label": "フェルマータ",
+       "element": "fermata",
+       "bars": [
+        5
+       ],
+       "numbers": [
+        "4"
+       ],
+       "count": 1,
+       "message": "フェルマータ 1個（第4小節）を読み込みませんでした"
+      }
+     ],
+     "writeMs": 0.6,
+     "R1": {
+      "compared": 37,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "MuseScore 4.7.4",
+     "verdict": true
+    },
+    {
+     "file": "X05.mxl",
+     "bytes": 2667,
+     "status": "ok",
+     "readMs": 1.5,
      "version": "4.0",
      "software": "MuseScore Studio 4.7.4",
      "measures": 5,
@@ -950,108 +1052,6 @@
      "reread": true,
      "pass": true,
      "expect": "ok",
-     "note": "MuseScore 4.7.4",
-     "verdict": true
-    },
-    {
-     "file": "X05.mxl",
-     "bytes": 2667,
-     "status": "ok",
-     "readMs": 3,
-     "version": "4.0",
-     "software": "MuseScore Studio 4.7.4",
-     "measures": 5,
-     "events": 16,
-     "graces": 0,
-     "chords": 6,
-     "slurs": 0,
-     "warnings": [
-      {
-       "label": "作曲者などの曲情報",
-       "element": "creator(composer)",
-       "bars": [
-        0
-       ],
-       "numbers": [
-        null
-       ],
-       "count": 1,
-       "message": "作曲者などの曲情報 1個（曲情報）を読み込みませんでした"
-      },
-      {
-       "label": "メトロノーム記号",
-       "element": "metronome",
-       "bars": [
-        2
-       ],
-       "numbers": [
-        "1"
-       ],
-       "count": 1,
-       "message": "メトロノーム記号 1個（第1小節）を読み込みませんでした"
-      },
-      {
-       "label": "再生用の指定（テンポなど）",
-       "element": "sound",
-       "bars": [
-        2,
-        4
-       ],
-       "numbers": [
-        "1",
-        "3"
-       ],
-       "count": 3,
-       "message": "再生用の指定（テンポなど） 3個（第1小節・第3小節）を読み込みませんでした"
-      },
-      {
-       "label": "リハーサルマーク",
-       "element": "rehearsal",
-       "bars": [
-        2
-       ],
-       "numbers": [
-        "1"
-       ],
-       "count": 1,
-       "message": "リハーサルマーク 1個（第1小節）を読み込みませんでした"
-      },
-      {
-       "label": "強弱記号",
-       "element": "dynamics",
-       "bars": [
-        2,
-        4
-       ],
-       "numbers": [
-        "1",
-        "3"
-       ],
-       "count": 2,
-       "message": "強弱記号 2個（第1小節・第3小節）を読み込みませんでした"
-      },
-      {
-       "label": "フェルマータ",
-       "element": "fermata",
-       "bars": [
-        5
-       ],
-       "numbers": [
-        "4"
-       ],
-       "count": 1,
-       "message": "フェルマータ 1個（第4小節）を読み込みませんでした"
-      }
-     ],
-     "writeMs": 1.1,
-     "R1": {
-      "compared": 37,
-      "mismatches": []
-     },
-     "silentDrops": [],
-     "reread": true,
-     "pass": true,
-     "expect": "ok",
      "note": "MuseScore 4.7.4（元のファイル名 X05.mxl.mxl）",
      "verdict": true
     },
@@ -1094,6 +1094,131 @@
      "expect": "J07",
      "note": "B♭トランペット",
      "verdict": true
+    },
+    {
+     "file": "X01_C.musicxml",
+     "bytes": 28746,
+     "status": "ok",
+     "readMs": 3.1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 17,
+     "events": 61,
+     "graces": 0,
+     "chords": 24,
+     "slurs": 0,
+     "warnings": [],
+     "writeMs": 3.2,
+     "R1": {
+      "compared": 124,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）",
+     "verdict": true
+    },
+    {
+     "file": "X02_C.musicxml",
+     "bytes": 23800,
+     "status": "ok",
+     "readMs": 2.4,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 10,
+     "events": 57,
+     "graces": 0,
+     "chords": 0,
+     "slurs": 0,
+     "warnings": [],
+     "writeMs": 2.1,
+     "R1": {
+      "compared": 95,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）",
+     "verdict": true
+    },
+    {
+     "file": "X03_C.musicxml",
+     "bytes": 13576,
+     "status": "ok",
+     "readMs": 1.4,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 19,
+     "graces": 4,
+     "chords": 0,
+     "slurs": 2,
+     "warnings": [],
+     "writeMs": 1.7,
+     "R1": {
+      "compared": 36,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）",
+     "verdict": true
+    },
+    {
+     "file": "X04_C.musicxml",
+     "bytes": 9402,
+     "status": "ok",
+     "readMs": 1.4,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 3,
+     "events": 10,
+     "graces": 0,
+     "chords": 9,
+     "slurs": 0,
+     "warnings": [],
+     "writeMs": 3.2,
+     "R1": {
+      "compared": 30,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）",
+     "verdict": true
+    },
+    {
+     "file": "X05_C.musicxml",
+     "bytes": 10559,
+     "status": "ok",
+     "readMs": 1.1,
+     "version": "4.0",
+     "software": "MuseScore Studio 4.7.4",
+     "measures": 5,
+     "events": 16,
+     "graces": 0,
+     "chords": 6,
+     "slurs": 0,
+     "warnings": [],
+     "writeMs": 1.6,
+     "R1": {
+      "compared": 37,
+      "mismatches": []
+     },
+     "silentDrops": [],
+     "reread": true,
+     "pass": true,
+     "expect": "ok",
+     "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）",
+     "verdict": true
     }
    ],
    "pairs": [
@@ -1118,7 +1243,70 @@
      "same": true
     }
    ],
-   "R2": []
+   "R2": [
+    {
+     "a": "X01.musicxml",
+     "c": "X01_C.musicxml",
+     "compared": 124,
+     "mismatches": [],
+     "pass": true
+    },
+    {
+     "a": "X02.musicxml",
+     "c": "X02_C.musicxml",
+     "compared": 93,
+     "mismatches": [
+      {
+       "key": "M4.barRight",
+       "a": null,
+       "b": "light-light"
+      },
+      {
+       "key": "M7.barRight",
+       "a": null,
+       "b": "light-light"
+      }
+     ],
+     "pass": false
+    },
+    {
+     "a": "X03.musicxml",
+     "c": "X03_C.musicxml",
+     "compared": 36,
+     "mismatches": [],
+     "pass": true
+    },
+    {
+     "a": "X04.musicxml",
+     "c": "X04_C.musicxml",
+     "compared": 30,
+     "mismatches": [
+      {
+       "key": "M1.chord@0",
+       "a": "C major-seventh text=7 use-symbols=yes",
+       "b": "C major-seventh text= use-symbols=yes"
+      },
+      {
+       "key": "M1.chord@960",
+       "a": "D minor-seventh text=7 use-symbols=yes",
+       "b": "D minor-seventh text= use-symbols=yes"
+      },
+      {
+       "key": "M3.chord@240",
+       "a": "C suspended-fourth text=4",
+       "b": "C suspended-fourth text="
+      }
+     ],
+     "pass": false
+    },
+    {
+     "a": "X05.musicxml",
+     "c": "X05_C.musicxml",
+     "compared": 37,
+     "mismatches": [],
+     "pass": true
+    }
+   ]
   }
  ],
  "mutations": [

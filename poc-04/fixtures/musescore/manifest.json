@@ -2,7 +2,8 @@
  {
   "file": "X01.musicxml",
   "expect": "ok",
-  "note": "MuseScore 4.7.4"
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X01_C.musicxml"
  },
  {
   "file": "X01.mxl",
@@ -12,7 +13,8 @@
  {
   "file": "X02.musicxml",
   "expect": "ok",
-  "note": "MuseScore 4.7.4"
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X02_C.musicxml"
  },
  {
   "file": "X02.mxl",
@@ -22,7 +24,8 @@
  {
   "file": "X03.musicxml",
   "expect": "ok",
-  "note": "MuseScore 4.7.4"
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X03_C.musicxml"
  },
  {
   "file": "X03.mxl",
@@ -32,7 +35,8 @@
  {
   "file": "X04.musicxml",
   "expect": "ok",
-  "note": "MuseScore 4.7.4"
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X04_C.musicxml"
  },
  {
   "file": "X04.mxl",
@@ -42,7 +46,8 @@
  {
   "file": "X05.musicxml",
   "expect": "ok",
-  "note": "MuseScore 4.7.4"
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X05_C.musicxml"
  },
  {
   "file": "X05.mxl",
@@ -68,5 +73,30 @@
   "file": "X06d.musicxml",
   "expect": "J07",
   "note": "B♭トランペット"
+ },
+ {
+  "file": "X01_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X02_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X03_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X04_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X05_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
  }
 ]
