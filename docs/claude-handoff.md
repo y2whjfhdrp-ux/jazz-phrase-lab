@@ -1,6 +1,6 @@
 # Jazz Phrase Lab ｜ Claudeへの引継ぎ
 
-2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月2日、iPad Safari実機の検証を完了し、VexFlow 4.2.5の採用を決定した。次の検証テーマはPOC-03（タッチ入力・編集）。**
+2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月2日、POC-03（iPadタッチ入力・編集）が合格した。直接タップに拡大鏡と長押しの微調整を加えた方式で97/100。次の検証テーマはPOC-04（MusicXML）。**
 
 ## 現在地
 
@@ -9,7 +9,7 @@
 | POC-01 音楽データモデル | 有理数・整数Tickとも14/14。後続検証では四分音符＝960 Tickを使用 | [報告書](../poc-01/POC-01_Report.md)、[元データ](../poc-01/fixtures.mjs) |
 | POC-02 楽譜描画・Windows | Chrome・Edgeとも24/24。音符ID照合は各119/119、16小節描画の最大は37.3 ms・49.8 ms | [報告書](../poc-02/POC-02_Report.md)、[仕様書](../poc-02/POC-02_Verification_Spec.md) |
 | POC-02 実機iPad Safari | iPad Air（M2）13インチ・iPadOS 27.2.1で24/24、座標119/119、最大34 ms。実指選択も確認。**VexFlow 4.2.5を採用** | [報告書](../poc-02/POC-02_Report.md)、[結果](../poc-02/evidence/iPad/results.json)、[進捗](../poc-02/PROGRESS.md) |
-| POC-03 タッチ入力・編集 | 次の検証テーマ。POC-02の実指確認は既存の音符を識別するところまで | [PoC計画](poc-plan.md) |
+| POC-03 タッチ入力・編集 | iPad実機4回。v0.4（拡大鏡＋長押しで上下・左右の微調整）で97/100、応答最大68 ms、確認項目13/13。75%は全体を見る倍率とし、編集は150%を基本に | [報告書](../poc-03/POC-03_Report.md)、[仕様書](../poc-03/POC-03_Verification_Spec.md)、[結果](../poc-03/evidence/iPad/) |
 
 Chromeの当初の結果JSONにはR09の不一致が残っている。幅1280で同一段のタイとして確認した [R09の再検証結果](../poc-02/evidence/Chrome/results-R09.json) がこのケースの最終結果。改段時のタイはR14で検証済み。Edgeは機能と性能の2ファイルに分かれる。生値の対応表はPOC-02報告書にある。
 
