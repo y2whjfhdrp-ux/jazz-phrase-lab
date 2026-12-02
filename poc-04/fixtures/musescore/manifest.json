@@ -1,0 +1,152 @@
+[
+ {
+  "file": "X01.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X01_C.musicxml"
+ },
+ {
+  "file": "X01.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X01.mxl.mxl）"
+ },
+ {
+  "file": "X02.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X02_C.musicxml",
+  "museScoreSide": [
+   {
+    "key": "M4.barRight",
+    "reason": "MuseScoreがBを読み込むと調号変更の前に複縦線を足す（Aを開き直したX02_A2では出ない）。音楽情報の欠落ではなく追加。見た目の確認で問題なし"
+   },
+   {
+    "key": "M7.barRight",
+    "reason": "MuseScoreがBを読み込むと調号変更の前に複縦線を足す（Aを開き直したX02_A2では出ない）。音楽情報の欠落ではなく追加。見た目の確認で問題なし"
+   }
+  ]
+ },
+ {
+  "file": "X02.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X02.mxl.mxl）"
+ },
+ {
+  "file": "X03.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X03_C.musicxml"
+ },
+ {
+  "file": "X03.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X03.mxl.mxl）"
+ },
+ {
+  "file": "X04.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X04_C.musicxml",
+  "museScoreSide": [
+   {
+    "key": "M1.chord@0",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   },
+   {
+    "key": "M1.chord@960",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   },
+   {
+    "key": "M3.chord@240",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   }
+  ]
+ },
+ {
+  "file": "X04.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X04.mxl.mxl）"
+ },
+ {
+  "file": "X05.musicxml",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4",
+  "compareWith": "X05_C.musicxml"
+ },
+ {
+  "file": "X05.mxl",
+  "expect": "ok",
+  "note": "MuseScore 4.7.4（元のファイル名 X05.mxl.mxl）"
+ },
+ {
+  "file": "X06a.musicxml",
+  "expect": "J02",
+  "note": "2声部"
+ },
+ {
+  "file": "X06b.musicxml",
+  "expect": "J03",
+  "note": "和音"
+ },
+ {
+  "file": "X06c.musicxml",
+  "expect": "J01",
+  "note": "2パート"
+ },
+ {
+  "file": "X06d.musicxml",
+  "expect": "J07",
+  "note": "B♭トランペット"
+ },
+ {
+  "file": "X01_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X02_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X03_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X04_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X05_C.musicxml",
+  "expect": "ok",
+  "note": "BをMuseScore 4.7.4で開いて書き出したもの（R2）"
+ },
+ {
+  "file": "X02_A2.musicxml",
+  "expect": "ok",
+  "note": "対照：A自体をMuseScoreで開いて書き出したもの",
+  "compareWith": "X02.musicxml"
+ },
+ {
+  "file": "X04_A2.musicxml",
+  "expect": "ok",
+  "note": "対照：A自体をMuseScoreで開いて書き出したもの",
+  "compareWith": "X04.musicxml",
+  "museScoreSide": [
+   {
+    "key": "M1.chord@0",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   },
+   {
+    "key": "M1.chord@960",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   },
+   {
+    "key": "M3.chord@240",
+    "reason": "MuseScoreが読み込み時にコードの表示文字（kind text）を作り直す。A自体を開き直したX04_A2でも同じ差が出る"
+   }
+  ]
+ }
+]

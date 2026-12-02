@@ -1,0 +1,147 @@
+[
+ {
+  "file": "Y09a.musicxml",
+  "expect": "ok",
+  "note": "X01相当：弱起＋16小節、タイ、拍の途中のコード"
+ },
+ {
+  "file": "Y09a.mxl",
+  "expect": "ok",
+  "note": "Y09aの.mxl"
+ },
+ {
+  "file": "Y09b.musicxml",
+  "expect": "ok",
+  "note": "X02相当：10拍子と途中の調号変更"
+ },
+ {
+  "file": "Y09b.mxl",
+  "expect": "ok",
+  "note": "Y09bの.mxl"
+ },
+ {
+  "file": "Y09c.musicxml",
+  "expect": "ok",
+  "note": "X03相当：連符・前打音・スラー・奏法"
+ },
+ {
+  "file": "Y09c.mxl",
+  "expect": "ok",
+  "note": "Y09cの.mxl"
+ },
+ {
+  "file": "Y09d.musicxml",
+  "expect": "ok",
+  "note": "X04相当：コードネームの種類と位置"
+ },
+ {
+  "file": "Y09d.mxl",
+  "expect": "ok",
+  "note": "Y09dの.mxl"
+ },
+ {
+  "file": "Y09e.musicxml",
+  "expect": "ok",
+  "note": "X05相当：強弱・テンポ・リハーサルマーク・フェルマータ・歌詞は警告"
+ },
+ {
+  "file": "Y01.musicxml",
+  "expect": "J09",
+  "note": "途中で切れたXML"
+ },
+ {
+  "file": "Y02a.musicxml",
+  "expect": "J08",
+  "note": "score-timewise"
+ },
+ {
+  "file": "Y02b.xml",
+  "expect": "J08",
+  "note": "MusicXML以外のXML"
+ },
+ {
+  "file": "Y03a.musicxml",
+  "expect": "J04",
+  "note": "通常17小節"
+ },
+ {
+  "file": "Y03b.musicxml",
+  "expect": "J04",
+  "note": "弱起が2小節"
+ },
+ {
+  "file": "Y04.musicxml",
+  "expect": "J06",
+  "note": "divisions=7で960 Tickに割り切れない長さ"
+ },
+ {
+  "file": "Y05.musicxml",
+  "expect": "J12",
+  "note": "Billion Laughs型の実体展開"
+ },
+ {
+  "file": "Y06a.mxl",
+  "expect": "J10",
+  "note": "途中で切れたZIP"
+ },
+ {
+  "file": "Y06b.mxl",
+  "expect": "J10",
+  "note": "container.xmlの指す楽譜が無い"
+ },
+ {
+  "file": "Y06c.mxl",
+  "expect": "ok",
+  "note": "container.xmlが無い（中の唯一の楽譜を使う）"
+ },
+ {
+  "file": "Y06d.mxl",
+  "expect": "J10",
+  "note": "拡張子.mxlだが中身は非圧縮XML"
+ },
+ {
+  "file": "Y07a.mxl",
+  "expect": "J11",
+  "note": "展開すると5 MBを超えるZIP"
+ },
+ {
+  "file": "Y07b.mxl",
+  "expect": "J11",
+  "note": "ファイル数52のZIP"
+ },
+ {
+  "file": "Y07c.musicxml",
+  "expect": "J11",
+  "note": "1 MBを超える.musicxml"
+ },
+ {
+  "file": "Y08.musicxml",
+  "expect": "J13",
+  "note": "小節の長さが拍子と合わない"
+ },
+ {
+  "file": "Y10a.musicxml",
+  "expect": "J02",
+  "note": "2声部"
+ },
+ {
+  "file": "Y10b.musicxml",
+  "expect": "J03",
+  "note": "和音"
+ },
+ {
+  "file": "Y10c.musicxml",
+  "expect": "J01",
+  "note": "2パート"
+ },
+ {
+  "file": "Y10d.musicxml",
+  "expect": "J07",
+  "note": "B♭トランペット（移調楽器）"
+ },
+ {
+  "file": "Y11.musicxml",
+  "expect": "J05",
+  "note": "5/8拍子（対応外）"
+ }
+]
