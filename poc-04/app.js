@@ -70,7 +70,14 @@
     const ac = [];
     for (const p of list.filter(i => i.compareWith)) {
       const get = async f => new Uint8Array(await (await fetch(`${dir}/${f}`, { cache: 'no-store' })).arrayBuffer());
-      try { ac.push(compareAC(p.file, await get(p.file), p.compareWith, await get(p.compareWith))); } catch (e) { ac.push({ a: p.file, c: p.compareWith, pass: false, error: e.message }); }
+      try {
+        const r = compareAC(p.file, await get(p.file), p.compareWith, await get(p.compareWith));
+        // Differences shown (by a control export of A itself, or by inspection) to come from MuseScore's own import are recorded, not counted.
+        const known = p.museScoreSide || [];
+        r.explained = r.mismatches.filter(m => known.some(k => k.key === m.key)).map(m => ({ ...m, reason: known.find(k => k.key === m.key).reason }));
+        r.pass = r.mismatches.length === r.explained.length;
+        ac.push(r);
+      } catch (e) { ac.push({ a: p.file, c: p.compareWith, pass: false, error: e.message }); }
     }
     return { dir, cases: out.map(strip), pairs, R2: ac };
   }

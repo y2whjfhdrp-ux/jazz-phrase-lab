@@ -83,7 +83,7 @@ for (const run of result.runs) {
     if (!c.verdict) { bad++; if (c.R1) for (const m of c.R1.mismatches.slice(0, 8)) console.log('    ', m.key, '| A:', m.a, '| B:', m.b); for (const s of c.silentDrops || []) console.log('     silent', s); }
   }
   for (const p of run.pairs) { console.log(`R4 ${p.base}: ${p.same ? 'same' : 'DIFFERENT'}`); if (!p.same) bad++; }
-  for (const r of run.R2) { console.log(`R2 ${r.a} vs ${r.c}: ${r.pass ? 'PASS' : 'FAIL'} ${r.error || ''}`); if (!r.pass) bad++; }
+  for (const r of run.R2) { console.log(`R2 ${r.a} vs ${r.c}: ${r.pass ? 'PASS' : 'FAIL'} ${r.error || ''}${r.explained?.length ? ` (MuseScore側の差 ${r.explained.length}件を記録)` : ''}`); if (!r.pass) { bad++; for (const m of r.mismatches) console.log('    ', m.key, '| A:', m.a, '| C:', m.b); } }
 }
 const missed = result.mutations.filter(m => !m.detected);
 console.log(`\nmutation check: ${result.mutations.length - missed.length}/${result.mutations.length} detected`);
