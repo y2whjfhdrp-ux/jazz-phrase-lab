@@ -1,6 +1,6 @@
 # Jazz Phrase Lab ｜ Claudeへの引継ぎ
 
-2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月2日、POC-03（iPadタッチ入力・編集）が合格した。直接タップに拡大鏡と長押しの微調整を加えた方式で97/100。次の検証テーマはPOC-04（MusicXML）。**
+2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月2日、POC-04（MusicXML往復）が合格した。MuseScore 4.7.4の検証譜で意味の欠落0件、対象外・不正なファイルはすべて理由つきで拒否。次の検証テーマはPOC-05（移調・異名同音）。**
 
 ## 現在地
 
@@ -10,6 +10,7 @@
 | POC-02 楽譜描画・Windows | Chrome・Edgeとも24/24。音符ID照合は各119/119、16小節描画の最大は37.3 ms・49.8 ms | [報告書](../poc-02/POC-02_Report.md)、[仕様書](../poc-02/POC-02_Verification_Spec.md) |
 | POC-02 実機iPad Safari | iPad Air（M2）13インチ・iPadOS 27.2.1で24/24、座標119/119、最大34 ms。実指選択も確認。**VexFlow 4.2.5を採用** | [報告書](../poc-02/POC-02_Report.md)、[結果](../poc-02/evidence/iPad/results.json)、[進捗](../poc-02/PROGRESS.md) |
 | POC-03 タッチ入力・編集 | iPad実機4回。v0.4（拡大鏡＋長押しで上下・左右の微調整）で97/100、応答最大68 ms、確認項目13/13。75%は全体を見る倍率とし、編集は150%を基本に | [報告書](../poc-03/POC-03_Report.md)、[仕様書](../poc-03/POC-03_Verification_Spec.md)、[結果](../poc-03/evidence/iPad/) |
+| POC-04 MusicXML往復 | MuseScore 4.7.4の検証譜X01〜X05で比較640項目の不一致0件、R2・R3・iPadも合格。拒否・警告・安全の検査、感度確認79件も合格。DOMParser・XMLSerializer・fflateで実現 | [報告書](../poc-04/POC-04_Report.md)、[仕様書](../poc-04/POC-04_Verification_Spec.md)、[結果](../poc-04/evidence/results-auto.json) |
 
 Chromeの当初の結果JSONにはR09の不一致が残っている。幅1280で同一段のタイとして確認した [R09の再検証結果](../poc-02/evidence/Chrome/results-R09.json) がこのケースの最終結果。改段時のタイはR14で検証済み。Edgeは機能と性能の2ファイルに分かれる。生値の対応表はPOC-02報告書にある。
 

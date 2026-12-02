@@ -1,6 +1,6 @@
 # Jazz Phrase Lab ｜ POC-04 MusicXML双方向変換・検証仕様書
 
-Phase 0 ／ v0.2 ／ 2026年12月2日 ／ 状態：前提①〜⑤は了承済み。実装・自動検証済み、MuseScoreのファイル待ち
+Phase 0 ／ v0.2 ／ 2026年12月2日 ／ 状態：実施済み。合格。結果は [報告書](POC-04_Report.md)
 
 ## 1　目的と範囲
 
