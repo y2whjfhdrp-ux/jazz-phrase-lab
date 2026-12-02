@@ -39,7 +39,7 @@ async function settle() {
   for (let i = 0; i < 40; i++) {
     await page.waitForTimeout(120);
     const now = await page.evaluate(() => { const p = document.querySelector('#port'); return p.scrollLeft + ',' + p.scrollTop; });
-    if (now === last) return; last = now;
+    if (now === last) { await page.waitForTimeout(350); return; } last = now;
   }
 }
 await page.goto(url); await page.waitForFunction(() => window.JPL?.ready);

@@ -1,7 +1,7 @@
 {
  "poc": "POC-03",
  "version": 1,
- "savedAt": "2026-12-01T21:07:09.885Z",
+ "savedAt": "2026-12-02T05:45:59.550Z",
  "seed": 3,
  "deviceNote": "",
  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
@@ -86,15 +86,15 @@
   },
   "tapLatency": {
    "n": 100,
-   "median": 44.3,
-   "p95": 50,
-   "max": 50.4
+   "median": 43,
+   "p95": 49.8,
+   "max": 50.3
   },
   "allOpsLatency": {
    "n": 100,
-   "median": 44.3,
-   "p95": 50,
-   "max": 50.4
+   "median": 43,
+   "p95": 49.8,
+   "max": 50.3
   },
   "over100ms": 0,
   "scroll": [
@@ -112,9 +112,9 @@
    "total": 13
   },
   "pointer": {
-   "taps": 205,
+   "taps": 200,
    "commits": 100,
-   "cancelled": 105,
+   "cancelled": 100,
    "outside": 0
   }
  },
@@ -135,12 +135,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 42.2,
-   "drawMs": 7.7,
+   "ms": 21.6,
+   "drawMs": 9.8,
    "tap": {
     "x": 365.7099304199219,
     "y": 492.64483642578125,
-    "holdMs": 43,
+    "holdMs": 51,
     "pointerType": "touch",
     "step": 11,
     "firstStep": 11,
@@ -156,7 +156,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 1080
+   "elapsedMs": 1778
   },
   {
    "n": 2,
@@ -174,8 +174,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.9,
-   "drawMs": 4.9,
+   "ms": 22.6,
+   "drawMs": 5.3,
    "tap": {
     "x": 643.6434936523438,
     "y": 272.458251953125,
@@ -195,7 +195,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 160,
-   "elapsedMs": 345
+   "elapsedMs": 676
   },
   {
    "n": 3,
@@ -213,12 +213,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.4,
-   "drawMs": 7.3,
+   "ms": 25.2,
+   "drawMs": 14.7,
    "tap": {
     "x": 445.8844909667969,
     "y": 337.5439758300781,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -234,7 +234,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 1012
+   "elapsedMs": 1716
   },
   {
    "n": 4,
@@ -252,8 +252,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.7,
-   "drawMs": 5.4,
+   "ms": 21.5,
+   "drawMs": 8.6,
    "tap": {
     "x": 114.29755401611328,
     "y": 448.6111755371094,
@@ -273,7 +273,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 344
+   "elapsedMs": 673
   },
   {
    "n": 5,
@@ -291,12 +291,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.7,
-   "drawMs": 10.5,
+   "ms": 44.3,
+   "drawMs": 6.5,
    "tap": {
     "x": 832.4544677734375,
     "y": 652.3412475585938,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -312,7 +312,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 344
+   "elapsedMs": 694
   },
   {
    "n": 6,
@@ -330,12 +330,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.7,
-   "drawMs": 7.5,
+   "ms": 22,
+   "drawMs": 7.6,
    "tap": {
     "x": 1207.5799560546875,
     "y": 646.533935546875,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -351,7 +351,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 321
+   "elapsedMs": 675
   },
   {
    "n": 7,
@@ -369,12 +369,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48,
-   "drawMs": 7,
+   "ms": 18.9,
+   "drawMs": 8.7,
    "tap": {
     "x": 56.21957015991211,
     "y": 396.7789306640625,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -6,
     "firstStep": -6,
@@ -390,7 +390,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 343
+   "elapsedMs": 671
   },
   {
    "n": 8,
@@ -408,8 +408,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.7,
-   "drawMs": 9,
+   "ms": 42.9,
+   "drawMs": 8.3,
    "tap": {
     "x": 1303.0389404296875,
     "y": 497.4084167480469,
@@ -429,7 +429,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 345
+   "elapsedMs": 694
   },
   {
    "n": 9,
@@ -447,12 +447,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.1,
-   "drawMs": 6.5,
+   "ms": 40.9,
+   "drawMs": 7,
    "tap": {
     "x": 466.369384765625,
     "y": 274.3452453613281,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -468,7 +468,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 341
+   "elapsedMs": 694
   },
   {
    "n": 10,
@@ -486,12 +486,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50.2,
-   "drawMs": 8.4,
+   "ms": 23.7,
+   "drawMs": 6.6,
    "tap": {
     "x": 695.9782104492188,
     "y": 508.22698974609375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -507,7 +507,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 344
+   "elapsedMs": 676
   },
   {
    "n": 11,
@@ -526,11 +526,11 @@
    "pitchOk": true,
    "timeOk": true,
    "ms": 45.9,
-   "drawMs": 8.6,
+   "drawMs": 10.3,
    "tap": {
     "x": 196.89808654785156,
     "y": 662.2291870117188,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -546,7 +546,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 344
+   "elapsedMs": 696
   },
   {
    "n": 12,
@@ -564,12 +564,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.2,
-   "drawMs": 5.7,
+   "ms": 45,
+   "drawMs": 4.9,
    "tap": {
     "x": 270.0263977050781,
     "y": 648.2476196289062,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -585,7 +585,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 1028
+   "elapsedMs": 1727
   },
   {
    "n": 13,
@@ -603,12 +603,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.1,
-   "drawMs": 6.4,
+   "ms": 44.4,
+   "drawMs": 4.9,
    "tap": {
     "x": 573.6550903320312,
     "y": 473.12847900390625,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -624,7 +624,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 343
+   "elapsedMs": 694
   },
   {
    "n": 14,
@@ -642,12 +642,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50.4,
-   "drawMs": 5.6,
+   "ms": 46.1,
+   "drawMs": 4.9,
    "tap": {
     "x": 131.38719177246094,
     "y": 287.3845520019531,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -663,7 +663,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 694
   },
   {
    "n": 15,
@@ -681,12 +681,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.8,
-   "drawMs": 6.4,
+   "ms": 50.2,
+   "drawMs": 6.8,
    "tap": {
     "x": 1286.4461669921875,
     "y": 328.7615661621094,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -702,7 +702,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 695
   },
   {
    "n": 16,
@@ -720,12 +720,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.8,
+   "ms": 41.7,
    "drawMs": 5.7,
    "tap": {
     "x": 569.0111083984375,
     "y": 442.00146484375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -741,7 +741,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 692
   },
   {
    "n": 17,
@@ -759,12 +759,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 33.8,
-   "drawMs": 5.5,
+   "ms": 47.6,
+   "drawMs": 6.5,
    "tap": {
     "x": 431.2903137207031,
     "y": 476.9808654785156,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -780,7 +780,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 328
+   "elapsedMs": 696
   },
   {
    "n": 18,
@@ -798,12 +798,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.4,
-   "drawMs": 6.4,
+   "ms": 20.1,
+   "drawMs": 9.4,
    "tap": {
     "x": 337.8299560546875,
     "y": 644.0428466796875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -819,7 +819,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 672
   },
   {
    "n": 19,
@@ -837,12 +837,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50.1,
-   "drawMs": 4.9,
+   "ms": 43.5,
+   "drawMs": 6.5,
    "tap": {
     "x": 254.89231872558594,
     "y": 311.73590087890625,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 9,
     "firstStep": 9,
@@ -858,7 +858,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 694
   },
   {
    "n": 20,
@@ -876,12 +876,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.7,
-   "drawMs": 6.1,
+   "ms": 27.5,
+   "drawMs": 7.3,
    "tap": {
     "x": 94.71577453613281,
     "y": 438.6492004394531,
-    "holdMs": 43,
+    "holdMs": 57,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -897,7 +897,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 694
   },
   {
    "n": 21,
@@ -915,8 +915,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 43.6,
-   "drawMs": 6.8,
+   "ms": 21,
+   "drawMs": 5.4,
    "tap": {
     "x": 920.522705078125,
     "y": 437.326416015625,
@@ -936,7 +936,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 342
+   "elapsedMs": 677
   },
   {
    "n": 22,
@@ -954,12 +954,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19,
-   "drawMs": 5.6,
+   "ms": 21.8,
+   "drawMs": 4.9,
    "tap": {
     "x": 102.44474792480469,
     "y": 456.66546630859375,
-    "holdMs": 42,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -975,7 +975,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 311
+   "elapsedMs": 677
   },
   {
    "n": 23,
@@ -993,8 +993,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.4,
-   "drawMs": 7.6,
+   "ms": 44.8,
+   "drawMs": 4.6,
    "tap": {
     "x": 606.9934692382812,
     "y": 326.4361267089844,
@@ -1014,7 +1014,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 1026
+   "elapsedMs": 1728
   },
   {
    "n": 24,
@@ -1032,12 +1032,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.5,
-   "drawMs": 7.4,
+   "ms": 43.1,
+   "drawMs": 7.2,
    "tap": {
     "x": 1030.359619140625,
     "y": 635.9913940429688,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
     "firstStep": -1,
@@ -1053,7 +1053,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 345
+   "elapsedMs": 695
   },
   {
    "n": 25,
@@ -1071,12 +1071,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.1,
-   "drawMs": 7.6,
+   "ms": 47,
+   "drawMs": 5.5,
    "tap": {
     "x": 1234.3067626953125,
     "y": 481.4669494628906,
-    "holdMs": 45,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -1092,7 +1092,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 343
+   "elapsedMs": 694
   },
   {
    "n": 26,
@@ -1110,12 +1110,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.1,
-   "drawMs": 5.6,
+   "ms": 43,
+   "drawMs": 5.2,
    "tap": {
     "x": 302.38897705078125,
     "y": 593.5755004882812,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -1131,7 +1131,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 1028
+   "elapsedMs": 1729
   },
   {
    "n": 27,
@@ -1149,8 +1149,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 17.6,
-   "drawMs": 6,
+   "ms": 48,
+   "drawMs": 5.2,
    "tap": {
     "x": 372.3531494140625,
     "y": 269.2112121582031,
@@ -1170,7 +1170,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 311
+   "elapsedMs": 695
   },
   {
    "n": 28,
@@ -1188,12 +1188,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.9,
-   "drawMs": 8.4,
+   "ms": 47.4,
+   "drawMs": 6.5,
    "tap": {
     "x": 639.9650268554688,
     "y": 281.58319091796875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -1209,7 +1209,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 694
   },
   {
    "n": 29,
@@ -1227,12 +1227,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.7,
-   "drawMs": 7.1,
+   "ms": 49.5,
+   "drawMs": 5.8,
    "tap": {
     "x": 45.86198425292969,
     "y": 576.7893676757812,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -6,
     "firstStep": -6,
@@ -1248,7 +1248,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 343
+   "elapsedMs": 695
   },
   {
    "n": 30,
@@ -1266,8 +1266,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.4,
-   "drawMs": 10.7,
+   "ms": 47.8,
+   "drawMs": 6.5,
    "tap": {
     "x": 668.2366943359375,
     "y": 426.6427001953125,
@@ -1287,7 +1287,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 692
   },
   {
    "n": 31,
@@ -1305,12 +1305,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47,
-   "drawMs": 6.7,
+   "ms": 21.9,
+   "drawMs": 7.1,
    "tap": {
     "x": 657.2413940429688,
     "y": 280.8504943847656,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -4,
     "firstStep": -4,
@@ -1326,7 +1326,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 1026
+   "elapsedMs": 1710
   },
   {
    "n": 32,
@@ -1344,8 +1344,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50,
-   "drawMs": 7.3,
+   "ms": 40.9,
+   "drawMs": 6.3,
    "tap": {
     "x": 809.267578125,
     "y": 511.6549987792969,
@@ -1365,7 +1365,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 343
+   "elapsedMs": 690
   },
   {
    "n": 33,
@@ -1383,8 +1383,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.2,
-   "drawMs": 6.7,
+   "ms": 22.7,
+   "drawMs": 5.6,
    "tap": {
     "x": 1183.9033203125,
     "y": 347.37872314453125,
@@ -1404,7 +1404,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 342
+   "elapsedMs": 676
   },
   {
    "n": 34,
@@ -1422,8 +1422,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 42.1,
-   "drawMs": 8.5,
+   "ms": 43.7,
+   "drawMs": 8.3,
    "tap": {
     "x": 1069.9322509765625,
     "y": 345.5267639160156,
@@ -1443,7 +1443,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 338
+   "elapsedMs": 690
   },
   {
    "n": 35,
@@ -1461,12 +1461,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.6,
-   "drawMs": 7.6,
+   "ms": 43.4,
+   "drawMs": 7,
    "tap": {
     "x": 1115.2025146484375,
     "y": 482.0135803222656,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -1482,7 +1482,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 343
+   "elapsedMs": 693
   },
   {
    "n": 36,
@@ -1500,8 +1500,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 43.8,
-   "drawMs": 7.5,
+   "ms": 42.2,
+   "drawMs": 7.9,
    "tap": {
     "x": 374.08575439453125,
     "y": 337.50750732421875,
@@ -1521,7 +1521,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 343
+   "elapsedMs": 691
   },
   {
    "n": 37,
@@ -1540,11 +1540,11 @@
    "pitchOk": true,
    "timeOk": true,
    "ms": 45.8,
-   "drawMs": 8.8,
+   "drawMs": 9.4,
    "tap": {
     "x": 988.9810180664062,
     "y": 508.20697021484375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -1560,7 +1560,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 341
+   "elapsedMs": 694
   },
   {
    "n": 38,
@@ -1578,8 +1578,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.6,
-   "drawMs": 7.8,
+   "ms": 43,
+   "drawMs": 5.8,
    "tap": {
     "x": 923.5972900390625,
     "y": 477.44073486328125,
@@ -1599,7 +1599,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 1027
+   "elapsedMs": 1722
   },
   {
    "n": 39,
@@ -1617,12 +1617,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.2,
-   "drawMs": 6.2,
+   "ms": 43.9,
+   "drawMs": 5.7,
    "tap": {
     "x": 835.091796875,
     "y": 274.2621765136719,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -1638,7 +1638,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 691
   },
   {
    "n": 40,
@@ -1656,8 +1656,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.8,
-   "drawMs": 8.3,
+   "ms": 50.3,
+   "drawMs": 6.2,
    "tap": {
     "x": 1119.3739013671875,
     "y": 294.0291748046875,
@@ -1677,7 +1677,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 344
+   "elapsedMs": 695
   },
   {
    "n": 41,
@@ -1695,12 +1695,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 23.3,
-   "drawMs": 2.5,
+   "ms": 23.1,
+   "drawMs": 3.3,
    "tap": {
     "x": 1284.2110595703125,
     "y": 427.05694580078125,
-    "holdMs": 50,
+    "holdMs": 52,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -1716,7 +1716,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 204,
-   "elapsedMs": 361
+   "elapsedMs": 712
   },
   {
    "n": 42,
@@ -1734,11 +1734,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 20.3,
+   "ms": 17.5,
    "drawMs": 2.6,
    "tap": {
     "x": 1268.1998291015625,
-    "y": 389.58807373046875,
+    "y": 398.58807373046875,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
@@ -1754,8 +1754,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 997,
-   "elapsedMs": 2164
+   "scrollTop": 988,
+   "elapsedMs": 3213
   },
   {
    "n": 43,
@@ -1773,11 +1773,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 33.9,
-   "drawMs": 3.3,
+   "ms": 18.7,
+   "drawMs": 2.6,
    "tap": {
     "x": 320.1815185546875,
-    "y": 448.9408264160156,
+    "y": 457.9408264160156,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 11,
@@ -1793,8 +1793,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 997,
-   "elapsedMs": 329
+   "scrollTop": 988,
+   "elapsedMs": 664
   },
   {
    "n": 44,
@@ -1812,12 +1812,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.2,
-   "drawMs": 3.3,
+   "ms": 19.7,
+   "drawMs": 2.8,
    "tap": {
     "x": 730.1091918945312,
-    "y": 520.997802734375,
-    "holdMs": 44,
+    "y": 539.997802734375,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -1832,8 +1832,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 612,
-   "elapsedMs": 1279
+   "scrollTop": 593,
+   "elapsedMs": 1947
   },
   {
    "n": 45,
@@ -1851,11 +1851,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.6,
-   "drawMs": 3.1,
+   "ms": 17.2,
+   "drawMs": 4.2,
    "tap": {
     "x": 93.43033599853516,
-    "y": 416.58587646484375,
+    "y": 429.58587646484375,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 5,
@@ -1871,8 +1871,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 220,
-   "elapsedMs": 1247
+   "scrollTop": 207,
+   "elapsedMs": 1947
   },
   {
    "n": 46,
@@ -1890,8 +1890,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.4,
-   "drawMs": 4.9,
+   "ms": 42.2,
+   "drawMs": 5.4,
    "tap": {
     "x": 330.74346923828125,
     "y": 632.2190551757812,
@@ -1911,7 +1911,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 1064,
-   "elapsedMs": 2847
+   "elapsedMs": 4262
   },
   {
    "n": 47,
@@ -1929,12 +1929,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 17.5,
-   "drawMs": 4,
+   "ms": 49.3,
+   "drawMs": 5.6,
    "tap": {
     "x": 802.5462036132812,
-    "y": 540.6165161132812,
-    "holdMs": 43,
+    "y": 541.6165161132812,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -1949,8 +1949,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 315,
-   "elapsedMs": 2162
+   "scrollTop": 314,
+   "elapsedMs": 3245
   },
   {
    "n": 48,
@@ -1968,12 +1968,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 18.2,
-   "drawMs": 4,
+   "ms": 19,
+   "drawMs": 7.3,
    "tap": {
     "x": 814.1585693359375,
-    "y": 409.7229309082031,
-    "holdMs": 43,
+    "y": 405.7229309082031,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 6,
     "firstStep": 6,
@@ -1988,8 +1988,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 999,
-   "elapsedMs": 2045
+   "scrollTop": 1003,
+   "elapsedMs": 3096
   },
   {
    "n": 49,
@@ -2007,12 +2007,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.9,
-   "drawMs": 5.4,
+   "ms": 42.6,
+   "drawMs": 5.1,
    "tap": {
     "x": 952.8079833984375,
-    "y": 524.1624755859375,
-    "holdMs": 44,
+    "y": 534.1624755859375,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -2027,8 +2027,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 678,
-   "elapsedMs": 1129
+   "scrollTop": 668,
+   "elapsedMs": 1975
   },
   {
    "n": 50,
@@ -2046,12 +2046,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.8,
-   "drawMs": 8.9,
+   "ms": 47.1,
+   "drawMs": 5.9,
    "tap": {
     "x": 951.9744873046875,
-    "y": 514.8202514648438,
-    "holdMs": 44,
+    "y": 513.8202514648438,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 6,
     "firstStep": 6,
@@ -2066,8 +2066,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 383,
-   "elapsedMs": 1128
+   "scrollTop": 384,
+   "elapsedMs": 1878
   },
   {
    "n": 51,
@@ -2085,12 +2085,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.9,
-   "drawMs": 7.3,
+   "ms": 45.2,
+   "drawMs": 5,
    "tap": {
     "x": 408.633056640625,
-    "y": 383.3936767578125,
-    "holdMs": 43,
+    "y": 393.3936767578125,
+    "holdMs": 46,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -2105,8 +2105,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 786,
-   "elapsedMs": 1245
+   "scrollTop": 776,
+   "elapsedMs": 1974
   },
   {
    "n": 52,
@@ -2124,12 +2124,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 48.7,
-   "drawMs": 5.3,
+   "ms": 43.4,
+   "drawMs": 5.1,
    "tap": {
     "x": 609.9641723632812,
-    "y": 577.9651489257812,
-    "holdMs": 43,
+    "y": 587.9651489257812,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -2144,8 +2144,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 786,
-   "elapsedMs": 343
+   "scrollTop": 776,
+   "elapsedMs": 692
   },
   {
    "n": 53,
@@ -2163,12 +2163,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.1,
-   "drawMs": 6.1,
+   "ms": 45,
+   "drawMs": 5.2,
    "tap": {
     "x": 311.72998046875,
-    "y": 339.3154602050781,
-    "holdMs": 43,
+    "y": 349.3154602050781,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -2183,8 +2183,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 786,
-   "elapsedMs": 312
+   "scrollTop": 776,
+   "elapsedMs": 694
   },
   {
    "n": 54,
@@ -2202,12 +2202,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.1,
+   "ms": 19.4,
    "drawMs": 7.7,
    "tap": {
     "x": 1011.944091796875,
-    "y": 424.2938232421875,
-    "holdMs": 43,
+    "y": 427.2938232421875,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -5,
     "firstStep": -5,
@@ -2222,8 +2222,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 393,
-   "elapsedMs": 1245
+   "scrollTop": 390,
+   "elapsedMs": 1944
   },
   {
    "n": 55,
@@ -2241,12 +2241,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.2,
-   "drawMs": 6.1,
+   "ms": 21.1,
+   "drawMs": 7,
    "tap": {
     "x": 1144.2025146484375,
-    "y": 525.13330078125,
-    "holdMs": 43,
+    "y": 520.13330078125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -2261,8 +2261,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 84,
-   "elapsedMs": 1241
+   "scrollTop": 89,
+   "elapsedMs": 1829
   },
   {
    "n": 56,
@@ -2280,12 +2280,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.6,
-   "drawMs": 9.1,
+   "ms": 41.2,
+   "drawMs": 4.9,
    "tap": {
     "x": 539.6773681640625,
     "y": 330.8647766113281,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -2,
     "firstStep": -2,
@@ -2301,7 +2301,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 1027
+   "elapsedMs": 1728
   },
   {
    "n": 57,
@@ -2319,12 +2319,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 30.3,
-   "drawMs": 8.1,
+   "ms": 44.1,
+   "drawMs": 9.9,
    "tap": {
     "x": 1063.868896484375,
     "y": 630.2296752929688,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -2340,7 +2340,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 0,
-   "elapsedMs": 326
+   "elapsedMs": 694
   },
   {
    "n": 58,
@@ -2358,12 +2358,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.4,
-   "drawMs": 7.8,
+   "ms": 42.9,
+   "drawMs": 5.6,
    "tap": {
     "x": 278.9655456542969,
     "y": 609.9902954101562,
-    "holdMs": 45,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -2379,7 +2379,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 1064,
-   "elapsedMs": 2873
+   "elapsedMs": 4259
   },
   {
    "n": 59,
@@ -2397,12 +2397,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.7,
-   "drawMs": 7.3,
+   "ms": 46.3,
+   "drawMs": 5.4,
    "tap": {
     "x": 217.55215454101562,
     "y": 317.65203857421875,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -2418,7 +2418,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 1064,
-   "elapsedMs": 345
+   "elapsedMs": 695
   },
   {
    "n": 60,
@@ -2436,11 +2436,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 23.2,
-   "drawMs": 10.6,
+   "ms": 45.1,
+   "drawMs": 11.2,
    "tap": {
     "x": 971.5249633789062,
-    "y": 372.3553466796875,
+    "y": 380.3553466796875,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
@@ -2456,8 +2456,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 280,
-   "elapsedMs": 2166
+   "scrollTop": 272,
+   "elapsedMs": 3241
   },
   {
    "n": 61,
@@ -2475,12 +2475,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.1,
-   "drawMs": 3,
+   "ms": 43.6,
+   "drawMs": 4.4,
    "tap": {
     "x": 211.7137908935547,
-    "y": 574.9201049804688,
-    "holdMs": 43,
+    "y": 582.9201049804688,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -2495,8 +2495,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 280,
-   "elapsedMs": 369
+   "scrollTop": 272,
+   "elapsedMs": 725
   },
   {
    "n": 62,
@@ -2514,12 +2514,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.2,
-   "drawMs": 3.7,
+   "ms": 48.5,
+   "drawMs": 3,
    "tap": {
     "x": 795.1765747070312,
-    "y": 378.35784912109375,
-    "holdMs": 43,
+    "y": 386.35784912109375,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -2534,8 +2534,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 280,
-   "elapsedMs": 314
+   "scrollTop": 272,
+   "elapsedMs": 696
   },
   {
    "n": 63,
@@ -2553,12 +2553,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 20.7,
-   "drawMs": 3,
+   "ms": 49.8,
+   "drawMs": 4.3,
    "tap": {
     "x": 1254.1136474609375,
-    "y": 552.25048828125,
-    "holdMs": 43,
+    "y": 560.25048828125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -2573,8 +2573,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 280,
-   "elapsedMs": 314
+   "scrollTop": 272,
+   "elapsedMs": 697
   },
   {
    "n": 64,
@@ -2592,12 +2592,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 20.2,
-   "drawMs": 3.2,
+   "ms": 44,
+   "drawMs": 3.5,
    "tap": {
     "x": 265.99505615234375,
-    "y": 516.7864990234375,
-    "holdMs": 43,
+    "y": 519.7864990234375,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -2612,8 +2612,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 668,
-   "elapsedMs": 1247
+   "scrollTop": 665,
+   "elapsedMs": 1981
   },
   {
    "n": 65,
@@ -2631,12 +2631,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47,
-   "drawMs": 3.8,
+   "ms": 47.6,
+   "drawMs": 3.9,
    "tap": {
     "x": 969.9453125,
-    "y": 458.8345031738281,
-    "holdMs": 43,
+    "y": 410.8345031738281,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -2651,8 +2651,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 216,
-   "elapsedMs": 1397
+   "scrollTop": 264,
+   "elapsedMs": 1980
   },
   {
    "n": 66,
@@ -2670,11 +2670,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50.4,
-   "drawMs": 9.9,
+   "ms": 20.3,
+   "drawMs": 6.6,
    "tap": {
     "x": 690.4031372070312,
-    "y": 380.160400390625,
+    "y": 421.160400390625,
     "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
@@ -2690,8 +2690,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 977,
-   "elapsedMs": 2196
+   "scrollTop": 936,
+   "elapsedMs": 3094
   },
   {
    "n": 67,
@@ -2709,12 +2709,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.7,
-   "drawMs": 7.2,
+   "ms": 46.9,
+   "drawMs": 6,
    "tap": {
     "x": 504.3323059082031,
-    "y": 365.0670471191406,
-    "holdMs": 42,
+    "y": 419.0670471191406,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 13,
     "firstStep": 13,
@@ -2729,8 +2729,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 586,
-   "elapsedMs": 1246
+   "scrollTop": 532,
+   "elapsedMs": 1980
   },
   {
    "n": 68,
@@ -2748,12 +2748,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.5,
-   "drawMs": 5,
+   "ms": 45.5,
+   "drawMs": 5.8,
    "tap": {
     "x": 1106.4359130859375,
-    "y": 416.6188049316406,
-    "holdMs": 43,
+    "y": 425.6188049316406,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -2768,8 +2768,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 161,
-   "elapsedMs": 1244
+   "scrollTop": 152,
+   "elapsedMs": 1974
   },
   {
    "n": 69,
@@ -2787,12 +2787,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 18.6,
-   "drawMs": 5.1,
+   "ms": 41,
+   "drawMs": 4.4,
    "tap": {
     "x": 84.74739837646484,
     "y": 671.8726806640625,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -4,
     "firstStep": -4,
@@ -2808,7 +2808,7 @@
    "layout": "wrap",
    "scrollLeft": 0,
    "scrollTop": 919,
-   "elapsedMs": 2163
+   "elapsedMs": 3244
   },
   {
    "n": 70,
@@ -2826,12 +2826,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.7,
-   "drawMs": 4.4,
+   "ms": 49.7,
+   "drawMs": 3.8,
    "tap": {
     "x": 1129.6502685546875,
-    "y": 305.91778564453125,
-    "holdMs": 43,
+    "y": 319.91778564453125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
     "firstStep": -1,
@@ -2846,8 +2846,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 543,
-   "elapsedMs": 1278
+   "scrollTop": 529,
+   "elapsedMs": 1977
   },
   {
    "n": 71,
@@ -2865,12 +2865,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 18.9,
-   "drawMs": 5.3,
+   "ms": 18,
+   "drawMs": 4.6,
    "tap": {
     "x": 421.1470947265625,
-    "y": 263.9559020996094,
-    "holdMs": 44,
+    "y": 277.9559020996094,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -2885,8 +2885,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 157,
-   "elapsedMs": 1246
+   "scrollTop": 143,
+   "elapsedMs": 1946
   },
   {
    "n": 72,
@@ -2904,11 +2904,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 17.8,
-   "drawMs": 5.3,
+   "ms": 49.4,
+   "drawMs": 9.9,
    "tap": {
     "x": 56.25275421142578,
-    "y": 467.14935302734375,
+    "y": 484.14935302734375,
     "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
@@ -2924,8 +2924,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 919,
-   "elapsedMs": 2162
+   "scrollTop": 902,
+   "elapsedMs": 3246
   },
   {
    "n": 73,
@@ -2943,11 +2943,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19,
-   "drawMs": 7.8,
+   "ms": 50,
+   "drawMs": 4.3,
    "tap": {
     "x": 1290.8665771484375,
-    "y": 474.6796569824219,
+    "y": 497.6796569824219,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
@@ -2963,8 +2963,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 142,
-   "elapsedMs": 2161
+   "scrollTop": 119,
+   "elapsedMs": 3244
   },
   {
    "n": 74,
@@ -2982,11 +2982,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 42.5,
-   "drawMs": 5.3,
+   "ms": 20.1,
+   "drawMs": 4.2,
    "tap": {
     "x": 1016.5542602539062,
-    "y": 421.6407775878906,
+    "y": 419.6407775878906,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 12,
@@ -3002,8 +3002,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 779,
-   "elapsedMs": 2061
+   "scrollTop": 781,
+   "elapsedMs": 3095
   },
   {
    "n": 75,
@@ -3021,11 +3021,11 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 49.9,
-   "drawMs": 8.1,
+   "ms": 49.1,
+   "drawMs": 5.9,
    "tap": {
     "x": 628.586669921875,
-    "y": 609.9080200195312,
+    "y": 607.9080200195312,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
@@ -3041,8 +3041,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 779,
-   "elapsedMs": 344
+   "scrollTop": 781,
+   "elapsedMs": 696
   },
   {
    "n": 76,
@@ -3060,12 +3060,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 20,
-   "drawMs": 9,
+   "ms": 48,
+   "drawMs": 7.4,
    "tap": {
     "x": 687.21533203125,
-    "y": 521.8729858398438,
-    "holdMs": 43,
+    "y": 526.8729858398438,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -3080,8 +3080,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 77,
-   "elapsedMs": 2161
+   "scrollTop": 72,
+   "elapsedMs": 3242
   },
   {
    "n": 77,
@@ -3099,12 +3099,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 43.9,
-   "drawMs": 7.1,
+   "ms": 43.4,
+   "drawMs": 10.4,
    "tap": {
     "x": 807.0708618164062,
-    "y": 288.7803955078125,
-    "holdMs": 44,
+    "y": 293.7803955078125,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -3119,8 +3119,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 77,
-   "elapsedMs": 342
+   "scrollTop": 72,
+   "elapsedMs": 694
   },
   {
    "n": 78,
@@ -3138,12 +3138,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 19.8,
-   "drawMs": 4.9,
+   "ms": 21.2,
+   "drawMs": 4.6,
    "tap": {
     "x": 1255.1109619140625,
-    "y": 646.5397338867188,
-    "holdMs": 45,
+    "y": 428.53973388671875,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -3153,13 +3153,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 1,
+   "cancelled": 2,
    "outsideTaps": 0,
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 463,
-   "elapsedMs": 1245
+   "scrollTop": 681,
+   "elapsedMs": 2979
   },
   {
    "n": 79,
@@ -3177,12 +3177,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 23.4,
-   "drawMs": 5.8,
+   "ms": 22.3,
+   "drawMs": 4.9,
    "tap": {
     "x": 248.4209747314453,
-    "y": 544.0017700195312,
-    "holdMs": 43,
+    "y": 407.0018005371094,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -3197,8 +3197,8 @@
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 851,
-   "elapsedMs": 1244
+   "scrollTop": 988,
+   "elapsedMs": 1826
   },
   {
    "n": 80,
@@ -3216,12 +3216,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 23.6,
-   "drawMs": 4.8,
+   "ms": 23.8,
+   "drawMs": 11,
    "tap": {
     "x": 877.5390625,
-    "y": 371.3260803222656,
-    "holdMs": 42,
+    "y": 503.3260803222656,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -3231,13 +3231,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 1,
+   "cancelled": 2,
    "outsideTaps": 0,
    "zoom": 1.5,
    "layout": "wrap",
    "scrollLeft": 0,
-   "scrollTop": 462,
-   "elapsedMs": 1244
+   "scrollTop": 330,
+   "elapsedMs": 3097
   },
   {
    "n": 81,
@@ -3255,12 +3255,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 24.3,
-   "drawMs": 5.3,
+   "ms": 23.5,
+   "drawMs": 3.6,
    "tap": {
-    "x": 1326.6590576171875,
+    "x": 106.65910339355469,
     "y": 348.0859680175781,
-    "holdMs": 52,
+    "holdMs": 55,
     "pointerType": "touch",
     "step": 9,
     "firstStep": 9,
@@ -3270,13 +3270,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 2,
+   "cancelled": 3,
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 469,
+   "scrollLeft": 1689,
    "scrollTop": 0,
-   "elapsedMs": 3327
+   "elapsedMs": 6007
   },
   {
    "n": 82,
@@ -3294,12 +3294,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 18.6,
-   "drawMs": 3.2,
+   "ms": 22.6,
+   "drawMs": 4.1,
    "tap": {
-    "x": 1047.4599609375,
+    "x": 1175.4599609375,
     "y": 317.154296875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -3313,9 +3313,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1922,
+   "scrollLeft": 1794,
    "scrollTop": 0,
-   "elapsedMs": 1979
+   "elapsedMs": 2562
   },
   {
    "n": 83,
@@ -3333,12 +3333,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 50,
-   "drawMs": 4.9,
+   "ms": 46.1,
+   "drawMs": 5.4,
    "tap": {
-    "x": 728.0828247070312,
+    "x": 610.0828247070312,
     "y": 275.8915710449219,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -5,
     "firstStep": -5,
@@ -3352,9 +3352,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1833,
+   "scrollLeft": 1951,
    "scrollTop": 0,
-   "elapsedMs": 1897
+   "elapsedMs": 2714
   },
   {
    "n": 84,
@@ -3372,10 +3372,10 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 43.2,
-   "drawMs": 3.9,
+   "ms": 23.1,
+   "drawMs": 3.2,
    "tap": {
-    "x": 403.53826904296875,
+    "x": 400.53826904296875,
     "y": 321.12530517578125,
     "holdMs": 43,
     "pointerType": "touch",
@@ -3391,9 +3391,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1845,
+   "scrollLeft": 1848,
    "scrollTop": 0,
-   "elapsedMs": 1878
+   "elapsedMs": 2561
   },
   {
    "n": 85,
@@ -3411,8 +3411,8 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 45,
-   "drawMs": 4.4,
+   "ms": 41.6,
+   "drawMs": 3.3,
    "tap": {
     "x": 1087.2327880859375,
     "y": 306.8586120605469,
@@ -3432,7 +3432,7 @@
    "layout": "line",
    "scrollLeft": 2364,
    "scrollTop": 0,
-   "elapsedMs": 2563
+   "elapsedMs": 3613
   },
   {
    "n": 86,
@@ -3450,12 +3450,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 45,
-   "drawMs": 3.9,
+   "ms": 42,
+   "drawMs": 3,
    "tap": {
     "x": 1049.820556640625,
     "y": 321.3548278808594,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -3471,7 +3471,7 @@
    "layout": "line",
    "scrollLeft": 2364,
    "scrollTop": 0,
-   "elapsedMs": 2528
+   "elapsedMs": 3613
   },
   {
    "n": 87,
@@ -3489,12 +3489,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 41.6,
-   "drawMs": 5.9,
+   "ms": 44.1,
+   "drawMs": 4.8,
    "tap": {
-    "x": 1268.039794921875,
+    "x": 1260.039794921875,
     "y": 362.36126708984375,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -3504,13 +3504,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 8,
+   "cancelled": 2,
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 445,
+   "scrollLeft": 453,
    "scrollTop": 0,
-   "elapsedMs": 12861
+   "elapsedMs": 4347
   },
   {
    "n": 88,
@@ -3528,12 +3528,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 46.9,
-   "drawMs": 5.4,
+   "ms": 42.7,
+   "drawMs": 4.6,
    "tap": {
     "x": 942.3634643554688,
     "y": 322.4801025390625,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -3549,7 +3549,7 @@
    "layout": "line",
    "scrollLeft": 2374,
    "scrollTop": 0,
-   "elapsedMs": 2560
+   "elapsedMs": 3629
   },
   {
    "n": 89,
@@ -3567,12 +3567,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 45.5,
-   "drawMs": 5,
+   "ms": 46.3,
+   "drawMs": 4.7,
    "tap": {
-    "x": 170.44639587402344,
+    "x": 168.44639587402344,
     "y": 315.7054748535156,
-    "holdMs": 45,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -3586,9 +3586,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1868,
+   "scrollLeft": 1870,
    "scrollTop": 0,
-   "elapsedMs": 1881
+   "elapsedMs": 2594
   },
   {
    "n": 90,
@@ -3606,12 +3606,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 41.8,
-   "drawMs": 5,
+   "ms": 22.8,
+   "drawMs": 5.6,
    "tap": {
-    "x": 685.015869140625,
+    "x": 793.015869140625,
     "y": 336.1943359375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -3625,9 +3625,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1822,
+   "scrollLeft": 1714,
    "scrollTop": 0,
-   "elapsedMs": 1876
+   "elapsedMs": 2562
   },
   {
    "n": 91,
@@ -3645,12 +3645,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 41.6,
-   "drawMs": 3.7,
+   "ms": 41.9,
+   "drawMs": 4.2,
    "tap": {
-    "x": 453.70703125,
+    "x": 377.70703125,
     "y": 306.6306457519531,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -3664,9 +3664,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1785,
+   "scrollLeft": 1861,
    "scrollTop": 0,
-   "elapsedMs": 1879
+   "elapsedMs": 2578
   },
   {
    "n": 92,
@@ -3684,10 +3684,10 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.3,
-   "drawMs": 9.3,
+   "ms": 24.1,
+   "drawMs": 5.5,
    "tap": {
-    "x": 803.4139404296875,
+    "x": 817.4139404296875,
     "y": 362.5232849121094,
     "holdMs": 43,
     "pointerType": "touch",
@@ -3703,9 +3703,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1844,
+   "scrollLeft": 1830,
    "scrollTop": 0,
-   "elapsedMs": 1894
+   "elapsedMs": 2561
   },
   {
    "n": 93,
@@ -3723,10 +3723,10 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 21.4,
-   "drawMs": 5.8,
+   "ms": 43.9,
+   "drawMs": 4.7,
    "tap": {
-    "x": 1170.310546875,
+    "x": 102.310546875,
     "y": 307.99517822265625,
     "holdMs": 43,
     "pointerType": "touch",
@@ -3738,13 +3738,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 2,
+   "cancelled": 1,
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 743,
+   "scrollLeft": 1811,
    "scrollTop": 0,
-   "elapsedMs": 3261
+   "elapsedMs": 2574
   },
   {
    "n": 94,
@@ -3762,12 +3762,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 47.2,
-   "drawMs": 5.3,
+   "ms": 44.8,
+   "drawMs": 4.1,
    "tap": {
     "x": 1042.08056640625,
     "y": 293.3836364746094,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -2,
     "firstStep": -2,
@@ -3783,7 +3783,7 @@
    "layout": "line",
    "scrollLeft": 2374,
    "scrollTop": 0,
-   "elapsedMs": 2428
+   "elapsedMs": 3728
   },
   {
    "n": 95,
@@ -3801,12 +3801,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 45.5,
-   "drawMs": 5.3,
+   "ms": 41.8,
+   "drawMs": 3.7,
    "tap": {
-    "x": 165.23793029785156,
+    "x": 129.23793029785156,
     "y": 311.671875,
-    "holdMs": 42,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -3820,9 +3820,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1823,
+   "scrollLeft": 1859,
    "scrollTop": 0,
-   "elapsedMs": 1878
+   "elapsedMs": 2579
   },
   {
    "n": 96,
@@ -3840,10 +3840,10 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 42.7,
-   "drawMs": 4.7,
+   "ms": 21.8,
+   "drawMs": 4.8,
    "tap": {
-    "x": 342.7504577636719,
+    "x": 241.75045776367188,
     "y": 352.9406433105469,
     "holdMs": 43,
     "pointerType": "touch",
@@ -3859,9 +3859,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1749,
+   "scrollLeft": 1850,
    "scrollTop": 0,
-   "elapsedMs": 1880
+   "elapsedMs": 2560
   },
   {
    "n": 97,
@@ -3879,10 +3879,10 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44,
-   "drawMs": 5.2,
+   "ms": 49.9,
+   "drawMs": 3.8,
    "tap": {
-    "x": 828.2496948242188,
+    "x": 1266.2496337890625,
     "y": 332.26971435546875,
     "holdMs": 43,
     "pointerType": "touch",
@@ -3894,13 +3894,13 @@
    },
    "stepError": 0,
    "tickError": 0,
-   "cancelled": 2,
+   "cancelled": 1,
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 2394,
+   "scrollLeft": 1956,
    "scrollTop": 0,
-   "elapsedMs": 2560
+   "elapsedMs": 2712
   },
   {
    "n": 98,
@@ -3918,12 +3918,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 43.8,
-   "drawMs": 4.2,
+   "ms": 46.6,
+   "drawMs": 4.3,
    "tap": {
     "x": 1097.011474609375,
     "y": 326.00396728515625,
-    "holdMs": 45,
+    "holdMs": 42,
     "pointerType": "touch",
     "step": 5,
     "firstStep": 5,
@@ -3939,7 +3939,7 @@
    "layout": "line",
    "scrollLeft": 2394,
    "scrollTop": 0,
-   "elapsedMs": 2560
+   "elapsedMs": 3728
   },
   {
    "n": 99,
@@ -3957,12 +3957,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.5,
-   "drawMs": 4.1,
+   "ms": 49,
+   "drawMs": 8.1,
    "tap": {
-    "x": 784.1828002929688,
+    "x": 792.1828002929688,
     "y": 327.6924133300781,
-    "holdMs": 44,
+    "holdMs": 49,
     "pointerType": "touch",
     "step": 5,
     "firstStep": 5,
@@ -3976,9 +3976,9 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1843,
+   "scrollLeft": 1835,
    "scrollTop": 0,
-   "elapsedMs": 1879
+   "elapsedMs": 2594
   },
   {
    "n": 100,
@@ -3996,12 +3996,12 @@
    "ok": true,
    "pitchOk": true,
    "timeOk": true,
-   "ms": 44.4,
-   "drawMs": 5.5,
+   "ms": 19.9,
+   "drawMs": 9.8,
    "tap": {
-    "x": 1325.3326416015625,
+    "x": 1258.3326416015625,
     "y": 360.9267883300781,
-    "holdMs": 42,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -4015,22 +4015,22 @@
    "outsideTaps": 0,
    "zoom": 1,
    "layout": "line",
-   "scrollLeft": 1814,
+   "scrollLeft": 1881,
    "scrollTop": 0,
-   "elapsedMs": 1877
+   "elapsedMs": 2558
   }
  ],
  "scrollRuns": [
   {
-   "startedAt": "2026-12-01T21:06:41.409Z",
+   "startedAt": "2026-12-02T05:45:24.439Z",
    "swipes": 20,
    "unintended": 0,
    "cancels": {
     "moved": 20
    },
-   "distance": 14155,
+   "distance": 14471,
    "phase": "wrap",
-   "endedAt": "2026-12-01T21:07:08.649Z"
+   "endedAt": "2026-12-02T05:45:57.978Z"
   }
  ],
  "checks": [
@@ -4094,8 +4094,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 42.2,
-   "drawMs": 7.7,
+   "ms": 21.6,
+   "drawMs": 9.8,
    "id": "e3",
    "at": 43200,
    "len": 960,
@@ -4105,7 +4105,7 @@
    "tap": {
     "x": 365.7099304199219,
     "y": 492.64483642578125,
-    "holdMs": 43,
+    "holdMs": 51,
     "pointerType": "touch",
     "step": 11,
     "firstStep": 11,
@@ -4116,8 +4116,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.9,
-   "drawMs": 4.9,
+   "ms": 22.6,
+   "drawMs": 5.3,
    "id": "e5",
    "at": 27840,
    "len": 960,
@@ -4138,12 +4138,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 46.4,
-   "drawMs": 7.3,
+   "ms": 25.2,
+   "drawMs": 14.7,
    "id": "e7",
    "at": 5520,
    "len": 240,
@@ -4153,7 +4153,7 @@
    "tap": {
     "x": 445.8844909667969,
     "y": 337.5439758300781,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -4164,8 +4164,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.7,
-   "drawMs": 5.4,
+   "ms": 21.5,
+   "drawMs": 8.6,
    "id": "e9",
    "at": 20160,
    "len": 480,
@@ -4186,8 +4186,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.7,
-   "drawMs": 10.5,
+   "ms": 44.3,
+   "drawMs": 6.5,
    "id": "e11",
    "at": 49920,
    "len": 480,
@@ -4197,7 +4197,7 @@
    "tap": {
     "x": 832.4544677734375,
     "y": 652.3412475585938,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -4208,8 +4208,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 21.7,
-   "drawMs": 7.5,
+   "ms": 22,
+   "drawMs": 7.6,
    "id": "e13",
    "at": 55200,
    "len": 240,
@@ -4219,7 +4219,7 @@
    "tap": {
     "x": 1207.5799560546875,
     "y": 646.533935546875,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -4230,8 +4230,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48,
-   "drawMs": 7,
+   "ms": 18.9,
+   "drawMs": 8.7,
    "id": "e15",
    "at": 19200,
    "len": 240,
@@ -4241,7 +4241,7 @@
    "tap": {
     "x": 56.21957015991211,
     "y": 396.7789306640625,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -6,
     "firstStep": -6,
@@ -4252,8 +4252,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.7,
-   "drawMs": 9,
+   "ms": 42.9,
+   "drawMs": 8.3,
    "id": "e17",
    "at": 37440,
    "len": 480,
@@ -4274,8 +4274,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 44.1,
-   "drawMs": 6.5,
+   "ms": 40.9,
+   "drawMs": 7,
    "id": "e19",
    "at": 5760,
    "len": 480,
@@ -4285,7 +4285,7 @@
    "tap": {
     "x": 466.369384765625,
     "y": 274.3452453613281,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -4296,8 +4296,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 50.2,
-   "drawMs": 8.4,
+   "ms": 23.7,
+   "drawMs": 6.6,
    "id": "e21",
    "at": 28800,
    "len": 480,
@@ -4307,7 +4307,7 @@
    "tap": {
     "x": 695.9782104492188,
     "y": 508.22698974609375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -4319,7 +4319,7 @@
   {
    "kind": "overwrite",
    "ms": 45.9,
-   "drawMs": 8.6,
+   "drawMs": 10.3,
    "id": "e23",
    "at": 40800,
    "len": 480,
@@ -4329,7 +4329,7 @@
    "tap": {
     "x": 196.89808654785156,
     "y": 662.2291870117188,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -4344,8 +4344,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 44.2,
-   "drawMs": 5.7,
+   "ms": 45,
+   "drawMs": 4.9,
    "id": "e25",
    "at": 60240,
    "len": 240,
@@ -4355,7 +4355,7 @@
    "tap": {
     "x": 270.0263977050781,
     "y": 648.2476196289062,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -4366,8 +4366,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.1,
-   "drawMs": 6.4,
+   "ms": 44.4,
+   "drawMs": 4.9,
    "id": "e27",
    "at": 46080,
    "len": 960,
@@ -4377,7 +4377,7 @@
    "tap": {
     "x": 573.6550903320312,
     "y": 473.12847900390625,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -4388,8 +4388,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 50.4,
-   "drawMs": 5.6,
+   "ms": 46.1,
+   "drawMs": 4.9,
    "id": "e28",
    "at": 20160,
    "len": 480,
@@ -4399,7 +4399,7 @@
    "tap": {
     "x": 131.38719177246094,
     "y": 287.3845520019531,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -4410,8 +4410,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.8,
-   "drawMs": 6.4,
+   "ms": 50.2,
+   "drawMs": 6.8,
    "id": "e29",
    "at": 37440,
    "len": 480,
@@ -4421,7 +4421,7 @@
    "tap": {
     "x": 1286.4461669921875,
     "y": 328.7615661621094,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -4432,7 +4432,7 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.8,
+   "ms": 41.7,
    "drawMs": 5.7,
    "id": "e31",
    "at": 46080,
@@ -4443,7 +4443,7 @@
    "tap": {
     "x": 569.0111083984375,
     "y": 442.00146484375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -4454,8 +4454,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 33.8,
-   "drawMs": 5.5,
+   "ms": 47.6,
+   "drawMs": 6.5,
    "id": "e33",
    "at": 44400,
    "len": 240,
@@ -4465,7 +4465,7 @@
    "tap": {
     "x": 431.2903137207031,
     "y": 476.9808654785156,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -4476,8 +4476,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.4,
-   "drawMs": 6.4,
+   "ms": 20.1,
+   "drawMs": 9.4,
    "id": "e34",
    "at": 60960,
    "len": 480,
@@ -4487,7 +4487,7 @@
    "tap": {
     "x": 337.8299560546875,
     "y": 644.0428466796875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -4498,8 +4498,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 50.1,
-   "drawMs": 4.9,
+   "ms": 43.5,
+   "drawMs": 6.5,
    "id": "e36",
    "at": 22560,
    "len": 480,
@@ -4509,7 +4509,7 @@
    "tap": {
     "x": 254.89231872558594,
     "y": 311.73590087890625,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 9,
     "firstStep": 9,
@@ -4520,8 +4520,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.7,
-   "drawMs": 6.1,
+   "ms": 27.5,
+   "drawMs": 7.3,
    "id": "e38",
    "at": 39360,
    "len": 480,
@@ -4531,7 +4531,7 @@
    "tap": {
     "x": 94.71577453613281,
     "y": 438.6492004394531,
-    "holdMs": 43,
+    "holdMs": 57,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -4542,8 +4542,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 43.6,
-   "drawMs": 6.8,
+   "ms": 21,
+   "drawMs": 5.4,
    "id": "e40",
    "at": 50880,
    "len": 960,
@@ -4564,8 +4564,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19,
-   "drawMs": 5.6,
+   "ms": 21.8,
+   "drawMs": 4.9,
    "id": "e42",
    "at": 39360,
    "len": 960,
@@ -4575,7 +4575,7 @@
    "tap": {
     "x": 102.44474792480469,
     "y": 456.66546630859375,
-    "holdMs": 42,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -4590,8 +4590,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.4,
-   "drawMs": 7.6,
+   "ms": 44.8,
+   "drawMs": 4.6,
    "id": "e44",
    "at": 7680,
    "len": 960,
@@ -4612,8 +4612,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.5,
-   "drawMs": 7.4,
+   "ms": 43.1,
+   "drawMs": 7.2,
    "id": "e46",
    "at": 52800,
    "len": 480,
@@ -4623,7 +4623,7 @@
    "tap": {
     "x": 1030.359619140625,
     "y": 635.9913940429688,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
     "firstStep": -1,
@@ -4634,8 +4634,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 44.1,
-   "drawMs": 7.6,
+   "ms": 47,
+   "drawMs": 5.5,
    "id": "e48",
    "at": 36480,
    "len": 480,
@@ -4645,7 +4645,7 @@
    "tap": {
     "x": 1234.3067626953125,
     "y": 481.4669494628906,
-    "holdMs": 45,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -4660,8 +4660,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.1,
-   "drawMs": 5.6,
+   "ms": 43,
+   "drawMs": 5.2,
    "id": "e49",
    "at": 60480,
    "len": 960,
@@ -4671,7 +4671,7 @@
    "tap": {
     "x": 302.38897705078125,
     "y": 593.5755004882812,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -4682,8 +4682,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 17.6,
-   "drawMs": 6,
+   "ms": 48,
+   "drawMs": 5.2,
    "id": "e51",
    "at": 24000,
    "len": 480,
@@ -4704,8 +4704,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.9,
-   "drawMs": 8.4,
+   "ms": 47.4,
+   "drawMs": 6.5,
    "id": "e53",
    "at": 28080,
    "len": 240,
@@ -4715,7 +4715,7 @@
    "tap": {
     "x": 639.9650268554688,
     "y": 281.58319091796875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -4726,8 +4726,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.7,
-   "drawMs": 7.1,
+   "ms": 49.5,
+   "drawMs": 5.8,
    "id": "e55",
    "at": 57600,
    "len": 960,
@@ -4737,7 +4737,7 @@
    "tap": {
     "x": 45.86198425292969,
     "y": 576.7893676757812,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -6,
     "firstStep": -6,
@@ -4748,8 +4748,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.4,
-   "drawMs": 10.7,
+   "ms": 47.8,
+   "drawMs": 6.5,
    "id": "e57",
    "at": 47520,
    "len": 240,
@@ -4774,8 +4774,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47,
-   "drawMs": 6.7,
+   "ms": 21.9,
+   "drawMs": 7.1,
    "id": "e59",
    "at": 8640,
    "len": 960,
@@ -4785,7 +4785,7 @@
    "tap": {
     "x": 657.2413940429688,
     "y": 280.8504943847656,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -4,
     "firstStep": -4,
@@ -4796,8 +4796,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 50,
-   "drawMs": 7.3,
+   "ms": 40.9,
+   "drawMs": 6.3,
    "id": "e61",
    "at": 30240,
    "len": 480,
@@ -4818,8 +4818,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.2,
-   "drawMs": 6.7,
+   "ms": 22.7,
+   "drawMs": 5.6,
    "id": "e63",
    "at": 16320,
    "len": 960,
@@ -4840,8 +4840,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 42.1,
-   "drawMs": 8.5,
+   "ms": 43.7,
+   "drawMs": 8.3,
    "id": "e65",
    "at": 14880,
    "len": 480,
@@ -4862,8 +4862,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.6,
-   "drawMs": 7.6,
+   "ms": 43.4,
+   "drawMs": 7,
    "id": "e67",
    "at": 34560,
    "len": 240,
@@ -4873,7 +4873,7 @@
    "tap": {
     "x": 1115.2025146484375,
     "y": 482.0135803222656,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -4884,8 +4884,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 43.8,
-   "drawMs": 7.5,
+   "ms": 42.2,
+   "drawMs": 7.9,
    "id": "e68",
    "at": 4800,
    "len": 960,
@@ -4907,7 +4907,7 @@
   {
    "kind": "overwrite",
    "ms": 45.8,
-   "drawMs": 8.8,
+   "drawMs": 9.4,
    "id": "e70",
    "at": 33600,
    "len": 480,
@@ -4917,7 +4917,7 @@
    "tap": {
     "x": 988.9810180664062,
     "y": 508.20697021484375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -4932,8 +4932,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.6,
-   "drawMs": 7.8,
+   "ms": 43,
+   "drawMs": 5.8,
    "id": "e72",
    "at": 50880,
    "len": 480,
@@ -4954,8 +4954,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.2,
-   "drawMs": 6.2,
+   "ms": 43.9,
+   "drawMs": 5.7,
    "id": "e74",
    "at": 30720,
    "len": 960,
@@ -4965,7 +4965,7 @@
    "tap": {
     "x": 835.091796875,
     "y": 274.2621765136719,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -4976,8 +4976,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.8,
-   "drawMs": 8.3,
+   "ms": 50.3,
+   "drawMs": 6.2,
    "id": "e76",
    "at": 35040,
    "len": 240,
@@ -4998,8 +4998,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 23.3,
-   "drawMs": 2.5,
+   "ms": 23.1,
+   "drawMs": 3.3,
    "id": "e3",
    "at": 22080,
    "len": 960,
@@ -5009,7 +5009,7 @@
    "tap": {
     "x": 1284.2110595703125,
     "y": 427.05694580078125,
-    "holdMs": 50,
+    "holdMs": 52,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -5028,7 +5028,7 @@
   },
   {
    "kind": "overwrite",
-   "ms": 20.3,
+   "ms": 17.5,
    "drawMs": 2.6,
    "id": "e5",
    "at": 56640,
@@ -5038,7 +5038,7 @@
    "source": "tap",
    "tap": {
     "x": 1268.1998291015625,
-    "y": 389.58807373046875,
+    "y": 398.58807373046875,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
@@ -5050,8 +5050,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 33.9,
-   "drawMs": 3.3,
+   "ms": 18.7,
+   "drawMs": 2.6,
    "id": "e7",
    "at": 48480,
    "len": 480,
@@ -5060,7 +5060,7 @@
    "source": "tap",
    "tap": {
     "x": 320.1815185546875,
-    "y": 448.9408264160156,
+    "y": 457.9408264160156,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 11,
@@ -5076,8 +5076,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.2,
-   "drawMs": 3.3,
+   "ms": 19.7,
+   "drawMs": 2.8,
    "id": "e9",
    "at": 40320,
    "len": 1920,
@@ -5086,8 +5086,8 @@
    "source": "tap",
    "tap": {
     "x": 730.1091918945312,
-    "y": 520.997802734375,
-    "holdMs": 44,
+    "y": 539.997802734375,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -5102,8 +5102,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.6,
-   "drawMs": 3.1,
+   "ms": 17.2,
+   "drawMs": 4.2,
    "id": "e11",
    "at": 11520,
    "len": 960,
@@ -5112,7 +5112,7 @@
    "source": "tap",
    "tap": {
     "x": 93.43033599853516,
-    "y": 416.58587646484375,
+    "y": 429.58587646484375,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 5,
@@ -5136,8 +5136,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.4,
-   "drawMs": 4.9,
+   "ms": 42.2,
+   "drawMs": 5.4,
    "id": "e13",
    "at": 59520,
    "len": 960,
@@ -5166,8 +5166,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 17.5,
-   "drawMs": 4,
+   "ms": 49.3,
+   "drawMs": 5.6,
    "id": "e15",
    "at": 29760,
    "len": 480,
@@ -5176,8 +5176,8 @@
    "source": "tap",
    "tap": {
     "x": 802.5462036132812,
-    "y": 540.6165161132812,
-    "holdMs": 43,
+    "y": 541.6165161132812,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -5196,8 +5196,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 18.2,
-   "drawMs": 4,
+   "ms": 19,
+   "drawMs": 7.3,
    "id": "e17",
    "at": 52800,
    "len": 960,
@@ -5206,8 +5206,8 @@
    "source": "tap",
    "tap": {
     "x": 814.1585693359375,
-    "y": 409.7229309082031,
-    "holdMs": 43,
+    "y": 405.7229309082031,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 6,
     "firstStep": 6,
@@ -5222,8 +5222,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 21.9,
-   "drawMs": 5.4,
+   "ms": 42.6,
+   "drawMs": 5.1,
    "id": "e19",
    "at": 42240,
    "len": 480,
@@ -5232,8 +5232,8 @@
    "source": "tap",
    "tap": {
     "x": 952.8079833984375,
-    "y": 524.1624755859375,
-    "holdMs": 44,
+    "y": 534.1624755859375,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -5248,8 +5248,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 21.8,
-   "drawMs": 8.9,
+   "ms": 47.1,
+   "drawMs": 5.9,
    "id": "e21",
    "at": 30720,
    "len": 480,
@@ -5258,8 +5258,8 @@
    "source": "tap",
    "tap": {
     "x": 951.9744873046875,
-    "y": 514.8202514648438,
-    "holdMs": 44,
+    "y": 513.8202514648438,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 6,
     "firstStep": 6,
@@ -5274,8 +5274,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.9,
-   "drawMs": 7.3,
+   "ms": 45.2,
+   "drawMs": 5,
    "id": "e23",
    "at": 37920,
    "len": 240,
@@ -5284,8 +5284,8 @@
    "source": "tap",
    "tap": {
     "x": 408.633056640625,
-    "y": 383.3936767578125,
-    "holdMs": 43,
+    "y": 393.3936767578125,
+    "holdMs": 46,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -5296,8 +5296,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 48.7,
-   "drawMs": 5.3,
+   "ms": 43.4,
+   "drawMs": 5.1,
    "id": "e25",
    "at": 50880,
    "len": 960,
@@ -5306,8 +5306,8 @@
    "source": "tap",
    "tap": {
     "x": 609.9641723632812,
-    "y": 577.9651489257812,
-    "holdMs": 43,
+    "y": 587.9651489257812,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -5318,8 +5318,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.1,
-   "drawMs": 6.1,
+   "ms": 45,
+   "drawMs": 5.2,
    "id": "e26",
    "at": 37440,
    "len": 480,
@@ -5328,8 +5328,8 @@
    "source": "tap",
    "tap": {
     "x": 311.72998046875,
-    "y": 339.3154602050781,
-    "holdMs": 43,
+    "y": 349.3154602050781,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -5344,7 +5344,7 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.1,
+   "ms": 19.4,
    "drawMs": 7.7,
    "id": "e28",
    "at": 31200,
@@ -5354,8 +5354,8 @@
    "source": "tap",
    "tap": {
     "x": 1011.944091796875,
-    "y": 424.2938232421875,
-    "holdMs": 43,
+    "y": 427.2938232421875,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -5,
     "firstStep": -5,
@@ -5370,8 +5370,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.2,
-   "drawMs": 6.1,
+   "ms": 21.1,
+   "drawMs": 7,
    "id": "e30",
    "at": 21120,
    "len": 480,
@@ -5380,8 +5380,8 @@
    "source": "tap",
    "tap": {
     "x": 1144.2025146484375,
-    "y": 525.13330078125,
-    "holdMs": 43,
+    "y": 520.13330078125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -5396,8 +5396,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.6,
-   "drawMs": 9.1,
+   "ms": 41.2,
+   "drawMs": 4.9,
    "id": "e32",
    "at": 3840,
    "len": 480,
@@ -5407,7 +5407,7 @@
    "tap": {
     "x": 539.6773681640625,
     "y": 330.8647766113281,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -2,
     "firstStep": -2,
@@ -5418,8 +5418,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 30.3,
-   "drawMs": 8.1,
+   "ms": 44.1,
+   "drawMs": 9.9,
    "id": "e34",
    "at": 20640,
    "len": 240,
@@ -5429,7 +5429,7 @@
    "tap": {
     "x": 1063.868896484375,
     "y": 630.2296752929688,
-    "holdMs": 44,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -5452,8 +5452,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.4,
-   "drawMs": 7.8,
+   "ms": 42.9,
+   "drawMs": 5.6,
    "id": "e35",
    "at": 59520,
    "len": 1920,
@@ -5463,7 +5463,7 @@
    "tap": {
     "x": 278.9655456542969,
     "y": 609.9902954101562,
-    "holdMs": 45,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -5474,8 +5474,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.7,
-   "drawMs": 7.3,
+   "ms": 46.3,
+   "drawMs": 5.4,
    "id": "e37",
    "at": 47760,
    "len": 240,
@@ -5485,7 +5485,7 @@
    "tap": {
     "x": 217.55215454101562,
     "y": 317.65203857421875,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -5504,8 +5504,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 23.2,
-   "drawMs": 10.6,
+   "ms": 45.1,
+   "drawMs": 11.2,
    "id": "e38",
    "at": 20160,
    "len": 480,
@@ -5514,7 +5514,7 @@
    "source": "tap",
    "tap": {
     "x": 971.5249633789062,
-    "y": 372.3553466796875,
+    "y": 380.3553466796875,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
@@ -5526,8 +5526,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.1,
-   "drawMs": 3,
+   "ms": 43.6,
+   "drawMs": 4.4,
    "id": "e3",
    "at": 24480,
    "len": 480,
@@ -5536,8 +5536,8 @@
    "source": "tap",
    "tap": {
     "x": 211.7137908935547,
-    "y": 574.9201049804688,
-    "holdMs": 43,
+    "y": 582.9201049804688,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -5548,8 +5548,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 21.2,
-   "drawMs": 3.7,
+   "ms": 48.5,
+   "drawMs": 3,
    "id": "e5",
    "at": 18240,
    "len": 480,
@@ -5558,8 +5558,8 @@
    "source": "tap",
    "tap": {
     "x": 795.1765747070312,
-    "y": 378.35784912109375,
-    "holdMs": 43,
+    "y": 386.35784912109375,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 8,
     "firstStep": 8,
@@ -5570,8 +5570,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 20.7,
-   "drawMs": 3,
+   "ms": 49.8,
+   "drawMs": 4.3,
    "id": "e7",
    "at": 33600,
    "len": 960,
@@ -5580,8 +5580,8 @@
    "source": "tap",
    "tap": {
     "x": 1254.1136474609375,
-    "y": 552.25048828125,
-    "holdMs": 43,
+    "y": 560.25048828125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -5596,8 +5596,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 20.2,
-   "drawMs": 3.2,
+   "ms": 44,
+   "drawMs": 3.5,
    "id": "e9",
    "at": 36480,
    "len": 480,
@@ -5606,8 +5606,8 @@
    "source": "tap",
    "tap": {
     "x": 265.99505615234375,
-    "y": 516.7864990234375,
-    "holdMs": 43,
+    "y": 519.7864990234375,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -5622,8 +5622,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47,
-   "drawMs": 3.8,
+   "ms": 47.6,
+   "drawMs": 3.9,
    "id": "e11",
    "at": 19440,
    "len": 240,
@@ -5632,8 +5632,8 @@
    "source": "tap",
    "tap": {
     "x": 969.9453125,
-    "y": 458.8345031738281,
-    "holdMs": 43,
+    "y": 410.8345031738281,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -5652,8 +5652,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 50.4,
-   "drawMs": 9.9,
+   "ms": 20.3,
+   "drawMs": 6.6,
    "id": "e13",
    "at": 51840,
    "len": 480,
@@ -5662,7 +5662,7 @@
    "source": "tap",
    "tap": {
     "x": 690.4031372070312,
-    "y": 380.160400390625,
+    "y": 421.160400390625,
     "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
@@ -5678,8 +5678,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19.7,
-   "drawMs": 7.2,
+   "ms": 46.9,
+   "drawMs": 6,
    "id": "e15",
    "at": 26880,
    "len": 480,
@@ -5688,8 +5688,8 @@
    "source": "tap",
    "tap": {
     "x": 504.3323059082031,
-    "y": 365.0670471191406,
-    "holdMs": 42,
+    "y": 419.0670471191406,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 13,
     "firstStep": 13,
@@ -5704,8 +5704,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 21.5,
-   "drawMs": 5,
+   "ms": 45.5,
+   "drawMs": 5.8,
    "id": "e17",
    "at": 20160,
    "len": 960,
@@ -5714,8 +5714,8 @@
    "source": "tap",
    "tap": {
     "x": 1106.4359130859375,
-    "y": 416.6188049316406,
-    "holdMs": 43,
+    "y": 425.6188049316406,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -5734,8 +5734,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 18.6,
-   "drawMs": 5.1,
+   "ms": 41,
+   "drawMs": 4.4,
    "id": "e19",
    "at": 57600,
    "len": 960,
@@ -5745,7 +5745,7 @@
    "tap": {
     "x": 84.74739837646484,
     "y": 671.8726806640625,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -4,
     "firstStep": -4,
@@ -5760,8 +5760,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.7,
-   "drawMs": 4.4,
+   "ms": 49.7,
+   "drawMs": 3.8,
    "id": "e20",
    "at": 32640,
    "len": 960,
@@ -5770,8 +5770,8 @@
    "source": "tap",
    "tap": {
     "x": 1129.6502685546875,
-    "y": 305.91778564453125,
-    "holdMs": 43,
+    "y": 319.91778564453125,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": -1,
     "firstStep": -1,
@@ -5786,8 +5786,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 18.9,
-   "drawMs": 5.3,
+   "ms": 18,
+   "drawMs": 4.6,
    "id": "e22",
    "at": 2880,
    "len": 480,
@@ -5796,8 +5796,8 @@
    "source": "tap",
    "tap": {
     "x": 421.1470947265625,
-    "y": 263.9559020996094,
-    "holdMs": 44,
+    "y": 277.9559020996094,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 10,
     "firstStep": 10,
@@ -5816,8 +5816,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 17.8,
-   "drawMs": 5.3,
+   "ms": 49.4,
+   "drawMs": 9.9,
    "id": "e24",
    "at": 46080,
    "len": 960,
@@ -5826,7 +5826,7 @@
    "source": "tap",
    "tap": {
     "x": 56.25275421142578,
-    "y": 467.14935302734375,
+    "y": 484.14935302734375,
     "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
@@ -5846,8 +5846,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 19,
-   "drawMs": 7.8,
+   "ms": 50,
+   "drawMs": 4.3,
    "id": "e26",
    "at": 22320,
    "len": 240,
@@ -5856,7 +5856,7 @@
    "source": "tap",
    "tap": {
     "x": 1290.8665771484375,
-    "y": 474.6796569824219,
+    "y": 497.6796569824219,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 2,
@@ -5876,8 +5876,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 42.5,
-   "drawMs": 5.3,
+   "ms": 20.1,
+   "drawMs": 4.2,
    "id": "e28",
    "at": 42960,
    "len": 240,
@@ -5886,7 +5886,7 @@
    "source": "tap",
    "tap": {
     "x": 1016.5542602539062,
-    "y": 421.6407775878906,
+    "y": 419.6407775878906,
     "holdMs": 44,
     "pointerType": "touch",
     "step": 12,
@@ -5898,8 +5898,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 49.9,
-   "drawMs": 8.1,
+   "ms": 49.1,
+   "drawMs": 5.9,
    "id": "e29",
    "at": 51360,
    "len": 480,
@@ -5908,7 +5908,7 @@
    "source": "tap",
    "tap": {
     "x": 628.586669921875,
-    "y": 609.9080200195312,
+    "y": 607.9080200195312,
     "holdMs": 43,
     "pointerType": "touch",
     "step": 3,
@@ -5928,8 +5928,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 20,
-   "drawMs": 9,
+   "ms": 48,
+   "drawMs": 7.4,
    "id": "e31",
    "at": 18240,
    "len": 960,
@@ -5938,8 +5938,8 @@
    "source": "tap",
    "tap": {
     "x": 687.21533203125,
-    "y": 521.8729858398438,
-    "holdMs": 43,
+    "y": 526.8729858398438,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -5950,8 +5950,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 43.9,
-   "drawMs": 7.1,
+   "ms": 43.4,
+   "drawMs": 10.4,
    "id": "e33",
    "at": 6240,
    "len": 480,
@@ -5960,8 +5960,8 @@
    "source": "tap",
    "tap": {
     "x": 807.0708618164062,
-    "y": 288.7803955078125,
-    "holdMs": 44,
+    "y": 293.7803955078125,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -5975,9 +5975,13 @@
    "reason": "moved"
   },
   {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
    "kind": "overwrite",
-   "ms": 19.8,
-   "drawMs": 4.9,
+   "ms": 21.2,
+   "drawMs": 4.6,
    "id": "e34",
    "at": 45120,
    "len": 960,
@@ -5986,8 +5990,8 @@
    "source": "tap",
    "tap": {
     "x": 1255.1109619140625,
-    "y": 646.5397338867188,
-    "holdMs": 45,
+    "y": 428.53973388671875,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 0,
     "firstStep": 0,
@@ -6002,8 +6006,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 23.4,
-   "drawMs": 5.8,
+   "ms": 22.3,
+   "drawMs": 4.9,
    "id": "e36",
    "at": 48000,
    "len": 960,
@@ -6012,8 +6016,8 @@
    "source": "tap",
    "tap": {
     "x": 248.4209747314453,
-    "y": 544.0017700195312,
-    "holdMs": 43,
+    "y": 407.0018005371094,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -6027,9 +6031,13 @@
    "reason": "moved"
   },
   {
+   "kind": "cancel",
+   "reason": "moved"
+  },
+  {
    "kind": "overwrite",
-   "ms": 23.6,
-   "drawMs": 4.8,
+   "ms": 23.8,
+   "drawMs": 11,
    "id": "e38",
    "at": 30240,
    "len": 480,
@@ -6038,8 +6046,8 @@
    "source": "tap",
    "tap": {
     "x": 877.5390625,
-    "y": 371.3260803222656,
-    "holdMs": 42,
+    "y": 503.3260803222656,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": -3,
     "firstStep": -3,
@@ -6050,6 +6058,10 @@
   },
   {
    "kind": "cancel",
+   "reason": "scroll-stop"
+  },
+  {
+   "kind": "cancel",
    "reason": "moved"
   },
   {
@@ -6058,8 +6070,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 24.3,
-   "drawMs": 5.3,
+   "ms": 23.5,
+   "drawMs": 3.6,
    "id": "e3",
    "at": 28800,
    "len": 960,
@@ -6067,9 +6079,9 @@
    "cursorAfter": 29760,
    "source": "tap",
    "tap": {
-    "x": 1326.6590576171875,
+    "x": 106.65910339355469,
     "y": 348.0859680175781,
-    "holdMs": 52,
+    "holdMs": 55,
     "pointerType": "touch",
     "step": 9,
     "firstStep": 9,
@@ -6080,12 +6092,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 18.6,
-   "drawMs": 3.2,
+   "ms": 22.6,
+   "drawMs": 4.1,
    "id": "e5",
    "at": 48480,
    "len": 480,
@@ -6093,9 +6105,9 @@
    "cursorAfter": 48960,
    "source": "tap",
    "tap": {
-    "x": 1047.4599609375,
+    "x": 1175.4599609375,
     "y": 317.154296875,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -6106,12 +6118,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 50,
-   "drawMs": 4.9,
+   "ms": 46.1,
+   "drawMs": 5.4,
    "id": "e7",
    "at": 41760,
    "len": 240,
@@ -6119,9 +6131,9 @@
    "cursorAfter": 42000,
    "source": "tap",
    "tap": {
-    "x": 728.0828247070312,
+    "x": 610.0828247070312,
     "y": 275.8915710449219,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -5,
     "firstStep": -5,
@@ -6132,12 +6144,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 43.2,
-   "drawMs": 3.9,
+   "ms": 23.1,
+   "drawMs": 3.2,
    "id": "e9",
    "at": 36480,
    "len": 480,
@@ -6145,7 +6157,7 @@
    "cursorAfter": 36960,
    "source": "tap",
    "tap": {
-    "x": 403.53826904296875,
+    "x": 400.53826904296875,
     "y": 321.12530517578125,
     "holdMs": 43,
     "pointerType": "touch",
@@ -6158,7 +6170,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6166,8 +6178,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 45,
-   "drawMs": 4.4,
+   "ms": 41.6,
+   "drawMs": 3.3,
    "id": "e11",
    "at": 56640,
    "len": 960,
@@ -6188,7 +6200,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6196,8 +6208,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 45,
-   "drawMs": 3.9,
+   "ms": 42,
+   "drawMs": 3,
    "id": "e12",
    "at": 55680,
    "len": 1920,
@@ -6207,7 +6219,7 @@
    "tap": {
     "x": 1049.820556640625,
     "y": 321.3548278808594,
-    "holdMs": 43,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -6218,31 +6230,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6250,8 +6238,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 41.6,
-   "drawMs": 5.9,
+   "ms": 44.1,
+   "drawMs": 4.8,
    "id": "e14",
    "at": 27360,
    "len": 480,
@@ -6259,9 +6247,9 @@
    "cursorAfter": 27840,
    "source": "tap",
    "tap": {
-    "x": 1268.039794921875,
+    "x": 1260.039794921875,
     "y": 362.36126708984375,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -6272,7 +6260,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6280,8 +6268,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 46.9,
-   "drawMs": 5.4,
+   "ms": 42.7,
+   "drawMs": 4.6,
    "id": "e16",
    "at": 54000,
    "len": 240,
@@ -6291,7 +6279,7 @@
    "tap": {
     "x": 942.3634643554688,
     "y": 322.4801025390625,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 4,
     "firstStep": 4,
@@ -6302,12 +6290,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 45.5,
-   "drawMs": 5,
+   "ms": 46.3,
+   "drawMs": 4.7,
    "id": "e18",
    "at": 32640,
    "len": 960,
@@ -6315,9 +6303,9 @@
    "cursorAfter": 33600,
    "source": "tap",
    "tap": {
-    "x": 170.44639587402344,
+    "x": 168.44639587402344,
     "y": 315.7054748535156,
-    "holdMs": 45,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 3,
     "firstStep": 3,
@@ -6328,12 +6316,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 41.8,
-   "drawMs": 5,
+   "ms": 22.8,
+   "drawMs": 5.6,
    "id": "e20",
    "at": 41280,
    "len": 960,
@@ -6341,9 +6329,9 @@
    "cursorAfter": 42240,
    "source": "tap",
    "tap": {
-    "x": 685.015869140625,
+    "x": 793.015869140625,
     "y": 336.1943359375,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 7,
     "firstStep": 7,
@@ -6354,12 +6342,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 41.6,
-   "drawMs": 3.7,
+   "ms": 41.9,
+   "drawMs": 4.2,
    "id": "e21",
    "at": 36480,
    "len": 480,
@@ -6367,9 +6355,9 @@
    "cursorAfter": 36960,
    "source": "tap",
    "tap": {
-    "x": 453.70703125,
+    "x": 377.70703125,
     "y": 306.6306457519531,
-    "holdMs": 43,
+    "holdMs": 44,
     "pointerType": "touch",
     "step": 1,
     "firstStep": 1,
@@ -6380,12 +6368,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 44.3,
-   "drawMs": 9.3,
+   "ms": 24.1,
+   "drawMs": 5.5,
    "id": "e23",
    "at": 42720,
    "len": 480,
@@ -6393,7 +6381,7 @@
    "cursorAfter": 43200,
    "source": "tap",
    "tap": {
-    "x": 803.4139404296875,
+    "x": 817.4139404296875,
     "y": 362.5232849121094,
     "holdMs": 43,
     "pointerType": "touch",
@@ -6406,16 +6394,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 21.4,
-   "drawMs": 5.8,
+   "ms": 43.9,
+   "drawMs": 4.7,
    "id": "e24",
    "at": 30720,
    "len": 1920,
@@ -6423,7 +6407,7 @@
    "cursorAfter": 32640,
    "source": "tap",
    "tap": {
-    "x": 1170.310546875,
+    "x": 102.310546875,
     "y": 307.99517822265625,
     "holdMs": 43,
     "pointerType": "touch",
@@ -6436,7 +6420,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6444,8 +6428,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 47.2,
-   "drawMs": 5.3,
+   "ms": 44.8,
+   "drawMs": 4.1,
    "id": "e26",
    "at": 55680,
    "len": 960,
@@ -6455,7 +6439,7 @@
    "tap": {
     "x": 1042.08056640625,
     "y": 293.3836364746094,
-    "holdMs": 44,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": -2,
     "firstStep": -2,
@@ -6466,12 +6450,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 45.5,
-   "drawMs": 5.3,
+   "ms": 41.8,
+   "drawMs": 3.7,
    "id": "e27",
    "at": 31680,
    "len": 960,
@@ -6479,9 +6463,9 @@
    "cursorAfter": 32640,
    "source": "tap",
    "tap": {
-    "x": 165.23793029785156,
+    "x": 129.23793029785156,
     "y": 311.671875,
-    "holdMs": 42,
+    "holdMs": 43,
     "pointerType": "touch",
     "step": 2,
     "firstStep": 2,
@@ -6492,12 +6476,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 42.7,
-   "drawMs": 4.7,
+   "ms": 21.8,
+   "drawMs": 4.8,
    "id": "e29",
    "at": 33600,
    "len": 480,
@@ -6505,7 +6489,7 @@
    "cursorAfter": 34080,
    "source": "tap",
    "tap": {
-    "x": 342.7504577636719,
+    "x": 241.75045776367188,
     "y": 352.9406433105469,
     "holdMs": 43,
     "pointerType": "touch",
@@ -6518,16 +6502,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
-  },
-  {
-   "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 44,
-   "drawMs": 5.2,
+   "ms": 49.9,
+   "drawMs": 3.8,
    "id": "e31",
    "at": 52320,
    "len": 480,
@@ -6535,7 +6515,7 @@
    "cursorAfter": 52800,
    "source": "tap",
    "tap": {
-    "x": 828.2496948242188,
+    "x": 1266.2496337890625,
     "y": 332.26971435546875,
     "holdMs": 43,
     "pointerType": "touch",
@@ -6548,7 +6528,7 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "cancel",
@@ -6556,8 +6536,8 @@
   },
   {
    "kind": "overwrite",
-   "ms": 43.8,
-   "drawMs": 4.2,
+   "ms": 46.6,
+   "drawMs": 4.3,
    "id": "e33",
    "at": 56640,
    "len": 960,
@@ -6567,7 +6547,7 @@
    "tap": {
     "x": 1097.011474609375,
     "y": 326.00396728515625,
-    "holdMs": 45,
+    "holdMs": 42,
     "pointerType": "touch",
     "step": 5,
     "firstStep": 5,
@@ -6578,12 +6558,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 44.5,
-   "drawMs": 4.1,
+   "ms": 49,
+   "drawMs": 8.1,
    "id": "e35",
    "at": 42240,
    "len": 240,
@@ -6591,9 +6571,9 @@
    "cursorAfter": 42480,
    "source": "tap",
    "tap": {
-    "x": 784.1828002929688,
+    "x": 792.1828002929688,
     "y": 327.6924133300781,
-    "holdMs": 44,
+    "holdMs": 49,
     "pointerType": "touch",
     "step": 5,
     "firstStep": 5,
@@ -6604,12 +6584,12 @@
   },
   {
    "kind": "cancel",
-   "reason": "moved"
+   "reason": "scroll-stop"
   },
   {
    "kind": "overwrite",
-   "ms": 44.4,
-   "drawMs": 5.5,
+   "ms": 19.9,
+   "drawMs": 9.8,
    "id": "e37",
    "at": 50880,
    "len": 960,
@@ -6617,9 +6597,9 @@
    "cursorAfter": 51840,
    "source": "tap",
    "tap": {
-    "x": 1325.3326416015625,
+    "x": 1258.3326416015625,
     "y": 360.9267883300781,
-    "holdMs": 42,
+    "holdMs": 45,
     "pointerType": "touch",
     "step": 12,
     "firstStep": 12,
@@ -6735,8 +6715,8 @@
      "scrollUnchanged": true,
      "tap": {
       "x": 402.3999938964844,
-      "y": 217,
-      "holdMs": 811,
+      "y": 200,
+      "holdMs": 810,
       "pointerType": "touch",
       "step": 6,
       "firstStep": 4,

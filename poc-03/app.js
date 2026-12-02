@@ -137,6 +137,7 @@
     if (active) { cancel('multi'); return; }
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
     app.pointerStats.taps++;
+    if (performance.now() - lastScrollAt < SCROLL_QUIET_MS) { app.pointerStats.cancelled++; app.log.push({ kind: 'cancel', reason: 'scroll-stop' }); app.listeners.forEach(f => f('cancel', 'scroll-stop', null)); return; }
     const L = app.layout;
     const hit = ui.tool === 'input' ? L.locate(e.clientX, e.clientY, candidates) : null;
     const glyph = ui.tool === 'select' ? L.nearestGlyph(e.clientX, e.clientY) : null;
@@ -164,7 +165,10 @@
   // While adjusting, keep Safari from scrolling (needs a non-passive touchmove listener).
   port.addEventListener('touchmove', e => { if (active?.adjust) e.preventDefault(); }, { passive: false });
   port.addEventListener('pointercancel', e => { if (active && e.pointerId === active.id) cancel('pointercancel'); });
-  port.addEventListener('scroll', () => { if (active) cancel('scroll'); }, { passive: true });
+  // A tap that lands while (or just after) the score is still moving only stops the scroll on iOS; never enter a note from it.
+  const SCROLL_QUIET_MS = 300;
+  let lastScrollAt = -1e9;
+  port.addEventListener('scroll', () => { lastScrollAt = performance.now(); if (active) cancel('scroll'); }, { passive: true });
   port.addEventListener('pointerup', e => {
     if (!active || e.pointerId !== active.id) return;
     const a = active; active = null; clearTimeout(a.timer); hideGhost();
