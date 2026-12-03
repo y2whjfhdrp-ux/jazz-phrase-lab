@@ -10,3 +10,4 @@
 - [受入基準](docs/acceptance-criteria.md)
 - [共通検証データ計画](docs/test-data-plan.md)
 - [進捗と仕様変更履歴](docs/progress.md)
+- [Phase 1 楽譜エディター設計](docs/phase1-editor-design.md)

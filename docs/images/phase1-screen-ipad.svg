@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 700" width="980" height="700" font-family="'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif" font-size="14">
+  <rect x="0" y="0" width="980" height="700" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold" fill="#222">iPad横（1366×1024）：フレーズ作業画面・編集タブ（ラフ図）</text>
+  <!-- device frame -->
+  <rect x="20" y="44" width="940" height="636" rx="18" fill="#f4f5f7" stroke="#555" stroke-width="2"/>
+  <!-- header -->
+  <rect x="36" y="58" width="908" height="46" rx="6" fill="#dfe7f5" stroke="#7a8fb8"/>
+  <text x="50" y="86" fill="#222">← ライブラリ</text>
+  <text x="170" y="86" font-weight="bold" fill="#222">フレーズ名（II–V–I #12）</text>
+  <rect x="400" y="66" width="70" height="30" rx="4" fill="#fff" stroke="#7a8fb8"/><text x="420" y="86" font-weight="bold">編集</text>
+  <rect x="474" y="66" width="70" height="30" rx="4" fill="#eef1f6" stroke="#b5c0d6"/><text x="494" y="86" fill="#777">分析</text>
+  <rect x="548" y="66" width="70" height="30" rx="4" fill="#eef1f6" stroke="#b5c0d6"/><text x="568" y="86" fill="#777">練習</text>
+  <text x="640" y="86" fill="#2a7a3a">● 保存済み</text>
+  <rect x="760" y="66" width="80" height="30" rx="4" fill="#fff" stroke="#7a8fb8"/><text x="778" y="86">▶ 再生</text>
+  <text x="858" y="86" fill="#222">↶  ↷</text>
+  <!-- toolbar -->
+  <rect x="36" y="112" width="908" height="54" rx="6" fill="#fff6e0" stroke="#c9a54a"/>
+  <text x="48" y="134" font-size="12" fill="#8a6d1f">入力ツールバー（指で押しやすい44px以上）</text>
+  <text x="48" y="156" fill="#222">入力|選択   上書き|挿入   全 2分 4分 8分 16分 32分  付点 休符 三連  タイ  ♯ ♭ ♮  ▲ ▼  削除   小節▾ コード▾</text>
+  <!-- score area -->
+  <rect x="36" y="174" width="908" height="300" rx="6" fill="#fff" stroke="#888"/>
+  <text x="48" y="194" font-size="12" fill="#666">楽譜（VexFlow・150%が基本）。縦スクロール＝折返し表示／横スクロール＝一段表示</text>
+  <g stroke="#333" stroke-width="1">
+    <line x1="60" y1="230" x2="920" y2="230"/><line x1="60" y1="240" x2="920" y2="240"/><line x1="60" y1="250" x2="920" y2="250"/><line x1="60" y1="260" x2="920" y2="260"/><line x1="60" y1="270" x2="920" y2="270"/>
+    <line x1="60" y1="360" x2="920" y2="360"/><line x1="60" y1="370" x2="920" y2="370"/><line x1="60" y1="380" x2="920" y2="380"/><line x1="60" y1="390" x2="920" y2="390"/><line x1="60" y1="400" x2="920" y2="400"/>
+    <line x1="275" y1="230" x2="275" y2="270"/><line x1="490" y1="230" x2="490" y2="270"/><line x1="705" y1="230" x2="705" y2="270"/><line x1="920" y1="230" x2="920" y2="270"/>
+    <line x1="275" y1="360" x2="275" y2="400"/><line x1="490" y1="360" x2="490" y2="400"/><line x1="705" y1="360" x2="705" y2="400"/><line x1="920" y1="360" x2="920" y2="400"/>
+  </g>
+  <text x="110" y="220" font-size="13" fill="#222">D-7</text><text x="300" y="220" font-size="13" fill="#222">G7</text><text x="515" y="220" font-size="13" fill="#222">C△7</text>
+  <g fill="#222"><ellipse cx="120" cy="255" rx="6" ry="4.5"/><ellipse cx="160" cy="250" rx="6" ry="4.5"/><ellipse cx="200" cy="245" rx="6" ry="4.5"/><ellipse cx="240" cy="240" rx="6" ry="4.5"/><ellipse cx="320" cy="245" rx="6" ry="4.5"/></g>
+  <!-- cursor -->
+  <rect x="352" y="222" width="14" height="56" fill="#3b82f6" opacity="0.25" stroke="#3b82f6"/>
+  <text x="335" y="295" font-size="12" fill="#1d4ed8">入力カーソル（色＋枠）</text>
+  <!-- magnifier -->
+  <rect x="560" y="268" width="232" height="150" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="572" y="290" font-size="13" font-weight="bold" fill="#1d4ed8">拡大鏡</text>
+  <text x="572" y="310" font-size="13" fill="#222">F4（ファ）・2小節 3拍</text>
+  <g stroke="#333"><line x1="575" y1="330" x2="775" y2="330"/><line x1="575" y1="345" x2="775" y2="345"/><line x1="575" y1="360" x2="775" y2="360"/><line x1="575" y1="375" x2="775" y2="375"/><line x1="575" y1="390" x2="775" y2="390"/></g>
+  <ellipse cx="675" cy="352" rx="9" ry="7" fill="#1d4ed8" opacity="0.6"/>
+  <text x="572" y="410" font-size="11" fill="#555">0.25秒で調整：上下＝音高／左右＝位置</text>
+  <circle cx="825" cy="340" r="20" fill="#f5c2a0" stroke="#a46a3f"/><text x="817" y="376" font-size="12" fill="#a46a3f">指</text>
+  <!-- keyboard -->
+  <rect x="36" y="482" width="908" height="120" rx="6" fill="#fff" stroke="#888"/>
+  <text x="48" y="500" font-size="12" fill="#666">画面鍵盤（折りたためる）。オクターブ− / ＋　黒鍵：♯／♭の綴り切替</text>
+  <g stroke="#555" fill="#fff">
+    <rect x="90" y="508" width="40" height="86"/><rect x="130" y="508" width="40" height="86"/><rect x="170" y="508" width="40" height="86"/><rect x="210" y="508" width="40" height="86"/><rect x="250" y="508" width="40" height="86"/><rect x="290" y="508" width="40" height="86"/><rect x="330" y="508" width="40" height="86"/>
+    <rect x="370" y="508" width="40" height="86"/><rect x="410" y="508" width="40" height="86"/><rect x="450" y="508" width="40" height="86"/><rect x="490" y="508" width="40" height="86"/><rect x="530" y="508" width="40" height="86"/><rect x="570" y="508" width="40" height="86"/><rect x="610" y="508" width="40" height="86"/>
+  </g>
+  <g fill="#333">
+    <rect x="118" y="508" width="24" height="52"/><rect x="158" y="508" width="24" height="52"/><rect x="238" y="508" width="24" height="52"/><rect x="278" y="508" width="24" height="52"/><rect x="318" y="508" width="24" height="52"/>
+    <rect x="398" y="508" width="24" height="52"/><rect x="438" y="508" width="24" height="52"/><rect x="518" y="508" width="24" height="52"/><rect x="558" y="508" width="24" height="52"/><rect x="598" y="508" width="24" height="52"/>
+  </g>
+  <text x="680" y="540" fill="#222">オクターブ −  ＋</text>
+  <text x="680" y="570" fill="#222">黒鍵：♯ ／ ♭</text>
+  <!-- bottom sheet -->
+  <rect x="36" y="610" width="908" height="58" rx="6" fill="#eaf6ec" stroke="#4f9a5d"/>
+  <text x="48" y="632" font-size="12" fill="#2f6b3a">選択したときだけ出る下のシート</text>
+  <text x="48" y="656" fill="#222">選択：G4 4分（2小節1拍）   綴り：G4 ／ F𝄪4 ／ A𝄫4   奏法：&gt; – .   前打音を付ける   コード：G7 を編集</text>
+</svg>
