@@ -2,7 +2,7 @@
 
 2026年12月3日 ／ Phase 0 ／ **判断：PDF出力は方式B（jsPDF 4.2.1＋svg2pdf.js 2.9.0でアプリの中でPDFを作る）を採用する。**（2026年12月3日に利用者が決定）
 
-A4縦の「楽譜のみ」「分析付き」PDFを、2方式で試作して比べた。方式B（アプリ内で作成）はChromium・WindowsのChrome・iPadのSafariで15件すべて合格した。自動検査C1〜C7は全項目が合格で、保存までの操作は4回、実機確認M1〜M7もすべて合格した。方式A（ブラウザーの印刷）もChromiumでは15件合格した。ただしPCで操作が面倒だったため採用しない。iPadでの方式Aは確認していない。検査が壊れたPDFを見つけられることは、8種類の感度確認で確かめた。WindowsのEdgeの結果は〔受領待ち〕。
+A4縦の「楽譜のみ」「分析付き」PDFを、2方式で試作して比べた。方式B（アプリ内で作成）はChromium・WindowsのChrome・Edge・iPadのSafariで15件すべて合格した。自動検査C1〜C7は全項目が合格で、保存までの操作は4回、実機確認M1〜M7もすべて合格した。方式A（ブラウザーの印刷）もChromiumでは15件合格した。ただしPCで操作が面倒だったため採用しない。iPadでの方式Aは確認していない。検査が壊れたPDFを見つけられることは、8種類の感度確認で確かめた。仕様の合格条件（1方式が3環境でC1〜C8とM1・M3〜M6をすべて満たす）を満たしたので、**POC-12のPDF部分は合格**とする。
 
 対応する要件：FR-IO-03、確定事項Q16、受入基準AT-12（PDF部分）・AT-41、レビュー指摘R-42・R-73。仕様は [POC-12_Verification_Spec.md](POC-12_Verification_Spec.md) のv0.2。**バックアップ（POC-12の後半）は範囲外**で、保存・同期の形が決まってから行う。
 
@@ -24,11 +24,11 @@ A4縦の「楽譜のみ」「分析付き」PDFを、2方式で試作して比�
 | Chromium 158（クラウド、自動） | 15/15 | 約0.1〜0.4秒 | 0.22〜0.37秒（5回） | — | — |
 | Windows Chrome 158 | 15/15 | 0.08〜0.60秒 | 0.60秒 | 4回 | すべて合格 |
 | iPad Air（M2）13インチ・iPadOS 27.2.1 Safari 27.2 | 15/15 | 0.50〜0.74秒 | 0.74秒 | 4回 | すべて合格 |
-| Windows Edge | 〔受領待ち〕 | | | | |
+| Windows Edge 158 | 15/15 | 0.05〜0.19秒 | 0.19秒 | 4回 | すべて合格 |
 
 C8の目標（P03の作成が3秒以内）は全環境で満たした。PDFの大きさは方式Bで125〜201 KB（フォントは使う文字だけが入る）、方式Aで16〜82 KB。方式Bは最初に日本語フォント（5.5 MB）を読み込む必要があり、PCのローカル配信で約0.06〜0.3秒だった。
 
-証跡：[Chromiumの全件](evidence/results-chromium.json)、[Windows Chrome](evidence/devices/windows-chrome.json)、[iPad Safari](evidence/devices/ipad-safari.json)、[見本PDF](evidence/pdf/)（両方式・5種類）。
+証跡：[Chromiumの全件](evidence/results-chromium.json)、[Windows Chrome](evidence/devices/windows-chrome.json)、[Windows Edge](evidence/devices/windows-edge.json)、[iPad Safari](evidence/devices/ipad-safari.json)、[見本PDF](evidence/pdf/)（両方式・5種類）。
 
 ## 自動検査で確かめたこと
 
@@ -52,7 +52,7 @@ C8の目標（P03の作成が3秒以内）は全環境で満たした。PDFの�
 
 ## 未実施・持ち越し
 
-- iPadでの方式A（Safariの印刷にURL・日時が入るか）は、方式Bに決めたため確認していない。
-- 分析の中身（度数・ディグリー・メモ）は仮のサンプル。POC-07の結果を本実装でつなぐ。
+- iPadでの方式A（Safariの印刷にURL・日時が入るか）は、方式Bに決めたため確認していない。WindowsのChrome・Edgeで「保存したPDFを検査」に読み込んだのは方式BのPDFだけで、実機の方式AのPDFは検査していない（方式AはChromiumの自動検査のみ）。
+- 分析の中身（度数・ディグリー・メモ）は仮のサンプル。このPoCの度数は2・4・6をすべて9・11・13と書いており、POC-07で決めた表記規則（構成音でない音だけテンション表記）とは違う。本実装ではPOC-07の関数の結果をそのまま載せる。
 - 本実装への持ち越し：日本語フォント5.5 MBの読み込み時期（PDF作成時に読むか、PWAで保存しておくか）、高音・低音で加線が多い譜面での段の高さ（今回は固定の高さ）、度数が混み合う16分音符の並び、複数フレーズをまとめたPDF。
 - バックアップ（TD-17を使った復元の検証）はPOC-12の後半として残す。
