@@ -1,6 +1,6 @@
 # POC-05 MuseScoreでの確認手順
 
-MuseScore 4.7.4（Windows）で行う。作業は2つ（M1・M2）で、どちらも10〜20分程度。
+MuseScore 4.7.4（Windows）で行う。実施日：2026年12月3日。M1は違和感なし、M2のT01〜T03はMuseScore Studio 4.7.7で作成（`fixtures/musescore/`）。作業は2つ（M1・M2）で、どちらも10〜20分程度。
 
 ## M1　移調結果を開いて見た目を確かめる
 

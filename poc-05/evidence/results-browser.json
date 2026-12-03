@@ -672,8 +672,8 @@
  ],
  "timing": {
   "count": 75,
-  "medianMs": 0.2,
-  "maxMs": 1
+  "medianMs": 0.3,
+  "maxMs": 3.6
  },
  "concert": [
   {
@@ -713,6 +713,30 @@
    "note": "F管ホルン",
    "ok": true,
    "message": "F管のパートを実音（コンサートピッチ）に変換しました（完全5度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T01.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をトランペット（B♭）に変更（元のファイル名 X01_T01.musicxml）",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長2度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T02.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をアルトサックスに変更（元のファイル名 X01_T02.musicxml）",
+   "ok": true,
+   "message": "E♭管のパートを実音（コンサートピッチ）に変換しました（長6度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T03.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をテナーサックスに変更（元のファイル名 X01_T03.musicxml）",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長9度下）",
    "checks": 195,
    "mismatches": []
   }
@@ -773,6 +797,6 @@
   "ok": true
  },
  "pageErrors": [],
- "date": "2026-12-03T08:22:32.818Z",
+ "date": "2026-12-03T08:42:17.822Z",
  "browser": "158.0.8127.36"
 }
