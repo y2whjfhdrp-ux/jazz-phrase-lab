@@ -1,0 +1,19 @@
+{
+  "name": "poc-10",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-10 save and sync between devices",
+  "type": "module",
+  "scripts": {
+    "test:sql": "node test/run-sql.mjs",
+    "test:sync": "node test/run-sync.mjs",
+    "test:page": "node test/run-page.mjs",
+    "build": "node tools/build-site.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "dexie": "4.4.7",
+    "fake-indexeddb": "6.2.8",
+    "pg": "8.16.3"
+  }
+}

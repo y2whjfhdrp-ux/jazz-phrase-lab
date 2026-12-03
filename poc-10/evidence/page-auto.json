@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-03T15:32:33.785Z",
+  "overall": "pass",
+  "results": [
+    {
+      "id": "P1",
+      "what": "作成→端末に保存→2秒後に送信→もう一方に出る",
+      "pass": true,
+      "detail": {
+        "badgeBeforeSend": "送信中・待ち 1件",
+        "rows": 1,
+        "ms": 2308
+      }
+    },
+    {
+      "id": "P2a",
+      "what": "通信断で編集→再読み込みでも残る→復旧で1回だけ送られる",
+      "pass": true,
+      "detail": {
+        "reason": "クラウドに届きません（Supabaseが休止中の可能性）。編集はこの端末に保存済みです。1週間使わないと休止します。管理画面で「Restore project」を押すと再開します。",
+        "memoAfterReload": "オフラインで書いた",
+        "version": 2
+      }
+    },
+    {
+      "id": "P2b",
+      "what": "返事だけ失われた保存の再送：重複・自分との競合なし",
+      "pass": true,
+      "detail": {
+        "version": 3,
+        "conflicts": 0,
+        "lost": 1
+      }
+    },
+    {
+      "id": "P3",
+      "what": "競合→両方の端末で「競合あり」→両方の版を表示→選んだ版が両方に反映",
+      "pass": true,
+      "detail": {
+        "cloudBefore": "PCで直した",
+        "cloudAfter": "iPadで直した",
+        "ipadMemo": "iPadで直した",
+        "conflicts": 1
+      }
+    },
+    {
+      "id": "P3b",
+      "what": "打っている途中の版と打ち終わった版：競合の表示は1件（新しい版）、古い版はクラウドに残して片付け済み",
+      "pass": true,
+      "detail": {
+        "open": [
+          "iPadで途中から完成"
+        ],
+        "retired": [
+          "iPadで途中"
+        ]
+      }
+    },
+    {
+      "id": "P4b",
+      "what": "再開の途中（404 PGRST202）は「再開している途中」と表示し、準備ができたら送る",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P4",
+      "what": "休止（540）：理由を表示、再読み込みしても残る、復旧後に自動で送る",
+      "pass": true,
+      "detail": {
+        "reasonPaused": "クラウドが休止中のようです。編集はこの端末に保存済みです。Supabaseの管理画面で「Restore project」",
+        "rows": 2,
+        "recovered": {
+          "outageSeconds": 1,
+          "kind": "paused",
+          "waitingBefore": 2,
+          "raw": {
+            "at": "2026-12-03T15:32:22.242Z",
+            "kind": "poc10_push",
+            "status": 540,
+            "body": "Project paused (simulated)"
+          }
+        }
+      }
+    },
+    {
+      "id": "P5",
+      "what": "旧版（v1）の未送信の編集が、新版（v2、DBの形2）でも残り送られる。旧版に戻っても消えない",
+      "pass": true,
+      "detail": {
+        "idbVersion": 20,
+        "rows": 3,
+        "backToV1": "v1でもそのまま開けた"
+      }
+    },
+    {
+      "id": "P6",
+      "what": "幅390 px・1024 pxで横にはみ出さない、コンソールのエラーなし",
+      "pass": true,
+      "detail": {
+        "overflow": {
+          "390": 0,
+          "1024": 0
+        },
+        "consoleErrors": []
+      }
+    }
+  ]
+}

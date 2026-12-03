@@ -1,0 +1,301 @@
+{
+  "page": "v0.1",
+  "build": {
+    "name": "v2",
+    "dbVersion": 2
+  },
+  "device": "iPad Safari",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "screen": "1024x1366",
+  "savedAt": "2026-12-03T15:16:17.705Z",
+  "log": [
+    {
+      "at": "2026-12-03T15:01:00.941Z",
+      "build": "v1",
+      "device": "iPad Safari",
+      "id": "switch",
+      "label": "通信を止めた（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T15:01:00.949Z",
+      "build": "v1",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:01:00.946Z",
+          "kind": "poc10_pull",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T15:02:17.929Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "switch",
+      "label": "通信を戻した（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T15:02:22.546Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "M6",
+      "label": "/v1/ で作った未送信の編集が、/v2/ を開いても残っていて送られた",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:02:43.261Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：offline",
+      "pass": null,
+      "detail": {
+        "kind": "offline",
+        "message": "TypeError: Load failed",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:02:43.261Z",
+          "kind": "poc10_pull",
+          "network": true,
+          "name": "TypeError",
+          "message": "Load failed"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T15:04:24.481Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "M1",
+      "label": "PCで作ったフレーズがiPadに出た（逆も）。タブに戻るとすぐ、そのままでも30秒以内",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:04:25.414Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "M3",
+      "label": "iPad：機内モードで編集→タブを閉じる→機内モードを切って開き直すと、編集が残っていて送られ、PCにも出た（重複なし）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:05:13.202Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：offline",
+      "pass": null,
+      "detail": {
+        "kind": "offline",
+        "message": "TypeError: Load failed",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:05:13.201Z",
+          "kind": "poc10_pull",
+          "network": true,
+          "name": "TypeError",
+          "message": "Load failed"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:02.796Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "conflict",
+      "label": "競合を検出（両方の版を保存）",
+      "pass": null,
+      "detail": {
+        "t": "push",
+        "id": "244ae6a6-7e02-4c27-956b-e118418e25ba",
+        "status": "conflict",
+        "conflict": "81121192-0052-483f-9b1b-b48a181de4ea",
+        "replay": false
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:02.966Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "conflict",
+      "label": "競合を検出（両方の版を保存）",
+      "pass": null,
+      "detail": {
+        "t": "push",
+        "id": "244ae6a6-7e02-4c27-956b-e118418e25ba",
+        "status": "conflict",
+        "conflict": "f13fee36-aa2a-4e0a-ae6a-4b06b26b9454",
+        "replay": false
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:03.059Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 50,
+        "kind": "offline",
+        "waitingBefore": 1,
+        "raw": {
+          "at": "2026-12-03T15:05:43.198Z",
+          "kind": "poc10_push",
+          "network": true,
+          "name": "TypeError",
+          "message": "Load failed"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:16.404Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "resolve",
+      "label": "競合を片付けた",
+      "pass": null,
+      "detail": {
+        "t": "resolve",
+        "conflictId": "81121192-0052-483f-9b1b-b48a181de4ea",
+        "keep": "conflict",
+        "status": "resolved"
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:17.526Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "resolve",
+      "label": "競合を片付けた",
+      "pass": null,
+      "detail": {
+        "t": "resolve",
+        "conflictId": "f13fee36-aa2a-4e0a-ae6a-4b06b26b9454",
+        "keep": "conflict",
+        "status": "resolved"
+      }
+    },
+    {
+      "at": "2026-12-03T15:06:39.634Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "M5",
+      "label": "両方で同じフレーズを直すと、両方で「競合あり」。見比べて選んだ版が両方に反映された",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:09:13.264Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Load failed",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:09:13.263Z",
+          "kind": "poc10_pull",
+          "network": true,
+          "name": "TypeError",
+          "message": "Load failed"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T15:10:30.308Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Load failed",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:10:30.307Z",
+          "kind": "poc10_push",
+          "network": true,
+          "name": "TypeError",
+          "message": "Load failed"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:13:23.257Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "unreachable",
+      "label": "送れない：server",
+      "pass": null,
+      "detail": {
+        "kind": "server",
+        "message": "Could not find the function public.poc10_push(p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title) in the schema cache",
+        "status": 404,
+        "code": "PGRST202",
+        "raw": {
+          "at": "2026-12-03T15:13:23.256Z",
+          "kind": "poc10_push",
+          "status": 404,
+          "body": "{\"code\":\"PGRST202\",\"details\":\"Searched for the function public.poc10_push with parameters p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hint\":null,\"message\":\"Could not find the funct"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:13:53.664Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 203,
+        "kind": "server",
+        "waitingBefore": 1,
+        "raw": {
+          "at": "2026-12-03T15:13:23.256Z",
+          "kind": "poc10_push",
+          "status": 404,
+          "body": "{\"code\":\"PGRST202\",\"details\":\"Searched for the function public.poc10_push with parameters p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hint\":null,\"message\":\"Could not find the funct"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T15:15:43.286Z",
+      "build": "v2",
+      "device": "iPad Safari",
+      "id": "M7",
+      "label": "休止中は理由が出て編集が端末に残り、再開（Restore）後に自動で送られた。消えたものはない",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
