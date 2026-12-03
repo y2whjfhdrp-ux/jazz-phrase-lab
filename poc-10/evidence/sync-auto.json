@@ -1,57 +1,45 @@
 {
-  "generatedAt": "2026-12-03T14:12:56.483Z",
+  "generatedAt": "2026-12-03T14:23:11.359Z",
   "variants": {
     "correct": {
-      "scenarios": 40,
+      "scenarios": 500,
       "failedScenarios": 0,
       "byCheck": {},
       "verdict": "ok",
       "totals": {
-        "marks": 665,
-        "calls": 1806,
-        "down": 302,
-        "lost": 169,
-        "replays": 104,
-        "restarts": 92,
-        "resolves": 10,
-        "concurrentEdits": 143,
-        "conflicts": 51,
-        "phrases": 207
+        "marks": 8554,
+        "calls": 22992,
+        "down": 3457,
+        "lost": 2019,
+        "replays": 1124,
+        "restarts": 1067,
+        "resolves": 124,
+        "concurrentEdits": 1734,
+        "conflicts": 745,
+        "phrases": 2594
       },
       "examples": []
     },
     "blind-overwrite": {
-      "scenarios": 40,
-      "failedScenarios": 6,
+      "scenarios": 60,
+      "failedScenarios": 8,
       "byCheck": {
-        "S1": 6
+        "S1": 8
       },
       "verdict": "ok",
       "totals": {
-        "marks": 666,
-        "calls": 1810,
-        "down": 302,
-        "lost": 164,
-        "replays": 106,
-        "restarts": 88,
-        "resolves": 13,
-        "concurrentEdits": 139,
-        "conflicts": 47,
-        "phrases": 204
+        "marks": 1001,
+        "calls": 2657,
+        "down": 419,
+        "lost": 251,
+        "replays": 151,
+        "restarts": 132,
+        "resolves": 19,
+        "concurrentEdits": 205,
+        "conflicts": 68,
+        "phrases": 324
       },
       "examples": [
-        {
-          "seed": 1,
-          "problems": [
-            {
-              "check": "S1",
-              "lost": [
-                "ipad-7"
-              ],
-              "count": 1
-            }
-          ]
-        },
         {
           "seed": 7,
           "problems": [
@@ -65,37 +53,51 @@
           ]
         },
         {
-          "seed": 17,
+          "seed": 22,
           "problems": [
             {
               "check": "S1",
               "lost": [
-                "ipad-15"
+                "pc-19"
               ],
               "count": 1
+            }
+          ]
+        },
+        {
+          "seed": 27,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-4",
+                "ipad-6",
+                "ipad-9"
+              ],
+              "count": 3
             }
           ]
         }
       ]
     },
     "new-op-on-retry": {
-      "scenarios": 40,
-      "failedScenarios": 29,
+      "scenarios": 60,
+      "failedScenarios": 49,
       "byCheck": {
-        "S3": 59
+        "S3": 94
       },
       "verdict": "ok",
       "totals": {
-        "marks": 682,
-        "calls": 1852,
-        "down": 295,
-        "lost": 165,
-        "replays": 8,
-        "restarts": 74,
-        "resolves": 34,
-        "concurrentEdits": 138,
-        "conflicts": 138,
-        "phrases": 224
+        "marks": 1020,
+        "calls": 2720,
+        "down": 414,
+        "lost": 253,
+        "replays": 15,
+        "restarts": 128,
+        "resolves": 45,
+        "concurrentEdits": 193,
+        "conflicts": 209,
+        "phrases": 330
       },
       "examples": [
         {
@@ -104,7 +106,7 @@
             {
               "check": "S3",
               "what": "self-conflict",
-              "conflict": "cc17ff3c-d7ac-4ba0-bca2-c1d41e74174f"
+              "conflict": "d0dc3720-2082-4735-882e-f1c46eff2cb1"
             }
           ]
         },
@@ -114,17 +116,17 @@
             {
               "check": "S3",
               "what": "self-conflict",
-              "conflict": "9aa10bce-d6c2-4bcf-b91b-c4d62009baca"
+              "conflict": "91597540-ea89-4519-8369-333bb14574c9"
             },
             {
               "check": "S3",
               "what": "self-conflict",
-              "conflict": "3f8f62d7-65fb-4d6e-8cf5-2bd4c480e320"
+              "conflict": "33ebb7dc-9ebc-418e-8ab7-ec17f5deff9d"
             },
             {
               "check": "S3",
               "what": "self-conflict",
-              "conflict": "ad249a65-8228-4f87-aefb-32ada7c2ca27"
+              "conflict": "50a8eabf-b620-40a1-abb0-9ac505cce2b3"
             }
           ]
         },
@@ -134,30 +136,30 @@
             {
               "check": "S3",
               "what": "self-conflict",
-              "conflict": "f0f7f3dd-6a0d-4bcb-b780-9b22fda0deea"
+              "conflict": "60689fa8-8444-46a3-badf-4ac4f2fac9d6"
             }
           ]
         }
       ]
     },
     "pull-overwrites-dirty": {
-      "scenarios": 40,
-      "failedScenarios": 15,
+      "scenarios": 60,
+      "failedScenarios": 21,
       "byCheck": {
-        "S1": 15
+        "S1": 21
       },
       "verdict": "ok",
       "totals": {
-        "marks": 664,
-        "calls": 1794,
-        "down": 309,
-        "lost": 159,
-        "replays": 95,
-        "restarts": 84,
-        "resolves": 14,
-        "concurrentEdits": 137,
-        "conflicts": 46,
-        "phrases": 204
+        "marks": 1002,
+        "calls": 2662,
+        "down": 414,
+        "lost": 248,
+        "replays": 147,
+        "restarts": 129,
+        "resolves": 19,
+        "concurrentEdits": 204,
+        "conflicts": 68,
+        "phrases": 318
       },
       "examples": [
         {
@@ -178,18 +180,6 @@
           ]
         },
         {
-          "seed": 2,
-          "problems": [
-            {
-              "check": "S1",
-              "lost": [
-                "ipad-8"
-              ],
-              "count": 1
-            }
-          ]
-        },
-        {
           "seed": 4,
           "problems": [
             {
@@ -200,29 +190,45 @@
               "count": 1
             }
           ]
+        },
+        {
+          "seed": 5,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "pc-11",
+                "pc-13",
+                "pc-15",
+                "pc-17",
+                "pc-19"
+              ],
+              "count": 5
+            }
+          ]
         }
       ]
     },
     "clean-after-send": {
-      "scenarios": 40,
-      "failedScenarios": 29,
+      "scenarios": 60,
+      "failedScenarios": 43,
       "byCheck": {
-        "S1": 29,
-        "S4": 3,
+        "S1": 43,
+        "S4": 5,
         "S5": 1
       },
       "verdict": "ok",
       "totals": {
-        "marks": 676,
-        "calls": 1756,
-        "down": 276,
-        "lost": 166,
-        "replays": 94,
-        "restarts": 84,
-        "resolves": 3,
-        "concurrentEdits": 141,
-        "conflicts": 49,
-        "phrases": 219
+        "marks": 1038,
+        "calls": 2587,
+        "down": 405,
+        "lost": 237,
+        "replays": 141,
+        "restarts": 129,
+        "resolves": 12,
+        "concurrentEdits": 211,
+        "conflicts": 78,
+        "phrases": 326
       },
       "examples": [
         {
@@ -232,9 +238,10 @@
               "check": "S1",
               "lost": [
                 "ipad-7",
+                "pc-15",
                 "ipad-18"
               ],
-              "count": 2
+              "count": 3
             }
           ]
         },
@@ -244,9 +251,10 @@
             {
               "check": "S1",
               "lost": [
-                "pc-2"
+                "pc-2",
+                "pc-7"
               ],
-              "count": 1
+              "count": 2
             }
           ]
         },
@@ -257,9 +265,10 @@
               "check": "S1",
               "lost": [
                 "pc-2",
-                "pc-3"
+                "pc-3",
+                "ipad-8"
               ],
-              "count": 2
+              "count": 3
             }
           ]
         }

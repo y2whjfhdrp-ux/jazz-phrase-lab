@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:04:46.794Z",
+  "generatedAt": "2026-12-03T14:23:58.707Z",
   "postgres": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
   "variants": {
     "correct": {
@@ -132,7 +132,7 @@
         "seq": 6,
         "status": "conflict",
         "version": 2,
-        "conflict_id": "1610adb3-11d8-4446-bd70-791482066a82"
+        "conflict_id": "0b236528-464c-42cf-99d2-8b40e8a7ada6"
       }
     },
     {
@@ -156,8 +156,8 @@
       "pass": true,
       "got": [
         {
-          "id": "1610adb3-11d8-4446-bd70-791482066a82",
-          "phrase_id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+          "id": "0b236528-464c-42cf-99d2-8b40e8a7ada6",
+          "phrase_id": "c6807184-72d0-4dad-8892-662cdb580abb",
           "owner_id": "00000000-0000-4000-8000-00000000000a",
           "base_version": 1,
           "server_version": 2,
@@ -168,7 +168,7 @@
           },
           "deleted": false,
           "device": "ipad",
-          "created_at": "2026-12-03T14:04:46.932Z",
+          "created_at": "2026-12-03T14:23:59.379Z",
           "resolved": false,
           "resolved_at": null,
           "resolution": null,
@@ -184,7 +184,7 @@
         "seq": 7,
         "status": "conflict",
         "version": 2,
-        "conflict_id": "020cde46-107b-451b-81bd-ecd4cade0dd3"
+        "conflict_id": "16f68b32-2498-4d66-837b-c4c269a3a9ec"
       }
     },
     {
@@ -231,7 +231,7 @@
         "replay": true,
         "status": "conflict",
         "version": 2,
-        "conflict_id": "1610adb3-11d8-4446-bd70-791482066a82",
+        "conflict_id": "0b236528-464c-42cf-99d2-8b40e8a7ada6",
         "n": 2
       }
     },
@@ -263,7 +263,7 @@
         "cursor": 50,
         "phrases": [
           {
-            "id": "f96c7177-4b4a-4fd7-9b66-3165c078a599",
+            "id": "2166cc09-cee4-43fa-8525-8d4da5be3aae",
             "body": {
               "kind": "test",
               "notes": 2
@@ -272,11 +272,11 @@
             "deleted": true,
             "version": 3,
             "change_seq": 3,
-            "updated_at": "2026-12-03T14:04:46.928218+00:00",
+            "updated_at": "2026-12-03T14:23:59.375073+00:00",
             "updated_by": "pc"
           },
           {
-            "id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "body": {
               "kind": "test",
               "notes": 11
@@ -285,11 +285,11 @@
             "deleted": false,
             "version": 2,
             "change_seq": 5,
-            "updated_at": "2026-12-03T14:04:46.931024+00:00",
+            "updated_at": "2026-12-03T14:23:59.378732+00:00",
             "updated_by": "pc"
           },
           {
-            "id": "1ef599e1-68fd-4571-90a8-08ee421e1d41",
+            "id": "ce8ea221-69c7-44fc-b29a-bb1c573b72bd",
             "body": {
               "kind": "test",
               "notes": 21
@@ -298,11 +298,11 @@
             "deleted": false,
             "version": 2,
             "change_seq": 9,
-            "updated_at": "2026-12-03T14:04:46.938067+00:00",
+            "updated_at": "2026-12-03T14:23:59.386979+00:00",
             "updated_by": null
           },
           {
-            "id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -312,13 +312,13 @@
             "deleted": false,
             "version": 21,
             "change_seq": 49,
-            "updated_at": "2026-12-03T14:04:46.99951+00:00",
+            "updated_at": "2026-12-03T14:23:59.454583+00:00",
             "updated_by": null
           }
         ],
         "conflicts": [
           {
-            "id": "1610adb3-11d8-4446-bd70-791482066a82",
+            "id": "0b236528-464c-42cf-99d2-8b40e8a7ada6",
             "body": {
               "kind": "test",
               "notes": 12
@@ -327,16 +327,16 @@
             "device": "ipad",
             "deleted": false,
             "resolved": false,
-            "phrase_id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "phrase_id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "change_seq": 6,
-            "created_at": "2026-12-03T14:04:46.932245+00:00",
+            "created_at": "2026-12-03T14:23:59.379972+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 1,
             "server_version": 2
           },
           {
-            "id": "020cde46-107b-451b-81bd-ecd4cade0dd3",
+            "id": "16f68b32-2498-4d66-837b-c4c269a3a9ec",
             "body": {
               "kind": "test",
               "notes": 13
@@ -345,16 +345,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "phrase_id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "change_seq": 7,
-            "created_at": "2026-12-03T14:04:46.934717+00:00",
+            "created_at": "2026-12-03T14:23:59.38295+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 0,
             "server_version": 2
           },
           {
-            "id": "85e625f7-0cc9-45b1-b0be-3f8048574bc8",
+            "id": "13654b01-4229-43f3-9648-d2acf88abc55",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -364,111 +364,111 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 12,
-            "created_at": "2026-12-03T14:04:46.951157+00:00",
+            "created_at": "2026-12-03T14:23:59.406412+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 1,
             "server_version": 2
           },
           {
-            "id": "b0a55645-960b-4684-a17a-88b005d59b7e",
+            "id": "eda868ca-422b-43df-8a9b-5bece566ffdd",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 1
             },
-            "title": "pc1",
+            "title": "ipad1",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 14,
-            "created_at": "2026-12-03T14:04:46.956443+00:00",
+            "created_at": "2026-12-03T14:23:59.413406+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 2,
             "server_version": 3
           },
           {
-            "id": "e6d4c4d3-81dd-4cf5-b80f-ae11528a1947",
+            "id": "d50f4fbf-2fa6-4f2b-8851-8dc897c5c959",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 2
             },
-            "title": "pc2",
+            "title": "ipad2",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 16,
-            "created_at": "2026-12-03T14:04:46.9608+00:00",
+            "created_at": "2026-12-03T14:23:59.416353+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 3,
             "server_version": 4
           },
           {
-            "id": "be133a1c-c574-4a13-a862-1c27eddb285d",
+            "id": "586b34bc-146c-445b-8beb-d2d11efbbc53",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 3
             },
-            "title": "pc3",
+            "title": "ipad3",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 18,
-            "created_at": "2026-12-03T14:04:46.964402+00:00",
+            "created_at": "2026-12-03T14:23:59.419073+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 4,
             "server_version": 5
           },
           {
-            "id": "39eddc15-4232-460a-b638-5e9af8ade781",
+            "id": "e5a9ae84-0b69-4169-8ce9-15962ca5a5fb",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 4
             },
-            "title": "pc4",
+            "title": "ipad4",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 20,
-            "created_at": "2026-12-03T14:04:46.967087+00:00",
+            "created_at": "2026-12-03T14:23:59.422025+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 5,
             "server_version": 6
           },
           {
-            "id": "a8743319-e771-4622-9160-92fbb4ce225b",
+            "id": "7cbae871-0070-4800-ae37-6b8c95c8ea77",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 5
             },
-            "title": "pc5",
+            "title": "ipad5",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 22,
-            "created_at": "2026-12-03T14:04:46.969262+00:00",
+            "created_at": "2026-12-03T14:23:59.424017+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 6,
             "server_version": 7
           },
           {
-            "id": "80121629-c3d2-4296-a2c7-4b7e1771920e",
+            "id": "8ef17560-dfde-4390-9a0e-7ac6d2560345",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -478,16 +478,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 24,
-            "created_at": "2026-12-03T14:04:46.971552+00:00",
+            "created_at": "2026-12-03T14:23:59.427048+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 7,
             "server_version": 8
           },
           {
-            "id": "79ce5a2c-a17c-40b7-9180-a10392925555",
+            "id": "62b31b3f-9ea6-42bb-a2d6-e9ae812bb5ce",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -497,16 +497,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 26,
-            "created_at": "2026-12-03T14:04:46.974227+00:00",
+            "created_at": "2026-12-03T14:23:59.429453+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 8,
             "server_version": 9
           },
           {
-            "id": "20132895-f9a1-4321-965d-7996c4768d1b",
+            "id": "8c7c0262-851b-4ca4-9dd7-88bfb5c1d0c6",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -516,35 +516,35 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 28,
-            "created_at": "2026-12-03T14:04:46.97695+00:00",
+            "created_at": "2026-12-03T14:23:59.431506+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 9,
             "server_version": 10
           },
           {
-            "id": "fc25ccb2-1f76-4e58-8fee-74e988a4db49",
+            "id": "f60c88d9-5ec8-4d92-8227-3a39480733db",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 9
             },
-            "title": "ipad9",
+            "title": "pc9",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 30,
-            "created_at": "2026-12-03T14:04:46.979248+00:00",
+            "created_at": "2026-12-03T14:23:59.433648+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 10,
             "server_version": 11
           },
           {
-            "id": "8df6ca0f-f063-4143-9384-1ae6a475136b",
+            "id": "30331094-c4dd-4f2d-b119-592dfab2c64a",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -554,92 +554,92 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 32,
-            "created_at": "2026-12-03T14:04:46.981478+00:00",
+            "created_at": "2026-12-03T14:23:59.435686+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 11,
             "server_version": 12
           },
           {
-            "id": "83a465f4-cf63-4ee6-9593-02c066cfa621",
+            "id": "7c21a6e4-5177-4ecf-b48b-06a5619eb4e1",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 11
             },
-            "title": "ipad11",
+            "title": "pc11",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 34,
-            "created_at": "2026-12-03T14:04:46.982985+00:00",
+            "created_at": "2026-12-03T14:23:59.438083+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 12,
             "server_version": 13
           },
           {
-            "id": "9f07ff2f-bafa-4115-9bec-138af804ef7a",
+            "id": "d8ce0427-1280-4d5c-a1a6-a4adbd22fea1",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 12
             },
-            "title": "ipad12",
+            "title": "pc12",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 36,
-            "created_at": "2026-12-03T14:04:46.984916+00:00",
+            "created_at": "2026-12-03T14:23:59.440104+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 13,
             "server_version": 14
           },
           {
-            "id": "9513cc7d-0f1c-4c8e-ac86-b616d205c966",
+            "id": "9a8f9710-00c3-4826-9fa0-b9e15b0288a7",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 13
             },
-            "title": "pc13",
+            "title": "ipad13",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 38,
-            "created_at": "2026-12-03T14:04:46.987948+00:00",
+            "created_at": "2026-12-03T14:23:59.441818+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 14,
             "server_version": 15
           },
           {
-            "id": "e66a2f76-da15-4023-aa80-216fa369aa26",
+            "id": "f3982968-99a2-44d2-a2e9-a53164fea8c2",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 14
             },
-            "title": "ipad14",
+            "title": "pc14",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 40,
-            "created_at": "2026-12-03T14:04:46.990963+00:00",
+            "created_at": "2026-12-03T14:23:59.443413+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 15,
             "server_version": 16
           },
           {
-            "id": "55ea591d-ecda-4ca5-a2fe-eeb5b2ae346c",
+            "id": "eab50e00-2b49-435e-89dc-53f45c4ac3f1",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -649,16 +649,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 42,
-            "created_at": "2026-12-03T14:04:46.992998+00:00",
+            "created_at": "2026-12-03T14:23:59.446208+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 16,
             "server_version": 17
           },
           {
-            "id": "1990f42b-caa9-4c44-b39b-67d001f6098c",
+            "id": "0f794730-2656-4161-b0c4-98aa3e01db9a",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -668,16 +668,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 44,
-            "created_at": "2026-12-03T14:04:46.994682+00:00",
+            "created_at": "2026-12-03T14:23:59.448486+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 17,
             "server_version": 18
           },
           {
-            "id": "a1e03003-eb22-45c7-b5e9-65067c0088f7",
+            "id": "d817784d-0e2f-436c-8643-ce695bf6b0b9",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -687,16 +687,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 46,
-            "created_at": "2026-12-03T14:04:46.99651+00:00",
+            "created_at": "2026-12-03T14:23:59.450664+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 18,
             "server_version": 19
           },
           {
-            "id": "b0296058-2829-412c-9ab4-bd4993e6127f",
+            "id": "e546d856-0774-47a3-91ad-402919e9dd5c",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -706,16 +706,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 48,
-            "created_at": "2026-12-03T14:04:46.99806+00:00",
+            "created_at": "2026-12-03T14:23:59.453109+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 19,
             "server_version": 20
           },
           {
-            "id": "8b4c6b9d-4551-4294-99bf-32037600fccc",
+            "id": "424f78b7-2bdf-41dd-9a5c-84048133c1e0",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -725,9 +725,9 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 50,
-            "created_at": "2026-12-03T14:04:46.999533+00:00",
+            "created_at": "2026-12-03T14:23:59.454619+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 20,
@@ -846,7 +846,7 @@
         "cursor": 52,
         "phrases": [
           {
-            "id": "f96c7177-4b4a-4fd7-9b66-3165c078a599",
+            "id": "2166cc09-cee4-43fa-8525-8d4da5be3aae",
             "body": {
               "kind": "test",
               "notes": 2
@@ -855,11 +855,11 @@
             "deleted": true,
             "version": 3,
             "change_seq": 3,
-            "updated_at": "2026-12-03T14:04:46.928218+00:00",
+            "updated_at": "2026-12-03T14:23:59.375073+00:00",
             "updated_by": "pc"
           },
           {
-            "id": "1ef599e1-68fd-4571-90a8-08ee421e1d41",
+            "id": "ce8ea221-69c7-44fc-b29a-bb1c573b72bd",
             "body": {
               "kind": "test",
               "notes": 21
@@ -868,11 +868,11 @@
             "deleted": false,
             "version": 2,
             "change_seq": 9,
-            "updated_at": "2026-12-03T14:04:46.938067+00:00",
+            "updated_at": "2026-12-03T14:23:59.386979+00:00",
             "updated_by": null
           },
           {
-            "id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -882,11 +882,11 @@
             "deleted": false,
             "version": 21,
             "change_seq": 49,
-            "updated_at": "2026-12-03T14:04:46.99951+00:00",
+            "updated_at": "2026-12-03T14:23:59.454583+00:00",
             "updated_by": null
           },
           {
-            "id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "body": {
               "kind": "test",
               "notes": 12
@@ -895,13 +895,13 @@
             "deleted": false,
             "version": 3,
             "change_seq": 51,
-            "updated_at": "2026-12-03T14:04:47.029409+00:00",
+            "updated_at": "2026-12-03T14:23:59.483244+00:00",
             "updated_by": "ipad"
           }
         ],
         "conflicts": [
           {
-            "id": "020cde46-107b-451b-81bd-ecd4cade0dd3",
+            "id": "16f68b32-2498-4d66-837b-c4c269a3a9ec",
             "body": {
               "kind": "test",
               "notes": 13
@@ -910,16 +910,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "phrase_id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "change_seq": 7,
-            "created_at": "2026-12-03T14:04:46.934717+00:00",
+            "created_at": "2026-12-03T14:23:59.38295+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 0,
             "server_version": 2
           },
           {
-            "id": "85e625f7-0cc9-45b1-b0be-3f8048574bc8",
+            "id": "13654b01-4229-43f3-9648-d2acf88abc55",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -929,111 +929,111 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 12,
-            "created_at": "2026-12-03T14:04:46.951157+00:00",
+            "created_at": "2026-12-03T14:23:59.406412+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 1,
             "server_version": 2
           },
           {
-            "id": "b0a55645-960b-4684-a17a-88b005d59b7e",
+            "id": "eda868ca-422b-43df-8a9b-5bece566ffdd",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 1
             },
-            "title": "pc1",
+            "title": "ipad1",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 14,
-            "created_at": "2026-12-03T14:04:46.956443+00:00",
+            "created_at": "2026-12-03T14:23:59.413406+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 2,
             "server_version": 3
           },
           {
-            "id": "e6d4c4d3-81dd-4cf5-b80f-ae11528a1947",
+            "id": "d50f4fbf-2fa6-4f2b-8851-8dc897c5c959",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 2
             },
-            "title": "pc2",
+            "title": "ipad2",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 16,
-            "created_at": "2026-12-03T14:04:46.9608+00:00",
+            "created_at": "2026-12-03T14:23:59.416353+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 3,
             "server_version": 4
           },
           {
-            "id": "be133a1c-c574-4a13-a862-1c27eddb285d",
+            "id": "586b34bc-146c-445b-8beb-d2d11efbbc53",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 3
             },
-            "title": "pc3",
+            "title": "ipad3",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 18,
-            "created_at": "2026-12-03T14:04:46.964402+00:00",
+            "created_at": "2026-12-03T14:23:59.419073+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 4,
             "server_version": 5
           },
           {
-            "id": "39eddc15-4232-460a-b638-5e9af8ade781",
+            "id": "e5a9ae84-0b69-4169-8ce9-15962ca5a5fb",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 4
             },
-            "title": "pc4",
+            "title": "ipad4",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 20,
-            "created_at": "2026-12-03T14:04:46.967087+00:00",
+            "created_at": "2026-12-03T14:23:59.422025+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 5,
             "server_version": 6
           },
           {
-            "id": "a8743319-e771-4622-9160-92fbb4ce225b",
+            "id": "7cbae871-0070-4800-ae37-6b8c95c8ea77",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 5
             },
-            "title": "pc5",
+            "title": "ipad5",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 22,
-            "created_at": "2026-12-03T14:04:46.969262+00:00",
+            "created_at": "2026-12-03T14:23:59.424017+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 6,
             "server_version": 7
           },
           {
-            "id": "80121629-c3d2-4296-a2c7-4b7e1771920e",
+            "id": "8ef17560-dfde-4390-9a0e-7ac6d2560345",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -1043,16 +1043,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 24,
-            "created_at": "2026-12-03T14:04:46.971552+00:00",
+            "created_at": "2026-12-03T14:23:59.427048+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 7,
             "server_version": 8
           },
           {
-            "id": "79ce5a2c-a17c-40b7-9180-a10392925555",
+            "id": "62b31b3f-9ea6-42bb-a2d6-e9ae812bb5ce",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -1062,16 +1062,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 26,
-            "created_at": "2026-12-03T14:04:46.974227+00:00",
+            "created_at": "2026-12-03T14:23:59.429453+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 8,
             "server_version": 9
           },
           {
-            "id": "20132895-f9a1-4321-965d-7996c4768d1b",
+            "id": "8c7c0262-851b-4ca4-9dd7-88bfb5c1d0c6",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -1081,35 +1081,35 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 28,
-            "created_at": "2026-12-03T14:04:46.97695+00:00",
+            "created_at": "2026-12-03T14:23:59.431506+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 9,
             "server_version": 10
           },
           {
-            "id": "fc25ccb2-1f76-4e58-8fee-74e988a4db49",
+            "id": "f60c88d9-5ec8-4d92-8227-3a39480733db",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 9
             },
-            "title": "ipad9",
+            "title": "pc9",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 30,
-            "created_at": "2026-12-03T14:04:46.979248+00:00",
+            "created_at": "2026-12-03T14:23:59.433648+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 10,
             "server_version": 11
           },
           {
-            "id": "8df6ca0f-f063-4143-9384-1ae6a475136b",
+            "id": "30331094-c4dd-4f2d-b119-592dfab2c64a",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -1119,92 +1119,92 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 32,
-            "created_at": "2026-12-03T14:04:46.981478+00:00",
+            "created_at": "2026-12-03T14:23:59.435686+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 11,
             "server_version": 12
           },
           {
-            "id": "83a465f4-cf63-4ee6-9593-02c066cfa621",
+            "id": "7c21a6e4-5177-4ecf-b48b-06a5619eb4e1",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 11
             },
-            "title": "ipad11",
+            "title": "pc11",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 34,
-            "created_at": "2026-12-03T14:04:46.982985+00:00",
+            "created_at": "2026-12-03T14:23:59.438083+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 12,
             "server_version": 13
           },
           {
-            "id": "9f07ff2f-bafa-4115-9bec-138af804ef7a",
+            "id": "d8ce0427-1280-4d5c-a1a6-a4adbd22fea1",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 12
             },
-            "title": "ipad12",
+            "title": "pc12",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 36,
-            "created_at": "2026-12-03T14:04:46.984916+00:00",
+            "created_at": "2026-12-03T14:23:59.440104+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 13,
             "server_version": 14
           },
           {
-            "id": "9513cc7d-0f1c-4c8e-ac86-b616d205c966",
+            "id": "9a8f9710-00c3-4826-9fa0-b9e15b0288a7",
             "body": {
-              "by": "pc",
+              "by": "ipad",
               "kind": "test",
               "notes": 13
             },
-            "title": "pc13",
+            "title": "ipad13",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 38,
-            "created_at": "2026-12-03T14:04:46.987948+00:00",
+            "created_at": "2026-12-03T14:23:59.441818+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 14,
             "server_version": 15
           },
           {
-            "id": "e66a2f76-da15-4023-aa80-216fa369aa26",
+            "id": "f3982968-99a2-44d2-a2e9-a53164fea8c2",
             "body": {
-              "by": "ipad",
+              "by": "pc",
               "kind": "test",
               "notes": 14
             },
-            "title": "ipad14",
+            "title": "pc14",
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 40,
-            "created_at": "2026-12-03T14:04:46.990963+00:00",
+            "created_at": "2026-12-03T14:23:59.443413+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 15,
             "server_version": 16
           },
           {
-            "id": "55ea591d-ecda-4ca5-a2fe-eeb5b2ae346c",
+            "id": "eab50e00-2b49-435e-89dc-53f45c4ac3f1",
             "body": {
               "by": "pc",
               "kind": "test",
@@ -1214,16 +1214,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 42,
-            "created_at": "2026-12-03T14:04:46.992998+00:00",
+            "created_at": "2026-12-03T14:23:59.446208+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 16,
             "server_version": 17
           },
           {
-            "id": "1990f42b-caa9-4c44-b39b-67d001f6098c",
+            "id": "0f794730-2656-4161-b0c4-98aa3e01db9a",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -1233,16 +1233,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 44,
-            "created_at": "2026-12-03T14:04:46.994682+00:00",
+            "created_at": "2026-12-03T14:23:59.448486+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 17,
             "server_version": 18
           },
           {
-            "id": "a1e03003-eb22-45c7-b5e9-65067c0088f7",
+            "id": "d817784d-0e2f-436c-8643-ce695bf6b0b9",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -1252,16 +1252,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 46,
-            "created_at": "2026-12-03T14:04:46.99651+00:00",
+            "created_at": "2026-12-03T14:23:59.450664+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 18,
             "server_version": 19
           },
           {
-            "id": "b0296058-2829-412c-9ab4-bd4993e6127f",
+            "id": "e546d856-0774-47a3-91ad-402919e9dd5c",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -1271,16 +1271,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 48,
-            "created_at": "2026-12-03T14:04:46.99806+00:00",
+            "created_at": "2026-12-03T14:23:59.453109+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 19,
             "server_version": 20
           },
           {
-            "id": "8b4c6b9d-4551-4294-99bf-32037600fccc",
+            "id": "424f78b7-2bdf-41dd-9a5c-84048133c1e0",
             "body": {
               "by": "ipad",
               "kind": "test",
@@ -1290,16 +1290,16 @@
             "device": null,
             "deleted": false,
             "resolved": false,
-            "phrase_id": "879063bb-ee9a-4239-887d-c59810040b9f",
+            "phrase_id": "314bb374-8354-4f97-a389-7696cf4e81aa",
             "change_seq": 50,
-            "created_at": "2026-12-03T14:04:46.999533+00:00",
+            "created_at": "2026-12-03T14:23:59.454619+00:00",
             "resolution": null,
             "resolved_at": null,
             "base_version": 20,
             "server_version": 21
           },
           {
-            "id": "1610adb3-11d8-4446-bd70-791482066a82",
+            "id": "0b236528-464c-42cf-99d2-8b40e8a7ada6",
             "body": {
               "kind": "test",
               "notes": 12
@@ -1308,11 +1308,11 @@
             "device": "ipad",
             "deleted": false,
             "resolved": true,
-            "phrase_id": "cc72d47f-fd71-4314-acac-b0eb669ef2fa",
+            "phrase_id": "c6807184-72d0-4dad-8892-662cdb580abb",
             "change_seq": 52,
-            "created_at": "2026-12-03T14:04:46.932245+00:00",
+            "created_at": "2026-12-03T14:23:59.379972+00:00",
             "resolution": "conflict",
-            "resolved_at": "2026-12-03T14:04:47.029409+00:00",
+            "resolved_at": "2026-12-03T14:23:59.483244+00:00",
             "base_version": 1,
             "server_version": 2
           }
@@ -1410,7 +1410,7 @@
           "phrases": 49152,
           "conflicts": 49152
         },
-        "database_bytes": 8166423,
+        "database_bytes": 8240151,
         "phrases_row_bytes": 0,
         "phrases_body_bytes": 0,
         "conflicts_row_bytes": 0
@@ -1488,10 +1488,10 @@
           "phrases": 49152,
           "conflicts": 49152
         },
-        "database_bytes": 8166423,
+        "database_bytes": 8240151,
         "phrases_row_bytes": 560,
         "phrases_body_bytes": 192,
-        "conflicts_row_bytes": 3936
+        "conflicts_row_bytes": 3920
       }
     },
     {
