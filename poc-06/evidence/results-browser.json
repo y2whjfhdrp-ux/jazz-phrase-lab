@@ -1,5 +1,5 @@
 {
- "date": "2026-12-03T10:44:37.062Z",
+ "date": "2026-12-03T11:04:50.420Z",
  "env": {
   "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
   "sampleRate": 44100,
@@ -17,28 +17,28 @@
  "samples": {
   "count": 22,
   "bytes": 897881,
-  "loadMs": 76,
+  "loadMs": 103,
   "trimsMs": {
-   "C2": 6.53,
    "A1": 6.39,
+   "C2": 6.53,
    "Ds2": 8.12,
    "A2": 10.52,
    "C3": 9.66,
-   "Fs3": 11.11,
-   "Ds3": 11.25,
    "Fs2": 5.12,
-   "C4": 10.07,
+   "Ds3": 11.25,
    "Ds4": 9.3,
+   "Fs3": 11.11,
    "A3": 9.3,
    "Fs4": 10.2,
    "A4": 7.73,
-   "C5": 4.76,
+   "C4": 10.07,
    "Ds5": 10.18,
-   "A5": 5.67,
+   "C5": 4.76,
    "C6": 10.34,
-   "Fs5": 9.39,
-   "Fs6": 7.82,
    "Ds6": 8.16,
+   "A5": 5.67,
+   "Fs6": 7.82,
+   "Fs5": 9.39,
    "A6": 7.05,
    "C7": 6.62
   }
@@ -851,6 +851,7 @@
   },
   {
    "id": "C-Q08-L2-loop",
+   "interrupted": false,
    "missing": 0,
    "extra": 0,
    "late": 0,
@@ -864,17 +865,17 @@
  "start": [
   {
    "firstUnlock": false,
-   "tapToScheduleMs": 0.6,
-   "tapToSoundMs": 64.7,
+   "tapToScheduleMs": 1,
+   "tapToSoundMs": 69,
    "leadMs": 30,
    "outputLatencyMs": 32
   }
  ],
  "highlight": {
   "n": 17,
-  "meanMs": 11.8,
-  "p95AbsMs": 12,
-  "maxAbsMs": 12
+  "meanMs": 9.8,
+  "p95AbsMs": 10.1,
+  "maxAbsMs": 10.1
  },
  "wallSeconds": 168,
  "errors": []

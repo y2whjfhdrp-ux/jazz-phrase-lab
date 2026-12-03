@@ -85,11 +85,18 @@
     const sched = performance.now();
     // tap -> first sound as heard (count-in excluded: the first scheduled event is the reference)
     const firstAt = t0 + (tl.countIn.length ? 0 : tl.musicStart);
-    const rec = { firstUnlock, tapToScheduleMs: +(sched - tap).toFixed(1), tapToSoundMs: +(state.player.perfOf(firstAt) - tap).toFixed(1),
+    const rec = { firstUnlock, tapToScheduleMs: +(sched - tap).toFixed(1), tapToSoundMs: +(soundAt(firstAt, raw) - tap).toFixed(1),
       leadMs: +((t0 - raw.currentTime) * 1000).toFixed(1), outputLatencyMs: raw.outputLatency ? +(raw.outputLatency * 1000).toFixed(1) : null };
     state.startLog.push(rec);
     $('#playInfo').textContent = `再生中（タップ→音 ${rec.tapToSoundMs} ms${firstUnlock ? '・初回' : ''}）`;
     startHL();
+  }
+  // heard time of a context time in performance.now() ms. Right after the first unlock the output timestamp is still
+  // stale, so fall back to "now + time until it is played + output latency" when the mapping is not plausible.
+  function soundAt(ctxTime, raw) {
+    const viaTs = state.player.perfOf(ctxTime);
+    const direct = performance.now() + (ctxTime - raw.currentTime + (raw.outputLatency || raw.baseLatency || 0)) * 1000;
+    return Math.abs(viaTs - direct) > 200 ? direct : viaTs;
   }
   function restartIfPlaying() { updateHints(); if (state.player?.playing) play(); }
   $('#play').onclick = play;
@@ -207,7 +214,8 @@
     if (recording) await sleep(300);
     const done = new Promise(res => { const prev = p.onstop; p.onstop = why => { p.onstop = prev; prev?.(why); res(why); }; });
     const t0 = p.start(tl, opts);
-    if (opts.stopAfter) { await sleep(opts.stopAfter); p.stop(); await sleep(400); } else await done;
+    let why = 'stop';
+    if (opts.stopAfter) { await sleep(opts.stopAfter); p.stop(); await sleep(400); } else why = await done;
     await p.flushDetector();
     let on, peaks;
     if (recording) {
@@ -237,7 +245,7 @@
     }
     on = on.map(t => t - detOff).filter(t => t >= t0 - 0.01);
     peaks = peaks.map(([t, m]) => [t - detOff, m]);
-    return { t0, on, peaks, detOffMs: +(detOff * 1000).toFixed(2), log: p.log.slice(), stopAt: p.stopAt, late: p.log.filter(l => l.late).length };
+    return { t0, on, peaks, interrupted: !opts.stopAfter && why !== 'end', detOffMs: +(detOff * 1000).toFixed(2), log: p.log.slice(), stopAt: p.stopAt, late: p.log.filter(l => l.late).length };
   }
   async function realtimeSuite(log = () => { }, { long = false } = {}) {
     const out = [];
@@ -245,7 +253,7 @@
       const tl = TL.build(Q.Q01, { bpm, swing: r });
       const res = await playAndCollect(tl, { sound: 'test' });
       const m = match(res.on, expectedTimes(res.log));
-      out.push({ id: `C-Q01-${bpm}-${(r * 100).toFixed(1)}`, bpm, swing: r, missing: m.missing, extra: m.extra, ...(m.missing ? { dbg: m.pairs.map(q => q[0] === null ? 'X' + (q[1] - res.t0).toFixed(3) : +((q[0] - q[1]) * 1000).toFixed(2)).join(' ') + ' | on ' + res.on.map(t => (t - res.t0).toFixed(3)).join(' ') } : {}), late: res.late, detOffMs: res.detOffMs, ...stats(m.pairs) });
+      out.push({ id: `C-Q01-${bpm}-${(r * 100).toFixed(1)}`, bpm, swing: r, interrupted: res.interrupted, missing: m.missing, extra: m.extra, ...(m.missing ? { dbg: m.pairs.map(q => q[0] === null ? 'X' + (q[1] - res.t0).toFixed(3) : +((q[0] - q[1]) * 1000).toFixed(2)).join(' ') + ' | on ' + res.on.map(t => (t - res.t0).toFixed(3)).join(' ') } : {}), late: res.late, detOffMs: res.detOffMs, ...stats(m.pairs) });
       log(`C Q01 ${bpm} ${(r * 100).toFixed(1)}`);
     }
     // stop: 8 times at different moments. No onset after the stop; piano level gone within 100 ms
@@ -271,7 +279,7 @@
       const tl = TL.build(Q.Q08, { bpm: 180, swing: 2 / 3, loop: Q.Q08loops.L2 });
       const res = await playAndCollect(tl, { sound: 'test', loop: true, passes: 4 });
       const m = match(res.on, expectedTimes(res.log));
-      out.push({ id: 'C-Q08-L2-loop', missing: m.missing, extra: m.extra, late: res.late, ...stats(m.pairs) });
+      out.push({ id: 'C-Q08-L2-loop', interrupted: res.interrupted, missing: m.missing, extra: m.extra, late: res.late, ...stats(m.pairs) });
     }
     if (long) {
       log('C 5分の連続再生（Q10, 120 BPM, Swing 66.7）…');
@@ -283,7 +291,7 @@
       const m = match(res.on, expectedTimes(res.log));
       const ok = m.pairs.filter(p => p[0] !== null).map(p => (p[0] - p[1]) * 1000);
       const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
-      out.push({ id: 'C-Q10-5min', seconds: +(c1 - c0).toFixed(1), onsets: res.on.length, missing: m.missing, extra: m.extra, late: res.late,
+      out.push({ id: 'C-Q10-5min', interrupted: res.interrupted, seconds: +(c1 - c0).toFixed(1), onsets: res.on.length, missing: m.missing, extra: m.extra, late: res.late,
         driftMs: +(avg(ok.slice(-10)) - avg(ok.slice(0, 10))).toFixed(3), audioVsWallPpm: +(((c1 - c0) * 1000 / (p1 - p0) - 1) * 1e6).toFixed(1), ...stats(m.pairs) });
     }
     return out;
@@ -308,7 +316,7 @@
       p95AbsMs: d.length ? +A.pct(d.map(Math.abs), 95).toFixed(1) : null, maxAbsMs: d.length ? +Math.max(...d.map(Math.abs)).toFixed(1) : null };
   }
   function summary(r) {
-    const pick = arr => (arr || []).map(x => ({ id: x.id, p95: x.intervalP95Ms, max: x.intervalMaxMs, missing: x.missing, extra: x.extra, late: x.late, ...(x.driftMs !== undefined ? { driftMs: x.driftMs, ppm: x.audioVsWallPpm } : {}), ...(x.newOnsets !== undefined ? { newOnsets: x.newOnsets, peak: x.maxPeakAfter100ms } : {}), ...(x.maxMs !== undefined ? { attackMin: x.minMs, attackMax: x.maxMs } : {}), ...(x.sounding !== undefined ? { sounding: x.sounding, expected: x.expected, pianoError: x.pianoError } : {}) }));
+    const pick = arr => (arr || []).map(x => ({ id: x.id, ...(x.interrupted ? { interrupted: '中断（タブが隠れた・停止）' } : {}), p95: x.intervalP95Ms, max: x.intervalMaxMs, missing: x.missing, extra: x.extra, late: x.late, ...(x.driftMs !== undefined ? { driftMs: x.driftMs, ppm: x.audioVsWallPpm } : {}), ...(x.newOnsets !== undefined ? { newOnsets: x.newOnsets, peak: x.maxPeakAfter100ms } : {}), ...(x.maxMs !== undefined ? { attackMin: x.minMs, attackMax: x.maxMs } : {}), ...(x.sounding !== undefined ? { sounding: x.sounding, expected: x.expected, pianoError: x.pianoError } : {}) }));
     return { env: r.env, samples: r.samples, offline: pick(r.offline), realtime: pick(r.realtime), start: r.start, highlight: r.highlight };
   }
   $('#suite').onclick = async () => { $('#suite').disabled = true; try { await runSuite({ long: $('#long').checked }); } catch (e) { alertBox('測定エラー：' + (e.stack || e)); } $('#suite').disabled = false; };
