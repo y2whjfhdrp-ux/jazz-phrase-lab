@@ -69,6 +69,10 @@ async function newDevice(name, { width = 1024, height = 900 } = {}) {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
     if (dev.net === 'down') return route.abort('internetdisconnected');
     if (dev.net === 'paused') return route.fulfill({ status: 540, headers: cors, contentType: 'text/plain', body: 'Project paused (simulated)' });
+    if (dev.net === 'restoring' && /\/rest\/v1\/rpc\//.test(req.url())) {
+      return route.fulfill({ status: 404, headers: cors, contentType: 'application/json',
+        body: JSON.stringify({ code: 'PGRST202', details: null, hint: null, message: 'Could not find the function public.poc10_push in the schema cache (simulated)' }) });
+    }
     const reply = (status, data) => route.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(data) });
     const client = await pool.connect();
     try {
@@ -191,6 +195,8 @@ try {
     await waitBadge(ipad, /競合あり 1件/);
     await syncClick(pc);
     await waitBadge(pc, /競合あり 1件/);
+    // The badge is drawn a moment before the comparison cards.
+    await pc.page.waitForFunction(() => /iPadで直した/.test(document.querySelector('#conflicts').textContent), null, { timeout: 5000 }).catch(() => {});
     const sides = await pc.page.textContent('#conflicts');
     const both = sides.includes('PCで直した') && sides.includes('iPadで直した');
     const r1 = await rows();
@@ -204,6 +210,49 @@ try {
     record('P3', '競合→両方の端末で「競合あり」→両方の版を表示→選んだ版が両方に反映',
       both && r1[0].body.memo === 'PCで直した' && r2[0].body.memo === 'iPadで直した' && c.length === 1 && c[0].resolved && ipadMemo === 'iPadで直した',
       { cloudBefore: r1[0].body.memo, cloudAfter: r2[0].body.memo, ipadMemo, conflicts: c.length });
+  }
+
+  // P3b: a copy sent half-way through typing, then more typing -> only ONE open conflict
+  {
+    await syncClick(ipad);
+    await waitBadge(ipad, /同期済み/);
+    await openFirst(ipad);
+    ipad.net = 'down';
+    await typeMemo(ipad, 'iPadで途中');
+    await ipad.page.click('#ed-save');                   // tried to send the half-typed memo
+    await waitBadge(ipad, /送信待ち/);
+    await typeMemo(ipad, 'iPadで途中から完成');
+    await typeMemo(pc, 'PCが先に直した');
+    await pc.page.click('#ed-save');
+    await waitBadge(pc, /同期済み/);
+    ipad.net = 'ok';
+    await syncClick(ipad);
+    await waitBadge(ipad, /競合あり 1件/);
+    await ipad.page.waitForTimeout(500);
+    const c = (await conflictsRows()).filter((x) => !['オフラインで書いた', 'iPadで直した'].includes(x.body.memo));
+    const open = c.filter((x) => !x.resolved).map((x) => x.body.memo);
+    const retired = c.filter((x) => x.resolved && x.resolution === 'current').map((x) => x.body.memo);
+    const shown = await ipad.page.textContent('#conflicts');
+    record('P3b', '打っている途中の版と打ち終わった版：競合の表示は1件（新しい版）、古い版はクラウドに残して片付け済み',
+      open.length === 1 && open[0] === 'iPadで途中から完成' && retired.includes('iPadで途中') && shown.includes('iPadで途中から完成') && !shown.includes('iPadで途中<'),
+      { open, retired });
+    await ipad.page.click('#conflicts [data-keep="current"]');
+    await waitBadge(ipad, /同期済み/);
+    await syncClick(pc);
+    await waitBadge(pc, /同期済み/);
+  }
+
+  // P4b: right after "Restore project" the API answers 404 PGRST202 for a while
+  {
+    pc.net = 'restoring';
+    await typeMemo(pc, '再開中に書いた');
+    await pc.page.click('#ed-save');
+    await pc.page.waitForFunction(() => /再開している途中/.test(document.querySelector('#sync-reason').textContent));
+    pc.net = 'ok';
+    await syncClick(pc);
+    await waitBadge(pc, /同期済み/);
+    const r = await rows();
+    record('P4b', '再開の途中（404 PGRST202）は「再開している途中」と表示し、準備ができたら送る', r.some((x) => x.body.memo === '再開中に書いた'));
   }
 
   // P4: paused project (HTTP 540) and unreachable -> reason shown, edits kept, sent after restore
@@ -289,7 +338,7 @@ try {
   server.close();
 }
 
-const pass = results.length >= 7 && results.every((r) => r.pass);
+const pass = results.length >= 9 && results.every((r) => r.pass);
 fs.mkdirSync(path.join(root, 'evidence'), { recursive: true });
 fs.writeFileSync(path.join(root, 'evidence', 'page-auto.json'), JSON.stringify({ generatedAt: new Date().toISOString(), overall: pass ? 'pass' : 'fail', results }, null, 2) + '\n');
 console.log('overall:', pass ? 'pass' : 'fail');

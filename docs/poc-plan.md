@@ -336,8 +336,8 @@ SupabaseではAuthとPostgreSQLのRow Level Security（RLS）を組み合わせ�
 | 圧縮MusicXML | fflate | 検証必須 |
 | 状態管理 | Zustand | 暫定採用 |
 | データ検証 | Zod | 暫定採用 |
-| ローカル保存 | IndexedDB・Dexie.js | 検証必須 |
-| クラウド | Supabase・PostgreSQL（無料プラン、東京）。アクセス制御はRLS（持ち主＋許可リスト） | 認証部分は採用（POC-09、2026-12-03）。保存・同期はPOC-10 |
+| ローカル保存 | IndexedDB・Dexie.js 4.4.7（端末先保存、送信待ちの印・送信番号・版番号を持つ） | 採用（POC-10、2026-12-04） |
+| クラウド | Supabase・PostgreSQL（無料プラン、東京）。アクセス制御はRLS（持ち主＋許可リスト）。書き込みは関数（版番号で競合検知、送信番号で再送を判定）、取り込みは変更の通し番号で差分 | 採用（認証POC-09、2026-12-03。保存・同期POC-10、2026-12-04） |
 | 認証 | Supabase Auth＋Googleログイン（PKCE）、supabase-js 2.119.2 | 採用（POC-09、2026-12-03） |
 | ホスティング | Cloudflare（POC-09ではWorkersの静的配信で公開） | 暫定採用 |
 | PWA | vite-plugin-pwa | 検証必須 |

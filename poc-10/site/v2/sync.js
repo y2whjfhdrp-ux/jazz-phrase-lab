@@ -139,22 +139,33 @@ export function createSync({ db, remote, device = 'device', now = () => Date.now
       // here (unless the person kept editing: then keep their newer edits dirty,
       // they will become another conflict copy and nothing is lost).
       const server = await remote.fetchPhrase(id);
+      let retire = null;
       await db.transaction('rw', db.phrases, db.conflicts, async () => {
-        await db.conflicts.put({
-          id: res.conflict_id, phraseId: id, title: p.title, body: p.body, deleted: p.deleted,
-          baseVersion: p.base, serverVersion: res.version, device: dev(), resolved: 0, createdAt: now(),
-        });
+        const known = await db.conflicts.get(res.conflict_id);
+        if (!known) {
+          await db.conflicts.put({
+            id: res.conflict_id, phraseId: id, title: p.title, body: p.body, deleted: p.deleted,
+            baseVersion: p.base, serverVersion: res.version, device: dev(), resolved: 0, createdAt: now(),
+          });
+        }
         const rec = await db.phrases.get(id);
         if (!rec || !rec.pending || rec.pending.opId !== p.opId) return;
         rec.pending = null;
+        // A copy sent half-way through typing is replaced by the newer copy:
+        // the older one is settled automatically (it stays in the cloud).
+        if (rec.supersedes && rec.supersedes !== res.conflict_id) retire = rec.supersedes;
         if (rec.rev === p.rev) {
           rec.dirty = 0;
+          rec.supersedes = null;
           if (server) applyServerRow(rec, server);
           else rec.serverVersion = res.version;
+        } else {
+          rec.supersedes = res.conflict_id;                    // newer edits will make a newer copy
         }
         await db.phrases.put(rec);
       });
       log({ t: 'push', id, status: 'conflict', conflict: res.conflict_id, replay: !!res.replay });
+      if (retire) await retireConflict(retire);
     } else {
       throw new RemoteError('server', 'unexpected answer ' + JSON.stringify(res));
     }
@@ -211,7 +222,9 @@ export function createSync({ db, remote, device = 'device', now = () => Date.now
             ...(old || {}),
             id: c.id, phraseId: c.phrase_id, title: c.title, body: c.body, deleted: c.deleted,
             baseVersion: c.base_version, serverVersion: c.server_version, device: c.device,
-            resolved: c.resolved ? 1 : 0, resolution: c.resolution || null, createdAt: Date.parse(c.created_at) || (old && old.createdAt) || 0,
+            resolved: c.resolved || (old && old.retire) ? 1 : 0,
+            resolution: c.resolution || (old && old.retire ? 'superseded' : null),
+            retire: (old && old.retire && !c.resolved) ? old.retire : null, createdAt: Date.parse(c.created_at) || (old && old.createdAt) || 0,
             pendingResolve: c.resolved ? null : (old && old.pendingResolve) || null,
           });
         }
@@ -255,7 +268,33 @@ export function createSync({ db, remote, device = 'device', now = () => Date.now
     return res;
   }
 
+  // Settle an older copy of the same edit (keep the cloud version). Marked
+  // settled here at once; the cloud is told now or on the next sync.
+  async function retireConflict(conflictId) {
+    let opId = null;
+    await db.transaction('rw', db.conflicts, async () => {
+      const c = await db.conflicts.get(conflictId);
+      if (!c || (c.resolved && !c.retire)) return;
+      c.retire = c.retire || { opId: newId() };
+      c.resolved = 1;
+      c.resolution = 'superseded';
+      await db.conflicts.put(c);
+      opId = c.retire.opId;
+    });
+    if (!opId) return;
+    const res = await remote.resolve({
+      p_op_id: opId, p_conflict_id: conflictId, p_keep: 'current', p_base_version: 0, p_device: dev(),
+    });
+    await db.transaction('rw', db.conflicts, async () => {
+      const c = await db.conflicts.get(conflictId);
+      if (c) { c.retire = null; await db.conflicts.put(c); }
+    });
+    log({ t: 'retire', conflictId, status: res.status });
+  }
+
   async function resendResolves() {
+    const retiring = await db.conflicts.filter((c) => !!c.retire).toArray();
+    for (const c of retiring) await retireConflict(c.id);
     const open = await db.conflicts.where('resolved').equals(0).toArray();
     for (const c of open) {
       if (c.pendingResolve) await resolve(c.id, c.pendingResolve.keep);

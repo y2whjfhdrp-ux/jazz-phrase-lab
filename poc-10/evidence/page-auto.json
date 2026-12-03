@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:22:04.421Z",
+  "generatedAt": "2026-12-03T15:32:33.785Z",
   "overall": "pass",
   "results": [
     {
@@ -9,7 +9,7 @@
       "detail": {
         "badgeBeforeSend": "送信中・待ち 1件",
         "rows": 1,
-        "ms": 2295
+        "ms": 2308
       }
     },
     {
@@ -44,6 +44,25 @@
       }
     },
     {
+      "id": "P3b",
+      "what": "打っている途中の版と打ち終わった版：競合の表示は1件（新しい版）、古い版はクラウドに残して片付け済み",
+      "pass": true,
+      "detail": {
+        "open": [
+          "iPadで途中から完成"
+        ],
+        "retired": [
+          "iPadで途中"
+        ]
+      }
+    },
+    {
+      "id": "P4b",
+      "what": "再開の途中（404 PGRST202）は「再開している途中」と表示し、準備ができたら送る",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "id": "P4",
       "what": "休止（540）：理由を表示、再読み込みしても残る、復旧後に自動で送る",
       "pass": true,
@@ -55,7 +74,7 @@
           "kind": "paused",
           "waitingBefore": 2,
           "raw": {
-            "at": "2026-12-03T14:21:53.216Z",
+            "at": "2026-12-03T15:32:22.242Z",
             "kind": "poc10_push",
             "status": 540,
             "body": "Project paused (simulated)"

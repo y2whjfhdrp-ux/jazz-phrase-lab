@@ -122,6 +122,7 @@ async function openFor(userId) {
     log: (e) => {
       if (e.t === 'push' && e.status === 'conflict') addRecord({ id: 'conflict', label: '競合を検出（両方の版を保存）', pass: null, detail: e });
       if (e.t === 'resolve') addRecord({ id: 'resolve', label: '競合を片付けた', pass: null, detail: e });
+      if (e.t === 'retire') addRecord({ id: 'retire', label: '打っている途中の競合の版を、新しい版に置き換えた（古い版はクラウドに残す）', pass: null, detail: e });
     },
   });
   sync.onChange(() => { render(); refreshEditorFromDb(); });

@@ -1,0 +1,431 @@
+{
+  "page": "v0.1",
+  "build": {
+    "name": "v2",
+    "dbVersion": 2
+  },
+  "device": "PC Chrome",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "screen": "1280x800",
+  "savedAt": "2026-12-03T15:16:14.616Z",
+  "log": [
+    {
+      "at": "2026-12-03T14:53:28.275Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を止めた（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:53:28.282Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T14:53:28.280Z",
+          "kind": "poc10_pull",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T14:53:34.269Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を戻した（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:53:34.411Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 6,
+        "kind": "unreachable",
+        "waitingBefore": 0,
+        "raw": {
+          "at": "2026-12-03T14:53:33.624Z",
+          "kind": "poc10_pull",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T14:53:35.992Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を止めた（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:53:35.997Z",
+      "build": "v1",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T14:53:35.997Z",
+          "kind": "poc10_pull",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T14:54:27.545Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T14:54:27.544Z",
+          "kind": "poc10_push",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T14:54:36.737Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を戻した（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:54:37.252Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 10,
+        "kind": "unreachable",
+        "waitingBefore": 1,
+        "raw": {
+          "at": "2026-12-03T14:54:33.563Z",
+          "kind": "poc10_push",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T14:54:45.881Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M6",
+      "label": "/v1/ で作った未送信の編集が、/v2/ を開いても残っていて送られた",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T14:55:02.276Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M2",
+      "label": "クラウドの自己テスト",
+      "pass": true,
+      "detail": "○ 新規（版0から）\n○ 同じ送信番号で再送→前の答え\n○ 更新（版1から）\n○ 古い版（1）から→競合\n○ 競合を再送→同じ競合\n○ 取り込みに版2と競合が入る\n○ 正本は版2のまま\n○ 競合を片付ける（いまの版を残す）\n○ 後片付け（削除の印）"
+    },
+    {
+      "at": "2026-12-03T14:55:32.887Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を止めた（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:55:32.894Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T14:55:32.894Z",
+          "kind": "poc10_pull",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T14:55:51.442Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch (通信を止める：疑似)",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T14:55:51.441Z",
+          "kind": "poc10_push",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T14:55:53.659Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "switch",
+      "label": "通信を戻した（疑似）",
+      "pass": null
+    },
+    {
+      "at": "2026-12-03T14:55:53.908Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 2,
+        "kind": "unreachable",
+        "waitingBefore": 1,
+        "raw": {
+          "at": "2026-12-03T14:55:53.448Z",
+          "kind": "poc10_push",
+          "simulated": true,
+          "message": "blocked by the test switch"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T14:56:06.014Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M4",
+      "label": "PC：「通信を止める（疑似）」で編集→再読み込み→オフにすると、編集が残っていて送られた",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:04:19.441Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M1",
+      "label": "PCで作ったフレーズがiPadに出た（逆も）。タブに戻るとすぐ、そのままでも30秒以内",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:04:21.055Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M3",
+      "label": "iPad：機内モードで編集→タブを閉じる→機内モードを切って開き直すと、編集が残っていて送られ、PCにも出た（重複なし）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:06:36.251Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M5",
+      "label": "両方で同じフレーズを直すと、両方で「競合あり」。見比べて選んだ版が両方に反映された",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:09:18.000Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:09:17.997Z",
+          "kind": "poc10_pull",
+          "network": true,
+          "name": "TypeError",
+          "message": "Failed to fetch"
+        },
+        "waiting": 0
+      }
+    },
+    {
+      "at": "2026-12-03T15:10:23.254Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：unreachable",
+      "pass": null,
+      "detail": {
+        "kind": "unreachable",
+        "message": "TypeError: Failed to fetch",
+        "status": 0,
+        "code": "",
+        "raw": {
+          "at": "2026-12-03T15:10:23.253Z",
+          "kind": "poc10_push",
+          "network": true,
+          "name": "TypeError",
+          "message": "Failed to fetch"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:13:16.303Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "unreachable",
+      "label": "送れない：server",
+      "pass": null,
+      "detail": {
+        "kind": "server",
+        "message": "Could not find the function public.poc10_push(p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title) in the schema cache",
+        "status": 404,
+        "code": "PGRST202",
+        "raw": {
+          "at": "2026-12-03T15:13:16.302Z",
+          "kind": "poc10_push",
+          "status": 404,
+          "body": "{\"code\":\"PGRST202\",\"details\":\"Searched for the function public.poc10_push with parameters p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hint\":null,\"message\":\"Could not find the funct"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "at": "2026-12-03T15:13:46.389Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "recovered",
+      "label": "通信が戻り、自動で送った",
+      "pass": true,
+      "detail": {
+        "outageSeconds": 203,
+        "kind": "server",
+        "waitingBefore": 1,
+        "raw": {
+          "at": "2026-12-03T15:13:16.302Z",
+          "kind": "poc10_push",
+          "status": 404,
+          "body": "{\"code\":\"PGRST202\",\"details\":\"Searched for the function public.poc10_push with parameters p_base_version, p_body, p_deleted, p_device, p_id, p_op_id, p_title or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hint\":null,\"message\":\"Could not find the funct"
+        }
+      }
+    },
+    {
+      "at": "2026-12-03T15:15:50.521Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M7",
+      "label": "休止中は理由が出て編集が端末に残り、再開（Restore）後に自動で送られた。消えたものはない",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "at": "2026-12-03T15:16:03.310Z",
+      "build": "v2",
+      "device": "PC Chrome",
+      "id": "M8",
+      "label": "容量・通信量（簡易）",
+      "pass": true,
+      "detail": {
+        "fixtureChars": {
+          "X01": 10285,
+          "X02": 6840,
+          "X03": 3050,
+          "X04": 2361,
+          "X05": 2847
+        },
+        "usage": {
+          "ops": 25,
+          "phrases": 7,
+          "conflicts": 3,
+          "table_bytes": {
+            "ops": 32768,
+            "phrases": 98304,
+            "conflicts": 49152
+          },
+          "database_bytes": 11826867,
+          "phrases_row_bytes": 11436,
+          "phrases_body_bytes": 10594,
+          "conflicts_row_bytes": 4896
+        },
+        "pushX01": {
+          "n": 1,
+          "sent": 10482,
+          "received": 46,
+          "maxSent": 10482,
+          "maxReceived": 46
+        },
+        "pullOne": {
+          "n": 1,
+          "sent": 28,
+          "received": 12145,
+          "maxSent": 28,
+          "maxReceived": 12145,
+          "items": 1
+        },
+        "pullEmpty": {
+          "n": 1,
+          "sent": 28,
+          "received": 61,
+          "maxSent": 28,
+          "maxReceived": 61
+        },
+        "estimate": {
+          "rowBytes": 1634,
+          "db5000MB": 11.7,
+          "dbLimitMB": 500,
+          "egressMonthMB": 101.3,
+          "egressLimitMB": 5000,
+          "assumptions": "2台×1日3時間、30秒ごとの取り込み、1日200回の保存、ヘッダー800バイト/回、競合1割・付属3割"
+        }
+      }
+    }
+  ]
+}

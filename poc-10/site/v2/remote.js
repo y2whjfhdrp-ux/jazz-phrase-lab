@@ -56,6 +56,10 @@ export function classify(error, status) {
   if (/Failed to fetch|Load failed|NetworkError|network|fetch/i.test(msg) && !status) {
     return new RemoteError(online ? 'unreachable' : 'offline', msg, { status, code });
   }
+  // Right after "Restore project" the API is up but has not loaded our functions yet.
+  if (code === 'PGRST202' || code === 'PGRST205' || code === 'PGRST002' || (status === 404 && /schema cache/i.test(msg))) {
+    return new RemoteError('restoring', msg, { status, code });
+  }
   if (PAUSED_STATUS.has(status)) return new RemoteError('paused', msg || `HTTP ${status}`, { status, code });
   if (status === 401 || code === 'PGRST301' || code === 'PGRST303' || /JWT|token/i.test(msg)) return new RemoteError('auth', msg, { status, code });
   if (code === '42501' || status === 403) return new RemoteError('denied', msg, { status, code });
@@ -97,6 +101,7 @@ export const KIND_TEXT = {
   offline: 'オフラインです（電波・Wi-Fiを確かめてください）。編集はこの端末に保存済みで、つながったら自動で送ります。',
   unreachable: 'クラウドに届きません（Supabaseが休止中の可能性）。編集はこの端末に保存済みです。1週間使わないと休止します。管理画面で「Restore project」を押すと再開します。',
   paused: 'クラウドが休止中のようです。編集はこの端末に保存済みです。Supabaseの管理画面で「Restore project」を押すと、数分で再開し、自動で送ります。',
+  restoring: 'クラウドが休止から再開している途中のようです。編集はこの端末に保存済みで、準備が終われば（数分）自動で送ります。',
   auth: 'ログインの確認ができません（期限切れかも）。編集はこの端末に保存済みです。もう一度ログインしてください。',
   denied: 'このアカウントは許可されていません（許可リストにない）。',
   bad: '送った内容が受け付けられませんでした。',
