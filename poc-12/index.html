@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POC-12 PDF出力</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="ui">
+  <h1>POC-12 PDF出力の検証 <small>v0.1</small></h1>
+  <section class="bar">
+    <label>検証データ <select id="fixture"></select></label>
+    <label>形式 <select id="variant"></select></label>
+    <button id="btnA">方式A：印刷する</button>
+    <button id="btnB">方式B：PDFを保存</button>
+    <button id="btnShare">方式B：共有から保存</button>
+  </section>
+  <section class="bar">
+    <button id="btnAuto">全件自動チェック（方式B・15件）</button>
+    <label class="file">保存したPDFを検査 <input type="file" id="pdfIn" accept="application/pdf,.pdf"></label>
+    <label>そのPDFの方式 <select id="pdfMethod"><option value="A">A（印刷）</option><option value="B">B（アプリ）</option></select></label>
+  </section>
+  <p id="status">準備中…</p>
+  <table id="results"><thead><tr><th>方式</th><th>データ</th><th>形式</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>時間・容量</th></tr></thead><tbody></tbody></table>
+  <details id="manual"><summary>実機での確認（M1〜M7）を記入する</summary>
+    <div id="manualForm"></div>
+    <label>メモ <textarea id="manualNote" rows="3"></textarea></label>
+  </details>
+  <section class="bar"><button id="btnSave">結果ファイル（JSON）を保存</button> <span id="env"></span></section>
+  <h2>プレビュー</h2>
+  <div id="preview"></div>
+</main>
+<div id="printRoot"></div>
+<script src="vendor/vexflow.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/svg2pdf.umd.min.js"></script>
+<script src="music.js"></script>
+<script src="fixtures.js"></script>
+<script src="font-tables.js"></script>
+<script src="render.js"></script>
+<script src="methods.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

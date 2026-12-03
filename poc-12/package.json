@@ -1,0 +1,13 @@
+{
+  "name": "poc-12",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-12 PDF export (browser print vs jsPDF + svg2pdf.js)",
+  "scripts": {
+    "test": "node test/run-browser.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438"
+  }
+}
