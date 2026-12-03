@@ -1,0 +1,14 @@
+{
+  "name": "poc-06",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-06 playback and swing",
+  "scripts": {
+    "test": "node --test test/timeline.test.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@audio-samples/piano-mp3-velocity8": "1.0.5",
+    "tone": "15.1.22"
+  }
+}

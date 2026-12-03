@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-03T08:57:09.680Z",
+ "node": "v22.23.5",
+ "points": 1989,
+ "pass": true,
+ "results": [
+  {
+   "id": "Q01",
+   "pass": true,
+   "points": 340,
+   "mismatches": []
+  },
+  {
+   "id": "Q02",
+   "pass": true,
+   "points": 9,
+   "mismatches": []
+  },
+  {
+   "id": "Q03",
+   "pass": true,
+   "points": 9,
+   "mismatches": []
+  },
+  {
+   "id": "Q04",
+   "pass": true,
+   "points": 7,
+   "mismatches": []
+  },
+  {
+   "id": "Q05",
+   "pass": true,
+   "points": 24,
+   "mismatches": []
+  },
+  {
+   "id": "Q06",
+   "pass": true,
+   "points": 246,
+   "mismatches": []
+  },
+  {
+   "id": "Q07",
+   "pass": true,
+   "points": 32,
+   "mismatches": []
+  },
+  {
+   "id": "Q08",
+   "pass": true,
+   "points": 37,
+   "mismatches": []
+  },
+  {
+   "id": "Q09",
+   "pass": true,
+   "points": 5,
+   "mismatches": []
+  },
+  {
+   "id": "Q10",
+   "pass": true,
+   "points": 1280,
+   "mismatches": []
+  },
+  {
+   "id": "sensitivity",
+   "pass": true,
+   "mutants": [
+    {
+     "mutant": "swingTuplets",
+     "failing": [
+      "Q03"
+     ],
+     "detected": true
+    },
+    {
+     "mutant": "retie",
+     "failing": [
+      "Q04",
+      "Q08"
+     ],
+     "detected": true
+    },
+    {
+     "mutant": "pickupFromStart",
+     "failing": [
+      "Q07"
+     ],
+     "detected": true
+    },
+    {
+     "mutant": "graceBefore",
+     "failing": [
+      "Q05"
+     ],
+     "detected": true
+    },
+    {
+     "mutant": "noReattack",
+     "failing": [
+      "Q08"
+     ],
+     "detected": true
+    }
+   ]
+  }
+ ]
+}

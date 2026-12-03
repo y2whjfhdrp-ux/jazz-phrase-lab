@@ -1,0 +1,867 @@
+{
+ "date": "2026-12-03T09:06:39.131Z",
+ "env": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+  "sampleRate": 44100,
+  "baseLatencyMs": 10,
+  "outputLatencyMs": null,
+  "outputTimestamp": false,
+  "audioSession": false,
+  "screen": "1280x720",
+  "dpr": 1,
+  "orientation": "landscape-primary",
+  "detector": true,
+  "detectorError": null
+ },
+ "samples": {
+  "count": 22,
+  "bytes": 897881,
+  "loadMs": 126,
+  "trimsMs": {
+   "A1": 6.39,
+   "C2": 6.53,
+   "Fs2": 5.12,
+   "C3": 9.66,
+   "Ds2": 8.12,
+   "A2": 10.52,
+   "Ds3": 11.25,
+   "Fs3": 11.11,
+   "A3": 9.3,
+   "Fs4": 10.2,
+   "A4": 7.73,
+   "Ds4": 9.3,
+   "C4": 10.07,
+   "Fs5": 9.39,
+   "C5": 4.76,
+   "Ds5": 10.18,
+   "A6": 7.05,
+   "C6": 10.34,
+   "Ds6": 8.16,
+   "Fs6": 7.82,
+   "A5": 5.67,
+   "C7": 6.62
+  }
+ },
+ "offline": [
+  {
+   "id": "B-Q01-40-50.0",
+   "bpm": 40,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-40-60.0",
+   "bpm": 40,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-40-66.7",
+   "bpm": 40,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-40-75.0",
+   "bpm": 40,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-120-50.0",
+   "bpm": 120,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-120-60.0",
+   "bpm": 120,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-120-66.7",
+   "bpm": 120,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-120-75.0",
+   "bpm": 120,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-180-50.0",
+   "bpm": 180,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-180-60.0",
+   "bpm": 180,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-180-66.7",
+   "bpm": 180,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0.007,
+   "intervalMaxMs": 0.007,
+   "offsetMeanMs": 0.003,
+   "offsetSpreadMs": 0.007
+  },
+  {
+   "id": "B-Q01-180-75.0",
+   "bpm": 180,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-240-50.0",
+   "bpm": 240,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-240-60.0",
+   "bpm": 240,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-240-66.7",
+   "bpm": 240,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-240-75.0",
+   "bpm": 240,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-320-50.0",
+   "bpm": 320,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-320-60.0",
+   "bpm": 320,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-320-66.7",
+   "bpm": 320,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q01-320-75.0",
+   "bpm": 320,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q08-L1",
+   "missing": 0,
+   "extra": 0,
+   "onsets": 15,
+   "expected": 15,
+   "n": 15,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q08-L2",
+   "missing": 0,
+   "extra": 0,
+   "onsets": 9,
+   "expected": 9,
+   "n": 9,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q04",
+   "missing": 0,
+   "extra": 0,
+   "onsets": 7,
+   "expected": 7,
+   "n": 7,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q05",
+   "missing": 0,
+   "extra": 0,
+   "onsets": 12,
+   "expected": 12,
+   "n": 12,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-Q03",
+   "missing": 0,
+   "extra": 0,
+   "onsets": 9,
+   "expected": 9,
+   "n": 9,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-piano-attack",
+   "delays": [
+    {
+     "name": "A1",
+     "delayMs": 5.02
+    },
+    {
+     "name": "C2",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Ds2",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Fs2",
+     "delayMs": 5
+    },
+    {
+     "name": "A2",
+     "delayMs": 5
+    },
+    {
+     "name": "C3",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Ds3",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Fs3",
+     "delayMs": 5.02
+    },
+    {
+     "name": "A3",
+     "delayMs": 5
+    },
+    {
+     "name": "C4",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Ds4",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Fs4",
+     "delayMs": 5
+    },
+    {
+     "name": "A4",
+     "delayMs": 5.02
+    },
+    {
+     "name": "C5",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Ds5",
+     "delayMs": 5.02
+    },
+    {
+     "name": "Fs5",
+     "delayMs": 5
+    },
+    {
+     "name": "A5",
+     "delayMs": 5.02
+    },
+    {
+     "name": "C6",
+     "delayMs": 5
+    },
+    {
+     "name": "Ds6",
+     "delayMs": 5
+    },
+    {
+     "name": "Fs6",
+     "delayMs": 5.02
+    },
+    {
+     "name": "A6",
+     "delayMs": 5
+    },
+    {
+     "name": "C7",
+     "delayMs": 5
+    }
+   ],
+   "maxMs": 5.02,
+   "minMs": 5
+  },
+  {
+   "id": "B-X01",
+   "sounding": 45,
+   "expected": 45,
+   "missing": 0,
+   "extra": 0,
+   "pianoError": null,
+   "n": 45,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-X02",
+   "sounding": 57,
+   "expected": 57,
+   "missing": 0,
+   "extra": 0,
+   "pianoError": null,
+   "n": 57,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-X03",
+   "sounding": 20,
+   "expected": 20,
+   "missing": 0,
+   "extra": 0,
+   "pianoError": null,
+   "n": 20,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-X04",
+   "sounding": 9,
+   "expected": 9,
+   "missing": 0,
+   "extra": 0,
+   "pianoError": null,
+   "n": 9,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "B-X05",
+   "sounding": 12,
+   "expected": 12,
+   "missing": 0,
+   "extra": 0,
+   "pianoError": null,
+   "n": 12,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  }
+ ],
+ "realtime": [
+  {
+   "id": "C-Q01-40-50.0",
+   "bpm": 40,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-40-60.0",
+   "bpm": 40,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-40-66.7",
+   "bpm": 40,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-40-75.0",
+   "bpm": 40,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.011,
+   "intervalMaxMs": 0.011,
+   "offsetMeanMs": 0.005,
+   "offsetSpreadMs": 0.011
+  },
+  {
+   "id": "C-Q01-120-50.0",
+   "bpm": 120,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-120-60.0",
+   "bpm": 120,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-120-66.7",
+   "bpm": 120,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-120-75.0",
+   "bpm": 120,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.011,
+   "intervalMaxMs": 0.011,
+   "offsetMeanMs": 0.005,
+   "offsetSpreadMs": 0.011
+  },
+  {
+   "id": "C-Q01-180-50.0",
+   "bpm": 180,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-180-60.0",
+   "bpm": 180,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-180-66.7",
+   "bpm": 180,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-180-75.0",
+   "bpm": 180,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-240-50.0",
+   "bpm": 240,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.011,
+   "intervalMaxMs": 0.011,
+   "offsetMeanMs": 0.005,
+   "offsetSpreadMs": 0.011
+  },
+  {
+   "id": "C-Q01-240-60.0",
+   "bpm": 240,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-240-66.7",
+   "bpm": 240,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q01-240-75.0",
+   "bpm": 240,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.006,
+   "intervalMaxMs": 0.006,
+   "offsetMeanMs": 0.003,
+   "offsetSpreadMs": 0.006
+  },
+  {
+   "id": "C-Q01-320-50.0",
+   "bpm": 320,
+   "swing": 0.5,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.014,
+   "intervalMaxMs": 0.014,
+   "offsetMeanMs": 0.009,
+   "offsetSpreadMs": 0.02
+  },
+  {
+   "id": "C-Q01-320-60.0",
+   "bpm": 320,
+   "swing": 0.6,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.017,
+   "intervalMaxMs": 0.017,
+   "offsetMeanMs": 0.008,
+   "offsetSpreadMs": 0.017
+  },
+  {
+   "id": "C-Q01-320-66.7",
+   "bpm": 320,
+   "swing": 0.6666666666666666,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.017,
+   "intervalMaxMs": 0.017,
+   "offsetMeanMs": 0.008,
+   "offsetSpreadMs": 0.017
+  },
+  {
+   "id": "C-Q01-320-75.0",
+   "bpm": 320,
+   "swing": 0.75,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 17,
+   "intervalP95Ms": 0.013,
+   "intervalMaxMs": 0.013,
+   "offsetMeanMs": 0.01,
+   "offsetSpreadMs": 0.021
+  },
+  {
+   "id": "C-stop",
+   "stops": [
+    {
+     "sound": "test",
+     "stopAfterMs": 700,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "piano",
+     "stopAfterMs": 837,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "test",
+     "stopAfterMs": 974,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "piano",
+     "stopAfterMs": 1111,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "test",
+     "stopAfterMs": 1248,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "piano",
+     "stopAfterMs": 1385,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "test",
+     "stopAfterMs": 1522,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    },
+    {
+     "sound": "piano",
+     "stopAfterMs": 1659,
+     "newOnsetsAfterStop": 0,
+     "peakAfter100ms": 0
+    }
+   ],
+   "newOnsets": 0,
+   "maxPeakAfter100ms": 0
+  },
+  {
+   "id": "C-Q08-L2-loop",
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "n": 12,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  },
+  {
+   "id": "C-Q10-5min",
+   "seconds": 320.3,
+   "onsets": 1280,
+   "missing": 0,
+   "extra": 0,
+   "late": 0,
+   "driftMs": 0,
+   "audioVsWallPpm": -33.1,
+   "n": 1280,
+   "intervalP95Ms": 0,
+   "intervalMaxMs": 0,
+   "offsetMeanMs": 0,
+   "offsetSpreadMs": 0
+  }
+ ],
+ "start": [
+  {
+   "firstUnlock": false,
+   "tapToScheduleMs": 1.8,
+   "tapToSoundMs": 41.9,
+   "leadMs": 30,
+   "outputLatencyMs": null
+  }
+ ],
+ "highlight": {
+  "n": 17,
+  "meanMs": 11.9,
+  "p95AbsMs": 17.4,
+  "maxAbsMs": 17.4
+ },
+ "wallSeconds": 488,
+ "errors": []
+}
