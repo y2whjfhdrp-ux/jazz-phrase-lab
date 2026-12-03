@@ -325,7 +325,7 @@ SupabaseではAuthとPostgreSQLのRow Level Security（RLS）を組み合わせ�
 | ビルド | Vite | 暫定採用 |
 | 楽譜描画 | VexFlow 4.2.5 | 採用（POC-02、2026-12-02） |
 | 楽譜編集 | 独自編集層 | 検証必須 |
-| 音楽理論 | 移調は独自処理（音名の文字＋半音数）。Tonalはテストの答え合わせ専用 | 採用（POC-05、2026-12-03） |
+| 音楽理論 | 移調・度数・ディグリーは独自処理（音名の文字＋半音数）。Tonalはテストの答え合わせ専用 | 採用（POC-05・POC-07、2026-12-03） |
 | 音声再生 | Tone.js | 検証必須 |
 | MusicXML | DOMParser・XMLSerializer | 検証必須 |
 | 圧縮MusicXML | fflate | 検証必須 |

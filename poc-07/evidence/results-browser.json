@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-03T09:18:53.891Z",
+  "browser": "Chromium 158.0.8127.36",
+  "musicxml": [
+    {
+      "id": "X01",
+      "notes": 53,
+      "chords": 24,
+      "analysisKeys": 1,
+      "concert": null
+    },
+    {
+      "id": "X02",
+      "notes": 57,
+      "chords": 0,
+      "analysisKeys": 3,
+      "concert": null
+    },
+    {
+      "id": "X03",
+      "notes": 16,
+      "chords": 0,
+      "analysisKeys": 1,
+      "concert": null
+    },
+    {
+      "id": "X04",
+      "notes": 9,
+      "chords": 9,
+      "analysisKeys": 1,
+      "concert": null
+    },
+    {
+      "id": "X05",
+      "notes": 14,
+      "chords": 6,
+      "analysisKeys": 1,
+      "concert": null
+    },
+    {
+      "id": "T01",
+      "notes": 53,
+      "chords": 24,
+      "analysisKeys": 1,
+      "concert": "B♭管のパートを実音（コンサートピッチ）に変換しました（長2度下）"
+    },
+    {
+      "id": "T02",
+      "notes": 53,
+      "chords": 24,
+      "analysisKeys": 1,
+      "concert": "E♭管のパートを実音（コンサートピッチ）に変換しました（長6度下）"
+    },
+    {
+      "id": "T03",
+      "notes": 53,
+      "chords": 24,
+      "analysisKeys": 1,
+      "concert": "B♭管のパートを実音（コンサートピッチ）に変換しました（長9度下）"
+    }
+  ],
+  "checks": {
+    "selfCheck": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+      "date": "2026-12-03T09:18:54.043Z",
+      "cases": [
+        {
+          "id": "A01",
+          "points": 5,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A02",
+          "points": 9,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A03",
+          "points": 24,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A04",
+          "points": 15,
+          "failures": 0,
+          "ms": 0.2
+        },
+        {
+          "id": "A05",
+          "points": 13,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A06",
+          "points": 13,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A07",
+          "points": 25,
+          "failures": 0,
+          "ms": 0
+        },
+        {
+          "id": "A08",
+          "points": 11,
+          "failures": 0,
+          "ms": 0
+        }
+      ],
+      "points": 115,
+      "failures": [],
+      "pass": true
+    },
+    "pageAnalysis": [
+      {
+        "id": "X01",
+        "bars": 17,
+        "notes": 53,
+        "withChord": 52,
+        "withKey": 53,
+        "numerals": 24,
+        "medianMs": 0.1,
+        "maxMs": 0.6
+      },
+      {
+        "id": "X02",
+        "bars": 10,
+        "notes": 57,
+        "withChord": 0,
+        "withKey": 57,
+        "numerals": 0,
+        "medianMs": 0,
+        "maxMs": 0.1
+      },
+      {
+        "id": "X03",
+        "bars": 3,
+        "notes": 20,
+        "withChord": 0,
+        "withKey": 20,
+        "numerals": 0,
+        "medianMs": 0,
+        "maxMs": 0.1
+      },
+      {
+        "id": "X04",
+        "bars": 3,
+        "notes": 9,
+        "withChord": 9,
+        "withKey": 9,
+        "numerals": 9,
+        "medianMs": 0,
+        "maxMs": 0.1
+      },
+      {
+        "id": "X05",
+        "bars": 5,
+        "notes": 14,
+        "withChord": 13,
+        "withKey": 14,
+        "numerals": 6,
+        "medianMs": 0,
+        "maxMs": 0.1
+      },
+      {
+        "id": "T01",
+        "bars": 17,
+        "notes": 53,
+        "withChord": 52,
+        "withKey": 53,
+        "numerals": 24,
+        "medianMs": 0,
+        "maxMs": 0.5
+      },
+      {
+        "id": "T02",
+        "bars": 17,
+        "notes": 53,
+        "withChord": 52,
+        "withKey": 53,
+        "numerals": 24,
+        "medianMs": 0,
+        "maxMs": 0.2
+      },
+      {
+        "id": "T03",
+        "bars": 17,
+        "notes": 53,
+        "withChord": 52,
+        "withKey": 53,
+        "numerals": 24,
+        "medianMs": 0,
+        "maxMs": 0.3
+      }
+    ],
+    "layers": {
+      "pass": true,
+      "steps": [
+        {
+          "state": "all on (simple)",
+          "chord": 53,
+          "key": 53,
+          "roman": 24,
+          "firstChordLayer": "—"
+        },
+        {
+          "state": "chord off",
+          "chord": 0,
+          "key": 53,
+          "roman": 24,
+          "firstChordLayer": "—"
+        },
+        {
+          "state": "chord, key off",
+          "chord": 0,
+          "key": 0,
+          "roman": 24,
+          "firstChordLayer": "—"
+        },
+        {
+          "state": "all off",
+          "chord": 0,
+          "key": 0,
+          "roman": 0,
+          "firstChordLayer": "—"
+        },
+        {
+          "state": "all on (tension)",
+          "chord": 53,
+          "key": 53,
+          "roman": 24,
+          "firstChordLayer": "—"
+        }
+      ],
+      "tensionDiffers": 16
+    },
+    "analysisKeyChange": {
+      "pass": true,
+      "before": [
+        "7",
+        "2",
+        "4",
+        "♭6"
+      ],
+      "after": [
+        "3",
+        "5",
+        "♭7",
+        "♭2"
+      ],
+      "romanAfter": [
+        "I7"
+      ]
+    },
+    "transposedView": {
+      "labels": 27,
+      "differing": {
+        "Gb": 0,
+        "C#": 0
+      }
+    }
+  },
+  "errors": []
+}
