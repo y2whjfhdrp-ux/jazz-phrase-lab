@@ -1,0 +1,204 @@
+{
+  "poc": "POC-09",
+  "page": "v0.1",
+  "savedAt": "2026-12-03T13:07:56.246Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "screen": "1024x1366",
+  "records": [
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 15147
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:06:53.312Z"
+    },
+    {
+      "id": "R1",
+      "label": "本人のGoogleアカウントでログインでき、名前・伏せたメール・「許可済み」が出た",
+      "pass": true,
+      "steps": [],
+      "env": "iPad Safari",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:02.599Z"
+    },
+    {
+      "id": "R2",
+      "label": "再読み込み、タブを閉じて開き直しても、ログインが続いていた",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:14.939Z"
+    },
+    {
+      "id": "R6",
+      "label": "拒否テスト（未ログイン）",
+      "pass": true,
+      "steps": [
+        {
+          "name": "データの取得",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "追加（自分の行）",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "全件更新",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "全件削除",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "許可リストの取得",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_allowed_users",
+          "pass": true
+        },
+        {
+          "name": "許可リストに自分を追加",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_allowed_users",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": null,
+      "at": "2026-12-03T13:07:24.518Z"
+    },
+    {
+      "id": "R10",
+      "label": "新規登録の試し",
+      "pass": true,
+      "steps": [
+        {
+          "name": "メールとパスワードでの新規登録",
+          "expect": "error",
+          "got": "エラー over_email_send_rate_limit email rate limit exceeded",
+          "pass": true
+        },
+        {
+          "name": "匿名ログイン",
+          "expect": "error",
+          "got": "エラー anonymous_provider_disabled Anonymous sign-ins are disabled",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": null,
+      "at": "2026-12-03T13:07:26.140Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 1819
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:30.652Z"
+    },
+    {
+      "id": "R5",
+      "label": "ログアウトすると「未ログイン」になり、再読み込みしても未ログインのままだった",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:35.631Z"
+    },
+    {
+      "id": "R7a",
+      "label": "別アカウントでログインすると「未許可」と出た",
+      "pass": false,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:43.313Z"
+    },
+    {
+      "id": "R9",
+      "label": "Googleのテストユーザーから外した別アカウントは、Googleの画面で止められた",
+      "pass": false,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:46.064Z"
+    },
+    {
+      "id": "R10",
+      "label": "新規登録の試し",
+      "pass": true,
+      "steps": [
+        {
+          "name": "メールとパスワードでの新規登録",
+          "expect": "error",
+          "got": "エラー over_email_send_rate_limit email rate limit exceeded",
+          "pass": true
+        },
+        {
+          "name": "匿名ログイン",
+          "expect": "error",
+          "got": "エラー anonymous_provider_disabled Anonymous sign-ins are disabled",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:07:52.344Z"
+    }
+  ]
+}
