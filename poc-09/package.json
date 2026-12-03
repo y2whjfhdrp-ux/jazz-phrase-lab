@@ -1,0 +1,13 @@
+{
+  "name": "poc-09",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-09 Google sign-in and row level security",
+  "scripts": {
+    "test": "node test/run-rls.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "pg": "8.16.3"
+  }
+}
