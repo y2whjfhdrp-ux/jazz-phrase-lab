@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" font-family="'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif" font-size="14">
+  <rect x="0" y="0" width="980" height="600" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold" fill="#222">PC（Chrome・Edge）：フレーズ作業画面・編集タブ（ラフ図）</text>
+  <rect x="20" y="44" width="940" height="536" rx="6" fill="#f4f5f7" stroke="#555" stroke-width="2"/>
+  <rect x="20" y="44" width="940" height="26" fill="#d9dce3" stroke="#555"/>
+  <circle cx="36" cy="57" r="5" fill="#e06666"/><circle cx="52" cy="57" r="5" fill="#f1c232"/><circle cx="68" cy="57" r="5" fill="#6aa84f"/>
+  <!-- header -->
+  <rect x="32" y="78" width="916" height="40" rx="6" fill="#dfe7f5" stroke="#7a8fb8"/>
+  <text x="44" y="103">← ライブラリ</text><text x="150" y="103" font-weight="bold">フレーズ名</text>
+  <text x="330" y="103" font-weight="bold">［編集］</text><text x="400" y="103" fill="#777">分析</text><text x="450" y="103" fill="#777">練習</text>
+  <text x="560" y="103" fill="#2a7a3a">● 保存済み</text><text x="700" y="103">▶ 再生（Space）</text><text x="860" y="103">↶ ↷</text>
+  <!-- toolbar -->
+  <rect x="32" y="124" width="916" height="36" rx="6" fill="#fff6e0" stroke="#c9a54a"/>
+  <text x="44" y="147" font-size="13">入力|選択  上書き|挿入  全7 2分6 4分5 8分4 16分3 32分2  付点.  休符0  三連  タイ  ♯ ♭ ♮  ▲▼  小節▾  コード▾（ボタンにキーを小さく表示）</text>
+  <!-- score -->
+  <rect x="32" y="166" width="660" height="330" rx="6" fill="#fff" stroke="#888"/>
+  <text x="44" y="186" font-size="12" fill="#666">楽譜（100〜150%）。クリックで選択、Shift＋クリックで区間</text>
+  <g stroke="#333">
+    <line x1="50" y1="220" x2="680" y2="220"/><line x1="50" y1="230" x2="680" y2="230"/><line x1="50" y1="240" x2="680" y2="240"/><line x1="50" y1="250" x2="680" y2="250"/><line x1="50" y1="260" x2="680" y2="260"/>
+    <line x1="50" y1="320" x2="680" y2="320"/><line x1="50" y1="330" x2="680" y2="330"/><line x1="50" y1="340" x2="680" y2="340"/><line x1="50" y1="350" x2="680" y2="350"/><line x1="50" y1="360" x2="680" y2="360"/>
+    <line x1="50" y1="420" x2="680" y2="420"/><line x1="50" y1="430" x2="680" y2="430"/><line x1="50" y1="440" x2="680" y2="440"/><line x1="50" y1="450" x2="680" y2="450"/><line x1="50" y1="460" x2="680" y2="460"/>
+  </g>
+  <rect x="200" y="214" width="150" height="54" fill="#3b82f6" opacity="0.15" stroke="#3b82f6"/>
+  <text x="205" y="285" font-size="12" fill="#1d4ed8">区間選択（コピー Ctrl+C／貼り付け Ctrl+V）</text>
+  <!-- side panel -->
+  <rect x="700" y="166" width="248" height="330" rx="6" fill="#eaf6ec" stroke="#4f9a5d"/>
+  <text x="712" y="188" font-weight="bold" fill="#2f6b3a">右パネル（選択の詳細）</text>
+  <text x="712" y="214">音：G4 ／ 4分 ／ 2小節1拍</text>
+  <text x="712" y="238">綴り：G4・F𝄪4・A𝄫4</text>
+  <text x="712" y="262">奏法：アクセント スタッカート</text>
+  <text x="712" y="286">　　　テヌート　スラー</text>
+  <text x="712" y="310">前打音：＋追加</text>
+  <text x="712" y="342" font-weight="bold" fill="#2f6b3a">小節の設定</text>
+  <text x="712" y="366">拍子：4/4　調号：C</text>
+  <text x="712" y="390">音部記号：ト／ヘ　弱起：なし</text>
+  <text x="712" y="422" font-weight="bold" fill="#2f6b3a">ショートカット早見表</text>
+  <text x="712" y="446" font-size="12">A〜G 音名　↑↓ 半音　Ctrl+↑↓ オクターブ</text>
+  <text x="712" y="466" font-size="12">Ctrl+K コード　Del 削除　Ctrl+Z／Y</text>
+  <!-- keyboard collapsed -->
+  <rect x="32" y="504" width="916" height="64" rx="6" fill="#fff" stroke="#bbb" stroke-dasharray="5 4"/>
+  <text x="44" y="540" fill="#666">画面鍵盤（PCでは最初は折りたたみ。マウスでも入力できる）</text>
+</svg>
