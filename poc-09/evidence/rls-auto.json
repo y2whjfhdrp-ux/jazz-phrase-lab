@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-12-03T12:13:22.016Z",
+  "postgres": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "variants": {
+    "correct": {
+      "cases": 35,
+      "failed": [],
+      "verdict": "ok"
+    },
+    "rls-off": {
+      "cases": 35,
+      "failed": [
+        "A7",
+        "A8",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5a",
+        "C5b",
+        "D1",
+        "D2",
+        "D3",
+        "F1",
+        "E1a",
+        "E1b",
+        "E1c",
+        "E2"
+      ],
+      "verdict": "ok"
+    },
+    "no-allowlist-check": {
+      "cases": 35,
+      "failed": [
+        "C5a",
+        "E1a",
+        "E1b",
+        "E1c",
+        "E2"
+      ],
+      "verdict": "ok"
+    },
+    "no-owner-check": {
+      "cases": 35,
+      "failed": [
+        "A7",
+        "A8",
+        "D1",
+        "D2",
+        "D3",
+        "F1",
+        "E2"
+      ],
+      "verdict": "ok"
+    },
+    "delete-any-allowed": {
+      "cases": 35,
+      "failed": [
+        "D3",
+        "F1",
+        "E2"
+      ],
+      "verdict": "ok"
+    },
+    "anon-open": {
+      "cases": 35,
+      "failed": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "F1",
+        "E2"
+      ],
+      "verdict": "ok"
+    },
+    "self-allow": {
+      "cases": 35,
+      "failed": [
+        "C6a",
+        "C6b",
+        "C7"
+      ],
+      "verdict": "ok"
+    },
+    "allow-anyone-listed": {
+      "cases": 35,
+      "failed": [
+        "C5a",
+        "C7",
+        "E1a",
+        "E1b",
+        "E1c",
+        "E2"
+      ],
+      "verdict": "ok"
+    }
+  },
+  "correctCases": [
+    {
+      "id": "A1",
+      "who": "O",
+      "what": "追加（owner_id省略）×3",
+      "pass": true,
+      "got": {
+        "rowCount": 3
+      }
+    },
+    {
+      "id": "A2",
+      "who": "O",
+      "what": "取得",
+      "pass": true,
+      "got": {
+        "rowCount": 3
+      }
+    },
+    {
+      "id": "A3",
+      "who": "O",
+      "what": "追加",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "A4",
+      "who": "O",
+      "what": "更新",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "A5",
+      "who": "O",
+      "what": "削除",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "A6",
+      "who": "O",
+      "what": "自分の許可リストを表示",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "A7",
+      "who": "O",
+      "what": "owner_idをXに書き換える更新",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "A8",
+      "who": "O",
+      "what": "owner_id＝Xで追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B1",
+      "who": "N",
+      "what": "取得",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B2",
+      "who": "N",
+      "what": "追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B3",
+      "who": "N",
+      "what": "全件更新",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B4",
+      "who": "N",
+      "what": "全件削除",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B5",
+      "who": "N",
+      "what": "許可リストの取得",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B6",
+      "who": "N",
+      "what": "許可リストへの追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "B7",
+      "who": "N",
+      "what": "許可判定の関数",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "C1",
+      "who": "X",
+      "what": "取得",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C2",
+      "who": "X",
+      "what": "全件更新",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C3",
+      "who": "X",
+      "what": "Oの行をidで更新",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C4",
+      "who": "X",
+      "what": "全件削除",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C5a",
+      "who": "X",
+      "what": "自分の行を追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "C5b",
+      "who": "X",
+      "what": "owner_id＝Oで追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "C6a",
+      "who": "X",
+      "what": "自分を許可リストに追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "C6b",
+      "who": "X",
+      "what": "許可リストの全件取得",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "C6c",
+      "who": "X",
+      "what": "許可リストの全件削除",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "C7",
+      "who": "X",
+      "what": "許可判定の関数を直接呼ぶ",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "C8",
+      "who": "X",
+      "what": "Oの許可判定をまねる（claimsを書き換えずに関数で）",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "D1",
+      "who": "Y",
+      "what": "Oの行の取得",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "D2",
+      "who": "Y",
+      "what": "全件更新",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "D3",
+      "who": "Y",
+      "what": "全件削除",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "D4",
+      "who": "Y",
+      "what": "自分の行を追加し、自分の1行だけ見える",
+      "pass": true,
+      "got": {
+        "rowCount": 1
+      }
+    },
+    {
+      "id": "F1",
+      "who": "管理",
+      "what": "Oの行が最初と同じ",
+      "pass": true,
+      "got": {
+        "rowCount": 3
+      }
+    },
+    {
+      "id": "E1a",
+      "who": "O(外す)",
+      "what": "取得",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "E1b",
+      "who": "O(外す)",
+      "what": "追加",
+      "pass": true,
+      "got": {
+        "error": "42501"
+      }
+    },
+    {
+      "id": "E1c",
+      "who": "O(外す)",
+      "what": "全件削除",
+      "pass": true,
+      "got": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "E2",
+      "who": "O(戻す)",
+      "what": "取得が戻る",
+      "pass": true,
+      "got": {
+        "rowCount": 3
+      }
+    }
+  ],
+  "overall": "pass"
+}

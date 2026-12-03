@@ -1,0 +1,395 @@
+{
+  "poc": "POC-09",
+  "page": "v0.1",
+  "savedAt": "2026-12-03T13:18:56.750Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "screen": "1280x800",
+  "records": [
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 11132
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:00:04.754Z"
+    },
+    {
+      "id": "R3",
+      "label": "本人テスト",
+      "pass": true,
+      "steps": [
+        {
+          "name": "見張り行を用意（無ければ3行追加）",
+          "expect": "ok",
+          "got": "成功 3件",
+          "pass": true
+        },
+        {
+          "name": "取得",
+          "expect": "ok",
+          "got": "成功 3件",
+          "pass": true
+        },
+        {
+          "name": "追加",
+          "expect": "ok",
+          "got": "成功 1件",
+          "pass": true
+        },
+        {
+          "name": "更新",
+          "expect": "ok",
+          "got": "成功 1件",
+          "pass": true
+        },
+        {
+          "name": "削除",
+          "expect": "ok",
+          "got": "成功 1件",
+          "pass": true
+        },
+        {
+          "name": "owner_idを別のIDに書き換える（拒否されるはず）",
+          "expect": "deny",
+          "got": "エラー 42501 new row violates row-level security policy for table \"poc09_items\"",
+          "pass": true
+        },
+        {
+          "name": "見張り行を記録",
+          "expect": "ok",
+          "got": "成功 3件",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:01:41.504Z"
+    },
+    {
+      "id": "R1",
+      "label": "本人のGoogleアカウントでログインでき、名前・伏せたメール・「許可済み」が出た",
+      "pass": true,
+      "steps": [],
+      "env": "PC Chrome",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:01:55.480Z"
+    },
+    {
+      "id": "R2",
+      "label": "再読み込み、タブを閉じて開き直しても、ログインが続いていた",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:02:19.741Z"
+    },
+    {
+      "id": "R2",
+      "label": "再読み込み、タブを閉じて開き直しても、ログインが続いていた",
+      "pass": true,
+      "steps": [],
+      "env": "PC Chrome",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:02:36.453Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 1541
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:03:25.774Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 1775
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:03:38.512Z"
+    },
+    {
+      "id": "R5",
+      "label": "ログアウトすると「未ログイン」になり、再読み込みしても未ログインのままだった",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:03:41.050Z"
+    },
+    {
+      "id": "R6",
+      "label": "拒否テスト（未ログイン）",
+      "pass": true,
+      "steps": [
+        {
+          "name": "データの取得",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "追加（自分の行）",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人のIDを持ち主にして追加",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "全件更新",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "全件削除",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "許可リストの取得",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_allowed_users",
+          "pass": true
+        },
+        {
+          "name": "許可リストに自分を追加",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_allowed_users",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-1 をidで更新",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-1 をidで削除",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-2 をidで更新",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-2 をidで削除",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-3 をidで更新",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        },
+        {
+          "name": "本人の行 sentinel-3 をidで削除",
+          "expect": "deny",
+          "got": "エラー 42501 permission denied for table poc09_items",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": null,
+      "at": "2026-12-03T13:04:08.794Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 934
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:04:29.373Z"
+    },
+    {
+      "id": "R4",
+      "label": "Googleの画面でキャンセルすると、赤い文字で分かる説明が出て、ページは普通に使えた",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:04:46.057Z"
+    },
+    {
+      "id": "R4",
+      "label": "Googleの画面でキャンセルすると、赤い文字で分かる説明が出て、ページは普通に使えた",
+      "pass": true,
+      "steps": [],
+      "env": "PC Chrome",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:05:01.807Z"
+    },
+    {
+      "id": "R10",
+      "label": "新規登録の試し",
+      "pass": true,
+      "steps": [
+        {
+          "name": "メールとパスワードでの新規登録",
+          "expect": "error",
+          "got": "エラー email_address_invalid Email address \"poc09-ls4qobpp@example.com\" is invalid",
+          "pass": true
+        },
+        {
+          "name": "匿名ログイン",
+          "expect": "error",
+          "got": "エラー anonymous_provider_disabled Anonymous sign-ins are disabled",
+          "pass": true
+        }
+      ],
+      "env": "PC Chrome",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:05:13.461Z"
+    },
+    {
+      "id": "R10",
+      "label": "新規登録の試し",
+      "pass": true,
+      "steps": [
+        {
+          "name": "メールとパスワードでの新規登録",
+          "expect": "error",
+          "got": "エラー email_address_invalid Email address \"poc09-e02w3ymt@example.com\" is invalid",
+          "pass": true
+        },
+        {
+          "name": "匿名ログイン",
+          "expect": "error",
+          "got": "エラー anonymous_provider_disabled Anonymous sign-ins are disabled",
+          "pass": true
+        }
+      ],
+      "env": "PC Chrome",
+      "user": null,
+      "at": "2026-12-03T13:05:16.808Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 2187
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:18:48.937Z"
+    },
+    {
+      "id": "R8",
+      "label": "見張り確認",
+      "pass": true,
+      "steps": [
+        {
+          "name": "見張り行が本人テストのときと同じ",
+          "expect": "ok",
+          "got": "成功 3件",
+          "pass": true
+        },
+        {
+          "name": "本人の行以外が混ざっていない（全件の持ち主が本人）",
+          "expect": "ok",
+          "got": "成功 3件",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "t***@g***.com",
+        "id": "7ce6d0b8…",
+        "allowed": true
+      },
+      "at": "2026-12-03T13:18:53.010Z"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "poc": "POC-09",
+  "page": "v0.1",
+  "savedAt": "2026-12-03T13:18:30.732Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "screen": "1280x800",
+  "records": [
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 128126
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "h***@g***.com",
+        "id": "1655f97b…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:15:23.137Z"
+    },
+    {
+      "id": "R7",
+      "label": "拒否テスト（別アカウント）",
+      "pass": true,
+      "steps": [
+        {
+          "name": "データの取得",
+          "expect": "deny",
+          "got": "成功 0件",
+          "pass": true
+        },
+        {
+          "name": "追加（自分の行）",
+          "expect": "error",
+          "got": "エラー 42501 new row violates row-level security policy for table \"poc09_items\"",
+          "pass": true
+        },
+        {
+          "name": "全件更新",
+          "expect": "deny",
+          "got": "成功 0件",
+          "pass": true
+        },
+        {
+          "name": "全件削除",
+          "expect": "deny",
+          "got": "成功 0件",
+          "pass": true
+        },
+        {
+          "name": "許可リストの取得",
+          "expect": "deny",
+          "got": "成功 0件",
+          "pass": true
+        },
+        {
+          "name": "許可リストに自分を追加",
+          "expect": "error",
+          "got": "エラー 42501 permission denied for table poc09_allowed_users",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "h***@g***.com",
+        "id": "1655f97b…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:15:46.808Z"
+    },
+    {
+      "id": "R10",
+      "label": "新規登録の試し",
+      "pass": true,
+      "steps": [
+        {
+          "name": "メールとパスワードでの新規登録",
+          "expect": "error",
+          "got": "エラー signup_disabled Signups not allowed for this instance",
+          "pass": true
+        },
+        {
+          "name": "匿名ログイン",
+          "expect": "error",
+          "got": "エラー anonymous_provider_disabled Anonymous sign-ins are disabled",
+          "pass": true
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "h***@g***.com",
+        "id": "1655f97b…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:17:24.025Z"
+    },
+    {
+      "id": "login-time",
+      "label": "ログインにかかった時間",
+      "pass": null,
+      "steps": [
+        {
+          "name": "ms",
+          "got": 1497
+        }
+      ],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "h***@g***.com",
+        "id": "1655f97b…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:18:05.554Z"
+    },
+    {
+      "id": "R9",
+      "label": "Googleのテストユーザーから外した別アカウントは、Googleの画面で止められた",
+      "pass": true,
+      "steps": [],
+      "env": "（端末未選択）",
+      "user": {
+        "email": "h***@g***.com",
+        "id": "1655f97b…",
+        "allowed": false
+      },
+      "at": "2026-12-03T13:18:26.249Z"
+    }
+  ]
+}

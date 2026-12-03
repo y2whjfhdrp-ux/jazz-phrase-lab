@@ -258,6 +258,7 @@ Tone.jsでは、JavaScriptの通常のタイマーだけに依存せず、Web Au
 | 成功基準 | 本人のみデータ操作が可能 |
 | 失敗基準 | 本人以外が1件でもデータにアクセスできる |
 | 代替方法 | Firebase AuthenticationとSecurity Rules |
+| 実施状況 | 2026-12-03に合格。Supabase Auth＋Google＋RLSを採用（[報告書](../poc-09/POC-09_Report.md)） |
 
 本人のGoogleアカウントで認証できることと、データベースへのアクセス権限があることは別々に検証します。
 
@@ -336,9 +337,9 @@ SupabaseではAuthとPostgreSQLのRow Level Security（RLS）を組み合わせ�
 | 状態管理 | Zustand | 暫定採用 |
 | データ検証 | Zod | 暫定採用 |
 | ローカル保存 | IndexedDB・Dexie.js | 検証必須 |
-| クラウド | Supabase・PostgreSQL | 検証必須 |
-| 認証 | Google OAuth | 要件確定・設定未検証 |
-| ホスティング | Cloudflare Pages | 暫定採用 |
+| クラウド | Supabase・PostgreSQL（無料プラン、東京）。アクセス制御はRLS（持ち主＋許可リスト） | 認証部分は採用（POC-09、2026-12-03）。保存・同期はPOC-10 |
+| 認証 | Supabase Auth＋Googleログイン（PKCE）、supabase-js 2.119.2 | 採用（POC-09、2026-12-03） |
+| ホスティング | Cloudflare（POC-09ではWorkersの静的配信で公開） | 暫定採用 |
 | PWA | vite-plugin-pwa | 検証必須 |
 | テスト | Vitest・fast-check・Playwright | 暫定採用 |
 
