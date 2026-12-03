@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POC-09 ログイン確認</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>POC-09 ログイン確認 <small id="version"></small></h1>
+    <p id="config-warning" class="warn" hidden>config.js にSupabaseのURLとpublishable keyが入っていません。設定手順書の「手順4」を見てください。</p>
+  </header>
+
+  <section class="card" id="auth-card">
+    <h2>ログインの状態</h2>
+    <dl class="status">
+      <dt>状態</dt><dd id="st-state">確認中…</dd>
+      <dt>名前</dt><dd id="st-name">—</dd>
+      <dt>メール</dt><dd id="st-email">—</dd>
+      <dt>許可リスト</dt><dd id="st-allowed">—</dd>
+      <dt>ユーザーID</dt><dd id="st-uid">—</dd>
+      <dt>ログインにかかった時間</dt><dd id="st-login-ms">—</dd>
+    </dl>
+    <p id="auth-error" class="error" role="alert" hidden></p>
+    <div class="buttons">
+      <button id="btn-login" type="button">Googleでログイン</button>
+      <button id="btn-logout" type="button" class="secondary">ログアウト</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>テスト</h2>
+    <p class="hint">状態に合ったボタンを押します。結果は下の記録に足されていき、ログインし直しても消えません。</p>
+    <div class="buttons stack">
+      <button id="btn-owner" type="button">R3 本人テスト（本人でログイン中）</button>
+      <button id="btn-deny" type="button">R6・R7 拒否テスト（未ログイン／別アカウント）</button>
+      <button id="btn-watch" type="button">R8 見張り確認（最後に本人で）</button>
+      <button id="btn-signup" type="button">R10 新規登録の試し</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>目で見る確認</h2>
+    <label class="env">この端末：
+      <select id="env">
+        <option value="">選んでください</option>
+        <option>PC Chrome</option>
+        <option>iPad Safari</option>
+        <option>その他</option>
+      </select>
+    </label>
+    <div id="manual"></div>
+  </section>
+
+  <section class="card">
+    <h2>記録</h2>
+    <div class="buttons">
+      <button id="btn-save" type="button">結果を保存（JSON）</button>
+      <button id="btn-clear" type="button" class="secondary">記録を消す</button>
+    </div>
+    <ol id="log"></ol>
+  </section>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

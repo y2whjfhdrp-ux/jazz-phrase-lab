@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-03T12:15:58.190Z",
+  "overall": "pass",
+  "results": [
+    {
+      "id": "P1",
+      "what": "設定なしで警告とボタン無効",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P2",
+      "what": "キャンセル時の説明とURLの掃除",
+      "pass": true,
+      "detail": "ログインがキャンセルされました。もう一度「Googleでログイン」を押してください。（詳細：The user cancelled）"
+    },
+    {
+      "id": "P3",
+      "what": "全部拒否される相手なら拒否テストは合格",
+      "pass": true,
+      "detail": "R6 拒否テスト（未ログイン） 合格（端末未選択） ／ 未ログイン ／ 2026/12/3 12:15:57○ データの取得：エラー 42501 permission denied for table poc09_items"
+    },
+    {
+      "id": "P4",
+      "what": "データが漏れる相手なら拒否テストは不合格（感度）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P5",
+      "what": "幅390pxで横スクロールなし",
+      "pass": true,
+      "detail": "はみ出し 0px"
+    },
+    {
+      "id": "P6",
+      "what": "コンソールのエラーなし",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
