@@ -1,0 +1,57 @@
+{
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+  "date": "2026-12-03T09:30:36.677Z",
+  "cases": [
+    {
+      "id": "A01",
+      "points": 5,
+      "failures": 0,
+      "ms": 1
+    },
+    {
+      "id": "A02",
+      "points": 9,
+      "failures": 0,
+      "ms": 0
+    },
+    {
+      "id": "A03",
+      "points": 24,
+      "failures": 0,
+      "ms": 0
+    },
+    {
+      "id": "A04",
+      "points": 15,
+      "failures": 0,
+      "ms": 1
+    },
+    {
+      "id": "A05",
+      "points": 13,
+      "failures": 0,
+      "ms": 0
+    },
+    {
+      "id": "A06",
+      "points": 13,
+      "failures": 0,
+      "ms": 0
+    },
+    {
+      "id": "A07",
+      "points": 25,
+      "failures": 0,
+      "ms": 0
+    },
+    {
+      "id": "A08",
+      "points": 11,
+      "failures": 0,
+      "ms": 0
+    }
+  ],
+  "points": 115,
+  "failures": [],
+  "pass": true
+}
