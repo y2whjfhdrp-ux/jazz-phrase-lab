@@ -1,6 +1,6 @@
 # Jazz Phrase Lab ｜ Claudeへの引継ぎ
 
-2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月3日、POC-07（度数・ディグリー分析）が合格した。自前の関数で度数・ディグリーがTonalと全件一致、一時移調中は正本の度数を表示する。POC-05（移調・異名同音）も同日に合格した。独自の移調関数で音符・コード・調号・分析用調性・基準キーが整合し、Tonalの答えと全件一致。移調楽器パートは読み込み時に実音へ変換する。POC-06（音声再生・Swing）は別の作業で並行して進行中。** **同日、POC-12のPDF部分も合格し、PDF出力は方式B（jsPDF＋svg2pdf.jsでアプリ内で作成）を採用した。バックアップ部分は保存・同期の後。**
+2026年12月2日。対象は非公開リポジトリ `y2whjfhdrp-ux/jazz-phrase-lab` のPhase 0。**2026年12月3日、POC-07（度数・ディグリー分析）が合格した。自前の関数で度数・ディグリーがTonalと全件一致、一時移調中は正本の度数を表示する。POC-05（移調・異名同音）も同日に合格した。独自の移調関数で音符・コード・調号・分析用調性・基準キーが整合し、Tonalの答えと全件一致。移調楽器パートは読み込み時に実音へ変換する。POC-06（音声再生・Swing）も同日に合格し、Tone.js 15.1.22と自前の時間計算で、Swing・ループ・カウントインを揺れなく再生できた（発音間隔の誤差は最大0.014 ms）。** **同日、POC-12のPDF部分も合格し、PDF出力は方式B（jsPDF＋svg2pdf.jsでアプリ内で作成）を採用した。バックアップ部分は保存・同期の後。**
 
 ## 現在地
 
@@ -12,6 +12,7 @@
 | POC-03 タッチ入力・編集 | iPad実機4回。v0.4（拡大鏡＋長押しで上下・左右の微調整）で97/100、応答最大68 ms、確認項目13/13。75%は全体を見る倍率とし、編集は150%を基本に | [報告書](../poc-03/POC-03_Report.md)、[仕様書](../poc-03/POC-03_Verification_Spec.md)、[結果](../poc-03/evidence/iPad/) |
 | POC-04 MusicXML往復 | MuseScore 4.7.4の検証譜X01〜X05で比較640項目の不一致0件、R2・R3・iPadも合格。拒否・警告・安全の検査、感度確認79件も合格。DOMParser・XMLSerializer・fflateで実現 | [報告書](../poc-04/POC-04_Report.md)、[仕様書](../poc-04/POC-04_Verification_Spec.md)、[結果](../poc-04/evidence/results-auto.json) |
 | POC-05 移調・異名同音 | 独自の移調関数（音名の文字＋半音数）。Node.js 5,580点・Chromium 13,688点で不一致0、Tonalと全件一致。12キーの既定綴り、ダブル♯♭と調号8個以上の区間の規則を決定。移調楽器パートは読み込み時に実音へ変換（MuseScoreのT01〜T03で確認）。MuseScoreで見た目も確認 | [報告書](../poc-05/POC-05_Report.md)、[仕様書](../poc-05/POC-05_Verification_Spec.md)、[結果](../poc-05/evidence/) |
+| POC-06 音声再生・Swing | Tone.js 15.1.22（発音予約・サンプラー）＋自前の `timeline.js`。時間計算1,989点一致、20通りで発音間隔の誤差最大0.014 ms、5分再生で音飛び0・ずれ0 ms。タイ・ループ・停止の誤発音0件。PC Chrome・iPad Safari・iPad版Chromeで合格。ピアノ音源はSalamander（CC BY 3.0）22音約1 MB。**Tone.jsを採用**、途中の拍子変更でも四分音符の速さを保つ | [報告書](../poc-06/POC-06_Report.md)、[仕様書](../poc-06/POC-06_Verification_Spec.md)、[結果](../poc-06/evidence/) |
 | POC-07 度数・ディグリー分析 | 自前の関数（音名の文字の距離＋半音数）。手書き115点・Tonalとの答え合わせ約3.3万点・移調後の一致15,409点で不一致0。綴りどおりの判定、短調も長音階基準、タイは最初の発音のコード、一時移調中は正本の度数を表示。iPad 115/115、利用者の確認も合格 | [報告書](../poc-07/POC-07_Report.md)、[仕様書](../poc-07/POC-07_Verification_Spec.md)、[結果](../poc-07/evidence/) |
 | POC-12 PDF出力 | 方式A（印刷CSS）と方式B（jsPDF 4.2.1＋svg2pdf.js 2.9.0、Noto Sans JP埋め込み）を比較。方式BがChrome・Edge・iPad Safariで15/15、感度確認8/8、保存4操作。**方式Bを採用**。A4縦・1段4小節・分析行は画面の表示切替に合わせる。𝄪・𝄫は図形で描く。バックアップは未実施 | [報告書](../poc-12/POC-12_Report.md)、[仕様書](../poc-12/POC-12_Verification_Spec.md)、[結果](../poc-12/evidence/) |
 

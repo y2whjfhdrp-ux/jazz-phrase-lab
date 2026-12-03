@@ -328,7 +328,7 @@ SupabaseではAuthとPostgreSQLのRow Level Security（RLS）を組み合わせ�
 | PDF出力 | jsPDF 4.2.1＋svg2pdf.js 2.9.0（楽譜のSVGをPDFに変換）、Noto Sans JP埋め込み | 採用（POC-12、2026-12-03） |
 | 楽譜編集 | 独自編集層 | 検証必須 |
 | 音楽理論 | 移調・度数・ディグリーは独自処理（音名の文字＋半音数）。Tonalはテストの答え合わせ専用 | 採用（POC-05・POC-07、2026-12-03） |
-| 音声再生 | Tone.js | 検証必須 |
+| 音声再生 | Tone.js 15.1.22（発音予約・サンプラー）。時間計算は自前。ピアノ音源はSalamander Grand Piano V3（CC BY 3.0）22音 | 採用（POC-06、2026-12-03） |
 | MusicXML | DOMParser・XMLSerializer | 検証必須 |
 | 圧縮MusicXML | fflate | 検証必須 |
 | 状態管理 | Zustand | 暫定採用 |
