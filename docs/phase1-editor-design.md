@@ -378,6 +378,7 @@ flowchart LR
 
 - **1作業＝1スレッド＝1PR**。1作業は実績で1〜2時間程度（POCの実績：計算中心は約0.5時間、実機とのやりとりがあると約2時間）。
 - 各作業は「自動テストを先に書く → 実装 → テストが通る → PR」。iPadの確認はE1・E2にまとめる。
+- 実機確認（E1・E2）のファイルは、作業ブランチに入れてPRで渡す。利用者はPCの `C:\Users\hoyu-\Documents\GitHub\jazz-phrase-lab`（GitHub Desktopでクローンしたもの）で、GitHub Desktopの「Fetch origin」→「Pull origin」で最新にしてから、そのフォルダーの `app/` を配信してiPadで開く。Claudeはこのフォルダーに直接ファイルを書き込まない（Pullできなくなるため）。
 - S0〜S2は順番に行う。S2の後は、**編集（A）・描画（B）・入力（C）の3本を並行**できる。
 
 ```mermaid
