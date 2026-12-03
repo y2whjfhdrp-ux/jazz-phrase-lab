@@ -10,7 +10,7 @@
 | `music.js`・`fixtures.js` | 検証データP01〜P05（仮の分析・メモを含む） |
 | `render.js` | A4のページ割り付けと描画（両方式で共通。VexFlow 4.2.5） |
 | `methods.js` | 方式A（印刷の準備）と方式B（jsPDFでPDFを作る） |
-| `check.mjs` | 自動検査C1〜C7（pdf.jsでPDFを読む） |
+| `check.js` | 自動検査C1〜C7（pdf.jsでPDFを読む） |
 | `font-tables.js` | 同じ字形の文字の対応表と𝄪・𝄫の図形（`test/make-font-tables.py` で生成） |
 | `test/run-browser.mjs` | Chromiumでの全件検査。結果は `evidence/results-chromium.json`、見本PDFは `evidence/pdf/` |
 | `vendor/` | VexFlow 4.2.5、jsPDF 4.2.1、svg2pdf.js 2.9.0、pdf.js 6.5.438（検査専用）、Noto Sans JP・Noto Music（OFL） |
@@ -32,3 +32,4 @@ node test/run-browser.mjs
 5. 方式B：「方式B：PDFを保存」（iPadでは「共有から保存」も試す）。
 6. 保存したPDFを「保存したPDFを検査」で読み込み、方式を選んで検査する。
 7. 「実機での確認」にM1〜M7を記入し、「結果ファイル（JSON）を保存」。
+- PCで配信する簡易サーバーが `.mjs` の種類を正しく返さないことがあるため、ページが読むファイルはすべて `.js` にしている（pdf.jsの `.mjs` も改名）。

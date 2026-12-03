@@ -1,7 +1,7 @@
 // POC-12 automatic checks C1-C7 on a finished PDF (spec §5). Runs in the browser with pdf.js 6.5.438,
 // so the same checks work for PDFs made in Chromium, Chrome/Edge on Windows, and iPad Safari (user-saved PDFs too).
-import * as pdfjs from './vendor/pdfjs/pdf.min.mjs';
-pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
+import * as pdfjs from './vendor/pdfjs/pdf.min.js';
+pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.js', import.meta.url).href;
 
 const PT = 25.4 / 72;                  // mm per PDF point
 const PX = 4;                          // raster px per mm for the ink checks

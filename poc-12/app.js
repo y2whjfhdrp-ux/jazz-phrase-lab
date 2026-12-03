@@ -1,5 +1,5 @@
 // POC-12 test page: make PDFs by method A (print) or B (jsPDF + svg2pdf.js), check them, record manual checks.
-import { checkPdf, detectCode, canon } from './check.mjs';
+import { checkPdf, detectCode, canon } from './check.js';
 const { fixtures, VARIANTS } = window.PocFixtures, R = window.PocRender, PM = window.PocMethods;
 const $ = id => document.getElementById(id);
 const results = { version: 'POC-12 v0.1', env: {}, auto: [], uploads: [], manual: {}, note: '' };
