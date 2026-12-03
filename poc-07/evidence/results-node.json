@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-03T09:18:54.746Z",
+  "node": "v22.23.5",
+  "checks": {
+    "cases": {
+      "points": 115,
+      "failures": 0,
+      "sample": []
+    },
+    "chordGrid": {
+      "points": 31050,
+      "failures": 0,
+      "skipped": 2850,
+      "sample": []
+    },
+    "keyGrid": {
+      "points": 1242,
+      "failures": 0,
+      "skipped": 228,
+      "sample": []
+    },
+    "romanGrid": {
+      "points": 466,
+      "failures": 0,
+      "sample": []
+    },
+    "enharmonicPairs": {
+      "points": 168,
+      "failures": 0,
+      "sample": []
+    },
+    "invariance": {
+      "points": 15409,
+      "failures": 0,
+      "excluded": 191,
+      "transposed": 330,
+      "sample": []
+    },
+    "view": {
+      "points": 9750,
+      "failures": 0,
+      "sample": []
+    },
+    "ties": {
+      "points": 39,
+      "failures": 0,
+      "sample": []
+    },
+    "unchanged": {
+      "points": 22,
+      "failures": 0
+    },
+    "timing": {
+      "notes": 132,
+      "runs": 200,
+      "medianMs": 0.085,
+      "maxMs": 0.424
+    }
+  },
+  "mutations": {
+    "semitoneOnly": {
+      "cases": 43,
+      "chordGrid": 9225,
+      "keyGrid": 738,
+      "romanGrid": 466,
+      "enharmonicPairs": 84
+    },
+    "noChordToneException": {
+      "cases": 6,
+      "chordGrid": 84
+    },
+    "tieOwnPosition": {
+      "cases": 3,
+      "ties": 39
+    },
+    "naturalMinor": {
+      "cases": 10,
+      "keyGrid": 261
+    },
+    "romanBySemis": {
+      "cases": 1,
+      "romanGrid": 225
+    }
+  },
+  "musicxml": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "T01",
+    "T02",
+    "T03"
+  ]
+}
