@@ -1,0 +1,61 @@
+[
+ {
+  "file": "Z01_trumpet_Bb.musicxml",
+  "expect": "ok",
+  "note": "B♭トランペット",
+  "up": "2M",
+  "compareWith": "X01"
+ },
+ {
+  "file": "Z02_alto_Eb.musicxml",
+  "expect": "ok",
+  "note": "E♭アルトサックス",
+  "up": "6M",
+  "compareWith": "X01"
+ },
+ {
+  "file": "Z03_tenor_Bb.musicxml",
+  "expect": "ok",
+  "note": "B♭テナーサックス",
+  "up": "9M",
+  "compareWith": "X01"
+ },
+ {
+  "file": "Z04_bari_Eb.musicxml",
+  "expect": "ok",
+  "note": "E♭バリトンサックス",
+  "up": "13M",
+  "compareWith": "X01"
+ },
+ {
+  "file": "Z05_horn_F.musicxml",
+  "expect": "ok",
+  "note": "F管ホルン",
+  "up": "5P",
+  "compareWith": "X01"
+ },
+ {
+  "file": "Z06_change.musicxml",
+  "expect": "reject",
+  "code": "J07",
+  "note": "第3小節で持ち替え"
+ },
+ {
+  "file": "Z07_two.musicxml",
+  "expect": "reject",
+  "code": "J07",
+  "note": "transposeが2つ"
+ },
+ {
+  "file": "Z08_double.musicxml",
+  "expect": "reject",
+  "code": "J07",
+  "note": "doubleあり"
+ },
+ {
+  "file": "Z09_invalid.musicxml",
+  "expect": "reject",
+  "code": "J07",
+  "note": "diatonic −1・chromatic −7"
+ }
+]

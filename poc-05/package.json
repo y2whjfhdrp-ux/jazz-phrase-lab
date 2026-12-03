@@ -1,0 +1,13 @@
+{
+  "name": "poc-05",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-05 transposition and enharmonic spelling",
+  "scripts": {
+    "test": "node --test test/transpose.test.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "tonal": "6.4.2"
+  }
+}

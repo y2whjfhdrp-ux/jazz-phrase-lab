@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-03T08:22:33.188Z",
+ "node": "v22.23.5",
+ "tonal": "6.4.2",
+ "total": 5580,
+ "mismatches": 0,
+ "results": [
+  {
+   "group": "1 II–V–I表（P01）",
+   "item": "15キー×（コード・調号・基準キー・分析用調性）",
+   "checks": 60,
+   "mismatches": []
+  },
+  {
+   "group": "2 旋律の綴り（P01、手書き）",
+   "item": "4キー×22音",
+   "checks": 88,
+   "mismatches": []
+  },
+  {
+   "group": "3 短調（P02）",
+   "item": "15キー×（根音・調号・長短）",
+   "checks": 45,
+   "mismatches": []
+  },
+  {
+   "group": "4 臨時記号の付け直し",
+   "item": "P02→Em 19音、P04→D♭ 3点",
+   "checks": 22,
+   "mismatches": []
+  },
+  {
+   "group": "5 基準キー・調号・分析用調性の独立（P03）",
+   "item": "A への移調5項目＋12キーの距離24項目",
+   "checks": 30,
+   "mismatches": []
+  },
+  {
+   "group": "6 途中の転調と区間の直し（P04）",
+   "item": "3キー×3項目＋タイ＋12キー×3区間",
+   "checks": 46,
+   "mismatches": []
+  },
+  {
+   "group": "7 分数コード・前打音・元からのダブル♯（P05）",
+   "item": "同一キー＋2キー×3項目＋簡略化の報告",
+   "checks": 8,
+   "mismatches": []
+  },
+  {
+   "group": "8 異名同音のキー（P06）",
+   "item": "6組",
+   "checks": 141,
+   "mismatches": []
+  },
+  {
+   "group": "9 Tonalとの答え合わせ",
+   "item": "P01〜P05・P07×15キー",
+   "checks": 2130,
+   "mismatches": []
+  },
+  {
+   "group": "10 音高の保持・幹音・度数の整合",
+   "item": "全フレーズ×15キー",
+   "checks": 2850,
+   "mismatches": []
+  },
+  {
+   "group": "11 正本の保持",
+   "item": "凍結した正本で全フレーズ×15キー",
+   "checks": 90,
+   "mismatches": []
+  },
+  {
+   "group": "12 上書き・別名保存",
+   "item": "9項目",
+   "checks": 9,
+   "mismatches": []
+  },
+  {
+   "group": "13 オクターブ（P07、トロンボーンE2〜F5）",
+   "item": "手動・自動・音程関係",
+   "checks": 32,
+   "mismatches": []
+  },
+  {
+   "group": "14 手動の綴り直し",
+   "item": "7項目",
+   "checks": 7,
+   "mismatches": []
+  },
+  {
+   "group": "15 半音数での移調",
+   "item": "11項目",
+   "checks": 11,
+   "mismatches": []
+  },
+  {
+   "group": "16 移調楽器の音程",
+   "item": "5楽器＋不正1",
+   "checks": 6,
+   "mismatches": []
+  },
+  {
+   "group": "17 感度の確認",
+   "item": "文字の進め方を1つずらす：25件で検出、ダブル♯♭の直しを外す：14件で検出、区間の直しを外す：9件で検出、タイの綴り合わせを外す：7件で検出、臨時記号の付け直しを外す：51件で検出",
+   "checks": 5,
+   "mismatches": []
+  }
+ ]
+}
