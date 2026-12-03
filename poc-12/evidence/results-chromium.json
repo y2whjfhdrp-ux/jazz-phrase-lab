@@ -1,0 +1,1952 @@
+{
+ "version": "POC-12 v0.1",
+ "date": "2026-12-03T09:31:12.715Z",
+ "browser": "Chromium 158.0.8127.36",
+ "cases": [
+  {
+   "fixture": "P01",
+   "variant": "score",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5820"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 5,
+     "differ": 2,
+     "examples": [
+      "–→‒",
+      "子→⼦"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5820,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 21216,
+    "ms": 22
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5820"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 5,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5820,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 134306,
+    "ms": {
+     "total": 277.1,
+     "fonts": 85.3,
+     "pdf": 191.5
+    }
+   }
+  },
+  {
+   "fixture": "P01",
+   "variant": "analysis-all",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5990"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 25・度数(キー) 25／音符25、ディグリー 5／コード5、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 4/4一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 14,
+     "differ": 6,
+     "examples": [
+      "–→‒",
+      "子→⼦",
+      "／→∕",
+      "行→⾏",
+      "小→⼩",
+      "目→⽬"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5990,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 31410,
+    "ms": 26
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5990"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 25・度数(キー) 25／音符25、ディグリー 5／コード5、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 4/4一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 14,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5990,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 142758,
+    "ms": {
+     "total": 138.6,
+     "fonts": 0,
+     "pdf": 138.6
+    }
+   }
+  },
+  {
+   "fixture": "P01",
+   "variant": "analysis-key",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5990"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 25／音符25、ディグリー 0／コード5、行一致 2/2"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 4/4一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 12,
+     "differ": 6,
+     "examples": [
+      "–→‒",
+      "子→⼦",
+      "小→⼩",
+      "目→⽬"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5990,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 30393,
+    "ms": 22
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/5990"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 25／音符25、ディグリー 0／コード5、行一致 2/2"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 4/4一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 12,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 5990,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 141802,
+    "ms": {
+     "total": 130.1,
+     "fonts": 0,
+     "pdf": 130.1
+    }
+   }
+  },
+  {
+   "fixture": "P02",
+   "variant": "score",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18622"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 11,
+     "differ": 2,
+     "examples": [
+      "行→⾏",
+      "小→⼩",
+      "子→⼦"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18622,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 32535,
+    "ms": 25
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18622"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 11,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18622,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 155994,
+    "ms": {
+     "total": 149.6,
+     "fonts": 0,
+     "pdf": 149.6
+    }
+   }
+  },
+  {
+   "fixture": "P02",
+   "variant": "analysis-all",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18628"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 94・度数(キー) 94／音符94、ディグリー 26／コード26、行一致 12/12"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 0/0一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 23,
+     "differ": 3,
+     "examples": [
+      "行→⾏",
+      "小→⼩",
+      "子→⼦",
+      "／→∕",
+      "–→‒"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18628,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 36674,
+    "ms": 41
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18628"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 94・度数(キー) 94／音符94、ディグリー 26／コード26、行一致 12/12"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 0/0一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 23,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18628,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 160914,
+    "ms": {
+     "total": 221.3,
+     "fonts": 0.2,
+     "pdf": 221.1
+    }
+   }
+  },
+  {
+   "fixture": "P02",
+   "variant": "analysis-key",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18640"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 94／音符94、ディグリー 0／コード26、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 0/0一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 2,
+     "examples": [
+      "行→⾏",
+      "小→⼩",
+      "子→⼦"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18640,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 34820,
+    "ms": 29
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18640"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 94／音符94、ディグリー 0／コード26、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 0/0一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18640,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 158856,
+    "ms": {
+     "total": 144.3,
+     "fonts": 0,
+     "pdf": 144.3
+    }
+   }
+  },
+  {
+   "fixture": "P03",
+   "variant": "score",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18622"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 11,
+     "differ": 2,
+     "examples": [
+      "行→⾏",
+      "子→⼦"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18622,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 32366,
+    "ms": 28
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/18622"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 11,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 18622,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 155847,
+    "ms": {
+     "total": 130.8,
+     "fonts": 0,
+     "pdf": 130.8
+    }
+   }
+  },
+  {
+   "fixture": "P03",
+   "variant": "analysis-all",
+   "A": {
+    "ok": true,
+    "pages": 2,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "2/2ページ, 209.89×297.01, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/19170; p2: 欠け領域0, 欠け画素0/0"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 94・度数(キー) 94／音符94、ディグリー 26／コード26、行一致 16/16"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 46/46一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px; p2: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 75,
+     "differ": 44,
+     "examples": [
+      "行→⾏",
+      "子→⼦",
+      "／→∕",
+      "–→‒",
+      "土→⼟",
+      "小→⼩",
+      "用→⽤",
+      "音→⾳",
+      "・→‧",
+      "目→⽬",
+      "色→⾊",
+      "長→⻑"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 19170,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     },
+     {
+      "page": 2,
+      "refInk": 0,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 84066,
+    "ms": 38
+   },
+   "B": {
+    "ok": true,
+    "pages": 2,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "2/2ページ, 210×297, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/19170; p2: 欠け領域0, 欠け画素0/0"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 94・度数(キー) 94／音符94、ディグリー 26／コード26、行一致 16/16"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 46/46一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px; p2: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 75,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 19170,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     },
+     {
+      "page": 2,
+      "refInk": 0,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 205683,
+    "ms": {
+     "total": 229.5,
+     "fonts": 0,
+     "pdf": 229.5
+    }
+   }
+  },
+  {
+   "fixture": "P03",
+   "variant": "analysis-key",
+   "A": {
+    "ok": true,
+    "pages": 2,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "2/2ページ, 209.89×297.01, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/19455; p2: 欠け領域0, 欠け画素0/0"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 94／音符94、ディグリー 0／コード26、行一致 8/8"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 46/46一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px; p2: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 67,
+     "differ": 43,
+     "examples": [
+      "行→⾏",
+      "子→⼦",
+      "–→‒",
+      "土→⼟",
+      "小→⼩",
+      "用→⽤",
+      "音→⾳",
+      "・→‧",
+      "目→⽬",
+      "色→⾊",
+      "長→⻑",
+      "手→⼿"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 19455,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     },
+     {
+      "page": 2,
+      "refInk": 0,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 83447,
+    "ms": 48
+   },
+   "B": {
+    "ok": true,
+    "pages": 2,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "2/2ページ, 210×297, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 8/8一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/19455; p2: 欠け領域0, 欠け画素0/0"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 94／音符94、ディグリー 0／コード26、行一致 8/8"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 46/46一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px; p2: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 67,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 19455,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     },
+     {
+      "page": 2,
+      "refInk": 0,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 204551,
+    "ms": {
+     "total": 216.2,
+     "fonts": 0,
+     "pdf": 216.2
+    }
+   }
+  },
+  {
+   "fixture": "P04",
+   "variant": "score",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8094"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 7,
+     "differ": 2,
+     "examples": [
+      "子→⼦",
+      "・→‧"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8094,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 20457,
+    "ms": 22
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8094"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 7,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8094,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 134425,
+    "ms": {
+     "total": 110.5,
+     "fonts": 0.1,
+     "pdf": 110.3
+    }
+   }
+  },
+  {
+   "fixture": "P04",
+   "variant": "analysis-all",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8713"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 29・度数(キー) 29／音符29、ディグリー 7／コード7、行一致 8/8"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 3/3一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 19,
+     "differ": 5,
+     "examples": [
+      "子→⼦",
+      "・→‧",
+      "／→∕",
+      "行→⾏",
+      "面→⾯",
+      "示→⽰",
+      "目→⽬",
+      "–→‒"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8713,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 29193,
+    "ms": 30
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8713"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 29・度数(キー) 29／音符29、ディグリー 7／コード7、行一致 8/8"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 3/3一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 19,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8713,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 141578,
+    "ms": {
+     "total": 190.4,
+     "fonts": 0,
+     "pdf": 190.4
+    }
+   }
+  },
+  {
+   "fixture": "P04",
+   "variant": "analysis-key",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8706"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 29／音符29、ディグリー 0／コード7、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 3/3一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 5,
+     "examples": [
+      "子→⼦",
+      "・→‧",
+      "面→⾯",
+      "示→⽰",
+      "目→⽬",
+      "–→‒"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8706,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 27737,
+    "ms": 24
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 4/4一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/8706"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 29／音符29、ディグリー 0／コード7、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 3/3一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 8706,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 140348,
+    "ms": {
+     "total": 127.5,
+     "fonts": 0,
+     "pdf": 127.5
+    }
+   }
+  },
+  {
+   "fixture": "P05",
+   "variant": "score",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2743"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 5,
+     "differ": 2,
+     "examples": [
+      "—→―",
+      "角→⾓",
+      "・→‧",
+      "子→⼦"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2743,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 16869,
+    "ms": 28
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2743"
+     },
+     "C4": {
+      "ok": true,
+      "detail": "分析・メモの文字 期待0、余分な文字 0件"
+     },
+     "C5": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C6": {
+      "ok": null,
+      "detail": "楽譜のみのため対象外"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 5,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2743,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 127769,
+    "ms": {
+     "total": 105.8,
+     "fonts": 0,
+     "pdf": 105.8
+    }
+   }
+  },
+  {
+   "fixture": "P05",
+   "variant": "analysis-all",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2740"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 9・度数(キー) 9／音符9、ディグリー 3／コード3、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 5/5一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 6,
+     "examples": [
+      "—→―",
+      "角→⾓",
+      "・→‧",
+      "子→⼦",
+      "／→∕",
+      "行→⾏",
+      "文→⽂",
+      "f→ﬂ",
+      "l→o",
+      "o→c",
+      "c→i",
+      "i→n"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2740,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 29805,
+    "ms": 26
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2740"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 9・度数(キー) 9／音符9、ディグリー 3／コード3、行一致 4/4"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 5/5一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 15,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2740,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 139907,
+    "ms": {
+     "total": 94.7,
+     "fonts": 0,
+     "pdf": 94.7
+    }
+   }
+  },
+  {
+   "fixture": "P05",
+   "variant": "analysis-key",
+   "A": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 209.89×297.01"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2740"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 9／音符9、ディグリー 0／コード3、行一致 2/2"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 5/5一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 13,
+     "differ": 6,
+     "examples": [
+      "—→―",
+      "角→⾓",
+      "・→‧",
+      "子→⼦",
+      "文→⽂",
+      "f→ﬂ",
+      "l→o",
+      "o→c",
+      "c→i",
+      "i→n",
+      "n→a",
+      "a→u"
+     ]
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2740,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 29255,
+    "ms": 18
+   },
+   "B": {
+    "ok": true,
+    "pages": 1,
+    "checks": {
+     "C1": {
+      "ok": true,
+      "detail": "1/1ページ, 210×297"
+     },
+     "C2": {
+      "ok": true,
+      "detail": "小節番号・コードの行 2/2一致、余分な文字 0件"
+     },
+     "C3": {
+      "ok": true,
+      "detail": "p1: 欠け領域0, 欠け画素0/2740"
+     },
+     "C4": {
+      "ok": null,
+      "detail": "分析付きのため対象外"
+     },
+     "C5": {
+      "ok": true,
+      "detail": "度数(コード) 0・度数(キー) 9／音符9、ディグリー 0／コード3、行一致 2/2"
+     },
+     "C6": {
+      "ok": true,
+      "detail": "メモの行 5/5一致、元の文章と一致"
+     },
+     "C7": {
+      "ok": true,
+      "detail": "p1: 余白の描画0px"
+     }
+    },
+    "copyText": {
+     "lines": 13,
+     "differ": 0,
+     "examples": []
+    },
+    "badBands": [],
+    "extras": [],
+    "ink": [
+     {
+      "page": 1,
+      "refInk": 2740,
+      "missingInk": 0,
+      "badTileCount": 0,
+      "outside": 0
+     }
+    ],
+    "bytes": 139325,
+    "ms": {
+     "total": 133.4,
+     "fonts": 0.1,
+     "pdf": 133.3
+    }
+   }
+  }
+ ],
+ "sensitivity": [
+  {
+   "name": "符頭を1つ消す",
+   "fixture": "P01",
+   "variant": "score",
+   "expect": "C3",
+   "detected": true,
+   "detail": "p1: 欠け領域1, 欠け画素55/5820",
+   "failed": [
+    "C3"
+   ]
+  },
+  {
+   "name": "コードネームを1つ消す",
+   "fixture": "P02",
+   "variant": "score",
+   "expect": "C2",
+   "detected": true,
+   "detail": "小節番号・コードの行 7/8一致、余分な文字 0件",
+   "failed": [
+    "C2"
+   ]
+  },
+  {
+   "name": "段を1つ消す",
+   "fixture": "P02",
+   "variant": "score",
+   "expect": "C2",
+   "detected": true,
+   "detail": "小節番号・コードの行 6/8一致、余分な文字 0件",
+   "failed": [
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "name": "次ページに段を重複",
+   "fixture": "P03",
+   "variant": "analysis-all",
+   "expect": "C2",
+   "detected": true,
+   "detail": "小節番号・コードの行 8/8一致、余分な文字 19件",
+   "failed": [
+    "C2",
+    "C6"
+   ]
+  },
+  {
+   "name": "楽譜のみに度数が混入",
+   "fixture": "P01",
+   "variant": "score",
+   "expect": "C4",
+   "detected": true,
+   "detail": "分析・メモの文字 期待0、余分な文字 1件",
+   "failed": [
+    "C2",
+    "C4"
+   ]
+  },
+  {
+   "name": "度数を1つ消す",
+   "fixture": "P01",
+   "variant": "analysis-all",
+   "expect": "C5",
+   "detected": true,
+   "detail": "度数(コード) 25・度数(キー) 25／音符25、ディグリー 5／コード5、行一致 3/4",
+   "failed": [
+    "C5"
+   ]
+  },
+  {
+   "name": "メモの1行を消す",
+   "fixture": "P03",
+   "variant": "analysis-all",
+   "expect": "C6",
+   "detected": true,
+   "detail": "メモの行 45/46一致、元の文章と一致",
+   "failed": [
+    "C6"
+   ]
+  },
+  {
+   "name": "余白にはみ出す",
+   "fixture": "P01",
+   "variant": "score",
+   "expect": "C7",
+   "detected": true,
+   "detail": "p1: 余白の描画256px",
+   "failed": [
+    "C7"
+   ]
+  }
+ ],
+ "timing": {
+  "P03_B": [
+   {
+    "total": 245.4,
+    "fonts": 0,
+    "pdf": 245.4
+   },
+   {
+    "total": 299.8,
+    "fonts": 0.1,
+    "pdf": 299.7
+   },
+   {
+    "total": 239.6,
+    "fonts": 0,
+    "pdf": 239.5
+   },
+   {
+    "total": 374.7,
+    "fonts": 0,
+    "pdf": 374.7
+   },
+   {
+    "total": 221.9,
+    "fonts": 0,
+    "pdf": 221.9
+   }
+  ]
+ },
+ "errors": [],
+ "summary": {
+  "A": "15/15",
+  "B": "15/15",
+  "sensitivity": "8/8",
+  "pageErrors": 0
+ }
+}
