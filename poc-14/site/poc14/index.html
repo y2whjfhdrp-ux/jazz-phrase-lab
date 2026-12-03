@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POC-14 統合検証</title>
+  <link rel="stylesheet" href="style.css">
+  <script>window.__t0 = performance.now();</script>
+</head>
+<body>
+  <header class="top">
+    <h1>POC-14 統合検証 <small id="build"></small></h1>
+    <div id="sync-badge" class="badge" role="status">準備中…</div>
+  </header>
+  <p id="sync-reason" class="reason" hidden></p>
+
+  <section class="card">
+    <h2>楽譜</h2>
+    <div class="buttons">
+      <select id="fixture"></select>
+      <label class="file">ファイルを開く<input id="file" type="file" accept=".mxl,.musicxml,.xml"></label>
+      <span id="load-msg" class="muted"></span>
+    </div>
+    <div class="buttons tools">
+      <button id="b-up" type="button" title="半音上げる">▲</button>
+      <button id="b-down" type="button" title="半音下げる">▼</button>
+      <select id="len">
+        <option value="1920">2分</option><option value="960" selected>4分</option><option value="480">8分</option><option value="240">16分</option>
+      </select>
+      <button id="b-over" type="button">上書き</button>
+      <button id="b-ins" type="button">挿入</button>
+      <button id="b-del" type="button">削除</button>
+      <button id="b-undo" type="button">↶</button>
+      <span id="sel" class="muted">音符をタップして選ぶ</span>
+    </div>
+    <p id="edit-msg" class="reason" hidden></p>
+    <div class="buttons">
+      <label>一時移調 <select id="tr"></select></label>
+      <button id="b-play" type="button">▶ 再生</button>
+      <button id="b-stop" type="button" class="secondary">■ 停止</button>
+      <label class="switch"><input id="sw-an" type="checkbox"> 分析を表示</label>
+    </div>
+    <div id="score" class="score"></div>
+    <div id="analysis" class="analysis" hidden></div>
+    <div class="buttons">
+      <button id="b-pdf" type="button">PDF（分析付き）</button>
+      <button id="b-mxl" type="button">.mxlを書き出す</button>
+      <span id="out-msg" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>保存・同期</h2>
+    <dl class="status">
+      <dt>ログイン</dt><dd id="st-auth">確認中…</dd>
+      <dt>この端末</dt>
+      <dd><select id="device"><option value="">選んでください</option><option>PC Chrome</option><option>iPad Safari</option><option>その他</option></select></dd>
+      <dt>開いているフレーズ</dt><dd id="st-phrase">—</dd>
+    </dl>
+    <div class="buttons">
+      <button id="b-login" type="button">Googleでログイン</button>
+      <button id="b-logout" type="button" class="secondary">ログアウト</button>
+      <button id="b-sync" type="button">今すぐ同期</button>
+    </div>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>自動検査（M1）</h2>
+    <div class="buttons">
+      <button id="b-auto" type="button">全部の検査を実行</button>
+      <span id="auto-msg" class="muted"></span>
+    </div>
+    <div id="perf"></div>
+    <div id="results"></div>
+  </section>
+
+  <section class="card">
+    <h2>実機の確認（M2〜M6）</h2>
+    <div id="manual"></div>
+    <div class="buttons">
+      <button id="b-save-log" type="button">記録を保存（JSON）</button>
+      <button id="b-clear-log" type="button" class="secondary">記録を消す</button>
+    </div>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <!-- always needed for the editor: reading, drawing, editing, transposition, analysis, timeline -->
+  <script src="lib/fflate.js"></script>
+  <script src="lib/musicxml.js"></script>
+  <script src="lib/compare.js"></script>
+  <script src="lib/transpose.js"></script>
+  <script src="lib/concert.js"></script>
+  <script src="lib/timeline.js"></script>
+  <script src="lib/analysis.js"></script>
+  <script src="lib/model.js"></script>
+  <script src="lib/vexflow.js"></script>
+  <script src="lib/screen-render.js"></script>
+  <script src="edit.js"></script>
+  <script src="pdf.js"></script>
+  <script src="chain.js"></script>
+  <script src="lib/supabase.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

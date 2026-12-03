@@ -1,0 +1,8 @@
+/
+  Cache-Control: no-store
+/v1/*
+  Cache-Control: no-store
+/v2/*
+  Cache-Control: no-store
+/poc14/*
+  Cache-Control: no-cache

@@ -1,0 +1,83 @@
+{
+ "at": "2026-12-03T15:56:49.834Z",
+ "browser": "158.0.8127.36",
+ "runs": [
+  {
+   "line": "local",
+   "visit": "cold",
+   "startupMs": 218,
+   "firstDrawMs": 34,
+   "earlyKB": 1681,
+   "transferKB": 1688,
+   "files": 22,
+   "biggest": [
+    "vexflow.js 969 KB",
+    "dexie.mjs 256 KB",
+    "supabase.js 216 KB",
+    "musicxml.js 33 KB",
+    "fflate.js 32 KB",
+    "app.js 28 KB"
+   ]
+  },
+  {
+   "line": "local",
+   "visit": "warm",
+   "startupMs": 132,
+   "firstDrawMs": 38,
+   "earlyKB": 1681,
+   "transferKB": 1688,
+   "files": 22,
+   "biggest": [
+    "vexflow.js 969 KB",
+    "dexie.mjs 256 KB",
+    "supabase.js 216 KB",
+    "musicxml.js 33 KB",
+    "fflate.js 32 KB",
+    "app.js 28 KB"
+   ]
+  },
+  {
+   "line": "local",
+   "visit": "lazy-parts",
+   "pdfCodeKB": 532,
+   "fontsKB": 5466,
+   "samplesKB": 877,
+   "toneKB": 337,
+   "ms": 149
+  },
+  {
+   "line": "tether",
+   "visit": "cold",
+   "startupMs": 2130,
+   "firstDrawMs": 36,
+   "earlyKB": 1681,
+   "transferKB": 1688,
+   "files": 22,
+   "biggest": [
+    "vexflow.js 969 KB",
+    "dexie.mjs 256 KB",
+    "supabase.js 216 KB",
+    "musicxml.js 33 KB",
+    "fflate.js 32 KB",
+    "app.js 28 KB"
+   ]
+  },
+  {
+   "line": "tether",
+   "visit": "warm",
+   "startupMs": 2077,
+   "firstDrawMs": 20,
+   "earlyKB": 1681,
+   "transferKB": 1688,
+   "files": 22,
+   "biggest": [
+    "vexflow.js 969 KB",
+    "dexie.mjs 256 KB",
+    "supabase.js 216 KB",
+    "musicxml.js 33 KB",
+    "fflate.js 32 KB",
+    "app.js 28 KB"
+   ]
+  }
+ ]
+}

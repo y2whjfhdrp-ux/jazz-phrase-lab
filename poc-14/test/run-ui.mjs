@@ -1,0 +1,55 @@
+// POC-14 page smoke test (the buttons a person uses in M2-M5) in Chromium.
+// Usage: node poc-14/test/run-ui.mjs
+import { createRequire } from 'node:module';
+import { serve } from './serve.mjs';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const server = await serve(0);
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport: { width: 1180, height: 820 }, acceptDownloads: true });
+const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+const checks = [];
+const ok = (name, cond, detail = '') => { checks.push({ name, pass: !!cond, detail }); console.log(cond ? 'ok ' : 'NG ', name, detail); };
+await page.goto(`http://localhost:${server.address().port}/index.html?offline&open=X02`);
+await page.waitForFunction(() => window.__ready);
+ok('X02が表示される', await page.locator('#score svg').count() === 1);
+// select the 3rd note by tapping it, raise it a semitone
+const ids = await page.evaluate(() => window.__poc14.state.score.events.filter((e) => e.pitch).slice(0, 3).map((e) => e.id));
+await page.locator(`#vf-ev-${ids[2]}`).dispatchEvent('pointerup');
+const before = await page.evaluate((id) => JSON.stringify(window.__poc14.state.score.events.find((e) => e.id === id).pitch), ids[2]);
+await page.click('#b-up');
+const after = await page.evaluate((id) => JSON.stringify(window.__poc14.state.score.events.find((e) => e.id === id).pitch), ids[2]);
+ok('タップで選んで▲で半音上がる', before !== after, `${before} → ${after}`);
+await page.selectOption('#len', '480'); await page.click('#b-over');
+ok('上書きでも楽譜が壊れない', await page.evaluate(() => window.PocEdit.check(window.__poc14.state.score).length === 0));
+await page.click('#b-undo');
+ok('Undoで1つ戻る', await page.evaluate((a) => JSON.stringify(window.__poc14.state.score.events.find((e) => e.pitch && e.id === a.id)?.pitch) === a.p, { id: ids[2], p: after }));
+await page.locator(`#vf-ev-${ids[2]}`).dispatchEvent('pointerup');
+await page.selectOption('#tr', '2');
+ok('一時移調で表示が変わり正本は変わらない', await page.evaluate((a) => JSON.stringify(window.__poc14.state.score.events.find((e) => e.id === a.id).pitch) === a.p, { id: ids[2], p: after }));
+await page.click('#b-up');
+ok('一時移調中は編集しない（理由を表示）', await page.locator('#edit-msg').isVisible());
+await page.check('#sw-an');
+ok('分析の表が出る', await page.locator('#analysis table tr').count() > 5);
+await page.selectOption('#tr', '0');
+const [pdf] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('#b-pdf')]);
+ok('PDFが保存される（X02）', /\.pdf$/.test(pdf.suggestedFilename()), pdf.suggestedFilename());
+const [mxl] = await Promise.all([page.waitForEvent('download'), page.click('#b-mxl')]);
+ok('.mxlが保存される', /\.mxl$/.test(mxl.suggestedFilename()), mxl.suggestedFilename());
+await page.selectOption('#fixture', 'X01');
+await page.waitForFunction(() => window.__poc14.state.entry.id === 'X01');
+await page.click('#b-pdf');
+await page.waitForFunction(() => /PDFにできません|PDF /.test(document.getElementById('out-msg').textContent), null, { timeout: 30000 });
+ok('ヘ音記号のX01はPDFにできない理由を表示', /ヘ音記号/.test(await page.locator('#out-msg').textContent()), await page.locator('#out-msg').textContent());
+await page.click('#b-play');
+await page.waitForFunction(() => /再生中|できません/.test(document.getElementById('out-msg').textContent), null, { timeout: 60000 });
+ok('再生が始まる', /再生中/.test(await page.locator('#out-msg').textContent()), await page.evaluate(() => `開始まで ${Math.round(window.__poc14.perf.playStart)} ms`));
+await page.click('#b-stop');
+// broken file through the file picker: refused, open score unchanged
+const snap = await page.evaluate(() => JSON.stringify(window.__poc14.state.score));
+await page.setInputFiles('#file', new URL('../app/fixtures/bad-Y06a.mxl', import.meta.url).pathname);
+await page.waitForFunction(() => !document.getElementById('edit-msg').hidden);
+ok('壊れた.mxlは理由を出して拒否、開いている楽譜は不変', snap === await page.evaluate(() => JSON.stringify(window.__poc14.state.score)), await page.locator('#edit-msg').textContent());
+ok('ページのエラーなし', errors.length === 0, errors.join(' / '));
+await browser.close(); server.close();
+process.exit(checks.every((c) => c.pass) ? 0 : 1);

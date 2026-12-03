@@ -1,0 +1,437 @@
+[
+ {
+  "id": "TD23",
+  "file": "TD23.mxl",
+  "kind": "td",
+  "note": "4/4→3/4→7/8、小節線・拍子変更をまたぐタイ、3連符",
+  "edits": [
+   {
+    "label": "AT-03 4拍目から2分音符（小節線でタイに分かれる）",
+    "cmd": {
+     "op": "overwrite",
+     "at": 2880,
+     "len": 1920,
+     "pitch": {
+      "step": "D",
+      "alter": 0,
+      "octave": 5
+     }
+    },
+    "expect": {
+     "events": [
+      [
+       2880,
+       960,
+       "D5",
+       "start"
+      ],
+      [
+       3840,
+       960,
+       "D5",
+       "stop"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "3/4の小節に8分を挿入（後ろが7/8へずれる）",
+    "cmd": {
+     "op": "insert",
+     "at": 7680,
+     "len": 480,
+     "pitch": {
+      "step": "E",
+      "alter": 0,
+      "octave": 5
+     }
+    }
+   },
+   {
+    "label": "7/8の音を削除（休符に）",
+    "cmd": {
+     "op": "remove",
+     "pick": {
+      "bar": 4,
+      "index": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "TD24",
+  "file": "TD24.mxl",
+  "kind": "td",
+  "note": "弱起（8分）＋通常16小節。上限ちょうど",
+  "edits": [
+   {
+    "label": "タイでつながった音の音高を変える（両方の片が変わる）",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "bar": 2,
+      "index": 6
+     },
+     "pitch": {
+      "step": "E",
+      "alter": 0,
+      "octave": 5
+     }
+    }
+   },
+   {
+    "label": "最後の小節へ挿入すると17小節目が必要 → 拒否（AT-30）",
+    "cmd": {
+     "op": "insert",
+     "at": "barStart:16",
+     "len": 960,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 4
+     }
+    },
+    "expectError": "limit"
+   },
+   {
+    "label": "小節を足す → 拒否（AT-02）",
+    "cmd": {
+     "op": "addBar"
+    },
+    "expectError": "limit"
+   }
+  ]
+ },
+ {
+  "id": "TD25",
+  "file": "TD25.mxl",
+  "kind": "td",
+  "note": "単音・複数音の前打音、スラー、奏法",
+  "edits": [
+   {
+    "label": "前打音つきの音の音高を変える（前打音は残る）",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "bar": 0,
+      "index": 1
+     },
+     "pitch": {
+      "step": "E",
+      "alter": -1,
+      "octave": 3
+     }
+    }
+   },
+   {
+    "label": "前打音つきの音の前に挿入（音と一緒に前打音も動く）",
+    "cmd": {
+     "op": "insert",
+     "pick": {
+      "bar": 1,
+      "index": 0
+     },
+     "len": 960,
+     "pitch": {
+      "step": "B",
+      "alter": 0,
+      "octave": 2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "TD26",
+  "file": "TD26.mxl",
+  "kind": "td",
+  "note": "調号F→D、分析用調性はDm→Bm、基準キーはB♭",
+  "baseKey": {
+   "step": "B",
+   "alter": -1,
+   "mode": "major"
+  },
+  "analysisKeys": [
+   {
+    "at": 0,
+    "step": "D",
+    "alter": 0,
+    "mode": "minor"
+   },
+   {
+    "at": 7680,
+    "step": "B",
+    "alter": 0,
+    "mode": "minor"
+   }
+  ],
+  "edits": [
+   {
+    "label": "調号が変わった後の小節を上書き（臨時記号を書き直す）",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:2",
+     "len": 480,
+     "pitch": {
+      "step": "F",
+      "alter": 0,
+      "octave": 5
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "TD30",
+  "file": "TD30.mxl",
+  "kind": "td",
+  "note": "通常16小節が音で埋まっている",
+  "edits": [
+   {
+    "label": "1小節目に挿入 → 17小節目が要る → 拒否",
+    "cmd": {
+     "op": "insert",
+     "at": 0,
+     "len": 960,
+     "pitch": {
+      "step": "B",
+      "alter": 0,
+      "octave": 3
+     }
+    },
+    "expectError": "limit"
+   },
+   {
+    "label": "最後の音の上書きは上限内 → 成功",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:15",
+     "len": 3840,
+     "pitch": {
+      "step": "C",
+      "alter": 0,
+      "octave": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "X01",
+  "file": "X01.mxl",
+  "kind": "musescore",
+  "note": "MuseScore 4.7.4で作成（POC-04）",
+  "edits": [
+   {
+    "label": "最初の音を半音上げる",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "firstNote": true
+     },
+     "semitone": 1
+    }
+   },
+   {
+    "label": "2小節目の頭に8分を上書き",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:1",
+     "len": 480,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "X02",
+  "file": "X02.mxl",
+  "kind": "musescore",
+  "note": "MuseScore 4.7.4で作成（POC-04）",
+  "edits": [
+   {
+    "label": "最初の音を半音上げる",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "firstNote": true
+     },
+     "semitone": 1
+    }
+   },
+   {
+    "label": "2小節目の頭に8分を上書き",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:1",
+     "len": 480,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "X03",
+  "file": "X03.mxl",
+  "kind": "musescore",
+  "note": "MuseScore 4.7.4で作成（POC-04）",
+  "edits": [
+   {
+    "label": "最初の音を半音上げる",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "firstNote": true
+     },
+     "semitone": 1
+    }
+   },
+   {
+    "label": "2小節目の頭に8分を上書き",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:1",
+     "len": 480,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 3
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "X04",
+  "file": "X04.mxl",
+  "kind": "musescore",
+  "note": "MuseScore 4.7.4で作成（POC-04）",
+  "edits": [
+   {
+    "label": "最初の音を半音上げる",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "firstNote": true
+     },
+     "semitone": 1
+    }
+   },
+   {
+    "label": "2小節目の頭に8分を上書き",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:1",
+     "len": 480,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "X05",
+  "file": "X05.mxl",
+  "kind": "musescore",
+  "note": "MuseScore 4.7.4で作成（POC-04）",
+  "edits": [
+   {
+    "label": "最初の音を半音上げる",
+    "cmd": {
+     "op": "setPitch",
+     "pick": {
+      "firstNote": true
+     },
+     "semitone": 1
+    }
+   },
+   {
+    "label": "2小節目の頭に8分を上書き",
+    "cmd": {
+     "op": "overwrite",
+     "at": "barStart:1",
+     "len": 480,
+     "pitch": {
+      "step": "G",
+      "alter": 0,
+      "octave": 4
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "T01",
+  "file": "T01.musicxml",
+  "kind": "musescore",
+  "note": "B♭トランペット（POC-05）。読み込み時に実音へ変換",
+  "concertOf": "X01",
+  "edits": []
+ },
+ {
+  "id": "TD29-Y06a",
+  "file": "bad-Y06a.mxl",
+  "kind": "bad",
+  "expect": "J10"
+ },
+ {
+  "id": "TD29-Y06b",
+  "file": "bad-Y06b.mxl",
+  "kind": "bad",
+  "expect": "J10"
+ },
+ {
+  "id": "TD29-Y06d",
+  "file": "bad-Y06d.mxl",
+  "kind": "bad",
+  "expect": "J10"
+ },
+ {
+  "id": "TD29-Y07a",
+  "file": "bad-Y07a.mxl",
+  "kind": "bad",
+  "expect": "J11"
+ },
+ {
+  "id": "TD29-Y07b",
+  "file": "bad-Y07b.mxl",
+  "kind": "bad",
+  "expect": "J11"
+ },
+ {
+  "id": "TD29-Y01",
+  "file": "bad-Y01.musicxml",
+  "kind": "bad",
+  "expect": "J09"
+ },
+ {
+  "id": "TD29-Y05",
+  "file": "bad-Y05.musicxml",
+  "kind": "bad",
+  "expect": "J12"
+ },
+ {
+  "id": "TD29-Y03a",
+  "file": "bad-Y03a.musicxml",
+  "kind": "bad",
+  "expect": "J04"
+ },
+ {
+  "id": "TD29-Y10a",
+  "file": "bad-Y10a.musicxml",
+  "kind": "bad",
+  "expect": "J02"
+ }
+]
