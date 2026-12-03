@@ -1,0 +1,270 @@
+{
+  "generatedAt": "2026-12-03T14:12:56.483Z",
+  "variants": {
+    "correct": {
+      "scenarios": 40,
+      "failedScenarios": 0,
+      "byCheck": {},
+      "verdict": "ok",
+      "totals": {
+        "marks": 665,
+        "calls": 1806,
+        "down": 302,
+        "lost": 169,
+        "replays": 104,
+        "restarts": 92,
+        "resolves": 10,
+        "concurrentEdits": 143,
+        "conflicts": 51,
+        "phrases": 207
+      },
+      "examples": []
+    },
+    "blind-overwrite": {
+      "scenarios": 40,
+      "failedScenarios": 6,
+      "byCheck": {
+        "S1": 6
+      },
+      "verdict": "ok",
+      "totals": {
+        "marks": 666,
+        "calls": 1810,
+        "down": 302,
+        "lost": 164,
+        "replays": 106,
+        "restarts": 88,
+        "resolves": 13,
+        "concurrentEdits": 139,
+        "conflicts": 47,
+        "phrases": 204
+      },
+      "examples": [
+        {
+          "seed": 1,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-7"
+              ],
+              "count": 1
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "pc-3"
+              ],
+              "count": 1
+            }
+          ]
+        },
+        {
+          "seed": 17,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-15"
+              ],
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "new-op-on-retry": {
+      "scenarios": 40,
+      "failedScenarios": 29,
+      "byCheck": {
+        "S3": 59
+      },
+      "verdict": "ok",
+      "totals": {
+        "marks": 682,
+        "calls": 1852,
+        "down": 295,
+        "lost": 165,
+        "replays": 8,
+        "restarts": 74,
+        "resolves": 34,
+        "concurrentEdits": 138,
+        "conflicts": 138,
+        "phrases": 224
+      },
+      "examples": [
+        {
+          "seed": 1,
+          "problems": [
+            {
+              "check": "S3",
+              "what": "self-conflict",
+              "conflict": "cc17ff3c-d7ac-4ba0-bca2-c1d41e74174f"
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "problems": [
+            {
+              "check": "S3",
+              "what": "self-conflict",
+              "conflict": "9aa10bce-d6c2-4bcf-b91b-c4d62009baca"
+            },
+            {
+              "check": "S3",
+              "what": "self-conflict",
+              "conflict": "3f8f62d7-65fb-4d6e-8cf5-2bd4c480e320"
+            },
+            {
+              "check": "S3",
+              "what": "self-conflict",
+              "conflict": "ad249a65-8228-4f87-aefb-32ada7c2ca27"
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "problems": [
+            {
+              "check": "S3",
+              "what": "self-conflict",
+              "conflict": "f0f7f3dd-6a0d-4bcb-b780-9b22fda0deea"
+            }
+          ]
+        }
+      ]
+    },
+    "pull-overwrites-dirty": {
+      "scenarios": 40,
+      "failedScenarios": 15,
+      "byCheck": {
+        "S1": 15
+      },
+      "verdict": "ok",
+      "totals": {
+        "marks": 664,
+        "calls": 1794,
+        "down": 309,
+        "lost": 159,
+        "replays": 95,
+        "restarts": 84,
+        "resolves": 14,
+        "concurrentEdits": 137,
+        "conflicts": 46,
+        "phrases": 204
+      },
+      "examples": [
+        {
+          "seed": 1,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-6",
+                "pc-10",
+                "pc-11",
+                "pc-12",
+                "pc-14",
+                "pc-15"
+              ],
+              "count": 6
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-8"
+              ],
+              "count": 1
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-7"
+              ],
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "clean-after-send": {
+      "scenarios": 40,
+      "failedScenarios": 29,
+      "byCheck": {
+        "S1": 29,
+        "S4": 3,
+        "S5": 1
+      },
+      "verdict": "ok",
+      "totals": {
+        "marks": 676,
+        "calls": 1756,
+        "down": 276,
+        "lost": 166,
+        "replays": 94,
+        "restarts": 84,
+        "resolves": 3,
+        "concurrentEdits": 141,
+        "conflicts": 49,
+        "phrases": 219
+      },
+      "examples": [
+        {
+          "seed": 1,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "ipad-7",
+                "ipad-18"
+              ],
+              "count": 2
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "pc-2"
+              ],
+              "count": 1
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "problems": [
+            {
+              "check": "S1",
+              "lost": [
+                "pc-2",
+                "pc-3"
+              ],
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "overall": "pass"
+}
