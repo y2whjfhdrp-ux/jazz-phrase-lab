@@ -1,0 +1,802 @@
+{
+ "identity": [
+  {
+   "file": "X01",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "X02",
+   "checks": 117,
+   "mismatches": []
+  },
+  {
+   "file": "X03",
+   "checks": 47,
+   "mismatches": []
+  },
+  {
+   "file": "X04",
+   "checks": 48,
+   "mismatches": []
+  },
+  {
+   "file": "X05",
+   "checks": 51,
+   "mismatches": []
+  }
+ ],
+ "roundtrip": [
+  {
+   "file": "X01",
+   "key": "C",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Db",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "D",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Eb",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "E",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "F",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Gb",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "G",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Ab",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "A",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Bb",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "B",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "C#",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "F#",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X01",
+   "key": "Cb",
+   "checks": 319,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "C",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Db",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 12480,
+     "from": "Eb",
+     "raw": "Fb",
+     "to": "E"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "D",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Eb",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "E",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "F",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Gb",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 12480,
+     "from": "Eb",
+     "raw": "Bbb",
+     "to": "A"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "G",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Ab",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "A",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Bb",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "B",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 26880,
+     "from": "A",
+     "raw": "G#",
+     "to": "Ab"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "C#",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 26880,
+     "from": "A",
+     "raw": "A#",
+     "to": "Bb"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "F#",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 26880,
+     "from": "A",
+     "raw": "D#",
+     "to": "Eb"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X02",
+   "key": "Cb",
+   "checks": 210,
+   "mismatches": [],
+   "sections": [
+    {
+     "at": 12480,
+     "from": "Eb",
+     "raw": "Ebb",
+     "to": "D"
+    }
+   ],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "C",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "Db",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "D",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "Eb",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "E",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 2
+  },
+  {
+   "file": "X03",
+   "key": "F",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "Gb",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 1
+  },
+  {
+   "file": "X03",
+   "key": "G",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "Ab",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "A",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "Bb",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X03",
+   "key": "B",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 2
+  },
+  {
+   "file": "X03",
+   "key": "C#",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 4
+  },
+  {
+   "file": "X03",
+   "key": "F#",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 3
+  },
+  {
+   "file": "X03",
+   "key": "Cb",
+   "checks": 83,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 2
+  },
+  {
+   "file": "X04",
+   "key": "C",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Db",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 1
+  },
+  {
+   "file": "X04",
+   "key": "D",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Eb",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 1
+  },
+  {
+   "file": "X04",
+   "key": "E",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "F",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Gb",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 2
+  },
+  {
+   "file": "X04",
+   "key": "G",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Ab",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 1
+  },
+  {
+   "file": "X04",
+   "key": "A",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Bb",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "B",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "C#",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 1
+  },
+  {
+   "file": "X04",
+   "key": "F#",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X04",
+   "key": "Cb",
+   "checks": 78,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 3
+  },
+  {
+   "file": "X05",
+   "key": "C",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Db",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "D",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Eb",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "E",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "F",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Gb",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "G",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Ab",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "A",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Bb",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "B",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "C#",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "F#",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  },
+  {
+   "file": "X05",
+   "key": "Cb",
+   "checks": 88,
+   "mismatches": [],
+   "sections": [],
+   "simplified": 0
+  }
+ ],
+ "timing": {
+  "count": 75,
+  "medianMs": 0.3,
+  "maxMs": 3.6
+ },
+ "concert": [
+  {
+   "file": "Z01_trumpet_Bb.musicxml",
+   "note": "B♭トランペット",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長2度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "Z02_alto_Eb.musicxml",
+   "note": "E♭アルトサックス",
+   "ok": true,
+   "message": "E♭管のパートを実音（コンサートピッチ）に変換しました（長6度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "Z03_tenor_Bb.musicxml",
+   "note": "B♭テナーサックス",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長9度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "Z04_bari_Eb.musicxml",
+   "note": "E♭バリトンサックス",
+   "ok": true,
+   "message": "E♭管のパートを実音（コンサートピッチ）に変換しました（長13度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "Z05_horn_F.musicxml",
+   "note": "F管ホルン",
+   "ok": true,
+   "message": "F管のパートを実音（コンサートピッチ）に変換しました（完全5度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T01.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をトランペット（B♭）に変更（元のファイル名 X01_T01.musicxml）",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長2度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T02.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をアルトサックスに変更（元のファイル名 X01_T02.musicxml）",
+   "ok": true,
+   "message": "E♭管のパートを実音（コンサートピッチ）に変換しました（長6度下）",
+   "checks": 195,
+   "mismatches": []
+  },
+  {
+   "file": "T03.musicxml",
+   "note": "MuseScore Studio 4.7.7、X01の楽器をテナーサックスに変更（元のファイル名 X01_T03.musicxml）",
+   "ok": true,
+   "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長9度下）",
+   "checks": 195,
+   "mismatches": []
+  }
+ ],
+ "rejects": [
+  {
+   "file": "Z06_change.musicxml",
+   "note": "第3小節で持ち替え",
+   "ok": true,
+   "code": "J07",
+   "message": "第3小節で移調楽器の指定が変わっています（楽器の持ち替えには対応していません）"
+  },
+  {
+   "file": "Z07_two.musicxml",
+   "note": "transposeが2つ",
+   "ok": true,
+   "code": "J07",
+   "message": "移調楽器の指定（transpose）が2つ以上あります"
+  },
+  {
+   "file": "Z08_double.musicxml",
+   "note": "doubleあり",
+   "ok": true,
+   "code": "J07",
+   "message": "オクターブを重ねる移調楽器の指定（double）には対応していません"
+  },
+  {
+   "file": "Z09_invalid.musicxml",
+   "note": "diatonic −1・chromatic −7",
+   "ok": true,
+   "code": "J07",
+   "message": "移調楽器の指定（diatonic -1、chromatic -7）が音程として成り立ちません"
+  }
+ ],
+ "x06dCheck": {
+  "written": [
+   "G4",
+   "F#4",
+   "G4",
+   "A4"
+  ],
+  "concert": [
+   "F4",
+   "E4",
+   "F4",
+   "G4"
+  ],
+  "want": [
+   "F4",
+   "E4",
+   "F4",
+   "G4"
+  ],
+  "keys": [
+   0
+  ],
+  "message": "B♭管のパートを実音（コンサートピッチ）に変換しました（長2度下）",
+  "ok": true
+ },
+ "pageErrors": [],
+ "date": "2026-12-03T08:42:17.822Z",
+ "browser": "158.0.8127.36"
+}

@@ -551,6 +551,7 @@
   function kb(n) { return n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`; }
   function now() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
 
-  const api = { TPQ, LIMITS, METERS, Reject, readFile, readXml, writeXml, toMxl };
+  // unzip, rootfilePath and decode are exported for POC-05 (reading transposing-instrument parts); no change in behaviour.
+  const api = { TPQ, LIMITS, METERS, Reject, readFile, readXml, writeXml, toMxl, unzip, rootfilePath, decode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PocMusicXML = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
