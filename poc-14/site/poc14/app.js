@@ -421,6 +421,7 @@ async function runAuto({ random = 100, makePdf = true } = {}) {
     results.push({ file: 'くり返し', id: 'S8', label: '編集→描画→保存を100回', pass: last < first * 2 + 20, detail: perf.loop });
   }
   await hooks.cleanup();
+  hooks.el.replaceChildren();   // the self-test drawing uses the same element ids as the real score
   renderPerf();
   lastAuto = { at: new Date().toISOString(), ms: performance.now() - t0, results, perf: { ...perf }, userAgent: navigator.userAgent, synced: !!hooks.syncPair };
   renderResults(lastAuto);
