@@ -1,0 +1,311 @@
+{
+ "version": 1,
+ "clef": "bass",
+ "referenceKey": null,
+ "measures": [
+  {
+   "at": 0,
+   "len": 480,
+   "time": "4/4",
+   "pickup": true
+  },
+  {
+   "at": 480,
+   "len": 3840,
+   "time": "4/4"
+  },
+  {
+   "at": 4320,
+   "len": 3840,
+   "time": "4/4"
+  },
+  {
+   "at": 8160,
+   "len": 3840,
+   "time": "4/4"
+  },
+  {
+   "at": 12000,
+   "len": 3840,
+   "time": "4/4",
+   "barRight": "light-heavy"
+  }
+ ],
+ "keys": [
+  {
+   "measure": 0,
+   "fifths": -2
+  }
+ ],
+ "analysisKeys": [],
+ "events": [
+  {
+   "id": "n1",
+   "at": 0,
+   "len": 480,
+   "pitch": {
+    "step": "F",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n2",
+   "at": 480,
+   "len": 960,
+   "pitch": {
+    "step": "C",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter"
+  },
+  {
+   "id": "n3",
+   "at": 1440,
+   "len": 480,
+   "pitch": {
+    "step": "E",
+    "alter": -1,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n4",
+   "at": 1920,
+   "len": 480,
+   "pitch": {
+    "step": "G",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n5",
+   "at": 2400,
+   "len": 1440,
+   "pitch": {
+    "step": "B",
+    "alter": -1,
+    "octave": 3
+   },
+   "type": "quarter",
+   "dots": 1
+  },
+  {
+   "id": "n6",
+   "at": 3840,
+   "len": 480,
+   "pitch": {
+    "step": "A",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth",
+   "tie": {
+    "start": true,
+    "stop": false
+   }
+  },
+  {
+   "id": "n7",
+   "at": 4320,
+   "len": 960,
+   "pitch": {
+    "step": "A",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter",
+   "tie": {
+    "start": false,
+    "stop": true
+   }
+  },
+  {
+   "id": "n8",
+   "at": 5280,
+   "len": 480,
+   "rest": true,
+   "type": "eighth"
+  },
+  {
+   "id": "n9",
+   "at": 5760,
+   "len": 480,
+   "pitch": {
+    "step": "F",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n10",
+   "at": 6240,
+   "len": 480,
+   "pitch": {
+    "step": "G",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n11",
+   "at": 6720,
+   "len": 480,
+   "pitch": {
+    "step": "A",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n12",
+   "at": 7200,
+   "len": 960,
+   "pitch": {
+    "step": "B",
+    "alter": -1,
+    "octave": 3
+   },
+   "type": "quarter"
+  },
+  {
+   "id": "n13",
+   "at": 8160,
+   "len": 2880,
+   "pitch": {
+    "step": "D",
+    "alter": 0,
+    "octave": 4
+   },
+   "type": "half",
+   "dots": 1
+  },
+  {
+   "id": "n14",
+   "at": 11040,
+   "len": 960,
+   "pitch": {
+    "step": "C",
+    "alter": 0,
+    "octave": 4
+   },
+   "type": "quarter",
+   "tie": {
+    "start": true,
+    "stop": false
+   }
+  },
+  {
+   "id": "n15",
+   "at": 12000,
+   "len": 1920,
+   "pitch": {
+    "step": "C",
+    "alter": 0,
+    "octave": 4
+   },
+   "type": "half",
+   "tie": {
+    "start": false,
+    "stop": true
+   }
+  },
+  {
+   "id": "n16",
+   "at": 13920,
+   "len": 1920,
+   "rest": true,
+   "type": "half"
+  }
+ ],
+ "chords": [
+  {
+   "id": "c1",
+   "at": 480,
+   "root": {
+    "step": "C",
+    "alter": 0
+   },
+   "kind": "minor-seventh",
+   "kindAttrs": {
+    "text": "m7"
+   }
+  },
+  {
+   "id": "c2",
+   "at": 2400,
+   "root": {
+    "step": "F",
+    "alter": 0
+   },
+   "kind": "dominant",
+   "kindAttrs": {
+    "text": "7"
+   }
+  },
+  {
+   "id": "c3",
+   "at": 4320,
+   "root": {
+    "step": "B",
+    "alter": -1
+   },
+   "kind": "dominant",
+   "kindAttrs": {
+    "text": "7"
+   }
+  },
+  {
+   "id": "c4",
+   "at": 8160,
+   "root": {
+    "step": "G",
+    "alter": 0
+   },
+   "kind": "dominant",
+   "kindAttrs": {
+    "text": "7"
+   }
+  },
+  {
+   "id": "c5",
+   "at": 10080,
+   "root": {
+    "step": "G",
+    "alter": 0
+   },
+   "kind": "dominant",
+   "kindAttrs": {
+    "text": "7"
+   },
+   "degrees": [
+    {
+     "value": 9,
+     "alter": -1,
+     "type": "add"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "at": 12000,
+   "root": {
+    "step": "C",
+    "alter": 0
+   },
+   "kind": "minor-seventh",
+   "kindAttrs": {
+    "text": "m7"
+   }
+  }
+ ],
+ "slurs": []
+}

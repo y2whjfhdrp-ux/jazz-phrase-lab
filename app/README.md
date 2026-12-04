@@ -43,9 +43,13 @@ PRを出すとGitHub Actionsが全部のテストを回し、通ればCloudflare
 ## フォルダー
 
 ```
-src/          画面とロジック（S1から core/ ・ render/ などを足す。設計文書§4.1）
+src/          画面とロジック（設計文書§4.1）
+  core/model/   楽譜データの形（Zod）・約束の検査・Tick計算
+  core/edit/    編集コマンド・処理表（A1〜A5が中身を書く）・分け直しの規則
+  render/ input/ storage/ audio/   各部品の約束（types.ts）。中身はS2以降
 public/       そのまま配るファイル（_headers：iPadのキャッシュ対策）
 test/unit/    Vitest
 test/e2e/     Playwright
-docs/         この app/ 用の手順書
+test/fixtures/scores/  POC-04の譜例（共通の検証データ）
+docs/         この app/ 用の手順書。部品の境目は docs/Interfaces.md
 ```
