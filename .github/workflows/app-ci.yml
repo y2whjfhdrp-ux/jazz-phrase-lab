@@ -115,7 +115,8 @@ jobs:
             cat ~/.config/.wrangler/logs/*.log 2>/dev/null | tail -60 || true
             exit "$status"
           fi
-          url="$(jq -er '.preview.urls[0]' preview.json)"
+          # 先頭に「✨ Success!」などの文字が混ざるので、「{」で始まる行から後ろだけをJSONとして読む
+          url="$(sed -n '/^{/,$p' preview.json | jq -er '.preview.urls[0]')"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "### 試し版: $url" >> "$GITHUB_STEP_SUMMARY"
       - name: PRにURLを書く
