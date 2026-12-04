@@ -17,7 +17,7 @@ PRを出すたびに、GitHub Actions（GitHubがPRごとに自動で作業を�
 2. **Create Token** を押す（画面が「Create token」になる）。
 3. **Token name** に `jazz-phrase-lab GitHub` など分かる名前を入れる。
 4. **Policies** の一覧から **Edit Cloudflare Workers**（13 permissions）を選ぶ。
-5. アカウントやゾーンを選ぶ欄が出たら、自分のアカウント、ゾーンは「All zones」のままでよい。有効期限（TTL）の欄は空欄でよい。
+5. 「Edit Zone policy」の欄で「Choose a zone resource」と赤く出たら、真ん中の「Specific zone」を **All zones** に変える（選べなければ、その Edit Zone policy だけ右上のゴミ箱で消す。独自ドメイン用の設定で、今回は使わない）。アカウントの欄は自分のアカウントのまま。有効期限（TTL）の欄は空欄でよい。
 6. 一番下の作成ボタン（**Create token** や **Continue to summary** → **Create**）を押す。
 7. 表示されたトークン（長い英数字）をコピーする。**この画面を閉じると二度と表示されない**ので、次の手順3が終わるまで閉じない。
 
