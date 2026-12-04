@@ -1,0 +1,75 @@
+/* タッチ入力（C1）の拡大鏡と仮の符頭。指を置いている間だけ出る */
+.touch-loupe {
+  position: fixed;
+  z-index: 50;
+  width: 230px;
+  height: 250px;
+  box-sizing: border-box;
+  padding: 6px 2px 2px;
+  border: 2px solid #0a84ff;
+  border-radius: 14px;
+  background: var(--bg, #fff);
+  color: var(--fg, #111);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  text-align: center;
+}
+.touch-loupe-name {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 32px;
+}
+.touch-loupe-where {
+  font-size: 15px;
+  line-height: 20px;
+  opacity: 0.8;
+}
+.touch-loupe-lens {
+  position: relative;
+  overflow: hidden;
+  width: 226px;
+  height: 186px;
+  margin-top: 4px;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+}
+.touch-loupe-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.touch-loupe-sheet svg {
+  display: block;
+}
+/* 調整モード：枠をオレンジに */
+.touch-loupe.adjusting {
+  border-color: #ff9f0a;
+}
+/* 調整モードで高さが変わった瞬間：音名を反転して目立たせる */
+.touch-loupe.changed .touch-loupe-name {
+  background: #ff9f0a;
+  color: #000;
+  border-radius: 8px;
+}
+.touch-loupe.outside {
+  border-color: #ff453a;
+}
+.touch-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 49;
+  border-radius: 50%;
+  background: rgb(10 132 255 / 55%);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.touch-ghost.lens {
+  position: absolute;
+}
+.touch-ghost.adjusting {
+  background: rgb(255 159 10 / 70%);
+}

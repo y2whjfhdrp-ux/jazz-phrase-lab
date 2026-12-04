@@ -1,11 +1,12 @@
 // 編集タブの骨組み（S2）。設計文書§2のiPad横の並び：上のバー → 入力ツールバー → 楽譜 → 画面鍵盤。
 // 並べ方（配置・iPad縦・PCの右パネル・下のシート）を書き換えるのはC3だけ（設計文書§6.4）。
 // ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
 import { enterCommand, keyboardInput } from '../input/keyboard';
 import { Piano } from '../input/piano';
+import { touchInput } from '../input/touch-input';
 import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
@@ -42,6 +43,13 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     if (!s.phrase) return;
     return keyboardInput.start(document.body, ctx, store.getState().dispatch);
     // ctx は store から毎回読むので、フレーズが開いたら1回だけ始めればよい
+  }, [!!s.phrase, store]);
+
+  // タッチ入力（C1）：楽譜の場所で指・マウスを受ける
+  const scoreArea = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!s.phrase || !scoreArea.current) return;
+    return touchInput.start(scoreArea.current, ctx, store.getState().dispatch);
   }, [!!s.phrase, store]);
 
   const onHits = useCallback((h: HitMap) => store.getState().setHits(h), [store]);
@@ -113,7 +121,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       )}
 
       {/* 楽譜 */}
-      <section className="score-area" aria-label="楽譜">
+      <section className="score-area" aria-label="楽譜" ref={scoreArea}>
         <ScoreView score={s.phrase.score} cursor={cursor} player={player} onHits={onHits} />
       </section>
 
