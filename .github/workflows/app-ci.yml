@@ -107,10 +107,15 @@ jobs:
         id: preview
         if: steps.keys.outputs.ok == 'true' && github.event_name == 'pull_request'
         run: |
-          set -o pipefail
-          output="$(npx wrangler preview --name "pr-${{ github.event.pull_request.number }}" --message "${{ github.event.pull_request.head.sha }}" --json)"
-          printf '%s\n' "$output"
-          url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          status=0
+          npx wrangler preview --name "pr-${{ github.event.pull_request.number }}" --message "${{ github.event.pull_request.head.sha }}" --json > preview.json || status=$?
+          cat preview.json
+          if [ "$status" -ne 0 ]; then
+            echo "::error::wrangler preview が失敗しました（終了コード $status）"
+            cat ~/.config/.wrangler/logs/*.log 2>/dev/null | tail -60 || true
+            exit "$status"
+          fi
+          url="$(jq -er '.preview.urls[0]' preview.json)"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "### 試し版: $url" >> "$GITHUB_STEP_SUMMARY"
       - name: PRにURLを書く
