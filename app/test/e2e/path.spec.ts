@@ -53,13 +53,13 @@ test('音価キーと小節線をまたぐ音：2分のFはタイで2つに分�
   expect(errors).toEqual([]);
 });
 
-test('仮の音名ボタン（iPadではタップ）で入れられる。ト長調ではなくハ長調なのでFは♮', async ({ page }, info) => {
+test('画面鍵盤（iPadではタップ）で入れられる。白鍵はハ長調なので♮', async ({ page }, info) => {
   await open(page);
   const tap = async (id: string) => (info.project.use.hasTouch ? page.getByTestId(id).tap() : page.getByTestId(id).click());
-  await tap('note-G');
-  await tap('note-A');
-  await tap('note-rest');
-  await tap('note-F');
+  await tap('piano-G4');
+  await tap('piano-A4');
+  await tap('rest');
+  await tap('piano-F4');
   expect(await labels(page)).toEqual(['G4 960', 'A4 960', 'F4 960']);
 });
 

@@ -5,7 +5,7 @@ import { useCallback, useEffect } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
 import { enterCommand, keyboardInput } from '../input/keyboard';
-import type { Letter } from '../input/pitch';
+import { Piano } from '../input/piano';
 import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
@@ -25,7 +25,6 @@ const DURATIONS: { len: number; label: string; key: string }[] = [
   { len: 480, label: '8分', key: '4' },
   { len: 240, label: '16分', key: '3' },
 ];
-const LETTERS: Letter[] = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 
 export function EditTab({ store, player }: { store: EditorStore; player: Player }) {
   const s = useStore(store);
@@ -56,10 +55,6 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     );
   }
 
-  const enter = (letter: Letter | null) => {
-    const command = enterCommand(ctx, letter);
-    if (command) s.dispatch({ kind: 'command', command });
-  };
   const cursor = s.selection.kind === 'cursor' ? s.selection.at : undefined;
 
   return (
@@ -82,7 +77,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         </button>
       </header>
 
-      {/* 入力ツールバー：音価と仮の音名ボタン。本番の並び（付点・♯♭・▲▼・挿入など）はA1・C2・C3 */}
+      {/* 入力ツールバー：音価。本番の並び（付点・♯♭・▲▼・挿入など）はA1・C3 */}
       <section className="toolbar" aria-label="入力">
         <div className="group" role="radiogroup" aria-label="音価">
           {DURATIONS.map((d) => (
@@ -98,16 +93,17 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
             </button>
           ))}
         </div>
-        <div className="group" aria-label="音名（仮。C2で画面鍵盤に置き換える）">
-          {LETTERS.map((l) => (
-            <button key={l} type="button" data-testid={`note-${l}`} title={`キー ${l}`} onClick={() => enter(l)}>
-              {l}
-            </button>
-          ))}
-          <button type="button" data-testid="note-rest" title="キー 0" onClick={() => enter(null)}>
-            休符
-          </button>
-        </div>
+        <button
+          type="button"
+          data-testid="rest"
+          title="キー 0"
+          onClick={() => {
+            const command = enterCommand(ctx, null);
+            if (command) s.dispatch({ kind: 'command', command });
+          }}
+        >
+          休符
+        </button>
       </section>
 
       {s.message && (
@@ -121,8 +117,10 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         <ScoreView score={s.phrase.score} cursor={cursor} player={player} onHits={onHits} />
       </section>
 
-      {/* 画面鍵盤の場所（C2で中身、C3で折りたたみ） */}
-      <section className="piano-slot" aria-label="画面鍵盤" data-testid="piano-slot" />
+      {/* 画面鍵盤（C2）。折りたたみはC3 */}
+      <section className="piano-slot" aria-label="画面鍵盤" data-testid="piano-slot">
+        <Piano ctx={ctx} emit={s.dispatch} />
+      </section>
     </main>
   );
 }
