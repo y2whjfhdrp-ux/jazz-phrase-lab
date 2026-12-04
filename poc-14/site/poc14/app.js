@@ -177,13 +177,25 @@ $('b-undo').addEventListener('click', () => {
 
 // ---- 再生 ----------------------------------------------------------------------
 let player = null;
+// iPad Safari: sound may only start right inside the tap, before any waiting (POC-06 §3.8).
+// So the audio context is made and woken here synchronously, and Tone.js is attached to it after it loads.
+let audioCtx = null;
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* old Safari */ } // play even in silent mode
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state !== 'running') audioCtx.resume();
+  const src = audioCtx.createBufferSource(); // a silent sound, started inside the tap
+  src.buffer = audioCtx.createBuffer(1, 1, audioCtx.sampleRate); src.connect(audioCtx.destination); src.start(0);
+}
 $('b-play').addEventListener('click', async () => {
   if (!state.score) return;
   try {
+    unlockAudio();
     if (!player) {
       $('out-msg').textContent = '音源を準備中…';
       const t0 = performance.now();
       await loadAudioParts();
+      window.Tone.setContext(audioCtx);
       await window.Tone.start();
       const bank = await window.PocAudio.loadSamples('samples/', (d, n) => { $('out-msg').textContent = `音源を準備中… ${d}/${n}`; });
       bank.clicks = window.PocAudio.makeClicks(window.Tone.getContext().rawContext);
