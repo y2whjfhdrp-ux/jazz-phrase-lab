@@ -3,7 +3,7 @@
 // 最後に finish で記譜どおりの正本に戻す（設計文書§4.3）。
 //
 // 鳴る音の列の約束：曲頭から隙間も重なりもなく並ぶ（休符も1つの音として数える）。
-import type { ChordEvent, KeySpan, AnalysisKeySpan, Measure, Score } from '../../model/score';
+import type { ChordEvent, KeySpan, AnalysisKeySpan, Measure, NoteEvent, Pitch, Score } from '../../model/score';
 import { MAX_NORMAL_MEASURES, measureLength } from '../../model/tick';
 import { renotate, toSounding, type SoundingNote } from '../renotate';
 import type { ApplyResult, EditContext, Selection } from '../types';
@@ -24,7 +24,13 @@ export const TOO_MANY = refuse(
   'too-many-measures',
   `通常小節は${MAX_NORMAL_MEASURES}小節までです（弱起は別に数えます）。これ以上は長くできません`,
 );
-export const TUPLET = refuse('tuplet', '連符にかかる編集はまだできません（A2で作ります）');
+/** 音符で書ける最小の刻み（64分音符）。連符の外の位置と長さはこの倍数 */
+export const GRID = 60;
+
+export const TUPLET = refuse(
+  'tuplet',
+  '連符の一部だけにかかる編集はできません（連符の1音ずつ入れ直すか、連符ごと消す・連符をやめてから編集してください）',
+);
 
 export function draftOf(score: Score): Draft {
   return {
@@ -95,20 +101,62 @@ export function findNote(score: Score, notes: readonly SoundingNote[], id: strin
   return e && notes.find((n) => n.at <= e.at && e.at < noteEnd(n));
 }
 
-/** 位置at〜endに音（newNote）を上書きする。かかる音は削り、はみ出した後ろは休符にする（POC-03） */
+/** 連符の組ごとの区間 [start, end) */
+export function tupletSpans(notes: readonly SoundingNote[]): Map<string, { start: number; end: number }> {
+  const spans = new Map<string, { start: number; end: number }>();
+  for (const n of notes) {
+    const g = n.fixed?.tuplet?.group;
+    if (!g) continue;
+    const s = spans.get(g);
+    if (s) s.end = Math.max(s.end, noteEnd(n));
+    else spans.set(g, { start: n.at, end: noteEnd(n) });
+  }
+  return spans;
+}
+
+/** 位置atが連符の途中（組の頭ではない）か */
+export const insideTuplet = (notes: readonly SoundingNote[], at: number) =>
+  [...tupletSpans(notes).values()].some((s) => s.start < at && at < s.end);
+
+/** 連符の音の書かれた長さ（8分3連の1つ＝320なら、8分＝480） */
+export const writtenLen = (n: SoundingNote) =>
+  n.fixed?.tuplet ? (n.len * n.fixed.tuplet.actual) / n.fixed.tuplet.normal : n.len;
+
+/**
+ * 連符の1つ分（slot）の中身を入れ替えた音（連符の印・書き方は残す）。pitchがなければ休符。
+ * 前打音・奏法・タイ・臨時記号の見た目は外す。
+ */
+export function fillSlot(slot: SoundingNote, id: string, pitch?: Pitch): SoundingNote {
+  const { pitch: _p, rest: _r, measureRest: _m, acc: _a, tie: _t, graces: _g, artic: _ar, id: _i, ...keep } = slot.fixed!;
+  const fixed: NoteEvent = pitch ? { ...keep, id, pitch } : { ...keep, id, rest: true };
+  return { id, at: slot.at, len: slot.len, ...(pitch && { pitch }), fixed };
+}
+
+/**
+ * 位置at〜endに音（newNote）を上書きする。かかる音は削り、はみ出した後ろは休符にする（POC-03）。
+ * 連符：ちょうど1つ分に重なるときはその1つ分だけ入れ替える（連符のまま）。
+ * 連符の組を丸ごと覆うときは組ごと消す。組の一部だけにかかるときは断る。
+ */
 export function overwriteRange(
   notes: readonly SoundingNote[],
   newNote: SoundingNote,
   ctx: EditContext,
 ): SoundingNote[] | Refusal {
   const at = newNote.at, end = noteEnd(newNote);
+  const slot = notes.find((n) => n.fixed && n.at === at && n.len === end - at);
+  if (slot) return notes.map((n) => (n === slot ? fillSlot(slot, newNote.id, newNote.pitch) : n));
+  const spans = tupletSpans(notes);
   const out: SoundingNote[] = [];
   for (const n of notes) {
     if (noteEnd(n) <= at || n.at >= end) {
       out.push(n);
       continue;
     }
-    if (n.fixed) return TUPLET;
+    if (n.fixed) {
+      const s = spans.get(n.fixed.tuplet!.group)!;
+      if (s.start < at || s.end > end) return TUPLET;
+      continue;
+    }
     if (n.at < at) out.push({ ...n, len: at - n.at });
     if (noteEnd(n) > end) out.push({ id: ctx.newId('n'), at: end, len: noteEnd(n) - end });
   }
@@ -140,7 +188,7 @@ export function finish(score: Score, d: Draft, ctx: EditContext, selection: Sele
   notes = mergeRests(notes, dirtyMeasures(score, notes, d.measures));
   if (!tupletsIntact(notes, d.measures)) return TUPLET;
 
-  const events = renotate(score, notes, d.measures, ctx);
+  const events = fixTies(renotate(score, notes, d.measures, ctx));
   const next: Score = {
     ...score,
     measures: d.measures,
@@ -195,6 +243,24 @@ function tupletsIntact(notes: readonly SoundingNote[], ms: readonly Measure[]): 
     if (g.idx.some((x, j) => j > 0 && x !== g.idx[j - 1]! + 1)) return false;
   }
   return true;
+}
+
+/**
+ * 行き先・出どころのないタイの印を外す。
+ * 連符の音とのタイは印で持つので、編集で相手の音が変わったり動いたりすると片方だけ残ることがある。
+ */
+function fixTies(events: NoteEvent[]): NoteEvent[] {
+  const same = (a: NoteEvent, b?: NoteEvent) =>
+    !!b && !!a.pitch && !!b.pitch && a.pitch.step === b.pitch.step && a.pitch.alter === b.pitch.alter &&
+    a.pitch.octave === b.pitch.octave && a.at + a.len === b.at;
+  const linked = events.map((e, i) => !!e.tie?.start && !!events[i + 1]?.tie?.stop && same(e, events[i + 1]));
+  return events.map((e, i) => {
+    if (!e.tie) return e;
+    const start = linked[i]!, stop = i > 0 && linked[i - 1]!;
+    if (start === e.tie.start && stop === e.tie.stop) return e;
+    const { tie: _t, ...rest } = e;
+    return start || stop ? { ...rest, tie: { start, stop } } : rest;
+  });
 }
 
 /**

@@ -13,7 +13,7 @@
 //  3. 細かい拍（x/8は8分、ほかは4分）より短い音が、その区切りをまたぐときは区切りで分ける
 //  4. 残りは、1つの音符（付点は1つまで）で書ければそのまま、書けなければ長い順に分ける
 //  5. 休符も同じ規則で分ける（タイはなし）。小節全体の休みは全休符1つ
-//  6. 連符の音は分け直さない（そのまま残す。A2で扱う）
+//  6. 連符の音は分け直さない（そのまま残す。連符の編集はA2の handlers/a2-tuplet.ts）
 import type { Measure, NoteEvent, Pitch, Score } from '../model/score';
 import { BEAT_GROUPS, WRITABLE, measureLength, subBeat, writeAs } from '../model/tick';
 import type { EditContext } from './types';
@@ -29,6 +29,10 @@ export interface SoundingNote {
   graces?: NoteEvent['graces'];
   /** 連符の音。分け直さずにそのまま正本に戻す */
   fixed?: NoteEvent;
+  /** 前の連符の音からタイでつながっている（連符の音とはまとめないので、印で持つ。A2） */
+  tieIn?: true;
+  /** 次の連符の音へタイでつながっている */
+  tieOut?: true;
 }
 
 const samePitch = (a?: Pitch, b?: Pitch) =>
@@ -40,6 +44,8 @@ export function toSounding(events: readonly NoteEvent[]): SoundingNote[] {
   let open: SoundingNote | undefined;
   for (const e of events) {
     if (e.tuplet) {
+      // 連符の音とはまとめない。前の音から連符の音へのタイは、前の音に印を付けて残す
+      if (open) open.tieOut = true;
       out.push({ id: e.id, at: e.at, len: e.len, ...(e.pitch && { pitch: e.pitch }), fixed: e });
       open = undefined;
       continue;
@@ -47,7 +53,9 @@ export function toSounding(events: readonly NoteEvent[]): SoundingNote[] {
     if (open && e.tie?.stop && samePitch(open.pitch, e.pitch) && open.at + open.len === e.at) {
       open.len += e.len;
     } else {
+      if (open) open.tieOut = true;
       open = { id: e.id, at: e.at, len: e.len };
+      if (e.tie?.stop) open.tieIn = true;
       if (e.pitch) open.pitch = e.pitch;
       if (e.artic) open.artic = e.artic;
       if (e.graces) open.graces = e.graces;
@@ -139,7 +147,10 @@ export function notate(notes: readonly SoundingNote[], measures: readonly Measur
         ev.type = w.type;
         if (w.dots) ev.dots = w.dots;
       }
-      if (n.pitch && pieces.length > 1) ev.tie = { start: i < pieces.length - 1, stop: i > 0 };
+      if (n.pitch) {
+        const start = i < pieces.length - 1 || !!n.tieOut, stop = i > 0 || !!n.tieIn;
+        if (start || stop) ev.tie = { start, stop };
+      }
       if (i === 0 && n.artic) ev.artic = n.artic;
       if (i === 0 && n.graces) ev.graces = n.graces;
       out.push(ev);
@@ -150,7 +161,7 @@ export function notate(notes: readonly SoundingNote[], measures: readonly Measur
 
 const measureKey = (m?: Measure) => JSON.stringify(m ?? null);
 const noteKey = (n: SoundingNote) =>
-  JSON.stringify([n.id, n.at, n.len, n.pitch ?? null, n.artic ?? null, n.graces ?? null, n.fixed ?? null]);
+  JSON.stringify([n.id, n.at, n.len, n.pitch ?? null, n.artic ?? null, n.graces ?? null, n.fixed ?? null, n.tieIn ?? null, n.tieOut ?? null]);
 
 function inMeasure<T extends { at: number; len: number }>(list: readonly T[], m: Measure): T[] {
   return list.filter((x) => x.at < m.at + m.len && x.at + x.len > m.at);
