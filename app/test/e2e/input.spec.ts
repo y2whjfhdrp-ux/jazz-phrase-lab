@@ -79,11 +79,20 @@ test('画面鍵盤の♯／♭切り替え：黒鍵の綴りが変わる', async
   expect(labels).toEqual(['F♯4 960', 'G♭4 960']);
 });
 
-test('↑↓・J・Deleteなど、中身がまだの操作を押しても画面が壊れない', async ({ page }) => {
+test('↑↓・Ctrl＋↓で直前の音が変わり、Backspaceで消える。J（A2がまだ）を押しても画面は壊れない', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await open(page);
-  for (const k of ['c', 'ArrowUp', 'Control+ArrowDown', 'j', 'Backspace', 'ArrowLeft', 'ArrowRight', 'Escape']) await page.keyboard.press(k);
+  const labels = () =>
+    page.locator('[data-testid="score"] [data-note-id]:not([data-rest])').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+  await page.keyboard.press('c');
+  await page.keyboard.press('ArrowUp');
+  expect(await labels()).toEqual(['C♯4 960']);
+  await page.keyboard.press('Control+ArrowDown');
+  expect(await labels()).toEqual(['C♯3 960']);
+  for (const k of ['j', 'ArrowLeft', 'ArrowRight', 'Escape']) await page.keyboard.press(k);
+  await page.keyboard.press('Backspace');
+  expect(await labels()).toEqual([]);
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   expect(errors).toEqual([]);
 });

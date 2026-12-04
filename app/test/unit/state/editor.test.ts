@@ -55,7 +55,8 @@ describe('編集の状態（state/editor）', () => {
     const { editor } = setup();
     await editor.getState().load();
     const before = editor.getState().phrase?.score;
-    expect(editor.getState().run({ type: 'note.enter', at: 0, len: 960, pitch: P('C4'), mode: 'insert' })).toBe(false);
+    // 挿入は音符・休符の頭だけ（A1）。空の楽譜の480は頭ではないので断られる
+    expect(editor.getState().run({ type: 'note.enter', at: 480, len: 960, pitch: P('C4'), mode: 'insert' })).toBe(false);
     expect(editor.getState().phrase?.score).toBe(before);
     expect(editor.getState().message).toContain('挿入');
   });

@@ -11,9 +11,9 @@ describe('編集コマンドの一覧と処理表', () => {
   });
   it('中身のまだない処理は「まだ作っていません」と断り、楽譜は変えない', () => {
     const s = emptyScore();
-    const r = apply(s, { type: 'note.shift', ids: ['n1'], by: 'semitone', dir: 1 });
+    const r = apply(s, { type: 'tie.toggle', id: 'n1' });
     expect(r).toMatchObject({ ok: false, code: 'not-implemented' });
-    if (!r.ok) expect(r.message).toContain('A1');
+    if (!r.ok) expect(r.message).toContain('A2');
   });
   it('形の違うコマンドは断る', () => {
     const r = apply(emptyScore(), { type: 'note.enter', at: -1, len: 960, pitch: null, mode: 'overwrite' } as Command);
