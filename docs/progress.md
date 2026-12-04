@@ -43,6 +43,7 @@ POCが終わるたびに1行足す。測り方：作業スレッドの最初か�
 | POC-09 | 2026-12-03 | 約1.3時間 | Supabase・Google・Cloudflareの初回設定、PC・iPad・別アカウントで確認 |
 | POC-10 | 2026-12-04 | 約2.1時間 | 自動テスト中心＋PC・iPadで同期・競合・本物の休止と再開。POC-11簡易・POC-13の一部を含む |
 | POC-14 | 2026-12-04 | 約2.2時間 | 自動テスト中心。PC側の実機確認も自動化し、利用者はiPadだけ（約20分、音の再確認を含む） |
+| Phase 1 S0 土台 | 2026-12-04 | 約0.5時間＋設定 | `app/`（Vite＋React＋TypeScript）、Vitest・Playwright（PC・iPad横・縦）、GitHub Actionsで自動テスト、Cloudflareへの自動公開（PRごとの試し版） |
 
 傾向：計算が中心のPOCは約0.5時間、実機とのやりとりがあるPOCは約2時間。
 
