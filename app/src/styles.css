@@ -119,9 +119,142 @@ body {
   background: #ff9f0a;
   pointer-events: none;
 }
+/* 再生位置の頭の●（カーソルの▼と形で見分ける。B2） */
+.playhead-line::before {
+  content: '';
+  position: absolute;
+  left: -3.5px;
+  top: -9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+}
+.playhead-dark {
+  background: #ffb340;
+}
+/* 選択・カーソルの層（楽譜の上に重ねる。指やマウスは下の楽譜へ通す） */
+.marks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
 .score-error {
   color: #ff453a;
 }
-.piano-slot:empty {
+
+/* ---- C3 画面の配置 ---- */
+/* 表示の切り替えはツールバーの右端に寄せる */
+.view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-left: auto;
+}
+.workspace {
+  display: flex;
+  gap: 12px;
+  min-height: 0;
+}
+.workspace .score-area {
+  flex: 1;
+  min-width: 0;
+}
+/* PC：楽譜の右に常に出すパネル */
+.side-panel {
+  flex: 0 0 260px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  align-self: flex-start;
+  position: sticky;
+  top: 12px;
+}
+.inspector h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.inspector ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.inspector-tools:empty {
   display: none;
+}
+/* iPad：音を選んだときだけ下からせり出すシート */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  max-height: 40vh;
+  overflow: auto;
+  padding: 8px 24px max(16px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+  animation: sheet-in 0.18s ease-out;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+.sheet .grip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 40px;
+  height: 5px;
+  margin-left: -20px;
+  border-radius: 3px;
+  background: var(--line);
+}
+/* シートが出ている間も、楽譜の最後まで見えるように下を空ける */
+.edit[data-panel='sheet']:has(.sheet) {
+  padding-bottom: 40vh;
+}
+/* 画面鍵盤の折りたたみ */
+.piano-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.edit button.piano-toggle {
+  align-self: flex-start;
+  font-size: 15px;
+  min-height: 36px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+  padding: 0 4px;
+}
+/* iPad縦：同じ部品を上から並べる（設計文書§8の4）。余白を詰めて楽譜の幅を取る */
+@media (orientation: portrait) and (pointer: coarse) {
+  .app {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .toolbar,
+  .view-controls {
+    gap: 10px;
+  }
+  .view-controls {
+    margin-left: 0;
+  }
 }

@@ -1,6 +1,6 @@
-// 編集タブの骨組み（S2）。設計文書§2のiPad横の並び：上のバー → 入力ツールバー → 楽譜 → 画面鍵盤。
-// 並べ方（配置・iPad縦・PCの右パネル・下のシート）を書き換えるのはC3だけ（設計文書§6.4）。
-// ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
+// 編集タブ。設計文書§2の並び：上のバー → 入力ツールバー → 楽譜（PCは右にパネル）→ 画面鍵盤（→ iPadは下のシート）。
+// 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
+// 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
 import { useCallback, useEffect } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
@@ -9,7 +9,10 @@ import { Piano } from '../input/piano';
 import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
+import { BottomSheet, Inspector } from './Inspector';
 import { ScoreView } from './ScoreView';
+import { ViewControls } from './ViewControls';
+import { useCoarse, useSidePanel, useTheme, useViewSettings } from './view-settings';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
   loading: '読み込み中…',
@@ -28,6 +31,10 @@ const DURATIONS: { len: number; label: string; key: string }[] = [
 
 export function EditTab({ store, player }: { store: EditorStore; player: Player }) {
   const s = useStore(store);
+  const coarse = useCoarse();
+  const side = useSidePanel();
+  const theme = useTheme();
+  const [view, setView] = useViewSettings(coarse);
 
   // 入力部品に渡す「今の状態の窓口」
   const ctx: InputContext = {
@@ -55,10 +62,16 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     );
   }
 
-  const cursor = s.selection.kind === 'cursor' ? s.selection.at : undefined;
+  const sel = s.selection;
+  // 下のシートの「閉じる」：選択をやめて、選んでいた音の頭にカーソルを戻す（Escと同じ）
+  const closeSheet = () => {
+    const first =
+      sel.kind === 'range' ? sel.from : sel.kind === 'items' ? s.phrase!.score.events.find((e) => sel.ids.includes(e.id))?.at : sel.at;
+    s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
+  };
 
   return (
-    <main className="edit" data-testid="edit-tab">
+    <main className="edit" data-testid="edit-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
       {/* 上のバー：フレーズ名・保存状態・再生。編集／分析／練習のタブとUndo/RedoはA5・C3 */}
       <header className="topbar">
         <h1 className="title">{s.phrase.title}</h1>
@@ -104,6 +117,8 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         >
           休符
         </button>
+        {/* 表示の切り替え（C3）。右端に寄せる */}
+        <ViewControls view={view} onChange={setView} />
       </section>
 
       {s.message && (
@@ -112,15 +127,44 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         </p>
       )}
 
-      {/* 楽譜 */}
-      <section className="score-area" aria-label="楽譜">
-        <ScoreView score={s.phrase.score} cursor={cursor} player={player} onHits={onHits} />
-      </section>
+      <div className="workspace">
+        {/* 楽譜 */}
+        <section className="score-area" aria-label="楽譜">
+          <ScoreView
+            score={s.phrase.score}
+            selection={sel}
+            player={player}
+            layout={view.layout}
+            zoom={view.zoom}
+            theme={theme}
+            onHits={onHits}
+          />
+        </section>
+
+        {/* PC：右パネル（常に出す） */}
+        {side && (
+          <aside className="side-panel" aria-label="詳細" data-testid="side-panel">
+            <Inspector score={s.phrase.score} selection={sel} />
+          </aside>
+        )}
+      </div>
 
       {/* 画面鍵盤（C2）。折りたたみはC3 */}
-      <section className="piano-slot" aria-label="画面鍵盤" data-testid="piano-slot">
-        <Piano ctx={ctx} emit={s.dispatch} />
+      <section className="piano-slot" aria-label="画面鍵盤" data-testid="piano-slot" data-open={view.pianoOpen}>
+        <button
+          type="button"
+          className="piano-toggle"
+          data-testid="piano-toggle"
+          aria-expanded={view.pianoOpen}
+          onClick={() => setView({ pianoOpen: !view.pianoOpen })}
+        >
+          {view.pianoOpen ? '▾ 鍵盤をしまう' : '▸ 鍵盤を出す'}
+        </button>
+        {view.pianoOpen && <Piano ctx={ctx} emit={s.dispatch} />}
       </section>
+
+      {/* iPad：音を選んだときだけ下のシート */}
+      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} />}
     </main>
   );
 }

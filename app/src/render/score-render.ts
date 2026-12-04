@@ -28,7 +28,7 @@ import { keyAlter } from '../core/model/key';
 import type { ChordEvent, GraceNote as GraceEvent, Measure, NoteEvent, Score } from '../core/model/score';
 import { BEAT_GROUPS, measureLength, writeAs, type NoteType } from '../core/model/tick';
 import { chordText } from './chord-text';
-import { locate } from './hit';
+import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from './marks';
 import type { ChordHit, HitMap, NoteHit, RenderOptions, RenderResult, StaffRow, TimeColumn } from './types';
 
 export { locate } from './hit';
@@ -414,27 +414,13 @@ function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult
   }
   const hits: HitMap = { notes, chords, rows: staffRows, columns };
 
-  // カーソルと再生位置（上に重ねる。内部の単位で描く）
+  // 選択・カーソル・再生位置（B2。上に重ねる。内部の単位で描くので倍率で割る）
   const overlay = document.createElementNS(SVG_NS, 'g');
   overlay.setAttribute('class', 'overlay');
   svg.appendChild(overlay);
-  const mark = (at: number, cls: string, fill: string) => {
-    const pos = locate(hits, at);
-    const row = staffRows[pos.row];
-    if (!row) return;
-    const r = document.createElementNS(SVG_NS, 'rect');
-    r.setAttribute('x', String(pos.x / zoom - 1.5));
-    r.setAttribute('y', String(row.topLineY / zoom - 14));
-    r.setAttribute('width', '3');
-    r.setAttribute('height', String((row.lineGap * 4) / zoom + 28));
-    r.setAttribute('fill', fill);
-    r.setAttribute('class', cls);
-    r.setAttribute('data-testid', cls);
-    r.setAttribute('data-at', String(at));
-    overlay.appendChild(r);
-  };
-  if (opt.cursor !== undefined) mark(opt.cursor, 'cursor', '#0a84ff');
-  if (opt.playhead !== undefined) mark(opt.playhead, 'playhead', '#ff9f0a');
+  const marks = { selection: opt.selection, cursor: opt.cursor, playhead: opt.playhead, theme: opt.theme };
+  drawMarks(overlay, hits, marks, zoom);
+  paintSelected(svg, selectedIds(opt.selection), MARK_COLORS[opt.theme].select);
 
   return { svg, width: total * zoom, height: height * zoom, hits };
 }

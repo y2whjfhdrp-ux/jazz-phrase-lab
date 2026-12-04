@@ -56,6 +56,8 @@ test('音価キーと小節線をまたぐ音：2分のFはタイで2つに分�
 test('画面鍵盤（iPadではタップ）で入れられる。白鍵はハ長調なので♮', async ({ page }, info) => {
   await open(page);
   const tap = async (id: string) => (info.project.use.hasTouch ? page.getByTestId(id).tap() : page.getByTestId(id).click());
+  // PCでは画面鍵盤が最初は折りたたまれている（C3）
+  if (!info.project.use.hasTouch) await page.getByTestId('piano-toggle').click();
   await tap('piano-G4');
   await tap('piano-A4');
   await tap('rest');
