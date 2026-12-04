@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('空の画面が開けて、エラーが出ない', async ({ page }, info) => {
+test('画面が開けて、エラーが出ない', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
@@ -8,7 +8,7 @@ test('空の画面が開けて、エラーが出ない', async ({ page }, info) 
   });
 
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: 'Jazz Phrase Lab' })).toBeVisible();
+  await expect(page.getByTestId('edit-tab')).toBeVisible();
   await expect(page.getByTestId('build-info')).toContainText('版 0.0.1');
 
   // ダブルタップ拡大を止める設定が効いていること

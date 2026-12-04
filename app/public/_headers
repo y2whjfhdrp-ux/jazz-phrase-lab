@@ -6,3 +6,6 @@
 # 中身のファイルは名前に目印が付くので、長く保存してよい
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+# ピアノ音源は変えないので、1週間保存してよい（2回目からの再生の準備が速くなる）
+/samples/*
+  Cache-Control: public, max-age=604800

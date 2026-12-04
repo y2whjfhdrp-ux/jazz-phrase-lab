@@ -46,8 +46,11 @@ PRを出すとGitHub Actionsが全部のテストを回し、通ればCloudflare
 src/          画面とロジック（設計文書§4.1）
   core/model/   楽譜データの形（Zod）・約束の検査・Tick計算
   core/edit/    編集コマンド・処理表（A1〜A5が中身を書く）・分け直しの規則
-  render/ input/ storage/ audio/   各部品の約束（types.ts）。中身はS2以降
-public/       そのまま配るファイル（_headers：iPadのキャッシュ対策）
+  core/timeline/ 発音時刻の計算（POC-06の移植）
+  render/ input/ storage/ audio/   各部品の約束（types.ts）と、S2の最小版の中身
+  state/        画面全体で共有する状態（Zustand）
+  screens/      画面の部品（編集タブの骨組み。配置はC3）
+public/       そのまま配るファイル（_headers：iPadのキャッシュ対策、samples/：ピアノ音源）
 test/unit/    Vitest
 test/e2e/     Playwright
 test/fixtures/scores/  POC-04の譜例（共通の検証データ）
