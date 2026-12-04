@@ -1,0 +1,1209 @@
+{
+ "at": "2026-12-04T05:09:49.376Z",
+ "seconds": 25,
+ "browser": "158.0.8127.36",
+ "random": 500,
+ "summary": {
+  "items": 131,
+  "failed": 0,
+  "limited": 8,
+  "synced": 88,
+  "byCheck": {
+   "C1": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C2": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C3": {
+    "pass": 21,
+    "fail": 0,
+    "limited": 0
+   },
+   "C5": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C6": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C7": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C8": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C9": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C10": {
+    "pass": 3,
+    "fail": 0,
+    "limited": 8
+   },
+   "C11": {
+    "pass": 11,
+    "fail": 0,
+    "limited": 0
+   },
+   "C12": {
+    "pass": 9,
+    "fail": 0,
+    "limited": 0
+   },
+   "R": {
+    "pass": 1,
+    "fail": 0,
+    "limited": 0
+   },
+   "S8": {
+    "pass": 1,
+    "fail": 0,
+    "limited": 0
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "mutation": "rebuildAll",
+   "label": "③で触っていない小節まで書き直す",
+   "caught": 6,
+   "by": [
+    "C3"
+   ],
+   "example": "TD23 C3: 拒否：書けない長さになります（80 Tick。連符をずらす・一部だけ変える編集はこの試作では未対応）（value）、正本は不変"
+  },
+  {
+   "mutation": "dropTies",
+   "label": "③でタイの印を付けない",
+   "caught": 6,
+   "by": [
+    "C3"
+   ],
+   "example": "TD23 C3: C3 触っていない小節3が変わった"
+  },
+  {
+   "mutation": "transposeOriginal",
+   "label": "一時移調で正本を書き換える",
+   "caught": 14,
+   "by": [
+    "C5",
+    "C10"
+   ],
+   "example": "TD23 C5: 1: n1の音程"
+  },
+  {
+   "mutation": "graceBefore",
+   "label": "再生で前打音を拍の前に置く（POC-06の決めごと違反）",
+   "caught": 3,
+   "by": [
+    "C6"
+   ],
+   "example": "TD24 C6: n80の時刻 26.7500（期待26.8500）"
+  },
+  {
+   "mutation": "tieOwnPosition",
+   "label": "分析でタイの続きを自分の位置のコードで見る",
+   "caught": 6,
+   "by": [
+    "C7"
+   ],
+   "example": "TD23 C7: e2（タイの続き）の度数"
+  },
+  {
+   "mutation": "syncDropsChords",
+   "label": "同期でコードが1つ落ちる",
+   "caught": 8,
+   "by": [
+    "C9"
+   ],
+   "example": "TD23 C9: c at=0 C0/0 major-seventh Maj7 bass= deg=[] ≠ c at=1920 A0/0 minor-seventh m7 bass= deg=[]"
+  },
+  {
+   "mutation": "pdfDropsTie",
+   "label": "PDFに渡すときタイを切る",
+   "caught": 3,
+   "by": [
+    "C10"
+   ],
+   "example": "TD26 C10: PDFに渡した音の列が楽譜と違う（タイ・休符）"
+  }
+ ],
+ "perf": {
+  "startup": 176.70000000001164,
+  "firstDraw": 36,
+  "bytesEarly": 1721852,
+  "bytesAll": 7978875,
+  "loop": "1回 15→11 ms（最初と最後の10回の平均）、メモリ 53.8→30.6 MB",
+  "loopTimes": {
+   "first": 15.470000000001164,
+   "last": 10.95,
+   "mem0": 56403837,
+   "mem1": 32063547
+  }
+ },
+ "results": [
+  {
+   "file": "TD23",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "29音・10コード、警告0、4.8 ms",
+   "ms": 4.7999999999883585
+  },
+  {
+   "file": "TD23",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "6小節、11.2 ms",
+   "ms": 11.199999999953434
+  },
+  {
+   "file": "TD23",
+   "id": "C3",
+   "label": "AT-03 4拍目から2分音符（小節線でタイに分かれる）",
+   "pass": true,
+   "detail": "書き直した小節：1・2",
+   "ms": 3.5
+  },
+  {
+   "file": "TD23",
+   "id": "C3",
+   "label": "3/4の小節に8分を挿入（後ろが7/8へずれる）",
+   "pass": true,
+   "detail": "書き直した小節：3・4・5・6・7",
+   "ms": 1.2999999999883585
+  },
+  {
+   "file": "TD23",
+   "id": "C3",
+   "label": "7/8の音を削除（休符に）",
+   "pass": true,
+   "detail": "書き直した小節：5",
+   "ms": 0.9000000000232831
+  },
+  {
+   "file": "TD23",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大1.3 ms",
+   "ms": 1.2999999999883585
+  },
+  {
+   "file": "TD23",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "25音、0.9 ms",
+   "ms": 0.8999999999650754
+  },
+  {
+   "file": "TD23",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "31音、10コード、0.7 ms",
+   "ms": 0.6999999999534339
+  },
+  {
+   "file": "TD23",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "5.4 KB",
+   "ms": 7.7999999999883585
+  },
+  {
+   "file": "TD23",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 45.29999999998836
+  },
+  {
+   "file": "TD23",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：小節の中のタイ",
+   "ms": 0.7999999999883585
+  },
+  {
+   "file": "TD23",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.6 KB",
+   "ms": 12.799999999988358
+  },
+  {
+   "file": "TD24",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "89音・32コード、警告0、5.9 ms",
+   "ms": 5.900000000023283
+  },
+  {
+   "file": "TD24",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "17小節、18.2 ms",
+   "ms": 18.20000000001164
+  },
+  {
+   "file": "TD24",
+   "id": "C3",
+   "label": "タイでつながった音の音高を変える（両方の片が変わる）",
+   "pass": true,
+   "detail": "書き直した小節：3・4",
+   "ms": 2.2000000000116415
+  },
+  {
+   "file": "TD24",
+   "id": "C3",
+   "label": "最後の小節へ挿入すると17小節目が必要 → 拒否（AT-30）",
+   "pass": true,
+   "refused": true,
+   "detail": "拒否：通常小節は16小節までです（limit）、正本は不変",
+   "ms": 0.29999999998835847
+  },
+  {
+   "file": "TD24",
+   "id": "C3",
+   "label": "小節を足す → 拒否（AT-02）",
+   "pass": true,
+   "refused": true,
+   "detail": "拒否：通常小節は16小節までです（limit）、正本は不変",
+   "ms": 0.1000000000349246
+  },
+  {
+   "file": "TD24",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大1.0 ms",
+   "ms": 1
+  },
+  {
+   "file": "TD24",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "84音、0.4 ms",
+   "ms": 0.40000000002328306
+  },
+  {
+   "file": "TD24",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "89音、32コード、0.5 ms",
+   "ms": 0.5
+  },
+  {
+   "file": "TD24",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "13.5 KB",
+   "ms": 8
+  },
+  {
+   "file": "TD24",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 62.59999999997672
+  },
+  {
+   "file": "TD24",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：前打音",
+   "ms": 0.5
+  },
+  {
+   "file": "TD24",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "2.0 KB",
+   "ms": 31.599999999976717
+  },
+  {
+   "file": "TD25",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "13音・6コード、警告0、3.6 ms",
+   "ms": 3.599999999976717
+  },
+  {
+   "file": "TD25",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "4小節、10.9 ms",
+   "ms": 10.900000000023283
+  },
+  {
+   "file": "TD25",
+   "id": "C3",
+   "label": "前打音つきの音の音高を変える（前打音は残る）",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 1.099999999976717
+  },
+  {
+   "file": "TD25",
+   "id": "C3",
+   "label": "前打音つきの音の前に挿入（音と一緒に前打音も動く）",
+   "pass": true,
+   "detail": "書き直した小節：2・3・4・5",
+   "ms": 0.7999999999883585
+  },
+  {
+   "file": "TD25",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.3 ms",
+   "ms": 0.30000000004656613
+  },
+  {
+   "file": "TD25",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "13音、0.3 ms",
+   "ms": 0.29999999998835847
+  },
+  {
+   "file": "TD25",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "24音、6コード、0.0 ms",
+   "ms": 0
+  },
+  {
+   "file": "TD25",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "4.0 KB",
+   "ms": 6.899999999965075
+  },
+  {
+   "file": "TD25",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 24.900000000023283
+  },
+  {
+   "file": "TD25",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）、前打音、奏法記号、スラー",
+   "ms": 0.1000000000349246
+  },
+  {
+   "file": "TD25",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.6 KB",
+   "ms": 7.699999999953434
+  },
+  {
+   "file": "TD26",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "15音・6コード、警告0、2.3 ms",
+   "ms": 2.2999999999883585
+  },
+  {
+   "file": "TD26",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "4小節、3.7 ms",
+   "ms": 3.7000000000116415
+  },
+  {
+   "file": "TD26",
+   "id": "C3",
+   "label": "調号が変わった後の小節を上書き（臨時記号を書き直す）",
+   "pass": true,
+   "detail": "書き直した小節：3",
+   "ms": 0.40000000002328306
+  },
+  {
+   "file": "TD26",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "TD26",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "15音、0.0 ms",
+   "ms": 0
+  },
+  {
+   "file": "TD26",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "15音、6コード、0.1 ms",
+   "ms": 0.1000000000349246
+  },
+  {
+   "file": "TD26",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "2.8 KB",
+   "ms": 5.100000000034925
+  },
+  {
+   "file": "TD26",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 22.20000000001164
+  },
+  {
+   "file": "TD26",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "detail": "1ページ、132 KB、270 ms",
+   "ms": 289.4000000000233
+  },
+  {
+   "file": "TD26",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 5.5
+  },
+  {
+   "file": "TD30",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "64音・0コード、警告0、6.6 ms",
+   "ms": 6.599999999976717
+  },
+  {
+   "file": "TD30",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "16小節、18.7 ms",
+   "ms": 18.70000000001164
+  },
+  {
+   "file": "TD30",
+   "id": "C3",
+   "label": "1小節目に挿入 → 17小節目が要る → 拒否",
+   "pass": true,
+   "refused": true,
+   "detail": "拒否：通常小節は16小節までです（limit）、正本は不変",
+   "ms": 0.29999999998835847
+  },
+  {
+   "file": "TD30",
+   "id": "C3",
+   "label": "最後の音の上書きは上限内 → 成功",
+   "pass": true,
+   "detail": "書き直した小節：16",
+   "ms": 3.900000000023283
+  },
+  {
+   "file": "TD30",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.5 ms",
+   "ms": 0.5
+  },
+  {
+   "file": "TD30",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "61音、0.3 ms",
+   "ms": 0.29999999998835847
+  },
+  {
+   "file": "TD30",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "61音、0コード、0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "TD30",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "7.5 KB",
+   "ms": 13.800000000046566
+  },
+  {
+   "file": "TD30",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 36.699999999953434
+  },
+  {
+   "file": "TD30",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "detail": "1ページ、128 KB、196 ms",
+   "ms": 212.80000000004657
+  },
+  {
+   "file": "TD30",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 21.800000000046566
+  },
+  {
+   "file": "X01",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "61音・24コード、警告1、9.3 ms",
+   "ms": 9.299999999988358
+  },
+  {
+   "file": "X01",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "17小節、17.0 ms",
+   "ms": 17
+  },
+  {
+   "file": "X01",
+   "id": "C3",
+   "label": "最初の音を半音上げる",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 1.5
+  },
+  {
+   "file": "X01",
+   "id": "C3",
+   "label": "2小節目の頭に8分を上書き",
+   "pass": true,
+   "detail": "書き直した小節：2",
+   "ms": 1.2000000000116415
+  },
+  {
+   "file": "X01",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.3 ms",
+   "ms": 0.30000000004656613
+  },
+  {
+   "file": "X01",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "45音、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X01",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "53音、24コード、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X01",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "10.2 KB",
+   "ms": 6.2999999999883585
+  },
+  {
+   "file": "X01",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 43.40000000002328
+  },
+  {
+   "file": "X01",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）",
+   "ms": 0.40000000002328306
+  },
+  {
+   "file": "X01",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.7 KB",
+   "ms": 23.79999999998836
+  },
+  {
+   "file": "X02",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "57音・0コード、警告1、7.5 ms",
+   "ms": 7.5
+  },
+  {
+   "file": "X02",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "10小節、13.1 ms",
+   "ms": 13.099999999976717
+  },
+  {
+   "file": "X02",
+   "id": "C3",
+   "label": "最初の音を半音上げる",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 1.1000000000349246
+  },
+  {
+   "file": "X02",
+   "id": "C3",
+   "label": "2小節目の頭に8分を上書き",
+   "pass": true,
+   "detail": "書き直した小節：2",
+   "ms": 1.2000000000116415
+  },
+  {
+   "file": "X02",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.7 ms",
+   "ms": 0.7000000000116415
+  },
+  {
+   "file": "X02",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "57音、0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "X02",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "57音、0コード、0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "X02",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "7.0 KB",
+   "ms": 11.699999999953434
+  },
+  {
+   "file": "X02",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 34.70000000001164
+  },
+  {
+   "file": "X02",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "detail": "1ページ、156 KB、138 ms",
+   "ms": 153
+  },
+  {
+   "file": "X02",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 17
+  },
+  {
+   "file": "X03",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "19音・0コード、警告1、4.7 ms",
+   "ms": 4.7000000000116415
+  },
+  {
+   "file": "X03",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "3小節、6.7 ms",
+   "ms": 6.7000000000116415
+  },
+  {
+   "file": "X03",
+   "id": "C3",
+   "label": "最初の音を半音上げる",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 0.5999999999767169
+  },
+  {
+   "file": "X03",
+   "id": "C3",
+   "label": "2小節目の頭に8分を上書き",
+   "pass": true,
+   "detail": "書き直した小節：2",
+   "ms": 0.5
+  },
+  {
+   "file": "X03",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "X03",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "15音、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X03",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "19音、0コード、0.0 ms",
+   "ms": 0
+  },
+  {
+   "file": "X03",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "2.9 KB",
+   "ms": 4.2999999999883585
+  },
+  {
+   "file": "X03",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 15.5
+  },
+  {
+   "file": "X03",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）、長さ640 Tick（1小節目）、奏法記号、8分の3連符以外の連符、前打音、スラー",
+   "ms": 0.1000000000349246
+  },
+  {
+   "file": "X03",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 4.7999999999883585
+  },
+  {
+   "file": "X04",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "10音・9コード、警告1、1.9 ms",
+   "ms": 1.8999999999650754
+  },
+  {
+   "file": "X04",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "3小節、2.1 ms",
+   "ms": 2.1000000000349246
+  },
+  {
+   "file": "X04",
+   "id": "C3",
+   "label": "最初の音を半音上げる",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 0.30000000004656613
+  },
+  {
+   "file": "X04",
+   "id": "C3",
+   "label": "2小節目の頭に8分を上書き",
+   "pass": true,
+   "detail": "書き直した小節：2",
+   "ms": 0.29999999998835847
+  },
+  {
+   "file": "X04",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.4 ms",
+   "ms": 0.3999999999650754
+  },
+  {
+   "file": "X04",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "10音、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X04",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "10音、9コード、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X04",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "2.5 KB",
+   "ms": 5.2000000000116415
+  },
+  {
+   "file": "X04",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 16.5
+  },
+  {
+   "file": "X04",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X04",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 4.7000000000116415
+  },
+  {
+   "file": "X05",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "16音・6コード、警告6、3.7 ms",
+   "ms": 3.699999999953434
+  },
+  {
+   "file": "X05",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "5小節、4.1 ms",
+   "ms": 4.099999999976717
+  },
+  {
+   "file": "X05",
+   "id": "C3",
+   "label": "最初の音を半音上げる",
+   "pass": true,
+   "detail": "書き直した小節：1",
+   "ms": 0.7000000000116415
+  },
+  {
+   "file": "X05",
+   "id": "C3",
+   "label": "2小節目の頭に8分を上書き",
+   "pass": true,
+   "detail": "書き直した小節：2",
+   "ms": 0.7999999999883585
+  },
+  {
+   "file": "X05",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "X05",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "12音、0.0 ms",
+   "ms": 0
+  },
+  {
+   "file": "X05",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "14音、6コード、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "X05",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "3.0 KB",
+   "ms": 4.199999999953434
+  },
+  {
+   "file": "X05",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 18
+  },
+  {
+   "file": "X05",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）",
+   "ms": 0.1000000000349246
+  },
+  {
+   "file": "X05",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.4 KB",
+   "ms": 4.2999999999883585
+  },
+  {
+   "file": "T01",
+   "id": "C1",
+   "label": "読み込み",
+   "pass": true,
+   "detail": "61音・24コード、警告1、8.4 ms",
+   "ms": 8.399999999965075
+  },
+  {
+   "file": "T01",
+   "id": "C2",
+   "label": "表示（音符IDと描いた音が1対1）",
+   "pass": true,
+   "detail": "17小節、8.5 ms",
+   "ms": 8.5
+  },
+  {
+   "file": "T01",
+   "id": "C5",
+   "label": "一時移調（11通り）",
+   "pass": true,
+   "detail": "最大0.4 ms",
+   "ms": 0.3999999999650754
+  },
+  {
+   "file": "T01",
+   "id": "C6",
+   "label": "再生の時間（BPM 120、Even）",
+   "pass": true,
+   "detail": "45音、0.1 ms",
+   "ms": 0.09999999997671694
+  },
+  {
+   "file": "T01",
+   "id": "C7",
+   "label": "分析（一時移調中は正本の度数）",
+   "pass": true,
+   "detail": "53音、24コード、0.2 ms",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "T01",
+   "id": "C8",
+   "label": "端末に保存→読み直し",
+   "pass": true,
+   "detail": "10.2 KB",
+   "ms": 10.200000000011642
+  },
+  {
+   "file": "T01",
+   "id": "C9",
+   "label": "同期→別の端末で取り込み",
+   "pass": true,
+   "detail": "PCで送ってiPad役で取り込み、一致",
+   "ms": 28.70000000001164
+  },
+  {
+   "file": "T01",
+   "id": "C10",
+   "label": "PDF（分析付き）",
+   "pass": true,
+   "limited": true,
+   "detail": "PDFでは描けないもの（理由を表示して止める）：ヘ音記号（POC-12はト音記号だけ）",
+   "ms": 0.20000000001164153
+  },
+  {
+   "file": "T01",
+   "id": "C11",
+   "label": ".mxl書き出し→読み直し",
+   "pass": true,
+   "detail": "1.6 KB",
+   "ms": 12.099999999976717
+  },
+  {
+   "file": "TD29-Y06a",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：.mxlの展開に失敗しました（ZIPが壊れています）（J10）"
+  },
+  {
+   "file": "TD29-Y06b",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：.mxlの中に楽譜が見つかりません（container.xmlの指す先がありません）（J10）"
+  },
+  {
+   "file": "TD29-Y06d",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：.mxlではありません（ZIPとして読めません）（J10）"
+  },
+  {
+   "file": "TD29-Y07a",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：.mxlの展開後のサイズが上限5.0 MBを超えます（J11）"
+  },
+  {
+   "file": "TD29-Y07b",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：.mxlの中のファイルが多すぎます（上限50）（J11）"
+  },
+  {
+   "file": "TD29-Y01",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：ファイルが壊れています（72行目）（J09）"
+  },
+  {
+   "file": "TD29-Y05",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：安全でない記述（DOCTYPE内の定義）が含まれています（J12）"
+  },
+  {
+   "file": "TD29-Y03a",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：通常小節が16を超えています（上限16）（J04）"
+  },
+  {
+   "file": "TD29-Y10a",
+   "id": "C12",
+   "label": "壊れたファイルの拒否",
+   "pass": true,
+   "detail": "拒否：第1小節に2つ目の声部があります（単旋律だけに対応しています）（J02）"
+  },
+  {
+   "file": "ランダム",
+   "id": "R",
+   "label": "ランダム編集（500回）",
+   "pass": true,
+   "detail": "適用449回、拒否value:9・position:14・limit:7"
+  },
+  {
+   "file": "くり返し",
+   "id": "S8",
+   "label": "編集→描画→保存を100回",
+   "pass": true,
+   "detail": "1回 15→11 ms（最初と最後の10回の平均）、メモリ 53.8→30.6 MB"
+  }
+ ],
+ "pageErrors": []
+}

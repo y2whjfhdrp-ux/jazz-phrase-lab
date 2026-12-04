@@ -1,0 +1,18 @@
+{
+  "name": "poc-14",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jazz Phrase Lab POC-14 integration check",
+  "type": "module",
+  "scripts": {
+    "fixtures": "node test/make-fixtures.mjs",
+    "test": "node test/run-chain.mjs",
+    "serve": "node test/serve.mjs 8014"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "dexie": "4.4.7",
+    "fake-indexeddb": "6.2.8",
+    "pg": "8.16.3"
+  }
+}

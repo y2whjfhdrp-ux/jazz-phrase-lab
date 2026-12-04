@@ -1,0 +1,114 @@
+{
+ "at": "2026-12-04T05:25:43.813Z",
+ "browser": "Chromium 158.0.8127.36",
+ "checks": [
+  {
+   "id": "M1",
+   "label": "自動検査（ボタンから）",
+   "pass": true,
+   "detail": "120項目、不合格0（2.9 秒）。C9（同期）はログインすると行います"
+  },
+  {
+   "id": "M2",
+   "label": "音をクリックして▲で半音上げる",
+   "pass": true,
+   "detail": "n4: G3 → G#3"
+  },
+  {
+   "id": "M2",
+   "label": "8分で上書きしても楽譜が正しい形のまま",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "M2",
+   "label": "一時移調（+2）で正本は不変、分析は正本の度数",
+   "pass": true,
+   "detail": "表の行数 54"
+  },
+  {
+   "id": "M2",
+   "label": "再生が始まる（音は耳で確かめられないので、開始と発音予約だけ）",
+   "pass": true,
+   "detail": "開始まで 37 ms（目標300 ms以内）"
+  },
+  {
+   "id": "M4",
+   "label": "X02の分析付きPDF",
+   "pass": true,
+   "detail": "153 KB、1ページ（画像 M4-X02-*.png）"
+  },
+  {
+   "id": "M4",
+   "label": "TD26の分析付きPDF",
+   "pass": true,
+   "detail": "131 KB、1ページ（画像 M4-TD26-*.png）"
+  },
+  {
+   "id": "M4",
+   "label": "ヘ音記号のX01は理由を出して止める",
+   "pass": true,
+   "detail": "この譜面はPDFにできません（今のPDF部品が描けないもの：ヘ音記号（POC-12はト音記号だけ））"
+  },
+  {
+   "id": "PC",
+   "label": "ページのエラーなし",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "M5",
+   "label": "X01_POC14.mxlをMuseScoreで開ける",
+   "pass": true,
+   "detail": "MuseScore3 3.2.3、M5-X01_POC14-1.png"
+  },
+  {
+   "id": "M5",
+   "label": "X01_edited_POC14.mxlをMuseScoreで開ける",
+   "pass": true,
+   "detail": "MuseScore3 3.2.3、M5-X01_edited_POC14-1.png"
+  },
+  {
+   "id": "M5",
+   "label": "X02_POC14.mxlをMuseScoreで開ける",
+   "pass": true,
+   "detail": "MuseScore3 3.2.3、M5-X02_POC14-1.png"
+  },
+  {
+   "id": "M5",
+   "label": "TD26_POC14.mxlをMuseScoreで開ける",
+   "pass": true,
+   "detail": "MuseScore3 3.2.3、M5-TD26_POC14-1.png"
+  },
+  {
+   "id": "iPad風",
+   "label": "横向き13インチ相当：指のタップで音を選び▼",
+   "pass": true,
+   "detail": "選んだ音 n3"
+  },
+  {
+   "id": "iPad風",
+   "label": "ボタンの高さが44 px以上（指で押せる大きさ）",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "iPad風",
+   "label": "横にはみ出さない",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "iPad風",
+   "label": "縦向きでもはみ出さない",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "iPad風",
+   "label": "ページのエラーなし",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
