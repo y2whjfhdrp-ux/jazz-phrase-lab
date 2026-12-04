@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "clef": "bass",
+ "referenceKey": null,
+ "measures": [
+  {
+   "at": 0,
+   "len": 3840,
+   "time": "4/4"
+  },
+  {
+   "at": 3840,
+   "len": 3840,
+   "time": "4/4"
+  },
+  {
+   "at": 7680,
+   "len": 3840,
+   "time": "4/4",
+   "barRight": "light-heavy"
+  }
+ ],
+ "keys": [
+  {
+   "measure": 0,
+   "fifths": 0
+  }
+ ],
+ "analysisKeys": [],
+ "events": [
+  {
+   "id": "n1",
+   "at": 0,
+   "len": 320,
+   "pitch": {
+    "step": "C",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t1"
+   },
+   "artic": [
+    "accent"
+   ]
+  },
+  {
+   "id": "n2",
+   "at": 320,
+   "len": 320,
+   "rest": true,
+   "type": "eighth",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t1"
+   }
+  },
+  {
+   "id": "n3",
+   "at": 640,
+   "len": 320,
+   "pitch": {
+    "step": "D",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t1"
+   }
+  },
+  {
+   "id": "n4",
+   "at": 960,
+   "len": 720,
+   "pitch": {
+    "step": "E",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth",
+   "dots": 1
+  },
+  {
+   "id": "n5",
+   "at": 1680,
+   "len": 240,
+   "pitch": {
+    "step": "F",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "16th"
+  },
+  {
+   "id": "n6",
+   "at": 1920,
+   "len": 640,
+   "pitch": {
+    "step": "G",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t2"
+   },
+   "artic": [
+    "tenuto"
+   ]
+  },
+  {
+   "id": "n7",
+   "at": 2560,
+   "len": 640,
+   "pitch": {
+    "step": "A",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t2"
+   }
+  },
+  {
+   "id": "n8",
+   "at": 3200,
+   "len": 640,
+   "pitch": {
+    "step": "B",
+    "alter": -1,
+    "octave": 3
+   },
+   "type": "quarter",
+   "tuplet": {
+    "actual": 3,
+    "normal": 2,
+    "group": "t2"
+   },
+   "artic": [
+    "staccato"
+   ],
+   "acc": {
+    "value": "flat"
+   }
+  },
+  {
+   "id": "n9",
+   "at": 3840,
+   "len": 120,
+   "pitch": {
+    "step": "D",
+    "alter": 1,
+    "octave": 3
+   },
+   "type": "32nd",
+   "acc": {
+    "value": "sharp"
+   }
+  },
+  {
+   "id": "n10",
+   "at": 3960,
+   "len": 120,
+   "pitch": {
+    "step": "E",
+    "alter": -1,
+    "octave": 3
+   },
+   "type": "32nd",
+   "acc": {
+    "value": "flat"
+   }
+  },
+  {
+   "id": "n11",
+   "at": 4080,
+   "len": 240,
+   "rest": true,
+   "type": "16th"
+  },
+  {
+   "id": "n12",
+   "at": 4320,
+   "len": 480,
+   "rest": true,
+   "type": "eighth"
+  },
+  {
+   "id": "n13",
+   "at": 4800,
+   "len": 2880,
+   "pitch": {
+    "step": "C",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "half",
+   "dots": 1
+  },
+  {
+   "id": "n15",
+   "at": 7680,
+   "len": 960,
+   "pitch": {
+    "step": "D",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter",
+   "graces": [
+    {
+     "id": "n14",
+     "pitch": {
+      "step": "C",
+      "alter": 1,
+      "octave": 3
+     },
+     "type": "eighth",
+     "slash": true,
+     "acc": {
+      "value": "sharp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n19",
+   "at": 8640,
+   "len": 960,
+   "pitch": {
+    "step": "E",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter",
+   "artic": [
+    "staccato",
+    "accent"
+   ],
+   "graces": [
+    {
+     "id": "n16",
+     "pitch": {
+      "step": "F",
+      "alter": 1,
+      "octave": 3
+     },
+     "type": "eighth",
+     "acc": {
+      "value": "sharp"
+     }
+    },
+    {
+     "id": "n17",
+     "pitch": {
+      "step": "F",
+      "alter": 0,
+      "octave": 3
+     },
+     "type": "eighth",
+     "acc": {
+      "value": "natural"
+     }
+    },
+    {
+     "id": "n18",
+     "pitch": {
+      "step": "D",
+      "alter": 1,
+      "octave": 3
+     },
+     "type": "eighth",
+     "acc": {
+      "value": "sharp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "n20",
+   "at": 9600,
+   "len": 960,
+   "pitch": {
+    "step": "F",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "quarter"
+  },
+  {
+   "id": "n21",
+   "at": 10560,
+   "len": 480,
+   "pitch": {
+    "step": "G",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "eighth"
+  },
+  {
+   "id": "n22",
+   "at": 11040,
+   "len": 240,
+   "pitch": {
+    "step": "A",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "16th"
+  },
+  {
+   "id": "n23",
+   "at": 11280,
+   "len": 240,
+   "pitch": {
+    "step": "B",
+    "alter": 0,
+    "octave": 3
+   },
+   "type": "16th"
+  }
+ ],
+ "chords": [],
+ "slurs": [
+  {
+   "from": "n1",
+   "to": "n5"
+  },
+  {
+   "from": "n14",
+   "to": "n15"
+  }
+ ]
+}
