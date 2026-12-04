@@ -9,9 +9,9 @@ describe('編集コマンドの一覧と処理表', () => {
     expect(new Set(all).size).toBe(all.length);
     expect(Object.keys(handlers).sort()).toEqual([...all].sort());
   });
-  it('S1の時点では全部「まだ作っていません」と断り、楽譜は変えない', () => {
+  it('中身のまだない処理は「まだ作っていません」と断り、楽譜は変えない', () => {
     const s = emptyScore();
-    const r = apply(s, { type: 'note.enter', at: 0, len: 960, pitch: P('F4'), mode: 'overwrite' });
+    const r = apply(s, { type: 'note.shift', ids: ['n1'], by: 'semitone', dir: 1 });
     expect(r).toMatchObject({ ok: false, code: 'not-implemented' });
     if (!r.ok) expect(r.message).toContain('A1');
   });

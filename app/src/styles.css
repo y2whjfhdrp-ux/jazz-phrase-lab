@@ -4,12 +4,17 @@
   --bg: #ffffff;
   --fg: #1d1d1f;
   --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0a84ff;
+  --button: #f2f2f7;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1c1c1e;
     --fg: #f5f5f7;
     --muted: #a1a1a6;
+    --line: #3a3a3c;
+    --button: #2c2c2e;
   }
 }
 html,
@@ -28,11 +33,95 @@ body {
 .app {
   padding: max(24px, env(safe-area-inset-top)) 24px 24px;
 }
-.app h1 {
-  margin: 0 0 8px;
-  font-size: 28px;
-}
 .build {
   color: var(--muted);
   font-size: 13px;
+}
+
+/* ---- 編集タブ（S2の骨組み。配置を書き換えるのはC3） ---- */
+.edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar .title {
+  margin: 0;
+  font-size: 22px;
+  flex: 1;
+}
+.status {
+  color: var(--muted);
+  font-size: 14px;
+}
+.status-dirty,
+.status-error {
+  color: #ff9f0a;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.toolbar .group {
+  display: flex;
+  gap: 6px;
+}
+/* 指で押しやすい44px以上（POC-03） */
+.edit button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+}
+.edit button[aria-checked='true'],
+.edit button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.edit button.play {
+  min-width: 96px;
+}
+.message {
+  margin: 0;
+  color: #ff9f0a;
+}
+.score-area {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.score-box {
+  padding: 8px;
+}
+.score-holder {
+  position: relative;
+}
+.score-holder svg {
+  display: block;
+}
+.playhead-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  background: #ff9f0a;
+  pointer-events: none;
+}
+.score-error {
+  color: #ff453a;
+}
+.piano-slot:empty {
+  display: none;
 }
