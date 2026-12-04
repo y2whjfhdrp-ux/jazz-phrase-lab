@@ -25,3 +25,18 @@ describe('音名キー → 音高（MuseScoreと同じ決め方）', () => {
     expect(name(pitchFromLetter(newScore('4/4', 1, -2), 0, 'E'))).toBe('Eb4');
   });
 });
+
+describe('綴り（Jキー・画面鍵盤の道具）', () => {
+  it('同じ高さの書き方を全部出す（B♯3＝C4＝D𝄫4）', async () => {
+    const { spellings, semitone } = await import('../../../src/input/pitch');
+    expect(spellings(P('C4')).map(name)).toEqual(['B#3', 'C4', 'Dbb4']);
+    expect(semitone(P('C4'))).toBe(60);
+    expect(semitone(P('B#3'))).toBe(60);
+  });
+  it('Jを押すたびに臨時記号の少ない順に替わり、一周する', async () => {
+    const { nextSpelling } = await import('../../../src/input/pitch');
+    const seen = [P('C4')];
+    for (let i = 0; i < 3; i++) seen.push(nextSpelling(seen.at(-1)!));
+    expect(seen.map(name)).toEqual(['C4', 'B#3', 'Dbb4', 'C4']);
+  });
+});
