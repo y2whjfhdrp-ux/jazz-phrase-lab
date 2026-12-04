@@ -1,0 +1,62 @@
+/* 画面鍵盤（C2）。置き場所・折りたたみはC3。白鍵は指で押しやすい幅（44px以上）にする */
+.piano {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.piano-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.piano-range {
+  min-width: 6em;
+  text-align: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.piano-keys {
+  position: relative;
+  height: 140px;
+  min-width: calc(var(--whites) * 44px);
+  max-width: calc(var(--whites) * 64px);
+}
+.piano .key {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0 0 6px 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.piano .key.white {
+  width: calc(100% / var(--whites));
+  height: 100%;
+  background: #fff;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.piano .key.black {
+  width: calc(100% / var(--whites) * 0.6);
+  height: 60%;
+  background: #1d1d1f;
+  border-color: #000;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.piano .key.white:active {
+  background: #d6e8ff;
+}
+.piano .key.black:active {
+  background: #0a84ff;
+}
+.piano .key-label {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #6e6e73;
+}
