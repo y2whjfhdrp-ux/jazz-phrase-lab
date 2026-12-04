@@ -1,4 +1,4 @@
-// note.enter の最小版（S2：上書きだけ）。A1で挿入・小節の自動追加などを足す。
+// note.enter の上書き（S2で作り、A1で小節の自動追加を足した）。挿入などは a1.test.ts
 import { describe, expect, it } from 'vitest';
 import { apply } from '../../../src/core/edit/apply';
 import { toSounding } from '../../../src/core/edit/renotate';
@@ -55,18 +55,11 @@ describe('1音を入れる（上書き）', () => {
     expect(show(s)).toEqual(['r 3840']);
     expect(s.events[0]?.measureRest).toBe(true);
   });
-  it('楽譜の終わりで切る。終わりより後ろは断る', () => {
+  it('楽譜の終わりを超えたら小節を足す（A1。S2では終わりで切っていた）', () => {
     const r = enter(emptyScore('4/4', 1), 2880, 1920, P('C5'));
-    expect(show(r.score)).toEqual(['r 2880', 'C5 960']);
-    expect(r.selection).toEqual({ kind: 'cursor', at: 3840 });
-    expect(apply(r.score, { type: 'note.enter', at: 3840, len: 960, pitch: P('C4'), mode: 'overwrite' })).toMatchObject({
-      ok: false, code: 'out-of-range',
-    });
-  });
-  it('挿入モードはまだ断る（A1）', () => {
-    expect(apply(emptyScore(), { type: 'note.enter', at: 0, len: 960, pitch: P('C4'), mode: 'insert' })).toMatchObject({
-      ok: false, code: 'not-implemented',
-    });
+    expect(show(r.score)).toEqual(['r 2880', 'C5 1920', 'r 2880']);
+    expect(r.score.measures).toHaveLength(2);
+    expect(r.selection).toEqual({ kind: 'cursor', at: 4800 });
   });
   it('触っていない小節は元の書き方のまま（id も同じ）', () => {
     const s = emptyScore('4/4', 3);
