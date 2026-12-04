@@ -1,18 +1,21 @@
 // A2 記譜の追加（タイ・連符・前打音・奏法・スラー・綴り直し） の処理表。
-// S1では中身が空（notImplemented）。A2 の作業はこのファイル（と、必要なら handlers/a2-*.ts）だけを書き換える。
-import { notImplemented, type HandlerTable } from '../types';
+//   a2-tie.ts    タイの付け外し
+//   a2-tuplet.ts 連符を作る・やめる（連符の中の入れ直し・連符をずらす挿入削除は a1-core.ts の道具）
+//   a2-marks.ts  前打音・奏法・スラー・綴り直し
+import type { HandlerTable } from '../types';
 import type { A2Type } from '../commands';
-
-const todo = notImplemented('A2');
+import { addGrace, addSlur, removeGrace, removeSlur, respell, toggleArtic } from './a2-marks';
+import { toggleTie } from './a2-tie';
+import { makeTuplet, removeTuplet } from './a2-tuplet';
 
 export const a2Handlers: HandlerTable<A2Type> = {
-  'tie.toggle': todo,
-  'tuplet.make': todo,
-  'tuplet.remove': todo,
-  'grace.add': todo,
-  'grace.remove': todo,
-  'artic.toggle': todo,
-  'slur.add': todo,
-  'slur.remove': todo,
-  'note.respell': todo,
+  'tie.toggle': toggleTie,
+  'tuplet.make': makeTuplet,
+  'tuplet.remove': removeTuplet,
+  'grace.add': addGrace,
+  'grace.remove': removeGrace,
+  'artic.toggle': toggleArtic,
+  'slur.add': addSlur,
+  'slur.remove': removeSlur,
+  'note.respell': respell,
 };
