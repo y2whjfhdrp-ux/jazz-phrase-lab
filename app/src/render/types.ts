@@ -1,4 +1,4 @@
-// 描画の約束（設計文書§1の①）。中身はS2（最小）とB1（本番化）で作る。
+// 描画の約束（設計文書§1の①）。中身はS2（最小）とB1（本番化：一段表示・倍率・前打音・奏法・スラー・コード・連桁・対応表）で作った。
 // 楽譜と表示設定を渡すと、SVGと「画面の位置→音符・時間・音高」の対応表を返す。
 import type { Score } from '../core/model/score';
 import type { Selection } from '../core/edit/types';
@@ -26,16 +26,33 @@ export interface Box {
   h: number;
 }
 
-/** 音符の片1つの位置。小節をまたいで分かれた片も、それぞれ1つ */
+/**
+ * 音符・休符の片1つの位置（四角は符頭。休符は休符の形）。小節をまたいで分かれた片も、それぞれ1つ。
+ * 四角は「符頭だけ」にする（POC-02：前打音や奏法を含むまとまり全体だと主音の位置がずれる）。
+ */
 export interface NoteHit extends Box {
   /** 正本のイベントid（前打音なら前打音のid） */
   id: string;
   /** 前打音なら主音のid */
   graceOf?: string;
+  /** タイでつながった鳴る音の、最初の片のid（core/edit の toSounding と同じ。タイがなければ id と同じ） */
+  soundId: string;
+  /** この片の開始Tick（前打音は主音の開始） */
+  at: number;
+  /** この片の長さ（前打音は0） */
+  len: number;
+  /** 小節の番号（0から） */
+  measure: number;
+  /** 段の番号（0から） */
+  row: number;
+  rest?: true;
 }
 
+/** コードネームの文字の位置 */
 export interface ChordHit extends Box {
   id: string;
+  at: number;
+  row: number;
 }
 
 /** 段（五線1本分）。y方向の位置から音高を割り出すのに使う */
@@ -48,6 +65,12 @@ export interface StaffRow {
   lineGap: number;
   x0: number;
   x1: number;
+  /** この段が受け持つ縦の範囲（タップがどの段かを決める。段と段の間は半分ずつ） */
+  y0: number;
+  y1: number;
+  /** この段の最初・終わりのTick */
+  from: number;
+  to: number;
 }
 
 /** 時間と横位置の対応（音符のない拍の途中にコードを置く、カーソルを動かすのに使う） */
@@ -67,10 +90,11 @@ export interface HitMap {
 
 export interface RenderResult {
   svg: SVGSVGElement;
+  /** 全体の大きさ（CSSピクセル）。一段表示では横に長くなる */
   width: number;
   height: number;
   hits: HitMap;
 }
 
-/** 描画部品の入口。B1で作る */
+/** 描画部品の入口（score-render.ts の renderScore）。対応表を引く道具は hit.ts */
 export type RenderScore = (score: Score, options: RenderOptions) => RenderResult;

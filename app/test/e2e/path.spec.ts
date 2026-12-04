@@ -114,7 +114,9 @@ for (const name of ['X01', 'X02', 'X03', 'X04', 'X05']) {
     );
     await page.reload();
     await expect(page.getByRole('heading', { name })).toBeVisible();
-    const pitched = (score.events as { rest?: boolean }[]).filter((e) => !e.rest).length;
+    // 音符と前打音（B1から前打音も描き、正本のidを付ける）
+    const events = score.events as { rest?: boolean; graces?: unknown[] }[];
+    const pitched = events.filter((e) => !e.rest).length + events.reduce((v, e) => v + (e.graces?.length ?? 0), 0);
     await expect(notes(page)).toHaveCount(pitched);
     await page.screenshot({ path: `test-results/screens/${name}-${info.project.name}.png`, fullPage: true });
     expect(errors).toEqual([]);
