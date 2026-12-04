@@ -14,11 +14,12 @@ PRを出すたびに、GitHub Actions（GitHubがPRごとに自動で作業を�
 ## 1. CloudflareでAPIトークンを作る（5分）
 
 1. https://dash.cloudflare.com/profile/api-tokens を開く（右上の人のアイコン → **My Profile** → **API Tokens** でも同じ）。
-2. **Create Token** を押す。
-3. 一覧の **Edit Cloudflare Workers** の右の **Use template** を押す。
-4. **Account Resources** は「Include」＋自分のアカウント、**Zone Resources** は「Include」＋「All zones」のままでよい。
-5. 下の **Continue to summary** → **Create Token**。
-6. 表示されたトークン（長い英数字）の **Copy** を押す。**この画面を閉じると二度と表示されない**ので、次の手順2が終わるまで閉じない。
+2. **Create Token** を押す（画面が「Create token」になる）。
+3. **Token name** に `jazz-phrase-lab GitHub` など分かる名前を入れる。
+4. **Policies** の一覧から **Edit Cloudflare Workers**（13 permissions）を選ぶ。
+5. アカウントやゾーンを選ぶ欄が出たら、自分のアカウント、ゾーンは「All zones」のままでよい。有効期限（TTL）の欄は空欄でよい。
+6. 一番下の作成ボタン（**Create token** や **Continue to summary** → **Create**）を押す。
+7. 表示されたトークン（長い英数字）をコピーする。**この画面を閉じると二度と表示されない**ので、次の手順3が終わるまで閉じない。
 
 ## 2. アカウントIDを確かめる（1分）
 
