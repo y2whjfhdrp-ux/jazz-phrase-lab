@@ -7,6 +7,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  // PRごとの試し版（Workers Previews）の設定。今は特別な設定なし
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
