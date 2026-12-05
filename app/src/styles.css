@@ -212,8 +212,28 @@ body {
 .sheet-head {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   position: relative;
+}
+/* E1 下のシートの「音｜コード｜小節」。シートの中をスクロールしても上に残す */
+.sheet .sheet-head {
+  position: sticky;
+  top: -8px;
+  z-index: 1;
+  padding-top: 12px;
+  background: var(--bg);
+}
+.sheet-tabs {
+  display: flex;
+  gap: 6px;
+}
+.edit .sheet-tabs button {
+  min-width: 72px;
+}
+.edit button[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 .sheet .grip {
   position: absolute;

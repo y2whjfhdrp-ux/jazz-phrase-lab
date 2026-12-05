@@ -166,3 +166,33 @@ for (const scheme of ['light', 'dark'] as const) {
     await shot(page, info, `e1-score-${scheme}`);
   });
 }
+
+test('E1（iPad）：下のシートの「小節」に切り替えると、小節の追加ボタンがスクロールなしで画面の中にある', async ({ page }, info) => {
+  test.skip(!info.project.use.hasTouch, 'iPadの下のシート');
+  await open(page);
+  const tap = tapper(page, info);
+  await tap('tool-select');
+  await tapNote(page, info, 0);
+  await expect(page.getByTestId('bottom-sheet')).toBeVisible();
+  // 最初は「音」の欄。コード・小節の欄は隠れている
+  await expect(page.getByTestId('sheet-tab-note')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('note-tools')).toBeVisible();
+  await expect(page.getByTestId('measure-add')).toBeHidden();
+  await tap('sheet-tab-measure');
+  const add = page.getByTestId('measure-add');
+  await expect(add).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('note-tools')).toBeHidden();
+  const before = await page.locator('[data-testid="score"] [data-measure]').count();
+  await add.tap();
+  await expect.poll(() => page.locator('[data-testid="score"] [data-measure]').count()).toBe(before + 1);
+  // 閉じて開き直しても「小節」の欄のまま
+  await tap('sheet-close');
+  await tapNote(page, info, 0);
+  await expect(page.getByTestId('sheet-tab-measure')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('measure-add')).toBeInViewport({ ratio: 1 });
+  await page.waitForTimeout(300); // シートがせり出す動き（0.18秒）が終わってから撮る
+  await shot(page, info, 'e1-sheet-measure');
+  // コードの欄も画面の中
+  await tap('sheet-tab-chord');
+  await expect(page.getByTestId('chord-input')).toBeInViewport();
+});

@@ -119,6 +119,8 @@ test('A4（iPad幅）：音を選ぶと下のシートにコード欄。記号�
   await page.keyboard.press('ArrowDown');
   const sheet = page.getByTestId('bottom-sheet');
   await expect(sheet).toBeVisible();
+  // E1：下のシートは「音｜コード｜小節」の切り替え。コードの欄を開く
+  await page.getByTestId('sheet-tab-chord').tap();
   await expect(page.getByTestId('chord-where')).toContainText('1小節 3拍');
 
   const input = page.getByTestId('chord-input');
