@@ -5,7 +5,7 @@
 //
 // Undo/Redo・選択・コピーはコマンドにしない（楽譜を変えないため）。state（S2・A5）で扱う。
 import { z } from 'zod';
-import { Articulation, ChordEvent, KeyName, Pitch } from '../model/score';
+import { Articulation, ChordEvent, GraceNote, KeyName, NoteTypeName, Pitch } from '../model/score';
 import { METERS } from '../model/tick';
 
 const tick = z.number().int().nonnegative();
@@ -93,7 +93,25 @@ export const A5_COMMANDS = [
       len,
       /** 区間の頭を0とした、鳴る音の並び（タイでつながった片は1つにまとめたもの） */
       notes: z.array(
-        z.strictObject({ at: tick, len, pitch: Pitch.nullable(), artic: z.array(Articulation).optional() }),
+        z.strictObject({
+          at: tick,
+          len,
+          pitch: Pitch.nullable(),
+          artic: z.array(Articulation).optional(),
+          /** 前打音（A5で追加。IDは貼るときに作り直す） */
+          graces: z.array(GraceNote.omit({ id: true })).min(1).optional(),
+          /** 連符の音（A5で追加）。groupはクリップの中だけの名前で、貼るときに作り直す */
+          tuplet: z
+            .strictObject({
+              actual: z.number().int().positive(),
+              normal: z.number().int().positive(),
+              group: id,
+              normalType: NoteTypeName.optional(),
+              type: NoteTypeName.optional(),
+              dots: z.number().int().min(1).max(2).optional(),
+            })
+            .optional(),
+        }),
       ),
       chords: z.array(ChordEvent.omit({ id: true })),
     }),

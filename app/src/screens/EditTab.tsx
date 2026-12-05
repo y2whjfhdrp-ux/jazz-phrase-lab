@@ -10,6 +10,7 @@ import { touchInput } from '../input/touch-input';
 import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
+import { HistoryButtons } from './EditTools';
 import { BottomSheet, Inspector } from './Inspector';
 import { ScoreView } from './ScoreView';
 import { Toolbar, type Tool } from './Toolbar';
@@ -45,8 +46,8 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     hits: () => store.getState().hits,
     tool: () => toolRef.current,
   };
-  // 上書き／挿入（E1）。state の dispatch を触らないよう、ここで直接変える
-  const setMode = (mode: 'overwrite' | 'insert') => store.setState({ mode });
+  // 上書き／挿入（E1）。A5で作った dispatch の setMode に送る
+  const setMode = (mode: 'overwrite' | 'insert') => store.getState().dispatch({ kind: 'setMode', mode });
 
   useEffect(() => {
     if (!s.phrase) return;
@@ -80,17 +81,18 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
 
-  // A4：右パネル・下のシートの部品が選択を戻すとき
+  // A3・A4：右パネル・下のシートの部品が選択を戻すとき
   const select = (selection: typeof sel) => s.dispatch({ kind: 'select', selection });
 
   return (
     <main className="edit" data-testid="edit-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
-      {/* 上のバー：フレーズ名・保存状態・再生。編集／分析／練習のタブとUndo/RedoはA5・C3 */}
+      {/* 上のバー：フレーズ名・保存状態・Undo/Redo（A5）・再生。編集／分析／練習のタブはC3 */}
       <header className="topbar">
         <h1 className="title">{s.phrase.title}</h1>
         <span className={`status status-${s.status}`} data-testid="save-status">
           {STATUS_TEXT[s.status]}
         </span>
+        <HistoryButtons editor={store} />
         <button
           type="button"
           className="play"
@@ -148,8 +150,10 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         {view.pianoOpen && <Piano ctx={ctx} emit={s.dispatch} />}
       </section>
 
-      {/* iPad：音を選んだときだけ下のシート */}
-      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} run={s.run} select={select} editor={store} />}
+      {/* iPad：音か区間を選んだときだけ下のシート */}
+      {!side && sel.kind !== 'cursor' && (
+        <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} run={s.run} select={select} editor={store} />
+      )}
     </main>
   );
 }

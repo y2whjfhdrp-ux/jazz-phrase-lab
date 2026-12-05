@@ -66,6 +66,11 @@ export const touchInput: InputSource = {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       const hits = ctx.hits();
       const p = toLocal(e.clientX, e.clientY);
+      // Shift＋クリック（PC）：今の選択とつないで区間にする（A5）
+      if (e.shiftKey && e.pointerType === 'mouse') {
+        if (hits && p) emit({ ...selectAt(hits, p.x, p.y), extend: true } as InputAction);
+        return;
+      }
       // 選択の道具：タップした音を選ぶ（音がなければその時間にカーソル）
       if (ctx.tool?.() === 'select') {
         if (!e.isPrimary || !hits || !p) return;
