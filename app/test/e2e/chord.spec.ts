@@ -113,8 +113,9 @@ test('A4（PC）：空のままEnterでその位置のコードを消す。同�
   await expect.poll(() => drawn(page)).toEqual([]);
 });
 
-test('A4（iPad幅）：音を選ぶと下のシートにコード欄。記号ボタンで入れても、シートは閉じない', async ({ page }, info) => {
+test('A4（iPad幅）：音を選ぶと下のシートにコード欄。記号ボタンで入れても、シートは閉じない', async ({ page, browserName }, info) => {
   test.skip(isPc(info), 'iPadの下のシート');
+  test.skip(browserName === 'webkit', 'Playwrightのデスクトップ版WebKitでは、押した瞬間の処理（pointerdownのpreventDefault）のあとタップのclickが届かない。実機のiPadではE1・E2で確認済み（E3でも見る）');
   const errors = watchErrors(page);
   await open(page);
   for (const k of ['c', 'd', 'e']) await page.keyboard.press(k);

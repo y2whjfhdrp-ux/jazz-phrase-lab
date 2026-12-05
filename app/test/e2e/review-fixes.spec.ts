@@ -13,7 +13,8 @@ test('タイを断られたら、入力中でも理由が出る', async ({ page 
   await expect(page.getByTestId('cursor')).toHaveAttribute('data-at', '1920');
 });
 
-test('音源の準備中に停止を押したら、あとから鳴り出さない', async ({ page }) => {
+test('音源の準備中に停止を押したら、あとから鳴り出さない', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit（Linuxの自動テスト）では音源の再生が動かない。再生はChromiumと実機のiPadで確かめる');
   // 音源の読み込みをわざと遅くする
   await page.route('**/samples/*.mp3', async (route) => {
     await new Promise((ok) => setTimeout(ok, 1200));

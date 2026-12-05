@@ -29,6 +29,8 @@ export default defineConfig({
       ? [
           {
             name: 'webkit-ipad-landscape',
+            // 指の操作のまね（CDP）はChromiumにしかない。タッチの検証はChromiumのiPad横・縦と実機で行う
+            testIgnore: ['**/touch.spec.ts', '**/touch-at01.spec.ts'],
             use: { ...devices['Desktop Safari'], viewport: { width: 1366, height: 1024 }, hasTouch: true, isMobile: false },
           },
         ]

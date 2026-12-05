@@ -201,6 +201,6 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 ### テスト（Phase 2で常設にしたもの）
 
 - **編集の芯への乱数テスト**：`test/unit/core/fuzz.test.ts`。27種類すべてのコマンドを空の楽譜とX01〜X05に約2万手（約4秒）。例外・約束破り・元の楽譜の書き換え・理由のない断りがないこと。F0で見つけた小さな食い違い2件（音を選んだ選択が分け直しの後に消えた音を指すことがある／楽譜の終わりで挿入するとカーソルが終わりより後ろになる）は、楽譜は壊れないので数えるだけにしてある。
-- **WebKit（Safariのエンジン）**：`PW_WEBKIT=1` のときだけ、iPad横の大きさ（`webkit-ipad-landscape`）で全部の画面テストを回す。GitHubの自動テストでは毎回回る。Claudeの作業場所には入れられないので、WebKitだけで落ちたらGitHubの結果を見て直す。
+- **WebKit（Safariのエンジン）**：`PW_WEBKIT=1` のときだけ、iPad横の大きさ（`webkit-ipad-landscape`）で全部の画面テストを回す。GitHubの自動テストでは毎回回る。Claudeの作業場所には入れられないので、WebKitだけで落ちたらGitHubの結果を見て直す。WebKitで回さないもの（理由はテストの中に書いた）：指の操作のまね（CDPはChromiumだけ：`touch*.spec.ts`）、音源の再生（Linuxの自動テストのWebKitでは鳴らない）、速さの基準（仮想マシンのWebKitはiPadの目安にならない）、コード欄の記号・根音ボタンのタップ（デスクトップ版WebKitではタップのclickが届かない。実機では確認済み）。これらはChromiumと実機のiPadで確かめる。
 - **保存**：`test/unit/storage/`（読み替え・端末のDB・引っ越し・読むだけ・別のタブの知らせ）、`test/unit/state/editor.test.ts`（開く・閉じるの順番と失敗）、`test/e2e/phase2-f0.spec.ts`（画面のURL・読むだけ・別のタブ）。
 
