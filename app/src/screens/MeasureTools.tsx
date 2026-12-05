@@ -3,6 +3,7 @@
 // 小節を足す・消す（A1の measure.add・measure.delete）。選んだら編集コマンドにして run に渡すだけ（楽譜は直接さわらない）。
 import { useEffect, useRef } from 'react';
 import type { Command } from '../core/edit/commands';
+import { selectionStart } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
 import { BEAT_GROUPS, METERS, measureLength, subBeat, type Meter } from '../core/model/tick';
@@ -16,8 +17,7 @@ const NOTE_NAME: Record<number, string> = { 480: '8分', 960: '4分', 1440: '付
 
 /** 選んでいる位置の小節の番号 */
 export function measureIndexOf(score: Score, sel: Selection): number {
-  const at =
-    sel.kind === 'cursor' ? sel.at : sel.kind === 'range' ? sel.from : (score.events.find((e) => sel.ids.includes(e.id))?.at ?? 0);
+  const at = selectionStart(score, sel) ?? 0;
   const i = score.measures.findIndex((m) => at >= m.at && at < m.at + m.len);
   return i < 0 ? score.measures.length - 1 : i;
 }

@@ -7,6 +7,7 @@ import { newScore } from '../../../src/core/model/new-score';
 import type { Score } from '../../../src/core/model/score';
 import { keyAction, toggleDot } from '../../../src/input/keyboard';
 import type { InputContext } from '../../../src/input/types';
+import { measureIndexOf } from '../../../src/screens/MeasureTools';
 import { P } from '../core/fixtures';
 
 /** 音を順に入れた楽譜（S2の note.enter を使う） */
@@ -28,7 +29,11 @@ function context(score: Score, selection: Selection = { kind: 'cursor', at: 0 },
 
 const press = (ctx: InputContext, key: string, mods: { ctrl?: boolean; meta?: boolean; shift?: boolean; alt?: boolean } = {}) =>
   keyAction({ key, ctrlKey: !!mods.ctrl, metaKey: !!mods.meta, shiftKey: !!mods.shift, altKey: !!mods.alt }, ctx);
-const cmd = (a: ReturnType<typeof press>): Command | undefined => (a?.kind === 'command' ? a.command : undefined);
+/** 出たもののうちのコマンド（音を選んで音価キーを押したときは「音価を変える」と「コマンド」の2つが出る） */
+const cmd = (a: ReturnType<typeof press>): Command | undefined => {
+  const c = (Array.isArray(a) ? a : a ? [a] : []).find((x) => x.kind === 'command');
+  return c?.kind === 'command' ? c.command : undefined;
+};
 
 describe('音を入れる', () => {
   it('A〜G：カーソル位置に、今の音価で入れる（大文字・小文字どちらでも）', () => {
@@ -162,5 +167,56 @@ describe('区間（A5）', () => {
       to: 1920,
       mode: 'overwrite',
     });
+  });
+});
+
+// レビュー（Phase 1）の直し：キーとツールバーのボタンで動きをそろえる・前打音やコードを選んだときもキーが効く
+describe('音を選んでいるときの音価・付点・休符（ボタンと同じ。MuseScoreと同じ）', () => {
+  const s = scoreWith(['C4', 960], ['D4', 960]);
+  const id = s.events[1]!.id;
+  const picked = context(s, { kind: 'items', ids: [id] });
+  it('1〜7：選んだ音の長さを変え、次に入れる音価も変える', () => {
+    expect(press(picked, '6')).toEqual([
+      { kind: 'setDuration', len: 1920 },
+      { kind: 'command', command: { type: 'note.setLength', id, len: 1920, mode: 'overwrite' } },
+    ]);
+  });
+  it('.：選んだ音に付点を付ける', () => {
+    expect(cmd(press(picked, '.'))).toEqual({ type: 'note.setLength', id, len: 1440, mode: 'overwrite' });
+  });
+  it('0：選んだ音を休符にする', () => {
+    expect(cmd(press(picked, '0'))).toEqual({ type: 'note.delete', ids: [id], mode: 'overwrite' });
+  });
+  it('カーソルのときは今までどおり（音価だけ変わる）', () => {
+    expect(press(context(s, { kind: 'cursor', at: 0 }), '6')).toEqual({ kind: 'setDuration', len: 1920 });
+  });
+});
+
+describe('前打音・コードを選んでいるとき', () => {
+  let s = scoreWith(['C4', 960], ['D4', 960]);
+  const main = s.events[1]!.id;
+  const g = apply(s, { type: 'grace.add', id: main, pitch: P('C#4'), slash: true });
+  if (!g.ok) throw new Error(g.message);
+  s = g.score;
+  const graceId = s.events[1]!.graces![0]!.id;
+  const c = apply(s, { type: 'chord.set', at: 1920, chord: { root: { step: 'C', alter: 0 }, kind: 'major' } });
+  if (!c.ok) throw new Error(c.message);
+  s = c.score;
+  const grace = context(s, { kind: 'items', ids: [graceId] });
+  const chord = context(s, { kind: 'items', ids: [s.chords[0]!.id] });
+  it('Esc・←→：その位置の入力カーソルに戻る', () => {
+    for (const key of ['Escape', 'ArrowLeft', 'ArrowRight']) {
+      expect(press(grace, key)).toEqual({ kind: 'select', selection: { kind: 'cursor', at: 960 } });
+      expect(press(chord, key)).toEqual({ kind: 'select', selection: { kind: 'cursor', at: 1920 } });
+    }
+  });
+  it('小節の欄は、選んだ前打音・コードのある小節を指す（1小節目に飛ばない）', () => {
+    const far = apply(s, { type: 'chord.set', at: 3840 + 960, chord: { root: { step: 'G', alter: 0 }, kind: 'dominant' } });
+    if (!far.ok) throw new Error(far.message);
+    expect(measureIndexOf(far.score, { kind: 'items', ids: [far.score.chords[1]!.id] })).toBe(1);
+    expect(measureIndexOf(s, { kind: 'items', ids: [graceId] })).toBe(0);
+  });
+  it('Delete：選んだ前打音を外す', () => {
+    expect(cmd(press(grace, 'Delete'))).toEqual({ type: 'grace.remove', graceId });
   });
 });

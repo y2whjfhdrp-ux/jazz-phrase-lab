@@ -1,5 +1,6 @@
 // 選択の計算（A5）。楽譜を変えない道具なので、コマンドにはしない。PCキー・マウス・iPadの state から使う。
 //   selectionSpan  選択が占める時間 [from, to)
+//   selectionStart 選択の頭の位置（前打音・コードを選んでいるときも）
 //   extendBy       Shift＋←→：区間を次・前の音の境目まで広げる・縮める
 //   joinSpans      Shift＋クリック・「ここから区間」：2つの選択をつないだ区間
 import type { Score } from '../model/score';
@@ -23,6 +24,21 @@ export function selectionSpan(score: Score, sel: Selection): { from: number; to:
     to = Math.max(to, n.at + n.len);
   }
   return { from, to };
+}
+
+/**
+ * 選択の頭の位置（Tick）。音・休符はその頭、前打音は主音の頭、コードはコードの位置。
+ * 画面の部品（小節の欄・シートを閉じる・Esc・←→）は、選択から位置を求めるときにここを使う
+ * （部品ごとに別々に計算して、前打音・コードの扱いが食い違っていたのをまとめた）。
+ */
+export function selectionStart(score: Score, sel: Selection): number | undefined {
+  if (sel.kind === 'cursor') return sel.at;
+  if (sel.kind === 'range') return sel.from;
+  const ids = new Set(sel.ids);
+  const ats: number[] = [];
+  for (const e of score.events) if (ids.has(e.id) || e.graces?.some((g) => ids.has(g.id))) ats.push(e.at);
+  for (const c of score.chords) if (ids.has(c.id)) ats.push(c.at);
+  return ats.length ? Math.min(...ats) : undefined;
 }
 
 /** 長さが0なら入力カーソル、そうでなければ区間 */

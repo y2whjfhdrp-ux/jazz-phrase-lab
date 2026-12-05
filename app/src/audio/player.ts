@@ -104,6 +104,8 @@ export class TonePlayer implements Player {
   private raf = 0;
   private session: { stop(at: number): void } | null = null;
   private listeners = new Set<(at: number | null) => void>();
+  /** 再生の通し番号。音源の準備を待つ間に停止・次の再生が来たら、古い方は鳴らさない */
+  private gen = 0;
   /** 予約した音の数（テストで「鳴らす予定に入ったか」を見る） */
   scheduled = 0;
 
@@ -121,7 +123,8 @@ export class TonePlayer implements Player {
   /** ボタンを押した流れの中で呼ぶこと（最初の行が同期で音の出口を起こす） */
   play(score: Score, options: PlayOptions): Promise<void> {
     const ctx = unlockAudio();
-    return this.start(ctx, score, options);
+    this.stop();
+    return this.start(ctx, score, options, ++this.gen);
   }
 
   private async prepare(ctx: AudioContext) {
@@ -138,11 +141,13 @@ export class TonePlayer implements Player {
     await this.loading;
   }
 
-  private async start(ctx: AudioContext, score: Score, options: PlayOptions) {
-    if (this.playing) this.stop();
+  private async start(ctx: AudioContext, score: Score, options: PlayOptions, gen: number) {
     await this.prepare(ctx);
+    if (gen !== this.gen) return;
     const Tone = this.Tone!;
     await Tone.start();
+    // 待っている間に停止（または次の再生）が来ていたら、鳴らさない
+    if (gen !== this.gen) return;
     const tl = buildTimeline(score, {
       bpm: options.bpm,
       loop: options.from ? { from: options.from, to: score.measures.at(-1)!.at + score.measures.at(-1)!.len } : null,
@@ -220,6 +225,7 @@ export class TonePlayer implements Player {
   }
 
   stop(): void {
+    this.gen++;
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = null;

@@ -99,9 +99,11 @@ export function Toolbar({ s, ctx, tool, setTool, setMode, view, setView }: Props
       <div className="group" aria-label="記譜">
         {btn('tie', 'タイ', '入力中は直前の2音をつなぐ。音を選んでいれば次の音へのタイを付ける・外す', () => {
           // 入力中に押したときは、入力カーソルを元の場所に戻して続けて入れられるようにする
+          // 断られたときは選択を触らない（選び直すと、断った理由のお知らせが消えてしまう）
           const before = ctx.selection();
-          send(tieAction(ctx));
-          if (before.kind === 'cursor') s.dispatch({ kind: 'select', selection: before });
+          const a = tieAction(ctx);
+          if (a?.kind !== 'command') return send(a);
+          if (s.run(a.command) && before.kind === 'cursor') s.dispatch({ kind: 'select', selection: before });
         })}
         {btn('triplet', '3連', '3連符にする・やめる', () => send(tripletAction(ctx)))}
       </div>

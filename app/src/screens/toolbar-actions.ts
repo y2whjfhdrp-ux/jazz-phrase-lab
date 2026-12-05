@@ -4,67 +4,14 @@
 import type { Command } from '../core/edit/commands';
 import type { Selection } from '../core/edit/types';
 import type { Articulation, NoteEvent, Pitch, Score } from '../core/model/score';
-import { enterCommand, targetIds, toggleDot } from '../input/keyboard';
+import { noteSelection, owner, singlePicked, targets } from '../input/keyboard';
+
+// 音価・付点・休符はPCキーと同じ中身（input/keyboard.ts）。ボタンとキーで動きが食い違わないように1か所に置く
+export { dotActions, durationActions, restAction } from '../input/keyboard';
 import { nextSpelling, semitone, spellings } from '../input/pitch';
 import type { InputAction, InputContext } from '../input/types';
 
 const cmd = (c: Command | undefined): InputAction | undefined => (c ? { kind: 'command', command: c } : undefined);
-
-/** 前打音を選んでいるときは、その主音を選んでいることにする（前打音を足した直後も奏法などが効くように） */
-function owner(score: Score, id: string): string {
-  return score.events.find((e) => e.graces?.some((g) => g.id === id))?.id ?? id;
-}
-function noteSelection(ctx: InputContext): Selection {
-  const sel = ctx.selection();
-  if (sel.kind !== 'items') return sel;
-  const score = ctx.score();
-  return { kind: 'items', ids: [...new Set(sel.ids.map((id) => owner(score, id)))] };
-}
-
-/** 対象の音（休符を含めるか選べる）。タイでつながった片は全部 */
-function targets(ctx: InputContext, withRests = false): NoteEvent[] {
-  const score = ctx.score();
-  const ids = new Set(targetIds(score, noteSelection(ctx), withRests));
-  return score.events.filter((e) => ids.has(e.id));
-}
-
-/** 選んでいる音が1つ（タイの片をまとめて1つ）だけならその頭の片 */
-function singlePicked(score: Score, sel: Selection): NoteEvent | undefined {
-  if (sel.kind !== 'items' || sel.ids.length !== 1) return undefined;
-  return score.events.find((e) => e.id === sel.ids[0]);
-}
-
-/** 音価ボタン：音を1つ選んでいればその長さを変える。どちらでも次に入れる音価も変える */
-export function durationActions(ctx: InputContext, len: number): InputAction[] {
-  const out: InputAction[] = [{ kind: 'setDuration', len }];
-  const note = singlePicked(ctx.score(), ctx.selection());
-  if (note && !note.tuplet) out.push({ kind: 'command', command: { type: 'note.setLength', id: note.id, len, mode: ctx.mode() } });
-  return out;
-}
-
-/** 付点ボタン：音を1つ選んでいればその音、なければ次に入れる音価に付点を付ける・外す */
-export function dotActions(ctx: InputContext): InputAction[] {
-  const note = singlePicked(ctx.score(), ctx.selection());
-  const base = note && !note.tuplet ? soundingLen(ctx.score(), note) : ctx.duration();
-  const len = toggleDot(base);
-  if (len === base) return [];
-  return durationActions(ctx, len);
-}
-
-/** タイでつながった片をまとめた長さ */
-function soundingLen(score: Score, note: NoteEvent): number {
-  const i = score.events.indexOf(note);
-  let len = note.len;
-  for (let j = i; score.events[j]?.tie?.start && score.events[j + 1]; j++) len += score.events[j + 1]!.len;
-  return len;
-}
-
-/** 休符ボタン：カーソルならそこに休符を入れる。音を選んでいれば休符にする（上書きの削除と同じ） */
-export function restAction(ctx: InputContext): InputAction | undefined {
-  if (ctx.selection().kind === 'cursor') return cmd(enterCommand(ctx, null));
-  const ids = targets(ctx).map((e) => e.id);
-  return ids.length ? cmd({ type: 'note.delete', ids, mode: 'overwrite' }) : undefined;
-}
 
 /** 削除ボタン（Deleteキーと同じ） */
 export function deleteAction(ctx: InputContext): InputAction | undefined {
