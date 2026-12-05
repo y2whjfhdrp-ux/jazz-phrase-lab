@@ -196,3 +196,21 @@ test('E1（iPad）：下のシートの「小節」に切り替えると、小�
   await tap('sheet-tab-chord');
   await expect(page.getByTestId('chord-input')).toBeInViewport();
 });
+
+test('E1（iPad）：コードの根音ボタンで、根音を1タップで入れ替えられる', async ({ page }, info) => {
+  test.skip(!info.project.use.hasTouch, 'iPadの下のシート');
+  await open(page);
+  const tap = tapper(page, info);
+  await tap('tool-select');
+  await tapNote(page, info, 0);
+  await tap('sheet-tab-chord');
+  const input = page.getByTestId('chord-input');
+  await tap('chord-root-D');
+  await page.getByTestId('chord-tools').getByRole('button', { name: '-7', exact: true }).tap();
+  await expect(input).toHaveValue('D-7');
+  await tap('chord-root-E♭');
+  await expect(input).toHaveValue('E♭-7');
+  await expect(page.getByTestId('chord-root-B♭')).toBeInViewport();
+  await page.waitForTimeout(300);
+  await shot(page, info, 'e1-chord-roots');
+});

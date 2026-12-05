@@ -173,3 +173,22 @@ describe('選んだ音の表示（右パネル・下のシート）', () => {
     expect(describeSelection(out, sel(out, 0)).lines[0]).toBe('C4・3連8分（1小節 1拍）');
   });
 });
+
+describe('コードの根音ボタン（E1）', () => {
+  it('根音だけ置き換え、種類とベース音は残す。空なら根音だけ', async () => {
+    const { withRoot } = await import('../../../src/screens/ChordTools');
+    expect(withRoot('', 'E♭')).toBe('E♭');
+    expect(withRoot('D-7', 'E♭')).toBe('E♭-7');
+    expect(withRoot('Bb7(♭9)', 'F♯')).toBe('F♯7(♭9)');
+    expect(withRoot('C△7/E', 'G♭')).toBe('G♭△7/E');
+  });
+  it('17個の根音はどれも読み取れる（異名同音は分けて持つ）', async () => {
+    const { parseChord } = await import('../../../src/core/chord/parse');
+    const roots = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C♯', 'D♭', 'D♯', 'E♭', 'F♯', 'G♭', 'G♯', 'A♭', 'A♯', 'B♭'];
+    const got = roots.map((r) => {
+      const p = parseChord(`${r}-7`);
+      return p.ok ? `${p.chord.root.step}${p.chord.root.alter}` : `NG:${r}`;
+    });
+    expect(got).toEqual(['C0', 'D0', 'E0', 'F0', 'G0', 'A0', 'B0', 'C1', 'D-1', 'D1', 'E-1', 'F1', 'G-1', 'G1', 'A-1', 'A1', 'B-1']);
+  });
+});
