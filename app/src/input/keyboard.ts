@@ -10,10 +10,13 @@
 //   J           綴り替え（G♯ ⇄ A♭、G → F𝄪 → A𝄫 …）
 //   Delete／Backspace  音を消す
 //   ← →         カーソルを前・次の音へ
+//   Shift＋← →  区間を選ぶ（音の境目ごとに広げる・縮める。A5）
 //   Esc         選択をやめて入力カーソルに戻る
-//   Ctrl＋Z     Undo   Ctrl＋Y／Ctrl＋Shift＋Z  Redo   Ctrl＋C  コピー   Ctrl＋S  保存
+//   Ctrl＋Z     Undo   Ctrl＋Y／Ctrl＋Shift＋Z  Redo   Ctrl＋C  コピー   Ctrl＋V  貼り付け   Ctrl＋S  保存
+//   （区間を選んでいるときの Delete は区間を消す。A5）
 // （Macでは Ctrl の代わりに ⌘ も使える。↑↓・Delete・J の「対象」は、選んでいる音、なければ直前に入れた音）
 import type { Command } from '../core/edit/commands';
+import { extendBy } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
 import type { NoteEvent, Score } from '../core/model/score';
 import { WRITABLE } from '../core/model/tick';
@@ -115,7 +118,13 @@ export function keyAction(
     if (key === 'z') return { kind: e.shiftKey ? 'redo' : 'undo' };
     if (key === 'y' && !e.shiftKey) return { kind: 'redo' };
     if (key === 'c' && !e.shiftKey) return { kind: 'copy' };
+    if (key === 'v' && !e.shiftKey) return { kind: 'paste' };
     return undefined;
+  }
+  // Shift＋←→：区間を選ぶ（A5）
+  if (e.shiftKey && (key === 'ArrowLeft' || key === 'ArrowRight')) {
+    const next = extendBy(score, sel, key === 'ArrowLeft' ? -1 : 1);
+    return next && { kind: 'select', selection: next };
   }
   // Shift＋音名（MuseScoreでは和音に足す）は単旋律なので使わない
   if (e.shiftKey && key !== '.') return undefined;
@@ -142,6 +151,7 @@ export function keyAction(
     return command({ type: 'note.respell', id: note.id, pitch: nextSpelling(note.pitch) });
   }
   if (key === 'Delete' || key === 'Backspace') {
+    if (sel.kind === 'range') return command({ type: 'range.delete', from: sel.from, to: sel.to, mode: ctx.mode() });
     const ids = targetIds(score, sel, true);
     return ids.length ? command({ type: 'note.delete', ids, mode: ctx.mode() }) : undefined;
   }

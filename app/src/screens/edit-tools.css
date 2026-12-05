@@ -1,0 +1,17 @@
+/* A5：↶↷と区間の操作 */
+.history {
+  display: inline-flex;
+  gap: 6px;
+}
+.edit .history button {
+  font-size: 22px;
+}
+.edit button:disabled {
+  opacity: 0.35;
+}
+.range-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
