@@ -77,6 +77,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       sel.kind === 'range' ? sel.from : sel.kind === 'items' ? s.phrase!.score.events.find((e) => sel.ids.includes(e.id))?.at : sel.at;
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
+  const select = (selection: typeof sel) => s.dispatch({ kind: 'select', selection });
 
   return (
     <main className="edit" data-testid="edit-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
@@ -152,7 +153,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         {/* PC：右パネル（常に出す） */}
         {side && (
           <aside className="side-panel" aria-label="詳細" data-testid="side-panel">
-            <Inspector score={s.phrase.score} selection={sel} />
+            <Inspector score={s.phrase.score} selection={sel} run={s.run} select={select} />
           </aside>
         )}
       </div>
@@ -172,7 +173,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       </section>
 
       {/* iPad：音を選んだときだけ下のシート */}
-      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} />}
+      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} run={s.run} select={select} onClose={closeSheet} />}
     </main>
   );
 }
