@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>タッチ入力の検証（C1）</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      #port { overflow: auto; height: 560px; margin: 8px; border: 1px solid #ccc; -webkit-overflow-scrolling: touch; }
+      #status { margin: 8px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="status">準備中</div>
+    <section id="port"><div data-testid="score" id="sheet"></div></section>
+    <script type="module" src="./harness.ts"></script>
+  </body>
+</html>

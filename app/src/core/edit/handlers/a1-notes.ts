@@ -5,25 +5,32 @@ import type { SoundingNote } from '../renotate';
 import type { Handler, Selection } from '../types';
 import { inRange, octave, semitone } from './a1-pitch';
 import {
-  TOO_MANY, TUPLET, draftOf, endOf, extendTo, findNote, finish, moved, noteEnd, overwriteRange, refuse, trimTail,
+  GRID, TOO_MANY, TUPLET, draftOf, endOf, extendTo, fillSlot, findNote, finish, moved, noteEnd, overwriteRange, refuse, trimTail,
 } from './a1-core';
 
 const MISSING = refuse('missing', '対象の音がありません');
 
-/** 音を消す。上書きモードは休符に置き換え、挿入モードは後ろを詰める（小節の数は減らさない） */
+/**
+ * 音を消す。上書きモードは休符に置き換え、挿入モードは後ろを詰める（小節の数は減らさない）。
+ * 連符の音：上書きモードは連符のままその1つ分を休符にし、挿入モードは連符の組ごと消して詰める。
+ */
 export const deleteNotes: Handler<'note.delete'> = (score, cmd, ctx) => {
   const d = draftOf(score);
   const targets = new Set<SoundingNote>();
   for (const id of cmd.ids) {
     const n = findNote(score, d.notes, id);
     if (!n) return MISSING;
-    if (n.fixed) return TUPLET;
-    targets.add(n);
+    if (n.fixed && cmd.mode === 'insert') {
+      const g = n.fixed.tuplet!.group;
+      d.notes.filter((x) => x.fixed?.tuplet?.group === g).forEach((x) => targets.add(x));
+    } else targets.add(n);
   }
   const first = Math.min(...[...targets].map((n) => n.at));
   if (cmd.mode === 'overwrite') {
     // 休符は新しいIDにする（消した音につながっていたスラーが休符に残らないように）
-    d.notes = d.notes.map((n) => (targets.has(n) ? { id: ctx.newId('n'), at: n.at, len: n.len } : n));
+    d.notes = d.notes.map((n) =>
+      !targets.has(n) ? n : n.fixed ? fillSlot(n, ctx.newId('n')) : { id: ctx.newId('n'), at: n.at, len: n.len },
+    );
   } else {
     let notes = d.notes;
     for (const t of [...targets].sort((a, b) => b.at - a.at))
@@ -59,7 +66,7 @@ export const shiftNotes: Handler<'note.shift'> = (score, cmd, ctx) => {
   return finish(score, d, ctx, { kind: 'items', ids: [...changed.keys()].map((n) => n.id) });
 };
 
-function withPitch(n: SoundingNote, pitch: Pitch): SoundingNote {
+export function withPitch(n: SoundingNote, pitch: Pitch): SoundingNote {
   if (!n.fixed) return { ...n, pitch };
   // 連符の音は正本の片をそのまま使うので、片の音高も変える（臨時記号の見た目は描画が決め直す）
   const { rest: _r, measureRest: _m, acc: _a, ...fixed } = n.fixed;
@@ -76,6 +83,7 @@ export const setLength: Handler<'note.setLength'> = (score, cmd, ctx) => {
   const n = findNote(score, d.notes, cmd.id);
   if (!n) return MISSING;
   if (n.fixed) return TUPLET;
+  if (cmd.len % GRID) return refuse('length', 'この長さは音符で書けません（連符の中だけで使える長さです）');
   const sel: Selection = { kind: 'items', ids: [n.id] };
   const grown: SoundingNote = { ...n, len: cmd.len };
 
