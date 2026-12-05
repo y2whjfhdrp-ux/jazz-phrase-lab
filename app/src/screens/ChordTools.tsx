@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { parseChord } from '../core/chord/parse';
 import type { Command } from '../core/edit/commands';
+import { selectionStart } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
 import { subBeat } from '../core/model/tick';
@@ -33,16 +34,7 @@ const KINDS = ['△7', '-7', '7', 'ø7', '°7', '6', '-6', '7sus4', '7(♭9)', '
 
 /** 選択からコードを置く位置を決める */
 export function anchorOf(score: Score, sel: Selection): number {
-  if (sel.kind === 'cursor') return sel.at;
-  if (sel.kind === 'range') return sel.from;
-  const ats: number[] = [];
-  for (const id of sel.ids) {
-    const e = score.events.find((x) => x.id === id || x.graces?.some((g) => g.id === id));
-    const c = score.chords.find((x) => x.id === id);
-    if (e) ats.push(e.at);
-    if (c) ats.push(c.at);
-  }
-  return ats.length ? Math.min(...ats) : 0;
+  return selectionStart(score, sel) ?? 0;
 }
 
 /** 次（dir=1）・前（dir=-1）の拍の位置。x/8拍子は8分ごと。楽譜の外へは出ない */

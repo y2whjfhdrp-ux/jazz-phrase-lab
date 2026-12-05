@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
+import { selectionStart } from '../core/edit/selection';
 import { keyboardInput } from '../input/keyboard';
 import { Piano } from '../input/piano';
 import { touchInput } from '../input/touch-input';
@@ -82,8 +83,7 @@ export function EditTab({ store, player, onBack }: { store: EditorStore; player:
   const sel = s.selection;
   // 下のシートの「閉じる」：選択をやめて、選んでいた音の頭にカーソルを戻す（Escと同じ）
   const closeSheet = () => {
-    const first =
-      sel.kind === 'range' ? sel.from : sel.kind === 'items' ? s.phrase!.score.events.find((e) => sel.ids.includes(e.id))?.at : sel.at;
+    const first = selectionStart(s.phrase!.score, sel);
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
 
