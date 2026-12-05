@@ -6,6 +6,9 @@ async function open(page: Page) {
   await page.goto('./');
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
+  // PCでは画面鍵盤が最初は折りたたまれている（C3）。開いてから使う
+  const toggle = page.getByTestId('piano-toggle');
+  if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
 }
 
 /** 保存されたフレーズの楽譜を読む（idは入れるたびに変わるので外す） */
