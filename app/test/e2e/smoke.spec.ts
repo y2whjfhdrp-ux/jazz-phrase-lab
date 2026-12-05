@@ -8,7 +8,8 @@ test('画面が開けて、エラーが出ない', async ({ page }, info) => {
   });
 
   await page.goto('./');
-  await expect(page.getByTestId('edit-tab')).toBeVisible();
+  // D1：開くと一覧
+  await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.getByTestId('build-info')).toContainText('版 0.0.1');
 
   // ダブルタップ拡大を止める設定が効いていること

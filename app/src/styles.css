@@ -72,7 +72,8 @@ body {
   gap: 6px;
 }
 /* 指で押しやすい44px以上（POC-03） */
-.edit button {
+.edit button,
+.library button {
   min-width: 44px;
   min-height: 44px;
   padding: 0 12px;
@@ -323,4 +324,124 @@ body {
 .measure-tools [aria-checked='true'] {
   font-weight: 700;
   outline: 2px solid currentColor;
+}
+
+/* ---- D1 簡易ライブラリ（見た目の作り込みはMVP前後にまとめて） ---- */
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+}
+.library button.primary,
+.edit button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.library button.danger {
+  background: #ff453a;
+  border-color: #ff453a;
+  color: #fff;
+}
+.library button:disabled,
+.edit button:disabled {
+  opacity: 0.45;
+}
+.phrase-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.phrase-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* 行の大部分を「開く」ボタンにして、指で押しやすくする */
+.library .phrase-list button.open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+}
+.phrase-list .name {
+  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phrase-list .when {
+  color: var(--muted);
+  font-size: 14px;
+  flex: none;
+}
+.phrase-list .problem {
+  color: #ff9f0a;
+  font-size: 13px;
+  max-width: 40%;
+}
+.empty {
+  color: var(--muted);
+}
+.new-phrase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: end;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.new-phrase label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.new-phrase input,
+.new-phrase select,
+.title-input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+  /* 入力欄だけは文字を選べるように（全体では止めている） */
+  -webkit-user-select: text;
+  user-select: text;
+}
+.new-phrase input {
+  width: 16em;
+}
+.new-phrase .actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+/* 編集画面のフレーズ名：押すと名前を変えられる */
+.edit button.title-button {
+  min-height: 44px;
+  padding: 0 6px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+}
+.title-input {
+  font-size: 20px;
+  width: min(24em, 100%);
 }

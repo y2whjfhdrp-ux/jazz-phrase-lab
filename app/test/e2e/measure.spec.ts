@@ -1,6 +1,7 @@
 // A3 小節の欄：拍子・調号・まとめ方・弱起・音部記号・小節の追加と削除を、画面から操作して確かめる。
 // PC幅は右パネル、iPadは音を選んだときの下のシートから。画面を test-results/screens に保存する。
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -20,7 +21,7 @@ const staves = (page: Page) => page.locator('[data-testid="score"] [data-measure
 
 test('A3：小節の欄で拍子・調号・まとめ方・弱起・音部記号・小節の数を変えられる', async ({ page }, info) => {
   const errors = watchErrors(page);
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   for (const k of ['c', 'd', 'e', 'f']) await page.keyboard.press(k);
@@ -82,7 +83,7 @@ test('A3：小節の欄で拍子・調号・まとめ方・弱起・音部記号
 });
 
 test('A3：断られた操作は理由を出し、楽譜は変えない', async ({ page }, info) => {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   await page.keyboard.press('c');
   if (!isPc(info)) {

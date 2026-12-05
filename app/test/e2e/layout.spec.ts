@@ -1,5 +1,6 @@
 // B2 選択表示・C3 画面の配置。PC幅・iPad横・iPad縦の3つで回し、画面を test-results/screens に保存する。
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -10,7 +11,7 @@ function watchErrors(page: Page) {
   return errors;
 }
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }

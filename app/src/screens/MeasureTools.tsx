@@ -8,7 +8,7 @@ import type { Score } from '../core/model/score';
 import { BEAT_GROUPS, METERS, measureLength, subBeat, type Meter } from '../core/model/tick';
 
 /** 調号の名前（♭7つ〜♯7つ）。長調の名前で出す */
-const KEY_LABELS: Record<number, string> = {
+export const KEY_LABELS: Record<number, string> = {
   [-7]: 'C♭（♭7）', [-6]: 'G♭（♭6）', [-5]: 'D♭（♭5）', [-4]: 'A♭（♭4）', [-3]: 'E♭（♭3）', [-2]: 'B♭（♭2）', [-1]: 'F（♭1）',
   0: 'C（なし）', 1: 'G（♯1）', 2: 'D（♯2）', 3: 'A（♯3）', 4: 'E（♯4）', 5: 'B（♯5）', 6: 'F♯（♯6）', 7: 'C♯（♯7）',
 };
@@ -48,7 +48,7 @@ export function pickupChoices(time: Meter): number[] {
   for (let l = 480; l < measureLength(time); l += 480) out.push(l);
   return out;
 }
-const lenLabel = (len: number) => NOTE_NAME[len] ?? `8分×${len / 480}`;
+export const lenLabel = (len: number) => NOTE_NAME[len] ?? `8分×${len / 480}`;
 
 export function MeasureTools({
   score,

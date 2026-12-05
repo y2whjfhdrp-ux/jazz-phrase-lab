@@ -11,6 +11,7 @@ import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
 import { HistoryButtons } from './EditTools';
+import { TitleEditor } from './TitleEditor';
 import { BottomSheet, Inspector } from './Inspector';
 import { ScoreView } from './ScoreView';
 import { Toolbar, type Tool } from './Toolbar';
@@ -23,7 +24,7 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   saving: '保存中…',
   error: '× 保存できません',
 };
-export function EditTab({ store, player }: { store: EditorStore; player: Player }) {
+export function EditTab({ store, player, onBack }: { store: EditorStore; player: Player; onBack(): void }) {
   const s = useStore(store);
   const coarse = useCoarse();
   const side = useSidePanel();
@@ -67,7 +68,12 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
   if (!s.phrase) {
     return (
       <main className="edit" data-testid="edit-tab">
-        <p className="status" data-testid="save-status">{STATUS_TEXT[s.status]}</p>
+        <header className="topbar">
+          <button type="button" className="back" data-testid="back" onClick={onBack}>
+            ← 一覧
+          </button>
+          <p className="status" data-testid="save-status">{STATUS_TEXT[s.status]}</p>
+        </header>
         {s.message && <p className="message" role="alert">{s.message}</p>}
       </main>
     );
@@ -86,12 +92,23 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
 
   return (
     <main className="edit" data-testid="edit-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
-      {/* 上のバー：フレーズ名・保存状態・Undo/Redo（A5）・再生。編集／分析／練習のタブはC3 */}
+      {/* 上のバー：一覧へ戻る・フレーズ名（押すと名前を変える）・保存状態・保存（D1）・Undo/Redo（A5）・再生 */}
       <header className="topbar">
-        <h1 className="title">{s.phrase.title}</h1>
+        <button type="button" className="back" data-testid="back" onClick={onBack}>
+          ← 一覧
+        </button>
+        <TitleEditor title={s.phrase.title} onRename={s.rename} />
         <span className={`status status-${s.status}`} data-testid="save-status">
           {STATUS_TEXT[s.status]}
         </span>
+        <button
+          type="button"
+          data-testid="save"
+          disabled={s.status === 'saved' || s.status === 'saving'}
+          onClick={() => s.dispatch({ kind: 'save' })}
+        >
+          保存
+        </button>
         <HistoryButtons editor={store} />
         <button
           type="button"

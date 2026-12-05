@@ -7,7 +7,6 @@ import type { Command } from '../core/edit/commands';
 import { copyClip, type Clip } from '../core/edit/handlers/a5-clip';
 import { joinSpans, selectionSpan } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
-import { newScore } from '../core/model/new-score';
 import type { Score } from '../core/model/score';
 import type { Player } from '../audio/types';
 import type { InputAction } from '../input/types';
@@ -50,7 +49,12 @@ export interface EditorState {
   /** iPadの「ここから区間」：区間の始まり。次に選んだ音までを区間にする */
   rangeFrom: number | null;
 
-  load(): Promise<void>;
+  /** フレーズを開く（D1：一覧から）。履歴・選択は空から */
+  open(id: string): Promise<void>;
+  /** 保存してから閉じる（一覧へ戻るとき） */
+  close(): Promise<void>;
+  /** フレーズ名を変える（自動保存される） */
+  rename(title: string): void;
   /** 入力部品から来たものを処理する */
   dispatch(action: InputAction): void;
   run(command: Command): boolean;
@@ -72,10 +76,9 @@ export interface EditorDeps {
   store: PhraseStore;
   player: Player;
   now?: () => Date;
-  newId?: () => string;
 }
 
-export function createEditorStore({ store, player, now = () => new Date(), newId = () => crypto.randomUUID() }: EditorDeps) {
+export function createEditorStore({ store, player, now = () => new Date() }: EditorDeps) {
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   return createStore<EditorState>()((set, get) => {
@@ -109,20 +112,40 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
       clip: null,
       rangeFrom: null,
 
-      async load() {
+      async open(id) {
+        if (get().phrase?.id === id) return;
+        await get().close();
+        set({ phrase: null, status: 'loading', message: '' });
         try {
-          // S2：最後に直したフレーズを開く。なければ新しく作る（一覧・新規作成の画面はD1）
-          const [latest] = await store.list();
-          let phrase = latest && (await store.get(latest.id));
+          const phrase = await store.get(id);
           if (!phrase) {
-            const t = now().toISOString();
-            phrase = { id: newId(), title: '無題のフレーズ', score: newScore(), createdAt: t, updatedAt: t };
-            await store.save(phrase);
+            set({ status: 'error', message: 'このフレーズは見つかりません（削除されたかもしれません）' });
+            return;
           }
           set({ phrase, selection: { kind: 'cursor', at: 0 }, status: 'saved', message: '', past: [], future: [], rangeFrom: null });
         } catch (e) {
           set({ status: 'error', message: `フレーズを開けません：${(e as Error).message}` });
         }
+      },
+
+      async close() {
+        if (get().playing) {
+          player.stop();
+          set({ playing: false });
+        }
+        if (get().phrase) await get().save();
+        // 保存に失敗したら閉じない（編集した分を失わないように）
+        if (get().status === 'error' && get().phrase) return;
+        clearTimeout(timer);
+        set({ phrase: null, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined });
+      },
+
+      rename(title) {
+        const p = get().phrase;
+        const t = title.trim();
+        if (!p || !t || t === p.title) return;
+        set({ phrase: { ...p, title: t }, status: 'dirty', message: '' });
+        scheduleSave();
       },
 
       run(command) {
@@ -230,7 +253,7 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
         try {
           await store.save(saving);
           // 保存中に次の編集が入っていたら「未保存」のまま
-          if (get().phrase?.score === p.score) set({ phrase: { ...get().phrase!, updatedAt: saving.updatedAt }, status: 'saved' });
+          if (get().phrase?.score === p.score && get().phrase?.title === p.title) set({ phrase: { ...get().phrase!, updatedAt: saving.updatedAt }, status: 'saved' });
           else set({ status: 'dirty' });
         } catch (e) {
           set({ status: 'error', message: `保存できません：${(e as Error).message}` });

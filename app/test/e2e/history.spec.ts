@@ -1,8 +1,9 @@
 // A5：区間の選択・コピー・貼り付け・区間の削除・Undo/Redo を、画面から通して確かめる（PC幅・iPad横・iPad縦）
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }

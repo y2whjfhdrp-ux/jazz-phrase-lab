@@ -1,9 +1,10 @@
 // C2：AT-01「同じフレーズを3種類の入力方式で作り、中身のデータが一致する」のうち、PCキーと画面鍵盤の2つ（タッチはC1で足す）。
 // 同じフレーズを別々のブラウザー（保存場所も別）で入れ、保存されたデータを比べる。
 import { expect, test, type Browser, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   // PCでは画面鍵盤が最初は折りたたまれている（C3）。開いてから使う

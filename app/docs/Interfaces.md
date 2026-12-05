@@ -8,7 +8,7 @@
 | 編集コマンド `Command` | `src/core/edit/commands.ts`（種類）・`apply.ts`（入口）・`handlers/a1〜a5.ts`（処理表）・`selection.ts`（選択の計算、A5） | A1〜A5 |
 | 描画 `render` | `src/render/types.ts`（約束・位置の対応表 `HitMap`）・`score-render.ts`（B1）・`hit.ts`（対応表を引く道具）・`marks.ts`（選択・カーソル・再生位置の表示、B2） | B1・B2で完成 |
 | 入力 `InputSource` | `src/input/types.ts`（POC-03の指の数値 `TOUCH` もここ）・`keyboard.ts`・`piano.tsx`（C2）・`touch.ts`・`touch-input.ts`（C1）・`pitch.ts` | C1・C2で完成 |
-| 保存 `PhraseStore` | `src/storage/types.ts`・`local.ts`（端末内、S2で完成） | D1・Phase 2 |
+| 保存 `PhraseStore` | `src/storage/types.ts`・`local.ts`（端末内、S2で完成）。一覧・新規作成・複製は `src/library/phrases.ts`（D1） | Phase 2でクラウド同期に差し替え |
 | 再生 `Player` | `src/audio/types.ts`・`player.ts`（S2）、時間計算 `src/core/timeline/timeline.ts`（POC-06の移植） | Phase 3 |
 
 ## 楽譜データ
@@ -62,7 +62,7 @@ PCキー・仮の音名ボタン（input/keyboard.ts）
 | ファイル | 中身 | 仕上げる作業 |
 | --- | --- | --- |
 | `screens/EditTab.tsx` | 編集タブの骨組み（上のバー・入力ツールバー・楽譜・画面鍵盤の場所）。**並べ方を書き換えるのはC3だけ**。ほかの作業は決まった `<section>` に部品を差し込む | C3 |
-| `state/editor.ts` | 状態と操作（`run`・`dispatch`・`save`・`togglePlay`、A5の `undo`・`redo`・`copy`・`paste`・`startRange`）。自動保存は `AUTOSAVE_MS`（2秒） | D1 |
+| `state/editor.ts` | 状態と操作（`open`・`close`・`rename`（D1）、`run`・`dispatch`・`save`・`togglePlay`、A5の `undo`・`redo`・`copy`・`paste`・`startRange`）。自動保存は `AUTOSAVE_MS`（2秒）。`close` は2秒を待たずに保存し、失敗したら閉じない | — |
 | `core/edit/handlers/a1-enter.ts` | `note.enter` の上書き。楽譜の終わりで切る。挿入モード・連符の上は断る | A1 |
 | `input/keyboard.ts` | MuseScore 4と同じ割り当て一式（ファイルの頭の表）。A5でShift＋←→・Ctrl＋V・区間のDeleteを足した | — |
 | `input/pitch.ts` | 音名→音高（直前の音にいちばん近いオクターブ、調号の♯♭。前に音がなければト音記号はC4〜B4） | C2 |
@@ -84,3 +84,16 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 - 貼り付け：`clip.paste` コマンド。選択の頭に貼り、貼った区間を選んだ状態にする。区間の削除は `range.delete`。上書きは区間の中のコードも消す・貼る。挿入は今あるコードを動かさない（§8の5）。スラーはコピーしない。
 - 区間の選び方：PCはShift＋←→（`selection.ts` の `extendBy`）とShift＋クリック（`select` の `extend: true`）。iPadは音を選んで下のシートの「ここから区間」（`startRange`）→ 次に選んだ音まで。
 - 画面：上のバーの↶↷と、右パネル・下のシートの区間の操作は `screens/EditTools.tsx`。Inspector の中の部品は `editor`（store）を受け取り、`data-slot="note-tools"` に1行ずつ並べる。
+
+## 簡易ライブラリと画面の切り替え（D1）
+
+```
+#/              一覧（screens/Library.tsx）── 新規作成・開く・複製・削除
+#/phrase/<id>   編集タブ（screens/EditTab.tsx）── 「← 一覧」・ブラウザーの戻る → editor.close()（保存してから閉じる）
+```
+
+- 画面の切り替えは `src/library/route.ts`（URLの「#」の後ろ）。サーバーの設定はいらず、再読み込みで同じ画面に戻る。`App.tsx` が #の変化を見て `editor.open(id)`／`close()` を呼ぶ。
+- 新規作成は `library/phrases.ts` の `createPhrase`。楽譜は `newScore` に `score.setClef`・`score.setPickup` の編集コマンドを当てて作る（編集画面と同じ規則）。最初の値は `DEFAULT_NEW`（4/4・ハ長調・ト音・弱起なし・4小節）。
+- 一覧（`listPhrases`）は1件ずつ中身を確かめ、読めないものは理由（`problem`）つきで出す。開く・複製はできず、削除だけできる。
+- フレーズ名は編集画面の上のバーで押して変える（`screens/TitleEditor.tsx`）。入力欄の中の文字キーは楽譜の入力に使われない。
+- e2eで編集画面から始めるテストは `test/e2e/helpers.ts` の `newPhrase(page)` で新しいフレーズを作って入る。
