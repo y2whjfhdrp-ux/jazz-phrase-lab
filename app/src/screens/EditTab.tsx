@@ -78,6 +78,9 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
 
+  // A4：右パネル・下のシートの部品が選択を戻すとき
+  const select = (selection: typeof sel) => s.dispatch({ kind: 'select', selection });
+
   return (
     <main className="edit" data-testid="edit-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
       {/* 上のバー：フレーズ名・保存状態・再生。編集／分析／練習のタブとUndo/RedoはA5・C3 */}
@@ -152,7 +155,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         {/* PC：右パネル（常に出す） */}
         {side && (
           <aside className="side-panel" aria-label="詳細" data-testid="side-panel">
-            <Inspector score={s.phrase.score} selection={sel} />
+            <Inspector score={s.phrase.score} selection={sel} run={s.run} select={select} />
           </aside>
         )}
       </div>
@@ -172,7 +175,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       </section>
 
       {/* iPad：音を選んだときだけ下のシート */}
-      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} />}
+      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} run={s.run} select={select} />}
     </main>
   );
 }
