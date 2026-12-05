@@ -16,6 +16,8 @@ async function open(page: Page) {
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }
+/** 画面の更新を1回待つ（カーソルを動かした直後は、コード欄が新しい位置を読み込むのが1拍遅れるため） */
+const settle = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
 const isPc = (info: TestInfo) => info.project.name === 'pc';
 const shot = (page: Page, info: TestInfo, name: string) =>
   page.screenshot({ path: `test-results/screens/${name}-${info.project.name}.png`, fullPage: false });
@@ -93,6 +95,7 @@ test('A4（PC）：空のままEnterでその位置のコードを消す。同�
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByTestId('cursor')).toHaveAttribute('data-at', '0');
+  await settle(page);
   const input = page.getByTestId('chord-input');
   await page.keyboard.press('Control+k');
   await input.fill('D-7');

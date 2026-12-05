@@ -8,6 +8,7 @@ import { locate, renderScore } from '../render/score-render';
 import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from '../render/marks';
 import type { HitMap, RenderResult } from '../render/types';
 import type { Layout } from './view-settings';
+import { recordRender } from '../perf';
 
 interface Props {
   score: Score;
@@ -44,8 +45,10 @@ export function ScoreView({ score, selection, player, layout, zoom, theme, onHit
   useLayoutEffect(() => {
     if (!width) return;
     try {
+      const t0 = performance.now();
       const r = renderScore(score, { layout, zoom, width: width - 16, theme });
       holder.current!.replaceChildren(r.svg);
+      recordRender(performance.now() - t0);
       drawn.current = r;
       onHits(r.hits);
       setVersion((v) => v + 1);
