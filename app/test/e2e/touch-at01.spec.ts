@@ -2,13 +2,14 @@
 // C2（input.spec.ts）のPCキー・画面鍵盤と同じフレーズを、本物の編集タブで五線をタッチして入れ、保存データを比べる。
 // 入れ方は人と同じ：指を置いて拡大鏡の音名・小節・拍を見て、長押しの調整で目標に合わせてから離す。
 import { expect, test, type Browser, type CDPSession, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 test.beforeEach(({}, info) => {
   test.skip(!info.project.use.hasTouch, 'タッチの確認はiPadの画面（横・縦）で回す');
 });
 
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }

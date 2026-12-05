@@ -9,14 +9,16 @@ import { parseScore } from '../../../src/core/model/check';
 import type { Score } from '../../../src/core/model/score';
 import { HISTORY_LIMIT, createEditorStore } from '../../../src/state/editor';
 import { createLocalStore } from '../../../src/storage/local';
+import { DEFAULT_NEW, createPhrase } from '../../../src/library/phrases';
 import { FIXTURE_NAMES, P, loadFixture } from '../core/fixtures';
 
 let n = 0;
 async function setup(score?: Score) {
   const store = createLocalStore(`history-${++n}`);
   const player: Player = { play: vi.fn(() => Promise.resolve()), stop: vi.fn(), onPosition: () => () => {} };
-  const editor = createEditorStore({ store, player, newId: () => `p${n}` });
-  await editor.getState().load();
+  const editor = createEditorStore({ store, player });
+  const p = await createPhrase(store, DEFAULT_NEW, { newId: () => `p${n}` });
+  await editor.getState().open(p.id);
   if (score) editor.setState({ phrase: { ...editor.getState().phrase!, score } });
   return editor;
 }

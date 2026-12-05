@@ -1,6 +1,7 @@
 // E1：入力ツールバーと記譜ボタン。キーを使わず、ボタン・画面鍵盤・楽譜のタップだけで入れられることを
 // PC幅・iPad横・iPad縦で確かめ、iPad確認の前に画面を test-results/screens に保存する（ライト・ダーク）。
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -11,7 +12,7 @@ function watchErrors(page: Page) {
   return errors;
 }
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   const toggle = page.getByTestId('piano-toggle');

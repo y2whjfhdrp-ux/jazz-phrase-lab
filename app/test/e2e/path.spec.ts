@@ -1,6 +1,7 @@
 // S2 最小の一本道：入力 → 表示 → 保存 → 再読み込み → 再生。PC幅・iPad横・iPad縦の3つで回す。
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 const notes = (page: Page) => page.locator('[data-testid="score"] [data-note-id]:not([data-rest])');
 const labels = (page: Page) => notes(page).evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
@@ -15,7 +16,7 @@ function watchErrors(page: Page) {
 }
 
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }
@@ -114,6 +115,8 @@ for (const name of ['X01', 'X02', 'X03', 'X04', 'X05']) {
       },
       { name, score },
     );
+    // D1：URLの#でそのフレーズを開く
+    await page.goto(`./#/phrase/${name}`);
     await page.reload();
     await expect(page.getByRole('heading', { name })).toBeVisible();
     // 音符と前打音（B1から前打音も描き、正本のidを付ける）

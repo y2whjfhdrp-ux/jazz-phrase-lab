@@ -1,6 +1,7 @@
 // A4 コードの入力欄。PCはキーボード（Ctrl＋K・スペース・Enter）、iPad幅は下のシートの記号ボタンで入れて、
 // 楽譜に出ること・選択が元に戻ること・再読み込みしても残ることを確かめる。画面は test-results/screens に保存。
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { newPhrase } from './helpers';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -11,7 +12,7 @@ function watchErrors(page: Page) {
   return errors;
 }
 async function open(page: Page) {
-  await page.goto('./');
+  await newPhrase(page);
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }

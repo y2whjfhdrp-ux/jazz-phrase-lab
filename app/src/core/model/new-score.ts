@@ -1,4 +1,4 @@
-// 新しい楽譜（全部休み）を作る。S2は「4/4・ハ長調・ト音記号・4小節」で始める。新規作成の画面（拍子・調号・弱起）はD1。
+// 新しい楽譜（全部休み）を作る。音部記号・弱起は D1 の library/phrases.ts（buildScore）が編集コマンドで足す。
 import { SCORE_VERSION, type Measure, type NoteEvent, type Score } from './score';
 import { measureLength, type Meter } from './tick';
 
