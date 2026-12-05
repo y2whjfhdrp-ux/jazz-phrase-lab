@@ -1,10 +1,24 @@
 // C3 選んだ音・小節の詳しい表示。PCでは楽譜の右の「右パネル」、iPadでは下からせり出す「下のシート」に入る。
 // 綴りの候補・奏法・前打音（A2）、コード（A4）の操作は、この中の決まった場所に後から差し込む。
+import type { Command } from '../core/edit/commands';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
+import { ChordTools } from './ChordTools';
 import { describeSelection } from './selection-info';
 
-export function Inspector({ score, selection }: { score: Score; selection: Selection }) {
+export function Inspector({
+  score,
+  selection,
+  run,
+  select,
+}: {
+  score: Score;
+  selection: Selection;
+  /** 編集コマンドを実行する（store の run）。うまくいけば true */
+  run?: (command: Command) => boolean;
+  /** 選択を変える（A4：コードを打ち終えたら選択を元に戻す） */
+  select?: (selection: Selection) => void;
+}) {
   const info = describeSelection(score, selection);
   return (
     <div className="inspector" data-testid="inspector">
@@ -15,13 +29,27 @@ export function Inspector({ score, selection }: { score: Score; selection: Selec
         ))}
       </ul>
       {/* ここに A2（綴り・奏法・前打音）、A4（コード）の操作を足す */}
-      <div className="inspector-tools" data-slot="note-tools" />
+      <div className="inspector-tools" data-slot="note-tools">
+        <ChordTools score={score} selection={selection} run={run} select={select} />
+      </div>
     </div>
   );
 }
 
 /** iPad：音を選んだときだけ下に出す。「閉じる」で選択をやめてカーソルに戻る */
-export function BottomSheet({ score, selection, onClose }: { score: Score; selection: Selection; onClose(): void }) {
+export function BottomSheet({
+  score,
+  selection,
+  onClose,
+  run,
+  select,
+}: {
+  score: Score;
+  selection: Selection;
+  onClose(): void;
+  run?: (command: Command) => boolean;
+  select?: (selection: Selection) => void;
+}) {
   return (
     <aside className="sheet" aria-label="選んだ音" data-testid="bottom-sheet">
       <div className="sheet-head">
@@ -30,7 +58,7 @@ export function BottomSheet({ score, selection, onClose }: { score: Score; selec
           閉じる
         </button>
       </div>
-      <Inspector score={score} selection={selection} />
+      <Inspector score={score} selection={selection} run={run} select={select} />
     </aside>
   );
 }
