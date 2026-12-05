@@ -2,7 +2,9 @@ import { useEffect, useMemo } from 'react';
 import { TonePlayer } from './audio/player';
 import { buildInfo } from './build-info';
 import { go, useRoute } from './library/route';
+import { perfOn } from './perf';
 import { EditTab } from './screens/EditTab';
+import { PerfMeter } from './screens/PerfMeter';
 import { Library } from './screens/Library';
 import { createEditorStore } from './state/editor';
 import { createLocalStore } from './storage/local';
@@ -52,6 +54,7 @@ export function App() {
       ) : (
         <Library store={phrases} onOpen={(pid) => go({ name: 'phrase', id: pid })} />
       )}
+      {perfOn && <PerfMeter />}
       <p className="build" data-testid="build-info">
         Jazz Phrase Lab 版 {buildInfo.version}・{buildInfo.commit}・{builtAt}
       </p>
