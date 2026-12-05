@@ -56,7 +56,11 @@ export function describeSelection(score: Score, sel: Selection): SelectionInfo {
     if (e) {
       const len = soundingLen(score, e);
       const what = e.rest ? '休符' : pitchName(e.pitch!);
-      lines.push(`${what}・${LEN_NAME[len] ?? `${len / 960}拍分`}（${placeName(score, e.at)}）`);
+      // 連符の音は「3連8分」（E1：小数の拍数が出ていたのを直した）
+      const t = e.tuplet;
+      const unit = t ? Math.round((e.len * t.actual) / t.normal) : 0;
+      const lenName = t ? `${t.actual}連${LEN_NAME[unit] ?? ''}` : (LEN_NAME[len] ?? `${Math.round((len / 960) * 100) / 100}拍分`);
+      lines.push(`${what}・${lenName}（${placeName(score, e.at)}）`);
       continue;
     }
     const owner = score.events.find((x) => x.graces?.some((g) => g.id === id));

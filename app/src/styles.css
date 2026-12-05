@@ -258,3 +258,14 @@ body {
     margin-left: 0;
   }
 }
+/* E1 選んだ音への記譜ボタン（右パネル・下のシート） */
+.note-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.note-tools .group,
+.toolbar .group {
+  flex-wrap: wrap;
+}
