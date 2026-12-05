@@ -140,3 +140,27 @@ describe('Ctrl（Macは⌘）との組み合わせ', () => {
     expect(press(ctx, 'r', { meta: true })).toBeUndefined();
   });
 });
+
+describe('区間（A5）', () => {
+  it('Shift＋→・←：音の境目ごとに区間を広げる・縮める', () => {
+    const s = scoreWith(['C4', 960], ['D4', 960], ['E4', 960]);
+    expect(press(context(s, { kind: 'cursor', at: 960 }), 'ArrowRight', { shift: true })).toEqual({
+      kind: 'select',
+      selection: { kind: 'range', from: 960, to: 1920 },
+    });
+    expect(press(context(s, { kind: 'range', from: 960, to: 2880 }), 'ArrowLeft', { shift: true })).toEqual({
+      kind: 'select',
+      selection: { kind: 'range', from: 960, to: 1920 },
+    });
+  });
+  it('Ctrl＋V：貼り付け。区間を選んでDelete：区間を消す', () => {
+    const s = scoreWith(['C4', 960], ['D4', 960]);
+    expect(press(context(s), 'v', { ctrl: true })).toEqual({ kind: 'paste' });
+    expect(cmd(press(context(s, { kind: 'range', from: 0, to: 1920 }), 'Delete'))).toEqual({
+      type: 'range.delete',
+      from: 0,
+      to: 1920,
+      mode: 'overwrite',
+    });
+  });
+});

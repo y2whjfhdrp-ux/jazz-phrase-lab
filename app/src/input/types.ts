@@ -23,12 +23,15 @@ export interface InputContext {
 /** 入力部品が出すもの：編集コマンドか、楽譜を変えない操作（選択・Undoなど） */
 export type InputAction =
   | { kind: 'command'; command: Command }
-  | { kind: 'select'; selection: Selection }
+  /** extend：今の選択とつないで区間にする（Shift＋クリック。A5） */
+  | { kind: 'select'; selection: Selection; extend?: true }
   | { kind: 'setDuration'; len: number }
   | { kind: 'setMode'; mode: 'overwrite' | 'insert' }
   | { kind: 'undo' }
   | { kind: 'redo' }
   | { kind: 'copy' }
+  /** コピーした中身を、選択の頭（カーソル）に貼る（A5） */
+  | { kind: 'paste' }
   | { kind: 'save' };
 
 /** 入力部品1つ（タッチ・PCキー・画面鍵盤） */

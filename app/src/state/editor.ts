@@ -1,9 +1,11 @@
 // 編集画面で共有する状態（Zustand）。設計文書§4.1の state。
 // 今のフレーズ・カーソル・選んだ音価・保存状態・再生中かを1か所で持つ。
-// S2の最小版：Undo/Redo（A5）・選択（B2・A5）・挿入モード（A1）はまだない。
+// Undo/Redo・コピー・区間の選択（A5）：編集が成功するたびに、前の楽譜をまるごと履歴に積む（設計文書§2。上限100回）。
 import { createStore } from 'zustand/vanilla';
 import { apply } from '../core/edit/apply';
 import type { Command } from '../core/edit/commands';
+import { copyClip, type Clip } from '../core/edit/handlers/a5-clip';
+import { joinSpans, selectionSpan } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
 import { newScore } from '../core/model/new-score';
 import type { Score } from '../core/model/score';
@@ -16,6 +18,15 @@ import type { Phrase, PhraseStore } from '../storage/types';
 export const AUTOSAVE_MS = 2000;
 /** S2の再生の速さ（BPMの設定はPhase 3） */
 export const DEFAULT_BPM = 120;
+
+/** Undoで戻れる回数 */
+export const HISTORY_LIMIT = 100;
+
+/** 履歴の1つ分：楽譜と、そのときの選択 */
+export interface Snapshot {
+  score: Score;
+  selection: Selection;
+}
 
 export type SaveStatus = 'loading' | 'saved' | 'dirty' | 'saving' | 'error';
 
@@ -31,6 +42,13 @@ export interface EditorState {
   playing: boolean;
   /** 最後に描いた対応表（入力部品がタップ位置を調べるのに使う） */
   hits: HitMap | undefined;
+  /** Undoの履歴（古い順）とRedoの履歴（次に戻すものが最後） */
+  past: Snapshot[];
+  future: Snapshot[];
+  /** コピーした中身（フレーズを替えても残る） */
+  clip: Clip | null;
+  /** iPadの「ここから区間」：区間の始まり。次に選んだ音までを区間にする */
+  rangeFrom: number | null;
 
   load(): Promise<void>;
   /** 入力部品から来たものを処理する */
@@ -40,6 +58,14 @@ export interface EditorState {
   /** 再生・停止の切り替え。ボタンを押した流れの中で呼ぶこと（iPad） */
   togglePlay(): void;
   setHits(hits: HitMap): void;
+  undo(): void;
+  redo(): void;
+  /** 選んでいる区間（音）をコピーする */
+  copy(): void;
+  /** コピーした中身を選択の頭に貼る */
+  paste(): void;
+  /** iPad：今の選択の頭から区間を始める（次に選んだ音までが区間になる） */
+  startRange(): void;
 }
 
 export interface EditorDeps {
@@ -57,10 +83,16 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
       clearTimeout(timer);
       timer = setTimeout(() => void get().save(), AUTOSAVE_MS);
     };
-    const setScore = (score: Score, selection: Selection) => {
+    const setScore = (score: Score, selection: Selection, message = '') => {
       const p = get().phrase!;
-      set({ phrase: { ...p, score }, selection, status: 'dirty', message: '' });
+      set({ phrase: { ...p, score }, selection, status: 'dirty', message, rangeFrom: null });
       scheduleSave();
+    };
+    const now_ = (): Snapshot => ({ score: get().phrase!.score, selection: get().selection });
+    /** 選択の頭（貼る位置・区間の始まり） */
+    const startOf = (sel: Selection) => {
+      const p = get().phrase;
+      return p ? selectionSpan(p.score, sel)?.from : undefined;
     };
 
     return {
@@ -72,6 +104,10 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
       message: '',
       playing: false,
       hits: undefined,
+      past: [],
+      future: [],
+      clip: null,
+      rangeFrom: null,
 
       async load() {
         try {
@@ -83,7 +119,7 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
             phrase = { id: newId(), title: '無題のフレーズ', score: newScore(), createdAt: t, updatedAt: t };
             await store.save(phrase);
           }
-          set({ phrase, selection: { kind: 'cursor', at: 0 }, status: 'saved', message: '' });
+          set({ phrase, selection: { kind: 'cursor', at: 0 }, status: 'saved', message: '', past: [], future: [], rangeFrom: null });
         } catch (e) {
           set({ status: 'error', message: `フレーズを開けません：${(e as Error).message}` });
         }
@@ -97,8 +133,50 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
           set({ message: r.message });
           return false;
         }
+        set({ past: [...get().past, now_()].slice(-HISTORY_LIMIT), future: [] });
         setScore(r.score, r.selection);
         return true;
+      },
+
+      undo() {
+        const past = get().past;
+        const prev = past[past.length - 1];
+        if (!get().phrase || !prev) return;
+        set({ past: past.slice(0, -1), future: [...get().future, now_()] });
+        setScore(prev.score, prev.selection);
+      },
+
+      redo() {
+        const future = get().future;
+        const next = future[future.length - 1];
+        if (!get().phrase || !next) return;
+        set({ future: future.slice(0, -1), past: [...get().past, now_()].slice(-HISTORY_LIMIT) });
+        setScore(next.score, next.selection);
+      },
+
+      copy() {
+        const p = get().phrase;
+        if (!p) return;
+        const span = selectionSpan(p.score, get().selection);
+        if (!span || span.from === span.to) {
+          set({ message: 'コピーする音か区間を選んでください' });
+          return;
+        }
+        const clip = copyClip(p.score, span.from, span.to);
+        if ('ok' in clip) set({ message: clip.message });
+        else set({ clip, message: 'コピーしました' });
+      },
+
+      paste() {
+        const clip = get().clip;
+        const at = startOf(get().selection);
+        if (!clip) set({ message: '先にコピーしてください' });
+        else if (at !== undefined) get().run({ type: 'clip.paste', at, mode: get().mode, clip });
+      },
+
+      startRange() {
+        const at = startOf(get().selection);
+        if (at !== undefined) set({ rangeFrom: at, message: '区間の終わりの音を選んでください' });
       },
 
       dispatch(action) {
@@ -109,15 +187,36 @@ export function createEditorStore({ store, player, now = () => new Date(), newId
           case 'setDuration':
             set({ duration: action.len });
             break;
-          case 'select':
-            set({ selection: action.selection });
+          case 'select': {
+            // Shift＋クリック：今の選択とつなぐ。「ここから区間」のあと：始まりから選んだ音まで
+            const p = get().phrase;
+            const from = get().rangeFrom;
+            let sel: Selection | undefined = action.selection;
+            if (p && from !== null) sel = joinSpans(p.score, { kind: 'cursor', at: from }, action.selection);
+            else if (p && action.extend) sel = joinSpans(p.score, get().selection, action.selection);
+            set({ selection: sel ?? action.selection, rangeFrom: null, message: '' });
+            break;
+          }
+          case 'setMode':
+            set({ mode: action.mode });
+            break;
+          case 'undo':
+            get().undo();
+            break;
+          case 'redo':
+            get().redo();
+            break;
+          case 'copy':
+            get().copy();
+            break;
+          case 'paste':
+            get().paste();
             break;
           case 'save':
             clearTimeout(timer);
             void get().save();
             break;
           default:
-            // setMode・undo・redo・copy は A1・A5 で作る
             set({ message: 'この操作はまだ作っていません' });
         }
       },

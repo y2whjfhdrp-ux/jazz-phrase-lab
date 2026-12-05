@@ -3,19 +3,25 @@
 import type { Command } from '../core/edit/commands';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
+import type { EditorStore } from '../state/editor';
 import { ChordTools } from './ChordTools';
+import { RangeTools } from './EditTools';
 import { MeasureTools } from './MeasureTools';
 import { describeSelection } from './selection-info';
 
-/** run：編集コマンドを実行する窓口（storeのrun）。select：選択を変える。どちらもなければ表示だけ */
+/**
+ * run：編集コマンドを実行する窓口（storeのrun）。select：選択を変える。どちらもなければ表示だけ。
+ * editor：編集の状態（state/editor.ts の store）。Undo・コピーなど、状態をまるごと使う部品（A5）に渡す。
+ */
 export interface InspectorProps {
   score: Score;
   selection: Selection;
   run?: (command: Command) => boolean;
   select?: (selection: Selection) => void;
+  editor?: EditorStore;
 }
 
-export function Inspector({ score, selection, run, select }: InspectorProps) {
+export function Inspector({ score, selection, run, select, editor }: InspectorProps) {
   const info = describeSelection(score, selection);
   return (
     <div className="inspector" data-testid="inspector">
@@ -28,6 +34,7 @@ export function Inspector({ score, selection, run, select }: InspectorProps) {
       {/* ここに A2（綴り・奏法・前打音）、A4（コード）の操作を足す */}
       <div className="inspector-tools" data-slot="note-tools">
         <ChordTools score={score} selection={selection} run={run} select={select} />
+        {editor && <RangeTools editor={editor} />}
       </div>
       {/* A3 小節の設定（拍子・調号・まとめ方・弱起・音部記号・小節の追加と削除） */}
       <div className="inspector-tools" data-slot="measure-tools">
@@ -37,7 +44,7 @@ export function Inspector({ score, selection, run, select }: InspectorProps) {
   );
 }
 
-/** iPad：音を選んだときだけ下に出す。「閉じる」で選択をやめてカーソルに戻る */
+/** iPad：音か区間を選んだときだけ下に出す。「閉じる」で選択をやめてカーソルに戻る */
 export function BottomSheet({ onClose, ...props }: InspectorProps & { onClose(): void }) {
   return (
     <aside className="sheet" aria-label="選んだ音" data-testid="bottom-sheet">
