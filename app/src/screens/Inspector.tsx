@@ -3,6 +3,7 @@
 import type { Command } from '../core/edit/commands';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
+import { ChordTools } from './ChordTools';
 import { MeasureTools } from './MeasureTools';
 import { describeSelection } from './selection-info';
 
@@ -25,7 +26,9 @@ export function Inspector({ score, selection, run, select }: InspectorProps) {
         ))}
       </ul>
       {/* ここに A2（綴り・奏法・前打音）、A4（コード）の操作を足す */}
-      <div className="inspector-tools" data-slot="note-tools" />
+      <div className="inspector-tools" data-slot="note-tools">
+        <ChordTools score={score} selection={selection} run={run} select={select} />
+      </div>
       {/* A3 小節の設定（拍子・調号・まとめ方・弱起・音部記号・小節の追加と削除） */}
       <div className="inspector-tools" data-slot="measure-tools">
         {run && <MeasureTools score={score} selection={selection} run={run} select={select} />}

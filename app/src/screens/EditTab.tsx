@@ -77,6 +77,8 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       sel.kind === 'range' ? sel.from : sel.kind === 'items' ? s.phrase!.score.events.find((e) => sel.ids.includes(e.id))?.at : sel.at;
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
+
+  // A3・A4：右パネル・下のシートの部品が選択を戻すとき
   const select = (selection: typeof sel) => s.dispatch({ kind: 'select', selection });
 
   return (
@@ -173,7 +175,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
       </section>
 
       {/* iPad：音を選んだときだけ下のシート */}
-      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} run={s.run} select={select} onClose={closeSheet} />}
+      {!side && sel.kind === 'items' && <BottomSheet score={s.phrase.score} selection={sel} onClose={closeSheet} run={s.run} select={select} />}
     </main>
   );
 }
