@@ -27,7 +27,8 @@ import {
 import { keyAlter } from '../core/model/key';
 import type { ChordEvent, GraceNote as GraceEvent, Measure, NoteEvent, Score } from '../core/model/score';
 import { BEAT_GROUPS, measureLength, writeAs, type NoteType } from '../core/model/tick';
-import { chordText, forDrawing } from './chord-text';
+import { chordText } from './chord-text';
+import { drawChordLabel } from './chord-glyphs';
 import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from './marks';
 import type { ChordHit, HitMap, NoteHit, RenderOptions, RenderResult, StaffRow, TimeColumn } from './types';
 
@@ -395,19 +396,11 @@ function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult
       // 前のコードの文字に重なるときは、重ならない所まで右へずらす（順番は変えない）
       const before = chords[chords.length - 1];
       if (before && before.row === pos.row) pos.x = Math.max(pos.x, before.x + before.w + 6 * zoom);
-      const t = document.createElementNS(SVG_NS, 'text');
-      t.textContent = forDrawing(chordText(c));
-      t.setAttribute('x', String(pos.x / zoom));
-      t.setAttribute('y', String(top[pos.row]!));
-      // ♭・♯・△はArialにないので、記号の入ったフォントを後ろに並べる（iPadはApple Symbols）
-      t.setAttribute('font-family', "Arial, Helvetica, 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif");
-      t.setAttribute('font-size', '16');
-      t.setAttribute('font-weight', 'bold');
-      t.setAttribute('fill', color);
+      // E2：記号は図形で描く（iPadで記号の文字が色に従わなかったため）。chord-glyphs.ts
+      const t = drawChordLabel(svg, chordText(c), pos.x / zoom, top[pos.row]!, color);
       t.setAttribute('class', 'chord');
       t.setAttribute('data-chord-id', c.id);
       t.setAttribute('data-at', String(c.at));
-      svg.appendChild(t);
       const bb = t.getBBox();
       chords.push({ id: c.id, at: c.at, row: pos.row, ...scaleBox({ x: bb.x, y: bb.y, w: bb.width, h: bb.height }, zoom) });
     }

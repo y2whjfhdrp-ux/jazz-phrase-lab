@@ -140,7 +140,7 @@ test('R05 小節をまたぐタイと拍の途中のコード：タイ1本、両
     ['n2', 4800],
   ]);
   const chords = await page.evaluate(() =>
-    [...document.querySelectorAll('text.chord')].map((t) => [(t.textContent ?? '').replaceAll('\uFE0E', ''), Number(t.getAttribute('x'))]),
+    [...document.querySelectorAll('.chord')].map((t) => [t.getAttribute('data-text'), (t as SVGGraphicsElement).getBBox().x]),
   );
   expect(chords.map((c) => c[0])).toEqual(['G7', 'C△7']);
   const mid = (heads[1]!.x + heads[2]!.x) / 2;
@@ -330,7 +330,7 @@ test('対応表の道具：段・時間の列・音高の読み戻し', async ({
 test('ダークでも加線・コードが明るい色で描かれる', async ({ page }) => {
   await open(page);
   await show(page, 'X04', { theme: 'dark' });
-  const fills = await page.evaluate(() => [...document.querySelectorAll('text.chord')].map((t) => t.getAttribute('fill')));
+  const fills = await page.evaluate(() => [...document.querySelectorAll('.chord')].map((t) => t.getAttribute('fill')));
   expect(new Set(fills)).toEqual(new Set(['#f5f5f7']));
   const ledger = await page.evaluate(() =>
     [...document.querySelectorAll('.vf-stavenote')].every((p) => p.getAttribute('fill') === '#f5f5f7'),

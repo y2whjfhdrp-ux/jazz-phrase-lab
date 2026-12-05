@@ -25,7 +25,7 @@ const shot = (page: Page, info: TestInfo, name: string) =>
 const drawn = (page: Page) =>
   page
     .locator('[data-testid="score"] [data-chord-id]')
-    .evaluateAll((ts) => ts.map((t) => (t.textContent ?? '').replaceAll('\uFE0E', '')));
+    .evaluateAll((ts) => ts.map((t) => t.getAttribute('data-text') ?? ''));
 const savedChords = async (page: Page) => {
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み', { timeout: 5000 });
   return page.evaluate(async () => {
@@ -150,4 +150,38 @@ test('A4（iPad幅）：音を選ぶと下のシートにコード欄。記号�
   await shot(page, info, 'a4-sheet');
   expect(await savedChords(page)).toEqual(['major-seventh@1920', 'minor-seventh@2880']);
   expect(errors).toEqual([]);
+});
+
+test('E2：楽譜の上のコード名の△・♭・♯は図形で描き、ダークでも明るい色になる（iPadで記号が黒くなる対策）', async ({ page }, info) => {
+  test.skip(!isPc(info), 'PCのキーボード操作（描き方は大きさによらない）');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(page);
+  await page.keyboard.press('c');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByTestId('cursor')).toHaveAttribute('data-at', '0');
+  await settle(page);
+  const input = page.getByTestId('chord-input');
+  await page.keyboard.press('Control+k');
+  await input.fill('Bb^7(#11)');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => drawn(page)).toEqual(['B♭△7(♯11)']);
+  const label = page.locator('[data-testid="score"] [data-chord-id]');
+  // 文字の部分に記号は残っていない。記号は図形（path）で、色は親の<g>から受け継ぐ
+  const texts = await label.locator('text').allTextContents();
+  expect(texts.join('')).toBe('B7(11)');
+  const symbols = await label.locator('path').evaluateAll((ps) => ps.map((p) => [p.getAttribute('data-symbol'), p.getAttribute('fill')]));
+  expect(new Set(symbols.map((s) => s[0]))).toEqual(new Set(['♭', '△', '♯']));
+  expect(symbols.every((s) => s[1] === null)).toBe(true);
+  const fill = await label.evaluate((g) => getComputedStyle(g.querySelector('path')!).fill);
+  expect(fill).not.toBe('rgb(0, 0, 0)');
+  // ディミニッシュは○の図形
+  await page.keyboard.press('ArrowRight');
+  await settle(page);
+  await page.keyboard.press('Control+k');
+  await input.fill('Co7');
+  await page.keyboard.press('Enter');
+  await expect.poll(() => drawn(page)).toEqual(['B♭△7(♯11)', 'C°7']);
+  await expect(page.locator('[data-testid="score"] [data-chord-id] path[data-symbol="°"]')).toHaveCount(1);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.locator('[data-testid="score"]').screenshot({ path: `test-results/screens/e2-chord-symbols-dark.png` });
 });
