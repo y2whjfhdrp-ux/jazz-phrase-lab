@@ -51,3 +51,10 @@
 .edit .chord-buttons button {
   padding: 0 8px;
 }
+
+/* E2：♭・♯・△を、楽譜のコード名と同じく記号の入った字体で描く（iPadで記号だけ色が変わらないのを防ぐ） */
+.chord-tools input,
+.chord-tools button,
+.chord-preview {
+  font-family: -apple-system, system-ui, 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols 2', sans-serif;
+}

@@ -25,7 +25,7 @@ const shot = (page: Page, info: TestInfo, name: string) =>
 const drawn = (page: Page) =>
   page
     .locator('[data-testid="score"] [data-chord-id]')
-    .evaluateAll((ts) => ts.map((t) => t.textContent ?? ''));
+    .evaluateAll((ts) => ts.map((t) => (t.textContent ?? '').replaceAll('\uFE0E', '')));
 const savedChords = async (page: Page) => {
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み', { timeout: 5000 });
   return page.evaluate(async () => {

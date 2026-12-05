@@ -71,3 +71,13 @@ export function chordText(c: ChordEvent): string {
   const bass = c.bass ? `/${c.bass.step}${ALTER[c.bass.alter] ?? ''}` : '';
   return root + suffix(c) + degreesText(c) + bass;
 }
+
+/**
+ * E2：楽譜に描くときだけ、記号（♭・♯・△など）の後ろに「文字として描いて」という見えない印（U+FE0E）を付ける。
+ * iPadのダークモードで、記号だけが色に従わず黒く描かれていたため（2026-12-06 iPad確認2-2）。
+ * 入力欄や保存データには付けない。
+ */
+export const TEXT_STYLE = '\uFE0E';
+export const forDrawing = (text: string) => text.replace(/[♭♯△𝄫𝄪°ø](?!\uFE0E)/gu, (m) => m + TEXT_STYLE);
+/** 描いた文字から見えない印を外す（テストや照合用） */
+export const withoutTextStyle = (text: string) => text.replaceAll(TEXT_STYLE, '');

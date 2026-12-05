@@ -140,7 +140,7 @@ test('R05 小節をまたぐタイと拍の途中のコード：タイ1本、両
     ['n2', 4800],
   ]);
   const chords = await page.evaluate(() =>
-    [...document.querySelectorAll('text.chord')].map((t) => [t.textContent, Number(t.getAttribute('x'))]),
+    [...document.querySelectorAll('text.chord')].map((t) => [(t.textContent ?? '').replaceAll('\uFE0E', ''), Number(t.getAttribute('x'))]),
   );
   expect(chords.map((c) => c[0])).toEqual(['G7', 'C△7']);
   const mid = (heads[1]!.x + heads[2]!.x) / 2;

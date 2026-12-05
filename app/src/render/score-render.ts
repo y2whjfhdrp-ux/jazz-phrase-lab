@@ -27,7 +27,7 @@ import {
 import { keyAlter } from '../core/model/key';
 import type { ChordEvent, GraceNote as GraceEvent, Measure, NoteEvent, Score } from '../core/model/score';
 import { BEAT_GROUPS, measureLength, writeAs, type NoteType } from '../core/model/tick';
-import { chordText } from './chord-text';
+import { chordText, forDrawing } from './chord-text';
 import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from './marks';
 import type { ChordHit, HitMap, NoteHit, RenderOptions, RenderResult, StaffRow, TimeColumn } from './types';
 
@@ -396,7 +396,7 @@ function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult
       const before = chords[chords.length - 1];
       if (before && before.row === pos.row) pos.x = Math.max(pos.x, before.x + before.w + 6 * zoom);
       const t = document.createElementNS(SVG_NS, 'text');
-      t.textContent = chordText(c);
+      t.textContent = forDrawing(chordText(c));
       t.setAttribute('x', String(pos.x / zoom));
       t.setAttribute('y', String(top[pos.row]!));
       // ♭・♯・△はArialにないので、記号の入ったフォントを後ろに並べる（iPadはApple Symbols）
