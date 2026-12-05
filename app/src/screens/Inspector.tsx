@@ -4,21 +4,18 @@ import type { Command } from '../core/edit/commands';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
 import { ChordTools } from './ChordTools';
+import { MeasureTools } from './MeasureTools';
 import { describeSelection } from './selection-info';
 
-export function Inspector({
-  score,
-  selection,
-  run,
-  select,
-}: {
+/** run：編集コマンドを実行する窓口（storeのrun）。select：選択を変える。どちらもなければ表示だけ */
+export interface InspectorProps {
   score: Score;
   selection: Selection;
-  /** 編集コマンドを実行する（store の run）。うまくいけば true */
   run?: (command: Command) => boolean;
-  /** 選択を変える（A4：コードを打ち終えたら選択を元に戻す） */
   select?: (selection: Selection) => void;
-}) {
+}
+
+export function Inspector({ score, selection, run, select }: InspectorProps) {
   const info = describeSelection(score, selection);
   return (
     <div className="inspector" data-testid="inspector">
@@ -32,24 +29,16 @@ export function Inspector({
       <div className="inspector-tools" data-slot="note-tools">
         <ChordTools score={score} selection={selection} run={run} select={select} />
       </div>
+      {/* A3 小節の設定（拍子・調号・まとめ方・弱起・音部記号・小節の追加と削除） */}
+      <div className="inspector-tools" data-slot="measure-tools">
+        {run && <MeasureTools score={score} selection={selection} run={run} select={select} />}
+      </div>
     </div>
   );
 }
 
 /** iPad：音を選んだときだけ下に出す。「閉じる」で選択をやめてカーソルに戻る */
-export function BottomSheet({
-  score,
-  selection,
-  onClose,
-  run,
-  select,
-}: {
-  score: Score;
-  selection: Selection;
-  onClose(): void;
-  run?: (command: Command) => boolean;
-  select?: (selection: Selection) => void;
-}) {
+export function BottomSheet({ onClose, ...props }: InspectorProps & { onClose(): void }) {
   return (
     <aside className="sheet" aria-label="選んだ音" data-testid="bottom-sheet">
       <div className="sheet-head">
@@ -58,7 +47,7 @@ export function BottomSheet({
           閉じる
         </button>
       </div>
-      <Inspector score={score} selection={selection} run={run} select={select} />
+      <Inspector {...props} />
     </aside>
   );
 }

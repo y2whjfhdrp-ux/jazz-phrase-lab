@@ -258,3 +258,38 @@ body {
     margin-left: 0;
   }
 }
+/* A3 小節の欄（右パネル・下のシート） */
+.measure-tools {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.measure-tools h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.measure-tools label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.measure-tools select,
+.measure-tools button {
+  min-height: 44px;
+  font-size: 16px;
+}
+.measure-tools .clef,
+.measure-tools .measure-edit {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.measure-tools [aria-checked='true'] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+}

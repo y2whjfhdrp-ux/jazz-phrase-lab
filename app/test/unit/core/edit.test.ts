@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply, handlers, makeContext } from '../../../src/core/edit/apply';
 import { Command, OWNER } from '../../../src/core/edit/commands';
+import { notImplemented } from '../../../src/core/edit/types';
 import { P, emptyScore } from './fixtures';
 
 describe('編集コマンドの一覧と処理表', () => {
@@ -10,10 +11,10 @@ describe('編集コマンドの一覧と処理表', () => {
     expect(Object.keys(handlers).sort()).toEqual([...all].sort());
   });
   it('中身のまだない処理は「まだ作っていません」と断り、楽譜は変えない', () => {
-    const s = emptyScore();
-    const r = apply(s, { type: 'score.setClef', clef: 'bass' });
+    // A1〜A5の中身がそろったので、S1の「空の処理」を直接呼んで確かめる
+    const r = notImplemented('A9')(emptyScore(), { type: 'x' });
     expect(r).toMatchObject({ ok: false, code: 'not-implemented' });
-    if (!r.ok) expect(r.message).toContain('A3');
+    if (!r.ok) expect(r.message).toContain('A9');
   });
   it('形の違うコマンドは断る', () => {
     const r = apply(emptyScore(), { type: 'note.enter', at: -1, len: 960, pitch: null, mode: 'overwrite' } as Command);

@@ -78,7 +78,7 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     s.dispatch({ kind: 'select', selection: { kind: 'cursor', at: first ?? 0 } });
   };
 
-  // A4：右パネル・下のシートの部品が選択を戻すとき
+  // A3・A4：右パネル・下のシートの部品が選択を戻すとき
   const select = (selection: typeof sel) => s.dispatch({ kind: 'select', selection });
 
   return (
