@@ -1,10 +1,10 @@
 // 編集タブ。設計文書§2の並び：上のバー → 入力ツールバー → 楽譜（PCは右にパネル）→ 画面鍵盤（→ iPadは下のシート）。
 // 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
 // 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
-import { enterCommand, keyboardInput } from '../input/keyboard';
+import { keyboardInput } from '../input/keyboard';
 import { Piano } from '../input/piano';
 import { touchInput } from '../input/touch-input';
 import type { InputContext } from '../input/types';
@@ -13,7 +13,7 @@ import type { EditorStore, SaveStatus } from '../state/editor';
 import { HistoryButtons } from './EditTools';
 import { BottomSheet, Inspector } from './Inspector';
 import { ScoreView } from './ScoreView';
-import { ViewControls } from './ViewControls';
+import { Toolbar, type Tool } from './Toolbar';
 import { useCoarse, useSidePanel, useTheme, useViewSettings } from './view-settings';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
@@ -23,20 +23,19 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   saving: '保存中…',
   error: '× 保存できません',
 };
-const DURATIONS: { len: number; label: string; key: string }[] = [
-  { len: 3840, label: '全', key: '7' },
-  { len: 1920, label: '2分', key: '6' },
-  { len: 960, label: '4分', key: '5' },
-  { len: 480, label: '8分', key: '4' },
-  { len: 240, label: '16分', key: '3' },
-];
-
 export function EditTab({ store, player }: { store: EditorStore; player: Player }) {
   const s = useStore(store);
   const coarse = useCoarse();
   const side = useSidePanel();
   const theme = useTheme();
   const [view, setView] = useViewSettings(coarse);
+  // 入力（タップで音を入れる）か選択（タップで音を選ぶ）か（E1）。入力部品は最初の ctx を持ち続けるので ref で渡す
+  const [tool, setToolState] = useState<Tool>('input');
+  const toolRef = useRef<Tool>('input');
+  const setTool = (t: Tool) => {
+    toolRef.current = t;
+    setToolState(t);
+  };
 
   // 入力部品に渡す「今の状態の窓口」
   const ctx: InputContext = {
@@ -45,7 +44,10 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
     duration: () => store.getState().duration,
     mode: () => store.getState().mode,
     hits: () => store.getState().hits,
+    tool: () => toolRef.current,
   };
+  // 上書き／挿入（E1）。A5で作った dispatch の setMode に送る
+  const setMode = (mode: 'overwrite' | 'insert') => store.getState().dispatch({ kind: 'setMode', mode });
 
   useEffect(() => {
     if (!s.phrase) return;
@@ -103,36 +105,8 @@ export function EditTab({ store, player }: { store: EditorStore; player: Player 
         </button>
       </header>
 
-      {/* 入力ツールバー：音価。本番の並び（付点・♯♭・▲▼・挿入など）はA1・C3 */}
-      <section className="toolbar" aria-label="入力">
-        <div className="group" role="radiogroup" aria-label="音価">
-          {DURATIONS.map((d) => (
-            <button
-              key={d.len}
-              type="button"
-              role="radio"
-              aria-checked={s.duration === d.len}
-              title={`キー ${d.key}`}
-              onClick={() => s.dispatch({ kind: 'setDuration', len: d.len })}
-            >
-              {d.label}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          data-testid="rest"
-          title="キー 0"
-          onClick={() => {
-            const command = enterCommand(ctx, null);
-            if (command) s.dispatch({ kind: 'command', command });
-          }}
-        >
-          休符
-        </button>
-        {/* 表示の切り替え（C3）。右端に寄せる */}
-        <ViewControls view={view} onChange={setView} />
-      </section>
+      {/* 入力ツールバー（E1）。中身は Toolbar.tsx */}
+      <Toolbar s={s} ctx={ctx} tool={tool} setTool={setTool} setMode={setMode} view={view} setView={setView} />
 
       {s.message && (
         <p className="message" role="alert" data-testid="message">

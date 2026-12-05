@@ -18,6 +18,17 @@ import { placeName } from './selection-info';
 import './chord-tools.css';
 
 const SYMBOLS = ['△', '-', 'ø', '°', '♭', '♯', '/', '(', ')'];
+/** E1：根音ボタン（守谷さんの要望。異名同音も分けて1タップ）。上の段は幹音、下の段は♯・♭ */
+const ROOTS_NATURAL = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+const ROOTS_ALTERED = ['C♯', 'D♭', 'D♯', 'E♭', 'F♯', 'G♭', 'G♯', 'A♭', 'A♯', 'B♭'];
+const ROOT_RE = /^\s*[A-Ga-g](?:bb|##|b|#|♭|♯)?/;
+
+/** 欄の文字の根音だけを置き換える（種類・ベース音はそのまま。空なら根音だけ） */
+export function withRoot(text: string, root: string): string {
+  const m = ROOT_RE.exec(text);
+  return m ? root + text.slice(m[0].length) : root + text.trimStart();
+}
+
 const KINDS = ['△7', '-7', '7', 'ø7', '°7', '6', '-6', '7sus4', '7(♭9)', '7(♯11)', '△7(♯11)', '-△7'];
 
 /** 選択からコードを置く位置を決める */
@@ -142,8 +153,13 @@ export function ChordTools({
   };
   /** 候補ボタン：根音はそのまま、種類だけ置き換える */
   const kind = (k: string) => {
-    const root = /^\s*[A-Ga-g](?:bb|##|b|#|♭|♯)?/.exec(text)?.[0]?.trim() ?? '';
+    const root = ROOT_RE.exec(text)?.[0]?.trim() ?? '';
     setText(root + k);
+    requestAnimationFrame(() => input.current?.focus());
+  };
+  /** 根音ボタン：根音だけ置き換える（D-7 で E♭ を押すと E♭-7） */
+  const root = (r: string) => {
+    setText(withRoot(text, r));
     requestAnimationFrame(() => input.current?.focus());
   };
   const keepFocus = (e: ReactPointerEvent) => e.preventDefault();
@@ -177,6 +193,20 @@ export function ChordTools({
           {parsed.message}
         </p>
       )}
+      <div className="chord-buttons" aria-label="根音" data-testid="chord-roots">
+        {ROOTS_NATURAL.map((r) => (
+          <button key={r} type="button" data-testid={`chord-root-${r}`} onPointerDown={keepFocus} onClick={() => root(r)}>
+            {r}
+          </button>
+        ))}
+      </div>
+      <div className="chord-buttons" aria-label="根音（♯・♭）">
+        {ROOTS_ALTERED.map((r) => (
+          <button key={r} type="button" data-testid={`chord-root-${r}`} onPointerDown={keepFocus} onClick={() => root(r)}>
+            {r}
+          </button>
+        ))}
+      </div>
       <div className="chord-buttons" aria-label="記号">
         {SYMBOLS.map((s) => (
           <button key={s} type="button" onPointerDown={keepFocus} onClick={() => insert(s)}>

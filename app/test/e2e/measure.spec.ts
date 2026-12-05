@@ -27,6 +27,8 @@ test('A3：小節の欄で拍子・調号・まとめ方・弱起・音部記号
   await expect.poll(() => staves(page)).toBe(4);
   // PCはカーソルを1小節目へ戻す。iPadは直前の音を選ぶと下のシートが出る（↑なので半音上がる）
   await page.keyboard.press(isPc(info) ? 'ArrowLeft' : 'ArrowUp');
+  // E1：iPadの下のシートは「音｜コード｜小節」の切り替え。小節の欄を開く
+  if (!isPc(info)) await press(page, info, 'sheet-tab-measure');
   const tools = page.getByTestId('measure-tools');
   await expect(tools).toBeVisible();
   await expect(tools).toContainText('1小節目');
@@ -83,7 +85,11 @@ test('A3：断られた操作は理由を出し、楽譜は変えない', async 
   await page.goto('./');
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   await page.keyboard.press('c');
-  if (!isPc(info)) await page.keyboard.press('ArrowUp');
+  if (!isPc(info)) {
+    await page.keyboard.press('ArrowUp');
+    // E1：下のシートの「小節」の欄を開く
+    await press(page, info, 'sheet-tab-measure');
+  }
   await page.getByTestId('measure-pickup').selectOption('960');
   // 弱起の小節（曲頭）に音を入れる
   await page.keyboard.press('ArrowLeft');
