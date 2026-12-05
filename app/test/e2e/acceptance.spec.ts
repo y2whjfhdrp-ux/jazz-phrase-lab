@@ -35,7 +35,7 @@ async function savedScore(page: Page): Promise<Score> {
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み', { timeout: 5000 });
   const raw = await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jazz-phrase-lab');
+      const r = indexedDB.open('jpl-device');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });

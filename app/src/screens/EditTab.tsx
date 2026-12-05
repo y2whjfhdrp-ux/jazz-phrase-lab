@@ -1,6 +1,7 @@
 // 編集タブ。設計文書§2の並び：上のバー → 入力ツールバー → 楽譜（PCは右にパネル）→ 画面鍵盤（→ iPadは下のシート）。
 // 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
 // 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
+// Phase 2：上のバーの差し込み口（同期の状態・情報・書き出し・競合の帯）は screens/phrase/slots.tsx。F0の後はこのファイルを書き換えない。
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
@@ -11,6 +12,9 @@ import { touchInput } from '../input/touch-input';
 import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
+import type { PhraseStore } from '../storage/types';
+import { ReadOnlyBanner } from './phrase/ReadOnlyBanner';
+import { ConflictBanner, ExportButton, InfoButton, SyncStatus } from './phrase/slots';
 import { HistoryButtons } from './EditTools';
 import { TitleEditor } from './TitleEditor';
 import { BottomSheet, Inspector } from './Inspector';
@@ -25,7 +29,7 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
   saving: '保存中…',
   error: '× 保存できません',
 };
-export function EditTab({ store, player, onBack }: { store: EditorStore; player: Player; onBack(): void }) {
+export function EditTab({ store, phrases, player, onBack }: { store: EditorStore; phrases: PhraseStore; player: Player; onBack(): void }) {
   const s = useStore(store);
   const coarse = useCoarse();
   const side = useSidePanel();
@@ -64,6 +68,7 @@ export function EditTab({ store, player, onBack }: { store: EditorStore; player:
     return touchInput.start(scoreArea.current, ctx, store.getState().dispatch);
   }, [!!s.phrase, store]);
 
+  const slot = { editor: store, phrases };
   const onHits = useCallback((h: HitMap) => store.getState().setHits(h), [store]);
 
   if (!s.phrase) {
@@ -99,16 +104,20 @@ export function EditTab({ store, player, onBack }: { store: EditorStore; player:
         </button>
         <TitleEditor title={s.phrase.title} onRename={s.rename} />
         <span className={`status status-${s.status}`} data-testid="save-status">
-          {STATUS_TEXT[s.status]}
+          {s.readOnly ? '🔒 読むだけ' : STATUS_TEXT[s.status]}
         </span>
+        <SyncStatus {...slot} />
         <button
           type="button"
           data-testid="save"
-          disabled={s.status === 'saved' || s.status === 'saving'}
+          disabled={s.readOnly || s.status === 'saved' || s.status === 'saving'}
           onClick={() => s.dispatch({ kind: 'save' })}
         >
-          保存
+          {/* 保存に失敗したとき（閉じられなかったときも）は、やり直しを促す（不具合7） */}
+          {s.status === 'error' ? 'もう一度保存' : '保存'}
         </button>
+        <InfoButton {...slot} />
+        <ExportButton {...slot} />
         <HistoryButtons editor={store} />
         <button
           type="button"
@@ -121,6 +130,9 @@ export function EditTab({ store, player, onBack }: { store: EditorStore; player:
           {s.playing ? '■ 停止' : '▶ 再生'}
         </button>
       </header>
+
+      {s.readOnly && <ReadOnlyBanner />}
+      <ConflictBanner {...slot} />
 
       {/* 入力ツールバー（E1）。中身は Toolbar.tsx */}
       <Toolbar s={s} ctx={ctx} tool={tool} setTool={setTool} setMode={setMode} view={view} setView={setView} />

@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { checkScore } from '../../../src/core/model/check';
 import { DEFAULT_NEW, buildScore, createPhrase, duplicatePhrase, listPhrases } from '../../../src/library/phrases';
 import { parseRoute, hrefOf } from '../../../src/library/route';
-import { createLocalStore } from '../../../src/storage/local';
+import { createLocalStore, headOf } from '../../../src/storage/local';
+import { putRaw } from '../storage/helpers';
 
 let n = 0;
 const clock = () => {
@@ -53,7 +54,7 @@ describe('一覧・作成・複製・削除', () => {
     expect((await listPhrases(store)).map((p) => p.title)).toEqual(['無題のフレーズ', 'Blues in F']);
   });
 
-  it('複製は「〇〇のコピー」で楽譜はそのまま、一覧のいちばん上。削除すると消える', async () => {
+  it('複製は「〇〇のコピー」で楽譜はそのまま、一覧のいちばん上。ゴミ箱に入れると一覧から消える', async () => {
     const store = createLocalStore(`lib-${++n}`);
     const deps = { now: clock(), newId: ids() };
     const a = await createPhrase(store, { ...DEFAULT_NEW, title: 'II-V', time: '6/8', pickup: 480 }, deps);
@@ -61,27 +62,31 @@ describe('一覧・作成・複製・削除', () => {
     const c = await duplicatePhrase(store, a.id, deps);
     expect(c.id).not.toBe(a.id);
     expect(c.title).toBe('II-Vのコピー');
-    expect((await store.get(c.id))?.score).toEqual(a.score);
+    expect((await store.get(c.id))?.phrase.score).toEqual(a.score);
     expect((await listPhrases(store)).map((p) => p.title)).toEqual(['II-Vのコピー', 'Other', 'II-V']);
-    await store.remove(a.id);
+    await store.trash(a.id);
     expect((await listPhrases(store)).map((p) => p.title)).toEqual(['II-Vのコピー', 'Other']);
   });
 
-  it('読めないデータは一覧に理由つきで出る（ほかの行はふつうに出る）', async () => {
-    const name = `lib-${++n}`;
-    const store = createLocalStore(name);
-    await createPhrase(store, { ...DEFAULT_NEW, title: 'OK' }, { newId: () => 'ok', now: () => new Date('2026-12-05T00:00:00Z') });
-    // 壊れたデータを直接書き込む（楽譜の小節がない）
-    const db = new Dexie(name);
-    db.version(1).stores({ phrases: 'id, updatedAt' });
-    await db.table('phrases').put({ id: 'bad', title: '壊れた', score: { nope: 1 }, createdAt: '2026-12-05T01:00:00.000Z', updatedAt: '2026-12-05T01:00:00.000Z' });
-    db.close();
+  it('読めないデータは理由つき・新しい版のデータは読むだけで一覧に出る。どちらも複製できない', async () => {
+    const legacy = `lib-old-${++n}`;
+    // Phase 1のDBに壊れたデータ（楽譜の小節がない）を置いておき、引っ越しで写す
+    const old = new Dexie(legacy);
+    old.version(1).stores({ phrases: 'id, updatedAt' });
+    await old.table('phrases').put({ id: 'bad', title: '壊れた', score: { nope: 1 }, createdAt: '2026-12-05T01:00:00.000Z', updatedAt: '2026-12-05T01:00:00.000Z' });
+    old.close();
+    const store = createLocalStore(`lib-${++n}`, { legacy });
+    const ok = await createPhrase(store, { ...DEFAULT_NEW, title: 'OK' }, { newId: () => 'ok', now: () => new Date('2026-12-05T00:00:00Z') });
+    await putRaw(`lib-${n}`, 'phrases', [{ ...ok, id: 'new', title: '新しい版', schema: 9, updatedAt: '2026-12-05T02:00:00.000Z' }]);
+    await putRaw(`lib-${n}`, 'heads', [{ ...headOf({ ...ok, id: 'new', title: '新しい版', schema: 9, updatedAt: '2026-12-05T02:00:00.000Z' }) }]);
     const list = await listPhrases(store);
-    expect(list.map((p) => [p.title, !!p.problem])).toEqual([
-      ['壊れた', true],
-      ['OK', false],
+    expect(list.map((p) => [p.title, !!p.problem, p.readOnly])).toEqual([
+      ['新しい版', false, true],
+      ['壊れた', true, false],
+      ['OK', false, false],
     ]);
     await expect(duplicatePhrase(store, 'bad')).rejects.toThrow();
+    await expect(duplicatePhrase(store, 'new')).rejects.toThrow('複製できません');
   });
 });
 
@@ -92,5 +97,11 @@ describe('画面の切り替え（URLの#）', () => {
     expect(parseRoute('#/phrase/abc-1')).toEqual({ name: 'phrase', id: 'abc-1' });
     expect(parseRoute(hrefOf({ name: 'phrase', id: 'a b' }))).toEqual({ name: 'phrase', id: 'a b' });
     expect(parseRoute('#/phrase/')).toEqual({ name: 'library' });
+  });
+  it('Phase 2の画面もURLで行き来できる（知らないURLは一覧）', () => {
+    for (const r of [{ name: 'login' }, { name: 'trash' }, { name: 'settings' }, { name: 'selftest' }, { name: 'conflict', id: 'a/b' }] as const)
+      expect(parseRoute(hrefOf(r))).toEqual(r);
+    expect(hrefOf({ name: 'conflict', id: 'x' })).toBe('#/phrase/x/conflict');
+    expect(parseRoute('#/unknown')).toEqual({ name: 'library' });
   });
 });

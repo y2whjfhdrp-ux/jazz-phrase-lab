@@ -1,6 +1,9 @@
 // 編集画面で共有する状態（Zustand）。設計文書§4.1の state。
 // 今のフレーズ・カーソル・選んだ音価・保存状態・再生中かを1か所で持つ。
 // Undo/Redo・コピー・区間の選択（A5）：編集が成功するたびに、前の楽譜をまるごと履歴に積む（設計文書§2。上限100回）。
+// 開く・閉じる（Phase 2設計§4.4、不具合7）：開くたびに通し番号を付け、後から読み終わった古い結果は捨てる。
+//   前のフレーズの保存に失敗したら、次を開かずに理由を出す（黙って捨てない）。
+// 読むだけ（§3.3の①）：新しい版のアプリで保存されたフレーズは、表示だけして編集・名前変更・保存をしない。
 import { createStore } from 'zustand/vanilla';
 import { apply } from '../core/edit/apply';
 import type { Command } from '../core/edit/commands';
@@ -38,6 +41,8 @@ export interface EditorState {
   status: SaveStatus;
   /** 画面に出すお知らせ（断った理由・エラー） */
   message: string;
+  /** 新しい版のアプリで保存されたフレーズ：読むだけ */
+  readOnly: boolean;
   playing: boolean;
   /** 最後に描いた対応表（入力部品がタップ位置を調べるのに使う） */
   hits: HitMap | undefined;
@@ -49,10 +54,13 @@ export interface EditorState {
   /** iPadの「ここから区間」：区間の始まり。次に選んだ音までを区間にする */
   rangeFrom: number | null;
 
-  /** フレーズを開く（D1：一覧から）。履歴・選択は空から */
-  open(id: string): Promise<void>;
-  /** 保存してから閉じる（一覧へ戻るとき） */
-  close(): Promise<void>;
+  /**
+   * フレーズを開く（D1：一覧から）。履歴・選択は空から。
+   * 開けたら true。前のフレーズを保存できずに閉じられなかったとき・後から別の open/close が来たときは false
+   */
+  open(id: string): Promise<boolean>;
+  /** 保存してから閉じる（一覧へ戻るとき）。保存に失敗したら閉じずに false */
+  close(): Promise<boolean>;
   /** フレーズ名を変える（自動保存される） */
   rename(title: string): void;
   /** 入力部品から来たものを処理する */
@@ -78,8 +86,12 @@ export interface EditorDeps {
   now?: () => Date;
 }
 
+export const READ_ONLY_MESSAGE = 'このフレーズは新しい版のアプリで保存されたため、読むだけです（再読み込みしてアプリを更新してください）';
+
 export function createEditorStore({ store, player, now = () => new Date() }: EditorDeps) {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  /** 開く・閉じるの通し番号。番号が変わっていたら、読み終わった結果を使わない */
+  let gen = 0;
 
   return createStore<EditorState>()((set, get) => {
     const scheduleSave = () => {
@@ -90,6 +102,25 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       const p = get().phrase!;
       set({ phrase: { ...p, score }, selection, status: 'dirty', message, rangeFrom: null });
       scheduleSave();
+    };
+    /** 読むだけのときは理由を出して true */
+    const blocked = () => {
+      if (!get().readOnly) return false;
+      set({ message: READ_ONLY_MESSAGE });
+      return true;
+    };
+    /** 保存してから閉じる（通し番号は呼ぶ側で進める） */
+    const closeNow = async (): Promise<boolean> => {
+      if (get().playing) {
+        player.stop();
+        set({ playing: false });
+      }
+      if (get().phrase) await get().save();
+      // 保存に失敗したら閉じない（編集した分を失わないように）
+      if (get().status === 'error' && get().phrase) return false;
+      clearTimeout(timer);
+      set({ phrase: null, readOnly: false, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined });
+      return true;
     };
     const now_ = (): Snapshot => ({ score: get().phrase!.score, selection: get().selection });
     /** 選択の頭（貼る位置・区間の始まり） */
@@ -105,6 +136,7 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       mode: 'overwrite',
       status: 'loading',
       message: '',
+      readOnly: false,
       playing: false,
       hits: undefined,
       past: [],
@@ -113,34 +145,47 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       rangeFrom: null,
 
       async open(id) {
-        if (get().phrase?.id === id) return;
-        await get().close();
-        set({ phrase: null, status: 'loading', message: '' });
+        const my = ++gen;
+        if (get().phrase?.id === id) return true;
+        if (!(await closeNow())) {
+          set({ message: `前のフレーズを保存できなかったので、閉じずに残しました。「もう一度保存」を押してください（${get().message}）` });
+          return false;
+        }
+        if (my !== gen) return false;
+        set({ phrase: null, readOnly: false, status: 'loading', message: '' });
         try {
-          const phrase = await store.get(id);
-          if (!phrase) {
+          const loaded = await store.get(id);
+          // 読んでいる間に別のフレーズを開いた・閉じた：この結果は捨てる
+          if (my !== gen) return false;
+          if (!loaded) {
             set({ status: 'error', message: 'このフレーズは見つかりません（削除されたかもしれません）' });
-            return;
+            return false;
           }
-          set({ phrase, selection: { kind: 'cursor', at: 0 }, status: 'saved', message: '', past: [], future: [], rangeFrom: null });
+          set({
+            phrase: loaded.phrase,
+            readOnly: loaded.readOnly,
+            selection: { kind: 'cursor', at: 0 },
+            status: 'saved',
+            message: '',
+            past: [],
+            future: [],
+            rangeFrom: null,
+          });
+          return true;
         } catch (e) {
+          if (my !== gen) return false;
           set({ status: 'error', message: `フレーズを開けません：${(e as Error).message}` });
+          return false;
         }
       },
 
       async close() {
-        if (get().playing) {
-          player.stop();
-          set({ playing: false });
-        }
-        if (get().phrase) await get().save();
-        // 保存に失敗したら閉じない（編集した分を失わないように）
-        if (get().status === 'error' && get().phrase) return;
-        clearTimeout(timer);
-        set({ phrase: null, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined });
+        gen++;
+        return closeNow();
       },
 
       rename(title) {
+        if (blocked()) return;
         const p = get().phrase;
         const t = title.trim();
         if (!p || !t || t === p.title) return;
@@ -150,7 +195,7 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
 
       run(command) {
         const p = get().phrase;
-        if (!p) return false;
+        if (!p || blocked()) return false;
         const r = apply(p.score, command);
         if (!r.ok) {
           set({ message: r.message });
@@ -164,7 +209,7 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       undo() {
         const past = get().past;
         const prev = past[past.length - 1];
-        if (!get().phrase || !prev) return;
+        if (!get().phrase || !prev || blocked()) return;
         set({ past: past.slice(0, -1), future: [...get().future, now_()] });
         setScore(prev.score, prev.selection);
       },
@@ -172,7 +217,7 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       redo() {
         const future = get().future;
         const next = future[future.length - 1];
-        if (!get().phrase || !next) return;
+        if (!get().phrase || !next || blocked()) return;
         set({ future: future.slice(0, -1), past: [...get().past, now_()].slice(-HISTORY_LIMIT) });
         setScore(next.score, next.selection);
       },
@@ -247,15 +292,18 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       async save() {
         clearTimeout(timer);
         const p = get().phrase;
-        if (!p || get().status === 'saved') return;
+        if (!p || get().status === 'saved' || get().readOnly) return;
         const saving = { ...p, updatedAt: now().toISOString() };
         set({ status: 'saving' });
         try {
-          await store.save(saving);
-          // 保存中に次の編集が入っていたら「未保存」のまま
-          if (get().phrase?.score === p.score && get().phrase?.title === p.title) set({ phrase: { ...get().phrase!, updatedAt: saving.updatedAt }, status: 'saved' });
+          const stored = await store.save(saving);
+          // 保存中に次の編集が入っていたら「未保存」のまま。別のフレーズに替わっていたら触らない
+          const cur = get().phrase;
+          if (cur?.id !== p.id) return;
+          if (cur.score === p.score && cur.title === p.title) set({ phrase: { ...cur, updatedAt: stored.updatedAt, meta: stored.meta, sync: stored.sync }, status: 'saved' });
           else set({ status: 'dirty' });
         } catch (e) {
+          if (get().phrase?.id !== p.id) return;
           set({ status: 'error', message: `保存できません：${(e as Error).message}` });
         }
       },

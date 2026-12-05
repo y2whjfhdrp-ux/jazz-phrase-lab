@@ -8,7 +8,7 @@
 | 編集コマンド `Command` | `src/core/edit/commands.ts`（種類）・`apply.ts`（入口）・`handlers/a1〜a5.ts`（処理表）・`selection.ts`（選択の計算、A5） | A1〜A5 |
 | 描画 `render` | `src/render/types.ts`（約束・位置の対応表 `HitMap`）・`score-render.ts`（B1）・`hit.ts`（対応表を引く道具）・`marks.ts`（選択・カーソル・再生位置の表示、B2） | B1・B2で完成 |
 | 入力 `InputSource` | `src/input/types.ts`（POC-03の指の数値 `TOUCH` もここ）・`keyboard.ts`・`piano.tsx`（C2）・`touch.ts`・`touch-input.ts`（C1）・`pitch.ts` | C1・C2で完成 |
-| 保存 `PhraseStore` | `src/storage/types.ts`・`local.ts`（端末内、S2で完成）。一覧・新規作成・複製は `src/library/phrases.ts`（D1） | Phase 2でクラウド同期に差し替え |
+| 保存 `PhraseStore` | `src/storage/types.ts`（版2の約束、F0）・`migrate.ts`（読み替え）・`local.ts`（端末のDB）。一覧・新規作成・複製は `src/library/phrases.ts`（D1） | 同期の中身はF1・G1・G2（下の「Phase 2の境目」） |
 | 再生 `Player` | `src/audio/types.ts`・`player.ts`（S2）、時間計算 `src/core/timeline/timeline.ts`（POC-06の移植） | Phase 3 |
 
 ## 楽譜データ
@@ -94,6 +94,113 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 
 - 画面の切り替えは `src/library/route.ts`（URLの「#」の後ろ）。サーバーの設定はいらず、再読み込みで同じ画面に戻る。`App.tsx` が #の変化を見て `editor.open(id)`／`close()` を呼ぶ。
 - 新規作成は `library/phrases.ts` の `createPhrase`。楽譜は `newScore` に `score.setClef`・`score.setPickup` の編集コマンドを当てて作る（編集画面と同じ規則）。最初の値は `DEFAULT_NEW`（4/4・ハ長調・ト音・弱起なし・4小節）。
-- 一覧（`listPhrases`）は1件ずつ中身を確かめ、読めないものは理由（`problem`）つきで出す。開く・複製はできず、削除だけできる。
+- 一覧（`listPhrases`）は要約の表（`heads`）だけを読む（Phase 2 F0）。読めないものは理由（`problem`）つきで出し、開く・複製はできず、ゴミ箱にだけ入れられる。新しい版のデータは「🔒 読むだけ」。
 - フレーズ名は編集画面の上のバーで押して変える（`screens/TitleEditor.tsx`）。入力欄の中の文字キーは楽譜の入力に使われない。
 - e2eで編集画面から始めるテストは `test/e2e/helpers.ts` の `newPhrase(page)` で新しいフレーズを作って入る。
+
+## Phase 2の境目（F0で決めた約束）
+
+設計文書 [Phase 2設計](../../docs/phase2-design.md) の§3・§4.4・§6.4・§7をコードにしたもの。波1・波2の作業（G1・L1・X1・G2・L2・X2）はここを入口にする。
+
+### 保存データの形（版2）
+
+| 項目 | 中身 |
+| --- | --- |
+| `schema` | 形の版番号。今は `SCHEMA = 2`（`storage/types.ts`） |
+| `title`・`score`・`createdAt`・`updatedAt` | Phase 1のまま（登録日＝`createdAt`） |
+| `meta` | 演奏者・出典曲・アルバム・スケール・技法・タグ・参考音源（URL・開始の秒・メモ）・コード進行。**コード進行（`progression`）は `save` のたびに楽譜から作り直す**（`core/chord/progression.ts`）。手で書いても上書きされる |
+| `deleted` | ゴミ箱の印。中身は消さない |
+| `sync` | 端末だけの同期の記録：`rev`（クラウドの版、未送信は0）・`dirty`（送信待ち）・`pendingOp`（送りかけの送信番号）・`conflict`。`save`・`trash`・`restore` は `dirty: true` にする。それ以外はF1・G1が書く |
+
+- 外側と `meta`・`sync` は **知らない項目を落とさない**（Zodの `looseObject`）。新しい版のアプリが足した項目は、古いアプリで保存し直しても残る。楽譜（`Score`）は今までどおり厳密（`strictObject`）。
+- 見本：`test/fixtures/stored/v1.json`（Phase 1の形）・`v2.json`。
+
+### 保存データの形を変えるとき（Phase 3以降も同じ）
+
+1. `SCHEMA` を1つ上げ、`storage/types.ts` の形を変える。
+2. `storage/migrate.ts` の `STEPS` に「前の版→新しい版」の1段を足す（読み替えはここの1か所だけ）。
+3. `test/fixtures/stored/v<新しい版>.json` を足し、`test/unit/storage/helpers.ts` の `STORED_VERSIONS` に加える（「どの古い版を読んでも今の版になる」テストが自動で回る）。
+4. 索引や表を足すときだけ、`storage/local.ts` の Dexie の版（`this.version(n)`）を上げる。項目を足すだけなら上げなくてよい。
+5. クラウドの表の `schema` 列と、古いアプリからの上書きを断る関数（F1）も合わせる。
+
+### 新しい版のデータ・壊れたデータ（§3.3の①②）
+
+| データ | `migrate` の答え | 一覧 | 開くと |
+| --- | --- | --- | --- |
+| 知っている版 | `ok`（今の版に読み替え済み） | ふつう | 編集できる |
+| 自分より新しい版 | `newer` | 「🔒 読むだけ（アプリを更新してください）」。複製・ゴミ箱はなし | 楽譜は見える（読める範囲で）。編集・名前変更・保存はしない（`editor.readOnly`）。帯に「再読み込みして更新」 |
+| 壊れている | `broken`（理由つき） | 理由を出す。開く・複製はできず、ゴミ箱には入れられる | 「開けません（理由）」 |
+
+`save`・`trash`・`restore` は、新しい版のデータには `ReadOnlyError` で断る（端末の守り。クラウドの守りはF1）。
+
+### 端末のDB（`storage/local.ts`）
+
+- 名前は `jpl-device`（`DEVICE_DB`）。Phase 1のDB（`jazz-phrase-lab`、`LEGACY_DB`）は **書き換えない**。最初に開いたときに中身を版2へ読み替えて写し、`meta` の表に `legacyImported` の印を付ける（2回目は写さない。写し済みのidは上書きしない）。ログイン後の本人ごとのDBへの引っ越し（F1）は、同じ写し方を使う。
+- 表：`phrases`（1件の全部）・`heads`（一覧用の要約）・`outbox`（送信待ち、G1）・`conflicts`（競合の版、G2）・`meta`（印など）。`phrases` と `heads` は1回の書き込みで一緒に更新する。
+- Dexieはトランザクションの中で投げたエラーを包み直すので、断るときは印を返して外で投げる（`save` の書き方）。
+
+### 保存の窓口（`PhraseStore` 版2）
+
+| 操作 | F0の中身 | 中身を書く作業 |
+| --- | --- | --- |
+| `heads()` | 要約を全部（ゴミ箱の中も、新しい順）。楽譜は読まない | L1（遅延描画・プレビュー） |
+| `get(id)` | `{ phrase, readOnly }`。壊れていれば `BrokenPhraseError` | — |
+| `save(phrase)` | 検査→コード進行を作る→送信待ちで保存。保存したものを返す | G1（送信） |
+| `trash(id)`・`restore(id)` | 削除の印を付ける・外す | L3（ゴミ箱の画面） |
+| `subscribe(id か null, 関数)` | Dexieの `liveQuery`。同じタブ・**別のタブ**の書き込みで呼ぶ（自分の保存でも呼ばれる）。一覧は `null` で受けて読み直している | G2（編集画面が受け取る：§4.2） |
+| `status()` | `{ kind: 'local' }`（まだクラウドにつないでいない） | F1・G1 |
+| `conflicts(id)`・`resolve(...)` | 空・「まだ作っていません」 | G2 |
+
+### 開く・閉じるの順番（不具合7、§4.4）
+
+- `editor.open(id)` は開くたびに通し番号を進め、読み終わったときに番号が変わっていたら結果を捨てる（`false` を返す）。`close()` も番号を進める。
+- 前のフレーズの保存に失敗したら、`open`・`close` は閉じずに `false` を返し、理由と「もう一度保存」を出す。`App.tsx` はURLをそのフレーズに戻す（黙って捨てない）。
+
+### 画面と差し込み口（各作業は自分のファイルだけを書く）
+
+| URL・場所 | ファイル | 作業 |
+| --- | --- | --- |
+| 画面の登録 | `library/route.ts`・`App.tsx`（F0で全部登録済み。触らない） | — |
+| `#/login` | `screens/settings/Login.tsx` | F1・L3 |
+| `#/selftest` | `screens/settings/SelfTest.tsx` | F1 |
+| `#/trash`・`#/settings` | `screens/settings/Trash.tsx`・`Settings.tsx` | L3 |
+| `#/phrase/<id>/conflict` | `screens/conflict/Conflict.tsx` | G2 |
+| 一覧の行 | `screens/library/PhraseList.tsx` | L1 |
+| 検索欄・絞り込み・並べ替え | `screens/library/SearchBox.tsx`（`onFilter` で結果を返す） | L2 |
+| 「MusicXMLを読み込む」 | `screens/library/ImportButton.tsx` | X1 |
+| 上のバー：同期の状態 | `screens/phrase/slots.tsx` の `SyncStatus` | F1 |
+| 上のバー：情報（メタデータ） | 同 `InfoButton` | L2 |
+| 上のバー：書き出し | 同 `ExportButton` | X2 |
+| 競合の帯 | 同 `ConflictBanner` | G2 |
+
+`screens/phrase/slots.tsx` の部品は、1つの作業が中身を大きく書くなら同じフォルダーに自分のファイル（例：`SyncStatus.tsx`）を作り、`slots.tsx` はそこから読み込む1行だけに直す。`EditTab.tsx`・`Library.tsx` はF0の後は書き換えない。
+
+### 共通の道具の置き場所（同じものを別々に作らない）
+
+作業の方針案には「使う共通の道具」の欄を入れる。新しく共通の道具を作ったら、この表に1行足す。
+
+| 道具 | 場所 |
+| --- | --- |
+| 選択→位置（選んだものの頭・区間） | `core/edit/selection.ts` の `selectionStart`・`selectionSpan` |
+| コードネームの文字（表示・検索の両方） | `render/chord-text.ts` の `chordText` |
+| コードネームの読み取り（`Dm7`・`D-7` を同じ形に） | `core/chord/parse.ts` の `parseChord` |
+| コード進行の文字（メタデータ・検索） | `core/chord/progression.ts` の `progressionOf` |
+| 音名→音高（オクターブの決め方・調号） | `input/pitch.ts` |
+| 拍子・小節の長さ・16小節の上限 | `core/model/tick.ts` |
+| 楽譜の検査（外から来たデータは必ず通す） | `core/model/check.ts` の `parseScore` |
+| 保存データの読み替え・版の判定 | `storage/migrate.ts` の `migrate`・`schemaOf` |
+| 新しいフレーズの作成・複製 | `library/phrases.ts` の `createPhrase`・`duplicatePhrase` |
+| 日時の表示（日本時間） | `screens/library/PhraseList.tsx` の `when`（2か所目で使うときに共通の場所へ移す） |
+
+### 練習の記録を後から足すときの規則（§3.6）
+
+- 練習の記録（再生した・12キー練習をした・◯△×の自己評価など）は、**フレーズの1件（`phrases`）の中に書かない**。書き換えのたびに版が上がり、PCとiPadで練習しただけで競合になるため。
+- 別の表に「起きたことを足していくだけ」の形で持つ（例：`practice_events`：id・フレーズのid・日時・種類・値・キー・BPM・時間・端末）。同期は送るだけ・取り込むだけで、版番号の仕組みはいらない。文字の入力はさせない前提。
+- Phase 2では作らない（Phase 3の再生・Phase 5の12キー練習で足す）。
+
+### テスト（Phase 2で常設にしたもの）
+
+- **編集の芯への乱数テスト**：`test/unit/core/fuzz.test.ts`。27種類すべてのコマンドを空の楽譜とX01〜X05に約2万手（約4秒）。例外・約束破り・元の楽譜の書き換え・理由のない断りがないこと。F0で見つけた小さな食い違い2件（音を選んだ選択が分け直しの後に消えた音を指すことがある／楽譜の終わりで挿入するとカーソルが終わりより後ろになる）は、楽譜は壊れないので数えるだけにしてある。
+- **WebKit（Safariのエンジン）**：`PW_WEBKIT=1` のときだけ、iPad横の大きさ（`webkit-ipad-landscape`）で全部の画面テストを回す。GitHubの自動テストでは毎回回る。Claudeの作業場所には入れられないので、WebKitだけで落ちたらGitHubの結果を見て直す。
+- **保存**：`test/unit/storage/`（読み替え・端末のDB・引っ越し・読むだけ・別のタブの知らせ）、`test/unit/state/editor.test.ts`（開く・閉じるの順番と失敗）、`test/e2e/phase2-f0.spec.ts`（画面のURL・読むだけ・別のタブ）。
+

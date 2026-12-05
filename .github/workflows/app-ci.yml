@@ -26,7 +26,7 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,12 +44,14 @@ jobs:
         env:
           # 画面に出すコミット（PRではPRの最新コミット）
           COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: ブラウザーを用意（Playwright）
-        run: npx playwright install --with-deps chromium
+      - name: ブラウザーを用意（Playwright：ChromiumとSafariのエンジンWebKit）
+        run: npx playwright install --with-deps chromium webkit
       - name: 画面の自動確認（Playwright）
         run: npm run e2e
         env:
           CI: 'true'
+          # WebKit（Safariのエンジン）でもiPad横の大きさで回す（Phase 2 F0）
+          PW_WEBKIT: '1'
       - name: 画面の画像とレポートを保存
         if: always()
         uses: actions/upload-artifact@v4

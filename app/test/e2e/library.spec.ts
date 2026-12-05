@@ -15,7 +15,7 @@ function watchErrors(page: Page) {
 async function stored(page: Page, id: string) {
   return page.evaluate(async (id) => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jazz-phrase-lab');
+      const r = indexedDB.open('jpl-device');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });
@@ -25,7 +25,7 @@ async function stored(page: Page, id: string) {
       r.onerror = () => ng(r.error);
     });
     db.close();
-    return v as { title: string; score: { clef: string; keys: { fifths: number }[]; measures: { time: string; len: number; pickup?: boolean }[]; events: { pitch?: unknown }[] } } | undefined;
+    return v as { title: string; deleted: boolean; schema: number; score: { clef: string; keys: { fifths: number }[]; measures: { time: string; len: number; pickup?: boolean }[]; events: { pitch?: unknown }[] } } | undefined;
   }, id);
 }
 const idOf = (page: Page) => decodeURIComponent(new URL(page.url()).hash.replace('#/phrase/', ''));
@@ -103,7 +103,8 @@ test('複製は「〇〇のコピー」で中身も同じ。削除は「本当�
   await expect(rows(page)).toHaveCount(1);
   await expect(rows(page).first()).toContainText('II-V');
   await expect(rows(page).first()).not.toContainText('コピー');
-  expect(await stored(page, copyId!)).toBeUndefined();
+  // ゴミ箱に入れただけ：中身は残り、印が付く
+  expect((await stored(page, copyId!))!.deleted).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -130,27 +131,45 @@ test('名前の変更：フレーズ名を押して入力（文字キーは音�
   expect(errors).toEqual([]);
 });
 
-test('読めないデータは一覧に理由つきで出て、開けないが削除はできる', async ({ page }) => {
+test('Phase 1のフレーズは版2に読み替えて写る。読めないデータは理由つきで出て、開けないがゴミ箱には入れられる', async ({ page }) => {
   await page.goto('./');
+  await expect(page.getByTestId('library-empty')).toBeVisible();
+  // Phase 1のDB（jazz-phrase-lab）に、Phase 1の形のフレーズ1件と壊れたデータ1件を置く
   await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jazz-phrase-lab');
+      const r = indexedDB.open('jazz-phrase-lab', 10);
+      r.onupgradeneeded = () => r.result.createObjectStore('phrases', { keyPath: 'id' }).createIndex('updatedAt', 'updatedAt');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });
+    const score = {
+      version: 1, clef: 'treble', referenceKey: null,
+      measures: [{ at: 0, len: 3840, time: '4/4' }], keys: [{ measure: 0, fifths: 0 }], analysisKeys: [],
+      events: [{ id: 'n1', at: 0, len: 3840, rest: true, measureRest: true }],
+      chords: [{ id: 'c1', at: 0, root: { step: 'D', alter: 0 }, kind: 'minor-seventh' }, { id: 'c2', at: 1920, root: { step: 'G', alter: 0 }, kind: 'dominant' }],
+      slurs: [],
+    };
     await new Promise<void>((ok) => {
       const tx = db.transaction('phrases', 'readwrite');
-      tx.objectStore('phrases').put({ id: 'bad', title: '壊れた', score: {}, createdAt: '2026-12-05T00:00:00.000Z', updatedAt: '2026-12-05T00:00:00.000Z' });
+      tx.objectStore('phrases').put({ id: 'old', title: 'Phase 1のフレーズ', score, createdAt: '2026-12-05T00:00:00.000Z', updatedAt: '2026-12-05T00:00:00.000Z' });
+      tx.objectStore('phrases').put({ id: 'bad', title: '壊れた', score: {}, createdAt: '2026-12-05T00:00:00.000Z', updatedAt: '2026-12-05T01:00:00.000Z' });
       tx.oncomplete = () => ok();
     });
     db.close();
   });
   await page.reload();
+  await expect(rows(page)).toHaveCount(2);
+  const old = await stored(page, 'old');
+  expect(old!.schema).toBe(2);
+  expect((old as unknown as { meta: { progression: string } }).meta.progression).toBe('D-7 G7');
+
   const row = rows(page).first();
   await expect(row).toHaveAttribute('data-broken', 'true');
   await expect(row.getByTestId('phrase-open')).toBeDisabled();
   await expect(row.getByTestId('phrase-duplicate')).toHaveCount(0);
   await row.getByTestId('phrase-delete').click();
   await row.getByTestId('phrase-delete-confirm').click();
-  await expect(page.getByTestId('library-empty')).toBeVisible();
+  await expect(rows(page)).toHaveCount(1);
+  await rows(page).first().getByTestId('phrase-open').click();
+  await expect(page.getByTestId('title')).toHaveText('Phase 1のフレーズ');
 });
