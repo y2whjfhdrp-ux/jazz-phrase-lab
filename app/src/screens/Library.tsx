@@ -79,6 +79,7 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
       ) : (
         <PhraseList
           items={filtered ?? items}
+          store={store}
           onOpen={onOpen}
           onDuplicate={(it) => act(() => duplicatePhrase(store, it.id), '複製しました')}
           onTrash={(it) => act(() => store.trash(it.id), `「${it.title}」をゴミ箱に入れました`)}
