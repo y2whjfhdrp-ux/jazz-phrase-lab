@@ -100,7 +100,7 @@ for (const name of ['X01', 'X02', 'X03', 'X04', 'X05']) {
     await page.evaluate(
       async ({ name, score }) => {
         const db = await new Promise<IDBDatabase>((ok, ng) => {
-          const r = indexedDB.open('jpl-device');
+          const r = indexedDB.open('jpl-user-00000000-0000-4000-8000-00000000000a');
           r.onsuccess = () => ok(r.result);
           r.onerror = () => ng(r.error);
         });

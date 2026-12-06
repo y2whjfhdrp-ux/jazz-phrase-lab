@@ -9,7 +9,9 @@ export default defineConfig({
   testDir: 'test/e2e',
   outputDir: 'test-results',
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
-  use: { baseURL: 'http://localhost:4173', trace: 'off' },
+  // F1から：一度もログインしていない端末はログイン画面から始まるので、ふだんのテストは「前にログインした人がいる端末」で始める
+  // （ログインの記録はないので通信はしない。端末のDBは jpl-user-<その人>）。同期のテストは test/e2e/fake-cloud.ts でログインした状態を作る
+  use: { baseURL: 'http://localhost:4173', trace: 'off', storageState: 'test/e2e/signed-in.json' },
   webServer: {
     command: 'npm run preview',
     url: 'http://localhost:4173',

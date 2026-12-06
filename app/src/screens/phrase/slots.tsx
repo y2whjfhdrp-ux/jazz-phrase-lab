@@ -8,10 +8,8 @@ export interface SlotProps {
   phrases: PhraseStore;
 }
 
-/** 同期の状態（✓ 同期済み・↑ 送信待ち・⚠ 競合あり・🔒 読むだけ）。F1 */
-export function SyncStatus(_: SlotProps) {
-  return null;
-}
+/** 同期の状態（✓ 同期済み・↑ 送信待ち・⚠ 競合あり）。F1 */
+export { SyncStatus } from './SyncStatus';
 
 /** 「情報」：メタデータの編集（iPadは下のシート、PCは右パネル）。L2 */
 export function InfoButton(_: SlotProps) {

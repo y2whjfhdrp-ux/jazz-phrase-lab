@@ -15,7 +15,7 @@ function watchErrors(page: Page) {
 async function stored(page: Page, id: string) {
   return page.evaluate(async (id) => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jpl-device');
+      const r = indexedDB.open('jpl-user-00000000-0000-4000-8000-00000000000a');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });

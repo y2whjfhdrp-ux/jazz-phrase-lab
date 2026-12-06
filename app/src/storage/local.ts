@@ -43,23 +43,25 @@ export class ReadOnlyError extends Error {
   }
 }
 
-type Raw = Record<string, unknown> & { id: string };
-interface OutboxRow {
+export type Raw = Record<string, unknown> & { id: string };
+/** 送信待ち（送りかけ）の1件：送信番号・フレーズのid・もとにした版・送った中身（同じ番号で送り直すため、中身ごと覚える） */
+export interface OutboxRow {
   op: string;
   id: string;
   rev: number;
+  doc?: Record<string, unknown>;
 }
-interface ConflictRow {
+export interface ConflictRow {
   conflictId: string;
   phraseId: string;
   [k: string]: unknown;
 }
-interface MetaRow {
+export interface MetaRow {
   key: string;
   value: unknown;
 }
 
-class DeviceDb extends Dexie {
+export class DeviceDb extends Dexie {
   phrases!: Table<Raw, string>;
   heads!: Table<PhraseHead, string>;
   outbox!: Table<OutboxRow, string>;
@@ -113,35 +115,89 @@ function readNewer(raw: Raw): Phrase {
   return { ...raw, schema: h.schema, title: h.title, meta: h.meta, score: score.score, createdAt: h.createdAt, updatedAt: h.updatedAt, deleted: h.deleted, sync: sync.success ? sync.data : newSyncInfo() };
 }
 
-export interface LocalStoreOptions {
-  /** 最初に開いたとき、このDB（Phase 1）から読み替えて写す。null なら写さない */
-  legacy?: string | null;
+/** ログインした人ごとの端末のDBの名前（設計§3.4・F1） */
+export const userDbName = (userId: string) => `jpl-user-${userId}`;
+
+/**
+ * 保存のときの同期の記録（F1）。画面が持っている記録は開いたときのもので古いことがあるので、端末のDBの記録を使う。
+ * ただし、開いた後にクラウドから別の版を取り込んでいたら（from＝cloud で版が違う）、画面が見ていた古い版をもとにしたことにする。
+ * そうすると送ったときに競合になり、どちらの版も消えない（黙って上書きしない）。
+ */
+export function mergeSync(mine: SyncInfo, stored: unknown): SyncInfo {
+  const db = SyncInfo.safeParse(stored);
+  if (!db.success) return { ...mine, dirty: true };
+  const s = db.data;
+  if (s.rev !== mine.rev && s.from === 'cloud') return { ...s, rev: mine.rev, dirty: true };
+  return { ...s, dirty: true };
 }
 
-export function createLocalStore(dbName = DEVICE_DB, { legacy = LEGACY_DB }: LocalStoreOptions = {}): PhraseStore & { close(): void; ready: Promise<void> } {
+export interface LocalStoreOptions {
+  /**
+   * 最初に開いたとき、このDBから読み替えて写す（元は書き換えない）。null なら写さない。
+   * 並びで渡すと前から順に写す（同じidは先に写したものを残す）。
+   * 本人ごとのDBは [DEVICE_DB, LEGACY_DB]：F0の端末のDB（Phase 1の分を含む）と、まだ写していないPhase 1のDB
+   */
+  legacy?: string | readonly string[] | null;
+}
+
+/** 同期の部品（sync/）が端末のDBを直接読み書きするための入口 */
+export interface LocalInternals {
+  db: DeviceDb;
+  /** phrases と heads を一緒に書く（トランザクションの中で呼ぶ） */
+  put(raw: Raw): Promise<unknown>;
+}
+
+/** 1件から同期の記録を除いた中身（クラウドに送る doc） */
+export function docOf(raw: Raw): Record<string, unknown> {
+  const { sync: _sync, ...doc } = raw;
+  return doc;
+}
+
+export function createLocalStore(
+  dbName = DEVICE_DB,
+  { legacy = LEGACY_DB }: LocalStoreOptions = {},
+): PhraseStore & { close(): void; ready: Promise<void>; internals: LocalInternals } {
   const db = new DeviceDb(dbName);
 
   /** phrases と heads を1回の書き込みで一緒に更新する（ずれない） */
   const put = (raw: Raw) => Promise.all([db.phrases.put(raw), db.heads.put(headOf(raw))]);
 
-  const ready = (async () => {
-    await db.open();
-    if (!legacy) return;
-    if (await db.meta.get('legacyImported')) return;
-    if (!(await Dexie.exists(legacy))) return;
+  const sources = legacy === null ? [] : typeof legacy === 'string' ? [legacy] : [...legacy];
+  const readOld = async (name: string): Promise<Raw[] | null> => {
+    if (!(await Dexie.exists(name))) return null;
     // 版を指定せずに開く（今ある形のまま読む）。書き込みはしない
-    const old = new Dexie(legacy);
+    const old = new Dexie(name);
     await old.open();
     const rows: Raw[] = old.tables.some((t) => t.name === 'phrases') ? await old.table('phrases').toArray() : [];
     old.close();
+    return rows;
+  };
+
+  const ready = (async () => {
+    await db.open();
+    if (sources.length === 0) return;
+    if (await db.meta.get('legacyImported')) return;
+    const rows: Raw[] = [];
+    const found: string[] = [];
+    for (const name of sources) {
+      const got = await readOld(name);
+      if (got) {
+        rows.push(...got);
+        found.push(name);
+      }
+    }
+    // 写す元のDBがまだ無ければ、印を付けずに終わる（次に開いたときにもう一度見る）
+    if (found.length === 0) return;
+    const legacy = found.join(',');
     await db.transaction('rw', [db.phrases, db.heads, db.meta], async () => {
       let count = 0;
       for (const raw of rows) {
         // 途中で止まって2回目になっても、写し済みのものは上書きしない
         if (typeof raw?.id !== 'string' || (await db.phrases.get(raw.id))) continue;
         const m = migrate(raw);
+        // 写したものはクラウドにまだ無いので、全部を送信待ち（版0）にする（別の端末のDBで同期済みだったものも）
         // 読めないものもそのまま写す（一覧に理由つきで出し、ゴミ箱に入れられる）
-        await put(m.ok ? (m.phrase as Raw) : raw);
+        await put(m.ok ? ({ ...m.phrase, sync: newSyncInfo() } as Raw) : raw);
         count++;
       }
       await db.meta.put({ key: 'legacyImported', value: { from: legacy, at: new Date().toISOString(), count } });
@@ -167,6 +223,7 @@ export function createLocalStore(dbName = DEVICE_DB, { legacy = LEGACY_DB }: Loc
 
   return {
     ready: ok,
+    internals: { db, put },
     async heads() {
       await ok;
       return db.heads.orderBy('updatedAt').reverse().toArray();
@@ -187,10 +244,11 @@ export function createLocalStore(dbName = DEVICE_DB, { legacy = LEGACY_DB }: Loc
       if (p.schema !== SCHEMA) throw new Error(`版${p.schema}の形では保存できません`);
       const score = parseScore(p.score);
       if (!score.ok) throw new Error(`楽譜の約束を破っています：${score.problems.map((x) => x.message).slice(0, 3).join('／')}`);
-      const stored: Phrase = { ...p, meta: { ...p.meta, progression: progressionOf(score.score) }, sync: { ...p.sync, dirty: true } };
+      let stored: Phrase = { ...p, meta: { ...p.meta, progression: progressionOf(score.score) }, sync: { ...p.sync, dirty: true } };
       const refused = await db.transaction('rw', [db.phrases, db.heads], async () => {
         const before = await db.phrases.get(p.id);
         if (before && (schemaOf(before) ?? 0) > SCHEMA) return true;
+        stored = { ...stored, sync: mergeSync(p.sync, before?.sync) };
         await put(stored as Raw);
         return false;
       });
