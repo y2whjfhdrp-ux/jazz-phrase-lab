@@ -198,3 +198,49 @@ describe('読むだけ（新しい版のデータ、Phase 2設計§3.3の①）'
     expect((await base.get('r'))?.phrase.schema).toBe(3);
   });
 });
+
+describe('情報（メタデータ）の変更（L2）', () => {
+  it('変えると未保存→保存される。Undoの履歴には入らない。コード進行は保存のときに楽譜から作り直す', async () => {
+    const { store, editor, load } = setup();
+    await load();
+    editor.getState().run({ type: 'chord.set', at: 0, chord: { root: { step: 'D', alter: 0 }, kind: 'minor-seventh' } });
+    const past = editor.getState().past.length;
+    const meta = editor.getState().phrase!.meta;
+    editor.getState().setMeta({ ...meta, performer: 'J.J. Johnson', tags: ['ビバップ'], progression: '手で書いた' });
+    expect(editor.getState().status).toBe('dirty');
+    expect(editor.getState().past.length).toBe(past);
+    await editor.getState().save();
+    expect(editor.getState().status).toBe('saved');
+    const saved = (await store.get('p1'))!.phrase.meta;
+    expect(saved.performer).toBe('J.J. Johnson');
+    expect(saved.tags).toEqual(['ビバップ']);
+    expect(saved.progression).toBe('D-7');
+    expect(editor.getState().phrase!.meta.progression).toBe('D-7');
+  });
+
+  it('保存している最中に情報を変えても、その変更は消えない（未保存のまま残り、次の保存で入る）', async () => {
+    const { store, editor, load } = setup();
+    await load();
+    const meta = editor.getState().phrase!.meta;
+    editor.getState().setMeta({ ...meta, performer: 'A' });
+    const saving = editor.getState().save();
+    editor.getState().setMeta({ ...editor.getState().phrase!.meta, song: 'B' });
+    await saving;
+    expect(editor.getState().phrase!.meta.song).toBe('B');
+    expect(editor.getState().status).toBe('dirty');
+    await editor.getState().save();
+    expect((await store.get('p1'))!.phrase.meta).toMatchObject({ performer: 'A', song: 'B' });
+  });
+
+  it('読むだけのフレーズは変えられない', async () => {
+    const base = createLocalStore(`ro-${++n}`, { legacy: null });
+    const p = await createPhrase(base, DEFAULT_NEW, { newId: () => 'r' });
+    await putRaw(`ro-${n}`, 'phrases', [{ ...p, schema: 3 }]);
+    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+    const editor = createEditorStore({ store: base, player });
+    await editor.getState().open('r');
+    editor.getState().setMeta({ ...p.meta, performer: 'X' });
+    expect(editor.getState().phrase?.meta.performer).toBe('');
+    expect(editor.getState().message).toBe(READ_ONLY_MESSAGE);
+  });
+});
