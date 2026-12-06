@@ -22,6 +22,4 @@ export function ExportButton(_: SlotProps) {
 }
 
 /** 競合の帯（「⚠ 競合あり」→ 見比べの画面へ）。G2 */
-export function ConflictBanner(_: SlotProps) {
-  return null;
-}
+export { ConflictBanner } from './ConflictBanner';

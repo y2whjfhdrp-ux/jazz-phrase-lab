@@ -159,6 +159,6 @@ describe('端末の保存（PhraseStore 版2）', () => {
     const store = open();
     expect(await store.status()).toEqual({ kind: 'local' });
     expect(await store.conflicts('a')).toEqual([]);
-    await expect(store.resolve('c', 'current', 1)).rejects.toThrow('G2');
+    await expect(store.resolve('c', 'current', 1)).rejects.toThrow('ログインしていない');
   });
 });
