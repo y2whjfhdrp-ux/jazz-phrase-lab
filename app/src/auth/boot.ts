@@ -8,6 +8,7 @@ import type { PhraseStore } from '../storage/types';
 import { createSyncEngine, type SyncEngine } from '../sync/engine';
 import { supabaseRemote, type Remote } from '../sync/remote';
 import { withSync } from '../sync/store';
+import { checkForUpdate } from '../sync/app-version';
 import { createSupabase, deviceName, lastUser, LOGIN_ERROR_KEY, setLastUser } from './auth';
 
 export interface Boot {
@@ -30,6 +31,8 @@ export function boot(): Boot {
     local: local.internals,
     remote,
     device: deviceName(),
+    // 自分より新しい版のデータが届いた：公開中の版を確かめて「新しい版があります」を出す（G1）
+    onNewer: () => void checkForUpdate(),
     signedIn: async () => {
       await local.ready;
       const { data } = await sb.auth.getSession();

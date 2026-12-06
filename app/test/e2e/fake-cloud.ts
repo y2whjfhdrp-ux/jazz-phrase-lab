@@ -34,6 +34,8 @@ export interface FakeCloud {
   calls: string[];
   /** true の間は通信できない（オフライン） */
   offline: boolean;
+  /** true の間は「休止から再開した直後」と同じ答え（関数がまだ読み込まれていない：404・PGRST202）。G1 */
+  resuming: boolean;
   attach(context: BrowserContext): Promise<void>;
   close(): Promise<void>;
 }
@@ -53,6 +55,7 @@ export async function fakeCloud(name: string): Promise<FakeCloud> {
     query: (sql, params = []) => serial(() => db.query(sql, params)),
     calls: [],
     offline: false,
+    resuming: false,
     async attach(context) {
       await context.route(`${SUPABASE.url}/**`, (route) => handle(route));
     },
@@ -68,6 +71,7 @@ export async function fakeCloud(name: string): Promise<FakeCloud> {
     const rpcName = url.pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
     if (rpcName) {
       cloud.calls.push(rpcName);
+      if (cloud.resuming) return json(404, { code: 'PGRST202', message: `Could not find the function public.${rpcName} in the schema cache`, details: null, hint: null });
       const args = req.postData() ? (JSON.parse(req.postData()!) as Record<string, unknown>) : {};
       const who = subOf(req.headers()['authorization']);
       const r = await serial(() => rpc(db, who, rpcName, args));

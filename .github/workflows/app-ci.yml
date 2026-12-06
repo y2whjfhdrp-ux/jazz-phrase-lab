@@ -52,6 +52,8 @@ jobs:
         run: npm test
       - name: 本番のSQLの自動検証（手元のPostgreSQL）
         run: npm run test:sql
+      - name: 同期の乱数試験（2台・500通り＋壊した部品4種、手元のPostgreSQL）
+        run: npm run test:sync
       - name: 組み立て（Vite）
         run: npm run build
         env:

@@ -13,6 +13,8 @@ export function fakeCloud() {
     phrases,
     conflicts,
     calls: 0,
+    /** 競合の版を片付けた回数 */
+    resolves: 0,
     /** true の間は通信できない（オフライン） */
     offline: false,
     /** 次の送信は、クラウドで保存してから返事をなくす（返事が届かない） */
@@ -71,8 +73,24 @@ export function fakeCloud() {
           const p = phrases.get(id);
           return p ? structuredClone(p) : null;
         },
-        async resolve() {
-          throw new Error('G2で作ります');
+        async resolve(a) {
+          // G1で使う「クラウドの今の版を残す」だけ（採用の画面はG2）
+          gate();
+          const prev = ops.get(a.op);
+          if (prev) return { ...prev, replay: true };
+          if (a.keep !== 'current') throw new Error('G2で作ります');
+          const c = conflicts.get(a.conflictId);
+          if (!c) throw new RemoteError('server', 'not found');
+          let res: Record<string, unknown>;
+          if (c.resolved) res = { status: 'already', resolution: c.resolution };
+          else {
+            seq++;
+            conflicts.set(a.conflictId, { ...c, resolved: true, resolution: 'current', change_seq: seq });
+            res = { status: 'resolved', keep: 'current' };
+          }
+          ops.set(a.op, res as never);
+          cloud.resolves++;
+          return res;
         },
         async whoami() {
           gate();

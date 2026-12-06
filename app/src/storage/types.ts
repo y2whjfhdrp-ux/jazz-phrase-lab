@@ -114,7 +114,7 @@ export type SyncReason = 'offline' | 'unreachable' | 'paused' | 'resuming' | 'si
 export type StoreStatus =
   | { kind: 'local' }
   | { kind: 'synced' }
-  | { kind: 'pending'; count: number; reason?: SyncReason }
+  | { kind: 'pending'; count: number; reason?: SyncReason; /** 次に自動で送り直す時刻（G1） */ retryAt?: number }
   | { kind: 'conflict'; count: number };
 
 /** 競合の版（中身はG2） */
@@ -154,6 +154,8 @@ export interface PhraseStore {
   subscribe(id: string | null, onChange: () => void): Unsubscribe;
   /** 同期の状態（F1・G1） */
   status(): Promise<StoreStatus>;
+  /** 待たずに今すぐ送る（G1。上のバーの「今すぐ送る」）。同期のない保存先にはない */
+  syncNow?(): Promise<unknown>;
   /** 競合の版と、採用（G2） */
   conflicts(id: string): Promise<ConflictVersion[]>;
   resolve(conflictId: string, keep: 'current' | 'other', seenRev: number): Promise<void>;
