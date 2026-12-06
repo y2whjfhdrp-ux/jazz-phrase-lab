@@ -1,0 +1,42 @@
+/* X2 書き出しの小さな窓（見た目の作り込みはMVP前後にまとめて） */
+.export-box {
+  position: relative;
+  display: inline-block;
+}
+.export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 15;
+  width: min(320px, 80vw);
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+.export-menu .export-head {
+  margin: 2px 4px 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.export-menu button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  text-align: left;
+}
+.export-menu button span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.export-menu .export-error {
+  margin: 8px 4px 2px;
+  font-size: 14px;
+  color: #ff9f0a;
+}

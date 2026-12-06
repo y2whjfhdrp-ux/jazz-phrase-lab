@@ -15,9 +15,7 @@ export { SyncStatus } from './SyncStatus';
 export { InfoButton } from './InfoPanel';
 
 /** 「書き出し」：MusicXML（.musicxml・.mxl）。X2 */
-export function ExportButton(_: SlotProps) {
-  return null;
-}
+export { ExportButton } from './ExportButton';
 
 /** 競合の帯（「⚠ 競合あり」→ 見比べの画面へ）。G2 */
 export { ConflictBanner } from './ConflictBanner';
