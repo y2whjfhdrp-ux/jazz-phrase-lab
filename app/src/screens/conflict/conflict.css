@@ -1,0 +1,82 @@
+/* G2 競合の見比べ。見た目の作り込みはMVP前後にまとめて行うので、並べ方と押しやすさだけ */
+.conflict {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+.conflict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.conflict-head h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.conflict button {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 16px;
+}
+.conflict-diff p {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: inline-block;
+}
+.conflict-fields {
+  border-collapse: collapse;
+}
+.conflict-fields th,
+.conflict-fields td {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+/* iPad縦・狭い画面は上下、横長の広い画面（PC・iPad横）は左右 */
+.conflict-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .conflict-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.conflict-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.conflict-side h2,
+.conflict-side p {
+  margin: 0;
+}
+.conflict-side h2 {
+  font-size: 17px;
+}
+.conflict-when {
+  opacity: 0.8;
+  font-size: 14px;
+}
+.conflict-score {
+  overflow-x: auto;
+  min-height: 80px;
+}
+.conflict-side .keep {
+  align-self: flex-start;
+  min-width: 160px;
+}
+.conflict-banner button {
+  margin-left: 8px;
+  min-height: 44px;
+}

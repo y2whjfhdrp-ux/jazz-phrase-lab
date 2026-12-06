@@ -74,20 +74,27 @@ export function fakeCloud() {
           return p ? structuredClone(p) : null;
         },
         async resolve(a) {
-          // G1で使う「クラウドの今の版を残す」だけ（採用の画面はG2）
+          // app/supabase/schema.sql の jpl_resolve と同じ決まり（G1：今の版を残す、G2：競合の版を残す）
           gate();
           const prev = ops.get(a.op);
           if (prev) return { ...prev, replay: true };
-          if (a.keep !== 'current') throw new Error('G2で作ります');
           const c = conflicts.get(a.conflictId);
           if (!c) throw new RemoteError('server', 'not found');
-          let res: Record<string, unknown>;
-          if (c.resolved) res = { status: 'already', resolution: c.resolution };
-          else {
-            seq++;
-            conflicts.set(a.conflictId, { ...c, resolved: true, resolution: 'current', change_seq: seq });
-            res = { status: 'resolved', keep: 'current' };
+          if (c.resolved) {
+            const res = { status: 'already', resolution: c.resolution };
+            ops.set(a.op, res as never);
+            return res;
           }
+          const cur = phrases.get(c.phrase_id);
+          if (a.keep === 'conflict') {
+            if ((cur?.rev ?? 0) !== a.baseRev) return { status: 'stale', rev: cur?.rev ?? 0 };
+            if (cur && c.schema < cur.schema) return { status: 'outdated', schema: cur.schema };
+            seq++;
+            phrases.set(c.phrase_id, { id: c.phrase_id, schema: c.schema, title: c.title, doc: structuredClone(c.doc), deleted: c.deleted, rev: (cur?.rev ?? 0) + 1, change_seq: seq, updated_at: now(), updated_by: a.device });
+          }
+          seq++;
+          conflicts.set(a.conflictId, { ...c, resolved: true, resolution: a.keep, change_seq: seq });
+          const res = { status: 'resolved', resolution: a.keep, rev: a.keep === 'conflict' ? (cur?.rev ?? 0) + 1 : (cur?.rev ?? 0), seq };
           ops.set(a.op, res as never);
           cloud.resolves++;
           return res;

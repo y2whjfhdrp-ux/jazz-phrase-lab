@@ -4,6 +4,11 @@
 // 開く・閉じる（Phase 2設計§4.4、不具合7）：開くたびに通し番号を付け、後から読み終わった古い結果は捨てる。
 //   前のフレーズの保存に失敗したら、次を開かずに理由を出す（黙って捨てない）。
 // 読むだけ（§3.3の①）：新しい版のアプリで保存されたフレーズは、表示だけして編集・名前変更・保存をしない。
+// 外からの変更（Phase 2設計§4.2、G2）：開いているフレーズが別の端末・別のタブで変わったら、端末のDBの知らせ（subscribe）で受け取る。
+//   - 未保存の編集がない：新しい内容に入れ替える。選んでいた音が残っていれば選んだまま。Undoの履歴は空にする
+//     （取り込みの後にUndoできると、気づかないうちに別の端末の変更を消して送ってしまうため）
+//   - 未保存の編集がある：入れ替えない（保存して送ると競合になり、見比べの画面で選ぶ。どちらも消えない）
+//   - 文字の欄で入力している途中：欄を離れるまで待つ（打った文字が消えないように。POC-10）
 import { createStore } from 'zustand/vanilla';
 import { apply } from '../core/edit/apply';
 import type { Command } from '../core/edit/commands';
@@ -15,6 +20,7 @@ import type { Player } from '../audio/types';
 import type { InputAction } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { Meta, Phrase, PhraseStore } from '../storage/types';
+import { sameDoc } from '../sync/engine';
 
 /** 編集が止まってから自動保存するまで（設計文書§3.5） */
 export const AUTOSAVE_MS = 2000;
@@ -86,14 +92,57 @@ export interface EditorDeps {
   store: PhraseStore;
   player: Player;
   now?: () => Date;
+  /** 文字の欄で入力している途中か（外からの変更を待つ）。既定は「入力欄にカーソルがあるか」 */
+  isTyping?: () => boolean;
+}
+
+/** 入力の途中を見直す間隔（欄を離れたら、待っていた外からの変更を取り込む） */
+export const TYPING_RECHECK_MS = 300;
+
+export const EXTERNAL_MESSAGE = '別の端末（またはタブ）の変更を取り込みました。元に戻す（Undo）の履歴は空にしました';
+export const CONFLICT_MESSAGE = '別の端末でも直されていたので、こちらの版は「競合の版」として残しました。上の帯の「見比べる」から選べます';
+export const TRASHED_MESSAGE = '別の端末でゴミ箱に入れられました（ゴミ箱から戻せます）';
+
+/** 文字を打てる欄にカーソルがあるか */
+export function typingNow(): boolean {
+  if (typeof document === 'undefined') return false;
+  const el = document.activeElement;
+  return !!el && el instanceof HTMLElement && (el.matches('input, textarea') || el.isContentEditable);
+}
+
+/** 中身の比べ方：保存日時と同期の記録は比べない（キーの順番も無視する） */
+function contentOf(p: Phrase): Record<string, unknown> {
+  const { sync: _s, updatedAt: _u, ...rest } = p;
+  return rest;
+}
+
+/** 入れ替えた楽譜でも、選んでいた音が残っていれば選んだまま。無ければ頭のカーソル */
+function keepSelection(sel: Selection, score: Score): Selection {
+  const last = score.measures[score.measures.length - 1]!;
+  const end = last.at + last.len;
+  if (sel.kind === 'items') {
+    const ids = new Set<string>();
+    for (const e of score.events) {
+      ids.add(e.id);
+      for (const g of e.graces ?? []) ids.add(g.id);
+    }
+    for (const c of score.chords) ids.add(c.id);
+    const kept = sel.ids.filter((i) => ids.has(i));
+    return kept.length ? { kind: 'items', ids: kept } : { kind: 'cursor', at: 0 };
+  }
+  if (sel.kind === 'cursor') return sel.at <= end ? sel : { kind: 'cursor', at: 0 };
+  return sel.to <= end ? sel : { kind: 'cursor', at: 0 };
 }
 
 export const READ_ONLY_MESSAGE = 'このフレーズは新しい版のアプリで保存されたため、読むだけです（再読み込みしてアプリを更新してください）';
 
-export function createEditorStore({ store, player, now = () => new Date() }: EditorDeps) {
+export function createEditorStore({ store, player, now = () => new Date(), isTyping = typingNow }: EditorDeps) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** 開く・閉じるの通し番号。番号が変わっていたら、読み終わった結果を使わない */
   let gen = 0;
+  /** 外からの変更の知らせをやめる（開いているフレーズの分） */
+  let unwatch: (() => void) | undefined;
+  let typingTimer: ReturnType<typeof setTimeout> | undefined;
 
   return createStore<EditorState>()((set, get) => {
     const scheduleSave = () => {
@@ -121,8 +170,57 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
       // 保存に失敗したら閉じない（編集した分を失わないように）
       if (get().status === 'error' && get().phrase) return false;
       clearTimeout(timer);
+      stopWatching();
       set({ phrase: null, readOnly: false, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined });
       return true;
+    };
+    const stopWatching = () => {
+      unwatch?.();
+      unwatch = undefined;
+      clearTimeout(typingTimer);
+    };
+    /** 端末のDBの今の中身と画面を比べ、外で変わっていれば取り込む（§4.2）。自分の保存でも呼ばれる */
+    const takeExternal = async (my: number) => {
+      const id = get().phrase?.id;
+      if (my !== gen || !id) return;
+      let loaded;
+      try {
+        loaded = await store.get(id);
+      } catch {
+        return; // 読めなくなった（壊れた）ときは、今の画面のまま
+      }
+      const cur = get().phrase;
+      if (my !== gen || !loaded || !cur || cur.id !== id) return;
+      // 未保存・保存中・保存の失敗：入れ替えない（保存した後の知らせで、もう一度ここに来る）
+      if (get().status !== 'saved') return;
+      const next = loaded.phrase;
+      if (sameDoc(contentOf(cur), contentOf(next))) {
+        // 中身が同じ（自分の保存・同期の記録だけの変化）：同期の記録だけ新しくする（競合の印・版）
+        if (!sameDoc(cur.sync, next.sync) || get().readOnly !== loaded.readOnly)
+          set({ phrase: { ...cur, sync: next.sync, updatedAt: next.updatedAt }, readOnly: loaded.readOnly });
+        return;
+      }
+      // 文字を打っている途中：欄を離れるまで待つ
+      if (isTyping()) {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(() => void takeExternal(my), TYPING_RECHECK_MS);
+        return;
+      }
+      if (get().playing) {
+        player.stop();
+        set({ playing: false });
+      }
+      const message =
+        next.sync.conflict && !cur.sync.conflict ? CONFLICT_MESSAGE : next.deleted && !cur.deleted ? TRASHED_MESSAGE : EXTERNAL_MESSAGE;
+      set({
+        phrase: next,
+        readOnly: loaded.readOnly,
+        selection: keepSelection(get().selection, next.score),
+        past: [],
+        future: [],
+        rangeFrom: null,
+        message,
+      });
     };
     const now_ = (): Snapshot => ({ score: get().phrase!.score, selection: get().selection });
     /** 選択の頭（貼る位置・区間の始まり） */
@@ -173,6 +271,8 @@ export function createEditorStore({ store, player, now = () => new Date() }: Edi
             future: [],
             rangeFrom: null,
           });
+          stopWatching();
+          unwatch = store.subscribe(id, () => void takeExternal(my));
           return true;
         } catch (e) {
           if (my !== gen) return false;

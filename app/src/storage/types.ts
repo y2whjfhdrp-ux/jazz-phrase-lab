@@ -139,7 +139,7 @@ export type StoreStatus =
   | { kind: 'pending'; count: number; reason?: SyncReason; /** 次に自動で送り直す時刻（G1） */ retryAt?: number }
   | { kind: 'conflict'; count: number };
 
-/** 競合の版（中身はG2） */
+/** 競合の版（G2）：クラウドの今の版と重なって、別に残された版。見比べの画面で「こちらを残す」を選ぶ */
 export interface ConflictVersion {
   conflictId: string;
   phraseId: string;
@@ -149,6 +149,9 @@ export interface ConflictVersion {
   title: string;
   score: Score;
   meta: Meta;
+  /** ゴミ箱に入れた版か */
+  deleted: boolean;
+  /** 送った日時（ISO 8601）と端末の名前 */
   savedAt: string;
   device: string;
 }
@@ -178,7 +181,12 @@ export interface PhraseStore {
   status(): Promise<StoreStatus>;
   /** 待たずに今すぐ送る（G1。上のバーの「今すぐ送る」）。同期のない保存先にはない */
   syncNow?(): Promise<unknown>;
-  /** 競合の版と、採用（G2） */
+  /** 片付いていない競合の版（古い順）。G2 */
   conflicts(id: string): Promise<ConflictVersion[]>;
+  /**
+   * 採用（G2）。current＝クラウドの今の版を残す・other＝競合の版を残す。seenRev は見比べたときの今の版。
+   * 通信がつながっていない・この端末の編集がまだ送れていない・見ている間に今の版が変わったときは、理由つきで断る。
+   * 選ばなかった版もクラウドに残る（POC-10の決定4）
+   */
   resolve(conflictId: string, keep: 'current' | 'other', seenRev: number): Promise<void>;
 }
