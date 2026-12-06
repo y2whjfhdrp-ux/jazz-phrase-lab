@@ -135,23 +135,37 @@ test('5,000件：検索・絞り込み・並べ替えは0.5秒以内。Dm7 と D
     expect(ms).toBeLessThan(500);
   };
 
+  // 一覧の件数は、検索欄の結果（「N件（全5000件）」）の次の描画で変わるので、両方がそろうまで待ってから読む
+  const list = page.getByTestId('phrase-list');
+  const settled = async () => {
+    let n = -1;
+    await expect
+      .poll(async () => {
+        const text = (await count.textContent()) ?? '';
+        const shown = Number(await list.getAttribute('data-count'));
+        n = shown;
+        return text.startsWith(`${shown}件`);
+      })
+      .toBe(true);
+    return n;
+  };
+
   // 試験データのコード進行は D-7・G7・C△7・B♭7 から作っている
   await input.fill('Dm7');
-  await expect(count).toBeVisible();
-  const n1 = await page.getByTestId('phrase-list').getAttribute('data-count');
+  const n1 = String(await settled());
   expect(Number(n1)).toBeGreaterThan(0);
   expect(Number(n1)).toBeLessThan(5000);
   await measure('Dm7');
   await input.fill('D-7');
-  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n1!);
+  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n1);
   await input.fill('d-7');
-  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n1!);
+  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n1);
   await measure('d-7');
 
   // 演奏者＋コード（すべて含む）
   await input.fill('Dm7 rollins');
-  await expect(page.getByTestId('phrase-list')).not.toHaveAttribute('data-count', n1!);
-  const n2 = Number(await page.getByTestId('phrase-list').getAttribute('data-count'));
+  await expect(count).not.toContainText(`${n1}件`);
+  const n2 = await settled();
   expect(n2).toBeGreaterThan(0);
   expect(n2).toBeLessThan(Number(n1));
   await measure('Dm7 rollins');
@@ -161,7 +175,8 @@ test('5,000件：検索・絞り込み・並べ替えは0.5秒以内。Dm7 と D
   await page.getByTestId('filter-toggle').click();
   await page.getByTestId('facet-tags').getByTestId('facet-value').filter({ hasText: 'ラテン' }).click();
   await expect(page.getByTestId('filter-toggle')).toHaveText('絞り込み（1）');
-  const n3 = Number(await page.getByTestId('phrase-list').getAttribute('data-count'));
+  await expect(count).not.toContainText(`${n2}件（`);
+  const n3 = await settled();
   expect(n3).toBeLessThan(n2);
   await measure('Dm7 rollins＋ラテン');
 
@@ -174,14 +189,13 @@ test('5,000件：検索・絞り込み・並べ替えは0.5秒以内。Dm7 と D
 
   // 条件を入れて開き、戻っても残る
   await input.fill('kenny');
-  await expect(count).toBeVisible();
-  const n4 = await page.getByTestId('phrase-list').getAttribute('data-count');
+  const n4 = String(await settled());
   await page.getByTestId('phrase-row').first().getByTestId('phrase-open').click();
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   await page.getByTestId('back').click();
   await expect(page.getByTestId('search-input')).toHaveValue('kenny');
   await expect(page.getByTestId('sort')).toHaveValue('title');
-  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n4!);
+  await expect(page.getByTestId('phrase-list')).toHaveAttribute('data-count', n4);
   await shot(page, 'search-5000', info);
   expect(errors).toEqual([]);
 });
