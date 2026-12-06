@@ -120,6 +120,26 @@ describe('競合の版と採用（G2）', () => {
     expect((await pc.store.get('p1'))!.phrase).toMatchObject({ title: 'PCで直した', sync: { conflict: false } });
   });
 
+  it('2台がたまたま同じ変更をした（両方でゴミ箱に入れた）：中身が同じ競合の版は自動で片付け、「競合あり」にしない', async () => {
+    const cloud = fakeCloud();
+    const pc = device(cloud, 'PC');
+    const ipad = device(cloud, 'iPad');
+    await pc.store.save(phrase('p1', at(1)));
+    await pc.engine.syncNow();
+    await ipad.engine.syncNow();
+    await pc.store.trash('p1');
+    await ipad.store.trash('p1');
+    await pc.engine.syncNow();
+    await ipad.engine.syncNow();
+    await pc.engine.syncNow();
+    for (const d of [pc, ipad]) {
+      expect((await d.store.get('p1'))!.phrase).toMatchObject({ deleted: true, sync: { conflict: false, dirty: false } });
+      expect(await d.store.conflicts('p1')).toEqual([]);
+      expect(await d.store.status()).toEqual({ kind: 'synced' });
+    }
+    expect([...cloud.conflicts.values()].map((c) => [c.resolved, c.resolution])).toEqual([[true, 'current']]);
+  });
+
   it('競合の版が2つあれば古い順。1つ選んでも、残りがあるうちは「競合あり」のまま', async () => {
     const cloud = fakeCloud();
     const ds = ['PC', 'iPad', 'Mac'].map((name) => device(cloud, name));

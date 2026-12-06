@@ -11,6 +11,7 @@
 // G2で足したもの：
 // - 競合の採用（resolve）：まず送って取り込み、つながっていて送信待ちがないときだけクラウドで選ぶ（2026-12-07 判断点①）
 // - 今の版をだれが作ったか（sync.by：端末の名前）と、競合の版の日時を覚える（見比べの画面に出す）
+// - 別の端末がたまたま同じ変更をして競合になったら（両方でゴミ箱に入れた等）、見比べても同じなので自動で片付ける
 import { docOf, type LocalInternals, type Raw } from '../storage/local';
 import { SCHEMA, SyncInfo, type PhraseHead, type StoreStatus, type SyncReason } from '../storage/types';
 import { REASON_TEXT, RemoteError, type CloudPhrase, type Remote } from './remote';
@@ -74,6 +75,13 @@ function stable(v: unknown): string {
     return '{' + Object.keys(o).filter((k) => o[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}';
   }
   return JSON.stringify(v);
+}
+
+/** 保存日時を除いた中身が同じか（同じ変更を別々の端末でした） */
+function sameContent(a: Record<string, unknown>, b: Record<string, unknown>): boolean {
+  const { updatedAt: _a, ...x } = a;
+  const { updatedAt: _b, ...y } = b;
+  return sameDoc(x, y);
 }
 
 const syncOf = (raw: Raw | undefined): SyncInfo | null => {
@@ -166,6 +174,9 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
       // （送っている間にさらに直していたら、その編集は送信待ちのまま残る：次に送ると、また競合の版になる。消えない）
       // 打っている途中に送った版（supersedes）は、今回の版に全部含まれるので、古いほうを片付ける
       const server = await o.remote.get(id);
+      // 別の端末がたまたま同じ変更をしていた（両方でゴミ箱に入れた等）：見比べても同じなので、競合の版は自動で片付ける（G2）
+      const dup = !!server && sameContent(server.doc, p.doc);
+      if (dup) retire.add(res.conflict_id);
       await db.conflicts.put({ conflictId: res.conflict_id, phraseId: id, baseRev: p.rev, serverRev: res.rev, doc: p.doc, device: o.device, resolved: false, createdAt: new Date().toISOString() });
       await finish((raw, s, same) => {
         const old = typeof s.supersedes === 'string' && s.supersedes !== res.conflict_id ? s.supersedes : null;
@@ -174,6 +185,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
         return { ...raw, sync: { ...s, pendingOp: null, conflict: true, supersedes: res.conflict_id } };
       });
       await markRetired();
+      if (dup) await db.transaction('rw', [db.phrases, db.heads, db.conflicts], () => markConflict(id));
     } else {
       // 古い版のアプリ：クラウドは断った。端末の編集は残し、アプリの更新を待つ
       await finish((raw, s) => ({ ...raw, sync: { ...s, pendingOp: null, outdated: true } }));

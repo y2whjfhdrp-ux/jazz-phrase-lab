@@ -96,7 +96,7 @@ function sqlRemote(db: pg.Client, user: string, net: Net, hist: Hist, during: { 
       const res = await call<PushResult>('jpl_push', { p_op_id: a.op, p_id: a.id, p_base_rev: a.baseRev, p_doc: a.doc, p_device: a.device }, (d) => {
         if (d.status === 'applied') {
           if (!hist.has(a.id)) hist.set(a.id, new Map());
-          hist.get(a.id)!.set(d.rev, structuredClone(a.doc));
+          hist.get(a.id)!.set(d.rev, { ...structuredClone(a.doc), __device: a.device });
         }
       });
       // 送っている最中に、画面でさらに直した（返事を受け取る前）
@@ -243,10 +243,11 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
     }
     for (const c of await db.conflicts.toArray()) if (typeof c.retireOp === 'string') problems.push(`${d.name}：片付けの知らせが残った`);
   }
-  // 自分が送って採用された版と同じ中身の競合の版（二重送信）
+  // 自分が送って採用された版と同じ中身の競合の版（二重送信）。
+  // 別の端末がたまたま同じ変更をした（両方でゴミ箱に入れた等）ときは二重送信ではない（G2：その競合の版は自動で片付ける）
   for (const c of cloud.conflicts) {
     const applied = hist.get(c.phrase_id)?.get(c.server_rev);
-    if (applied && JSON.stringify(tagsOf(applied).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.deleted === c.doc.deleted)
+    if (applied && applied.__device === c.device && JSON.stringify(tagsOf(applied).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.deleted === c.doc.deleted)
       problems.push(`二重送信：${c.phrase_id} の競合の版が採用済みの版と同じ`);
   }
   // 同じ端末・同じもとの版の、片付いていない競合の版が2つ以上（古い送りかけを片付けていない）
