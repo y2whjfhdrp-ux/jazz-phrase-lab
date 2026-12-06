@@ -54,6 +54,14 @@ jobs:
         run: npm run test:sql
       - name: 同期の乱数試験（2台・500通り＋壊した部品4種、手元のPostgreSQL）
         run: npm run test:sync
+      - name: 書き出したMusicXMLをMuseScore 3で開けるか（X2）
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends musescore3
+          npm run test:musescore
+        env:
+          # MuseScore 3が見つからないときに黙って飛ばさない
+          REQUIRE_MUSESCORE: '1'
       - name: 組み立て（Vite）
         run: npm run build
         env:
