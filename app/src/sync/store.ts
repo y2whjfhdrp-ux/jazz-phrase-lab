@@ -21,5 +21,7 @@ export function withSync<S extends PhraseStore>(local: S, engine: SyncEngine): S
     },
     status: () => engine.status(),
     syncNow: () => engine.retryNow(),
+    // 競合の版の一覧は端末のDBから（local.conflicts）、採用はクラウドで（G2）
+    resolve: (conflictId, keep, seenRev) => engine.resolve(conflictId, keep, seenRev),
   };
 }

@@ -8,9 +8,13 @@
 // - 画面が見えている間は30秒ごとに取り込む（裏のタブでは止める）
 // - 打っている途中に送った版が競合になり、さらに新しい競合の版ができたら、古いほうを自動で片付ける（POC-10の実機で見つけた件）
 // - 自分より新しい版のデータが届いたら知らせる（onNewer。設計§3.3の④）
+// G2で足したもの：
+// - 競合の採用（resolve）：まず送って取り込み、つながっていて送信待ちがないときだけクラウドで選ぶ（2026-12-07 判断点①）
+// - 今の版をだれが作ったか（sync.by：端末の名前）と、競合の版の日時を覚える（見比べの画面に出す）
+// - 別の端末がたまたま同じ変更をして競合になったら（両方でゴミ箱に入れた等）、見比べても同じなので自動で片付ける
 import { docOf, type LocalInternals, type Raw } from '../storage/local';
 import { SCHEMA, SyncInfo, type PhraseHead, type StoreStatus, type SyncReason } from '../storage/types';
-import { RemoteError, type CloudPhrase, type Remote } from './remote';
+import { REASON_TEXT, RemoteError, type CloudPhrase, type Remote } from './remote';
 
 export interface SyncEngineOptions {
   local: LocalInternals;
@@ -51,7 +55,14 @@ export interface SyncEngine {
   retryNow(): Promise<{ ok: boolean; reason?: SyncReason }>;
   /** 同期の状態が変わったら呼ぶ */
   onChange(f: () => void): () => void;
+  /** 競合の採用（PhraseStore.resolve の中身。G2） */
+  resolve(conflictId: string, keep: 'current' | 'other', seenRev: number): Promise<void>;
 }
+
+/** 採用を断った理由（画面にそのまま出す） */
+export class ResolveError extends Error {}
+export const RESOLVE_STALE = '見ている間に、いまの版が変わりました。もう一度見比べてから選んでください';
+export const RESOLVE_PENDING = 'この端末の編集がまだクラウドに届いていません。届いてからもう一度押してください';
 
 /** 中身の比較（キーの順番を無視する。クラウドのJSONBはキーの順番を変える：POC-14の持ち越し） */
 export function sameDoc(a: unknown, b: unknown): boolean {
@@ -64,6 +75,13 @@ function stable(v: unknown): string {
     return '{' + Object.keys(o).filter((k) => o[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}';
   }
   return JSON.stringify(v);
+}
+
+/** 保存日時を除いた中身が同じか（同じ変更を別々の端末でした） */
+function sameContent(a: Record<string, unknown>, b: Record<string, unknown>): boolean {
+  const { updatedAt: _a, ...x } = a;
+  const { updatedAt: _b, ...y } = b;
+  return sameDoc(x, y);
 }
 
 const syncOf = (raw: Raw | undefined): SyncInfo | null => {
@@ -115,7 +133,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
   const fromCloud = (row: CloudPhrase, conflict: boolean): Raw => ({
     ...row.doc,
     id: row.id,
-    sync: { rev: row.rev, dirty: false, pendingOp: null, conflict, from: 'cloud' },
+    sync: { rev: row.rev, dirty: false, pendingOp: null, conflict, from: 'cloud', ...(row.updated_by ? { by: row.updated_by } : {}) },
   });
 
   async function prepare(id: string) {
@@ -141,22 +159,33 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
     if (!p || !p.doc) return false;
     const res = await o.remote.push({ op: p.op, id, baseRev: p.rev, doc: p.doc, device: o.device });
     // 自分の送信の後に変わっていなければ、送信待ちを外す（送っている間に直していたら、送信待ちのまま）
-    const finish = async (change: (raw: Raw, s: SyncInfo, same: boolean) => Raw) =>
-      db.transaction('rw', [db.phrases, db.heads, db.outbox, db.conflicts], async () => {
+    const finish = async (change: (raw: Raw, s: SyncInfo, same: boolean) => Raw, also?: () => Promise<void>) =>
+      db.transaction('rw', [db.phrases, db.heads, db.outbox, db.conflicts, db.meta], async () => {
         await db.outbox.delete(p.op);
+        await also?.();
         const raw = await db.phrases.get(id);
         const s = syncOf(raw);
         if (!raw || !s || s.pendingOp !== p.op) return;
         await put(change(raw, s, sameDoc(docOf(raw), p.doc)));
       });
     if (res.status === 'applied') {
-      await finish((raw, s, same) => ({ ...raw, sync: { ...s, rev: res.rev, pendingOp: null, dirty: !same, from: 'me' } }));
+      // 同じ番号の送り直し（返事が届かなかった送信）の答えは、そのときの版。待っている間に別の端末が直していても、
+      // 取り込みは送信待ちのこのフレーズを飛ばして先へ進んでいるので、1件だけ読み直して取り戻す。
+      // 読み直しも届かないことがあるので、「読み直す」印を同じ書き込みで残し、読めるまで毎回の同期で試す
+      await finish(
+        (raw, s, same) => ({ ...raw, sync: { ...s, rev: res.rev, pendingOp: null, dirty: !same, from: 'me', by: o.device } }),
+        res.replay ? () => addRecheck(id) : undefined,
+      );
+      if (res.replay) await recheckAll();
     } else if (res.status === 'conflict') {
       // クラウドは送った中身を競合の版として残した。端末にはクラウドの今の版を出し、「競合あり」にする
       // （送っている間にさらに直していたら、その編集は送信待ちのまま残る：次に送ると、また競合の版になる。消えない）
       // 打っている途中に送った版（supersedes）は、今回の版に全部含まれるので、古いほうを片付ける
       const server = await o.remote.get(id);
-      await db.conflicts.put({ conflictId: res.conflict_id, phraseId: id, baseRev: p.rev, serverRev: res.rev, doc: p.doc, device: o.device, resolved: false });
+      // 別の端末がたまたま同じ変更をしていた（両方でゴミ箱に入れた等）：見比べても同じなので、競合の版は自動で片付ける（G2）
+      const dup = !!server && sameContent(server.doc, p.doc);
+      if (dup) retire.add(res.conflict_id);
+      await db.conflicts.put({ conflictId: res.conflict_id, phraseId: id, baseRev: p.rev, serverRev: res.rev, doc: p.doc, device: o.device, resolved: false, createdAt: new Date().toISOString() });
       await finish((raw, s, same) => {
         const old = typeof s.supersedes === 'string' && s.supersedes !== res.conflict_id ? s.supersedes : null;
         if (old) retire.add(old);
@@ -164,6 +193,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
         return { ...raw, sync: { ...s, pendingOp: null, conflict: true, supersedes: res.conflict_id } };
       });
       await markRetired();
+      if (dup) await db.transaction('rw', [db.phrases, db.heads, db.conflicts], () => markConflict(id));
     } else {
       // 古い版のアプリ：クラウドは断った。端末の編集は残し、アプリの更新を待つ
       await finish((raw, s) => ({ ...raw, sync: { ...s, pendingOp: null, outdated: true } }));
@@ -197,6 +227,27 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
           const { retireOp: _r, ...rest } = now;
           await db.conflicts.put({ ...rest, conflictId: now.conflictId, phraseId: now.phraseId, resolved: true });
         }
+      });
+    }
+  }
+
+  /** 読み直す印（meta の recheck：フレーズのidの一覧）。トランザクションの中で呼ぶ */
+  async function addRecheck(id: string) {
+    const ids = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+    if (!ids.includes(id)) await db.meta.put({ key: 'recheck', value: [...ids, id] });
+  }
+  /** 印のあるフレーズをクラウドから読み直し、端末より進んでいれば取り込む（送信待ちになっていれば上書きしない） */
+  async function recheckAll() {
+    const ids = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+    for (const id of ids) {
+      const row = await o.remote.get(id);
+      if (row) noticeNewer(row.schema);
+      await db.transaction('rw', [db.phrases, db.heads, db.meta], async () => {
+        const raw = await db.phrases.get(id);
+        const s = syncOf(raw);
+        if (row && raw && s && !s.dirty && !s.pendingOp && s.rev < row.rev) await put(fromCloud(row, s.conflict));
+        const now = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+        await db.meta.put({ key: 'recheck', value: now.filter((x) => x !== id) });
       });
     }
   }
@@ -243,12 +294,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
           touched.add(c.phrase_id);
         }
         // 競合の印は「片付いていない競合の版があるか」で決める
-        for (const id of touched) {
-          const open = (await db.conflicts.where('phraseId').equals(id).toArray()).some((c) => !c.resolved);
-          const raw = await db.phrases.get(id);
-          const s = syncOf(raw);
-          if (raw && s && s.conflict !== open) await put({ ...raw, sync: { ...s, conflict: open } });
-        }
+        for (const id of touched) await markConflict(id);
         await db.meta.put({ key: 'cursor', value: res.cursor });
       });
       if (!res.more) break;
@@ -291,6 +337,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
           again = false;
           await pushAll();
           await sendRetired();
+          await recheckAll();
           await pull();
         } while (again);
         if (reason !== 'outdated') reason = null;
@@ -324,7 +371,47 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
     void syncNow();
   };
 
+  /** 競合の印を「片付いていない競合の版があるか」で付け直す（トランザクションの中で呼ぶ） */
+  async function markConflict(id: string) {
+    const open = (await db.conflicts.where('phraseId').equals(id).toArray()).some((c) => !c.resolved);
+    const raw = await db.phrases.get(id);
+    const s = syncOf(raw);
+    if (raw && s && s.conflict !== open) await put({ ...raw, sync: { ...s, conflict: open } });
+  }
+
+  async function resolve(conflictId: string, keep: 'current' | 'other', seenRev: number) {
+    // まず送って取り込む（この端末の送信待ちを先に届け、最新の競合の版・今の版を知る）
+    const r = await syncNow();
+    if (!r.ok && r.reason !== 'outdated')
+      throw new ResolveError(`通信がつながっていないので、今は選べません（${REASON_TEXT[r.reason ?? 'unreachable']}）。つながってからもう一度押してください`);
+    const c = await db.conflicts.get(conflictId);
+    if (!c || c.resolved) return; // もう片付いている（別の端末で選んだ）
+    const s = syncOf(await db.phrases.get(c.phraseId));
+    if (s && (s.dirty || s.pendingOp)) throw new ResolveError(RESOLVE_PENDING);
+    if (s && s.rev !== seenRev) throw new ResolveError(RESOLVE_STALE);
+    let res: Record<string, unknown>;
+    try {
+      res = await o.remote.resolve({ op: newId(), conflictId, keep: keep === 'other' ? 'conflict' : 'current', baseRev: seenRev, device: o.device });
+    } catch (e) {
+      throw new ResolveError(`クラウドに届きませんでした（${REASON_TEXT[reasonOf(e)]}）。もう一度押してください`);
+    }
+    if (res.status === 'stale') {
+      await syncNow();
+      throw new ResolveError(RESOLVE_STALE);
+    }
+    if (res.status === 'outdated') throw new ResolveError('いまの版は新しい版のアプリで保存されています。アプリを更新してから選んでください');
+    // resolved（選べた）・already（別の端末で先に選ばれていた）：端末でも片付けて、クラウドの今の版を取り込む
+    await db.transaction('rw', [db.phrases, db.heads, db.conflicts], async () => {
+      const now = await db.conflicts.get(conflictId);
+      if (now) await db.conflicts.put({ ...now, resolved: true });
+      await markConflict(c.phraseId);
+    });
+    emit();
+    await syncNow();
+  }
+
   return {
+    resolve,
     syncNow,
     pull,
     schedule() {

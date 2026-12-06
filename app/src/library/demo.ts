@@ -2,6 +2,7 @@
 // URLに「?demo=5000」を付けて開くと、同期しない別の端末のDB（jpl-demo）に試験データを作って一覧を出す。
 // 本人のDBにもクラウドにも入らない（2026-12-07 了解済みの判断点4）。中身を変えても、試験用のDBの中だけで終わる。
 //   例：https://jpl-app.y2whjfhdrp.workers.dev/?demo=5000&perf
+import { progressionOf } from '../core/chord/progression';
 import { apply } from '../core/edit/apply';
 import type { Pitch, Score } from '../core/model/score';
 import { createLocalStore, type Raw } from '../storage/local';
@@ -64,6 +65,12 @@ export function demoScore(seed: number): Score {
 }
 
 const PERFORMERS = ['Clifford Brown', 'J.J. Johnson', 'Curtis Fuller', 'Charlie Parker', 'Sonny Rollins', 'Kenny Dorham'];
+/** L2：検索・絞り込みを試すためのタグ・スケール・技法 */
+const TAGS = ['ビバップ', 'ii-V', 'ブルース', 'バラード', 'ラテン', '耳コピ', '練習中'];
+const SCALES = ['ドリアン', 'オルタード', 'ビバップ・スケール', 'ブルース・スケール', 'ディミニッシュ'];
+const TECHNIQUES = ['エンクロージャー', 'クロマチック・アプローチ', 'アルペジオ', 'ゴーストノート'];
+/** 試験データの形が変わったら上げる（前に作った試験用のDBを作り直すため） */
+const DEMO_VERSION = 2;
 /** 試験データで使う楽譜の種類（全部を別々に作ると時間がかかるので、使い回す） */
 const TEMPLATES = 16;
 
@@ -73,9 +80,17 @@ export function demoRaw(i: number, scores: Score[], now = Date.UTC(2026, 11, 7))
   const t = new Date(now - i * 3_600_000).toISOString();
   const state: SyncState = i % 50 === 3 ? 'conflict' : i % 10 === 1 ? 'pending' : 'synced';
   const sync: SyncInfo = { rev: 1, dirty: state !== 'synced', pendingOp: null, conflict: state === 'conflict' };
-  const meta: Meta = { ...emptyMeta(), performer: PERFORMERS[i % PERFORMERS.length]! };
+  const score = scores[i % scores.length]!;
+  const meta: Meta = {
+    ...emptyMeta(),
+    performer: PERFORMERS[i % PERFORMERS.length]!,
+    tags: [TAGS[i % TAGS.length]!, ...(i % 3 === 0 ? [TAGS[(i + 3) % TAGS.length]!] : [])],
+    scales: i % 2 === 0 ? [SCALES[i % SCALES.length]!] : [],
+    techniques: i % 4 === 1 ? [TECHNIQUES[i % TECHNIQUES.length]!] : [],
+    progression: progressionOf(score),
+  };
   const title = `試験フレーズ ${i + 1}`;
-  const raw: Raw = { id, schema: SCHEMA, title, meta, score: scores[i % scores.length]!, createdAt: t, updatedAt: t, deleted: false, sync };
+  const raw: Raw = { id, schema: SCHEMA, title, meta, score, createdAt: t, updatedAt: t, deleted: false, sync };
   const head: PhraseHead = { id, schema: SCHEMA, title, meta, createdAt: t, updatedAt: t, deleted: false, sync: state, readOnly: false };
   return { raw, head };
 }
@@ -86,7 +101,7 @@ export function openDemoStore(count: number): PhraseStore {
   const { db } = local.internals;
   const seeded = (async () => {
     await local.ready;
-    if ((await db.meta.get('demoCount'))?.value === count) return;
+    if ((await db.meta.get('demoCount'))?.value === `${count}-v${DEMO_VERSION}`) return;
     const scores = Array.from({ length: TEMPLATES }, (_, k) => demoScore(k + 1));
     const rows = Array.from({ length: count }, (_, i) => demoRaw(i, scores));
     await db.transaction('rw', [db.phrases, db.heads, db.meta], async () => {
@@ -94,7 +109,7 @@ export function openDemoStore(count: number): PhraseStore {
       await db.heads.clear();
       await db.phrases.bulkPut(rows.map((r) => r.raw));
       await db.heads.bulkPut(rows.map((r) => r.head));
-      await db.meta.put({ key: 'demoCount', value: count });
+      await db.meta.put({ key: 'demoCount', value: `${count}-v${DEMO_VERSION}` });
     });
   })();
   const wait = <A extends unknown[], R>(f: (...a: A) => Promise<R>) => async (...a: A) => {

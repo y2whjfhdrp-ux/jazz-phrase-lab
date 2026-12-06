@@ -96,6 +96,18 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
                 <span className="name">{it.title}</span>
                 <span className="sub">
                   <span className="when">{when(it.updatedAt)}</span>
+                  {/* L2：演奏者・タグ（タグは3つまで） */}
+                  {it.meta.performer && (
+                    <span className="performer" data-testid="phrase-performer">
+                      {it.meta.performer}
+                    </span>
+                  )}
+                  {it.meta.tags.length > 0 && (
+                    <span className="tags" data-testid="phrase-tags">
+                      {it.meta.tags.slice(0, 3).map((t) => `#${t}`).join(' ')}
+                      {it.meta.tags.length > 3 ? ' …' : ''}
+                    </span>
+                  )}
                   {sync && (
                     <span className={`sync sync-${sync}`} data-testid="phrase-sync">
                       {SYNC_LABEL[sync]}

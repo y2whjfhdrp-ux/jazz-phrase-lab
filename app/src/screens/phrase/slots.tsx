@@ -12,14 +12,10 @@ export interface SlotProps {
 export { SyncStatus } from './SyncStatus';
 
 /** 「情報」：メタデータの編集（iPadは下のシート、PCは右パネル）。L2 */
-export function InfoButton(_: SlotProps) {
-  return null;
-}
+export { InfoButton } from './InfoPanel';
 
 /** 「書き出し」：MusicXML（.musicxml・.mxl）。X2 */
 export { ExportButton } from './ExportButton';
 
 /** 競合の帯（「⚠ 競合あり」→ 見比べの画面へ）。G2 */
-export function ConflictBanner(_: SlotProps) {
-  return null;
-}
+export { ConflictBanner } from './ConflictBanner';

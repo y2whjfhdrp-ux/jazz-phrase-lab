@@ -89,7 +89,7 @@ export function App() {
           }}
         />
       ) : route.name === 'conflict' ? (
-        <Conflict id={route.id} />
+        <Conflict id={route.id} phrases={phrases} />
       ) : route.name === 'trash' ? (
         <Trash />
       ) : route.name === 'settings' ? (

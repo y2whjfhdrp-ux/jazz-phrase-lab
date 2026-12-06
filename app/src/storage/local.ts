@@ -13,6 +13,7 @@ import {
   SyncInfo,
   emptyMeta,
   newSyncInfo,
+  type ConflictVersion,
   type Loaded,
   type PhraseHead,
   type PhraseStore,
@@ -113,6 +114,36 @@ function readNewer(raw: Raw): Phrase {
   const h = headOf(raw);
   const sync = SyncInfo.safeParse(raw.sync);
   return { ...raw, schema: h.schema, title: h.title, meta: h.meta, score: score.score, createdAt: h.createdAt, updatedAt: h.updatedAt, deleted: h.deleted, sync: sync.success ? sync.data : newSyncInfo() };
+}
+
+/**
+ * 競合の版（表 conflicts の行）を、見比べの画面で使う形にする（G2）。片付いたものは除き、古い順。
+ * 読めない版（壊れた・新しい版のアプリの版）は見比べられないので除く（コンソールに理由を出す）
+ */
+export function conflictVersions(rows: ConflictRow[]): ConflictVersion[] {
+  const out: ConflictVersion[] = [];
+  for (const c of rows) {
+    if (c.resolved) continue;
+    const doc = (c.doc ?? {}) as Raw;
+    const m = migrate({ ...doc, id: c.phraseId, sync: newSyncInfo() });
+    if (!m.ok) {
+      console.warn('競合の版を読めません', c.conflictId, m);
+      continue;
+    }
+    out.push({
+      conflictId: c.conflictId,
+      phraseId: c.phraseId,
+      baseRev: Number(c.baseRev ?? 0),
+      serverRev: Number(c.serverRev ?? 0),
+      title: m.phrase.title,
+      score: m.phrase.score,
+      meta: m.phrase.meta,
+      deleted: m.phrase.deleted,
+      savedAt: str(c.createdAt, m.phrase.updatedAt),
+      device: str(c.device, ''),
+    });
+  }
+  return out.sort((a, b) => a.savedAt.localeCompare(b.savedAt));
 }
 
 /** ログインした人ごとの端末のDBの名前（設計§3.4・F1） */
@@ -272,11 +303,13 @@ export function createLocalStore(
     async status() {
       return { kind: 'local' };
     },
-    async conflicts() {
-      return [];
+    async conflicts(id) {
+      await ok;
+      return conflictVersions(await db.conflicts.where('phraseId').equals(id).toArray());
     },
     async resolve() {
-      throw new Error('競合の採用はまだ作っていません（G2で作ります）');
+      // 採用はクラウドで決める（sync/store.ts の withSync が中身を書く）。同期のない保存先では選べない
+      throw new Error('ログインしていないので、競合の版を選べません');
     },
     close() {
       db.close();

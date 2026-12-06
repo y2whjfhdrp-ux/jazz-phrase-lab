@@ -13,7 +13,7 @@ import 'fake-indexeddb/auto';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import type pg from 'pg';
 import { createLocalStore, docOf } from '../../src/storage/local';
 import { SyncInfo } from '../../src/storage/types';
@@ -25,6 +25,9 @@ import { freshDb, rpc } from '../sql/db.mjs';
 
 const SCENARIOS = Number(process.env.SYNC_SCENARIOS ?? 500);
 const MUTANT_SCENARIOS = Math.min(SCENARIOS, 60);
+/** まれな流れでしか出ない壊れ方は、正しい部品と同じ通り数で確かめる */
+const RARE: Record<string, boolean> = { 'no-refetch-after-replay': true };
+const countFor = (name: string) => (RARE[name] ? SCENARIOS : MUTANT_SCENARIOS);
 const STEPS = 28;
 const here = __dirname;
 const ENGINE_SRC = fs.readFileSync(path.join(here, '../../src/sync/engine.ts'), 'utf8');
@@ -44,6 +47,8 @@ const VARIANTS: Record<string, (s: string) => string> = {
   'clean-after-send': (s) => mustReplace(s, "dirty: !same, from: 'me'", "dirty: false, from: 'me'"),
   // 打っている途中に送った古い競合の版を片付けない
   'no-retire': (s) => mustReplace(s, 'if (old) retire.add(old);', ''),
+  // 同じ番号の送り直しで「採用済み」と返ったとき、その間のクラウドの変更を取り戻さない（437番で見つかった件）
+  'no-refetch-after-replay': (s) => mustReplace(s, 'res.replay ? () => addRecheck(id) : undefined', 'undefined'),
 };
 
 async function loadEngine(name: string): Promise<typeof CreateEngine> {
@@ -96,7 +101,7 @@ function sqlRemote(db: pg.Client, user: string, net: Net, hist: Hist, during: { 
       const res = await call<PushResult>('jpl_push', { p_op_id: a.op, p_id: a.id, p_base_rev: a.baseRev, p_doc: a.doc, p_device: a.device }, (d) => {
         if (d.status === 'applied') {
           if (!hist.has(a.id)) hist.set(a.id, new Map());
-          hist.get(a.id)!.set(d.rev, structuredClone(a.doc));
+          hist.get(a.id)!.set(d.rev, { ...structuredClone(a.doc), __device: a.device });
         }
       });
       // 送っている最中に、画面でさらに直した（返事を受け取る前）
@@ -141,6 +146,14 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
   let markSeq = 0;
   const ids: string[] = [];
   const devices: Device[] = [];
+  // フレーズのidも乱数の種から作る（同じ番号なら毎回同じ流れになり、落ちたときに再現できる）
+  const seededId = () => {
+    const h = Array.from({ length: 32 }, () => Math.floor(r() * 16).toString(16));
+    h[12] = '4';
+    h[16] = '8';
+    const x = h.join('');
+    return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
+  };
 
   const open = (name: string, dbName = `rs-${++dbSeq}-${name}`): Device => {
     const store = createLocalStore(dbName, { legacy: null });
@@ -173,7 +186,7 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
     const x = r();
     try {
       if (x < 0.12 || ids.length === 0) {
-        const id = crypto.randomUUID();
+        const id = seededId();
         ids.push(id);
         const m = `m${seed}-${++markSeq}`;
         marks.add(m);
@@ -243,10 +256,11 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
     }
     for (const c of await db.conflicts.toArray()) if (typeof c.retireOp === 'string') problems.push(`${d.name}：片付けの知らせが残った`);
   }
-  // 自分が送って採用された版と同じ中身の競合の版（二重送信）
+  // 自分が送って採用された版と同じ中身の競合の版（二重送信）。
+  // 別の端末がたまたま同じ変更をした（両方でゴミ箱に入れた等）ときは二重送信ではない（G2：その競合の版は自動で片付ける）
   for (const c of cloud.conflicts) {
     const applied = hist.get(c.phrase_id)?.get(c.server_rev);
-    if (applied && JSON.stringify(tagsOf(applied).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.deleted === c.doc.deleted)
+    if (applied && applied.__device === c.device && JSON.stringify(tagsOf(applied).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.deleted === c.doc.deleted)
       problems.push(`二重送信：${c.phrase_id} の競合の版が採用済みの版と同じ`);
   }
   // 同じ端末・同じもとの版の、片付いていない競合の版が2つ以上（古い送りかけを片付けていない）
@@ -266,6 +280,9 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
 
 async function runMany(name: string, count: number) {
   const createEngine = await loadEngine(name);
+  // 部品ごとに新しいDB（フレーズのidは種から作るので、同じ種のidが前の部品の行とぶつからないように）
+  await admin?.end();
+  ({ db: admin } = await freshDb('jpl_random_sync'));
   const failed: { seed: number; problems: string[] }[] = [];
   for (let seed = 1; seed <= count; seed++) {
     const problems = await runScenario(createEngine, seed);
@@ -274,9 +291,6 @@ async function runMany(name: string, count: number) {
   return failed;
 }
 
-beforeAll(async () => {
-  ({ db: admin } = await freshDb('jpl_random_sync'));
-}, 60_000);
 afterAll(async () => {
   await admin?.end();
   fs.rmSync(path.join(here, '.tmp'), { recursive: true, force: true });
@@ -290,9 +304,9 @@ describe('同期の乱数試験（2台・本番のSQL）', () => {
   }, 900_000);
 
   for (const name of Object.keys(VARIANTS).filter((v) => v !== 'correct')) {
-    it(`壊した部品「${name}」を見抜く（${MUTANT_SCENARIOS}通りのどれかで問題が出る）`, async () => {
-      const failed = await runMany(name, MUTANT_SCENARIOS);
-      console.log(`${name}：${failed.length}/${MUTANT_SCENARIOS}通りで見抜いた。例：${failed[0]?.problems[0] ?? 'なし'}`);
+    it(`壊した部品「${name}」を見抜く（${countFor(name)}通りのどれかで問題が出る）`, async () => {
+      const failed = await runMany(name, countFor(name));
+      console.log(`${name}：${failed.length}/${countFor(name)}通りで見抜いた。例：${failed[0]?.problems[0] ?? 'なし'}`);
       expect(failed.length).toBeGreaterThan(0);
     }, 600_000);
   }
