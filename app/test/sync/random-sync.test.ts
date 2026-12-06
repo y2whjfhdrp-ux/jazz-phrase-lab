@@ -13,7 +13,7 @@ import 'fake-indexeddb/auto';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import type pg from 'pg';
 import { createLocalStore, docOf } from '../../src/storage/local';
 import { SyncInfo } from '../../src/storage/types';
@@ -70,7 +70,8 @@ function rng(seed: number) {
 
 // ---- 本番のSQLにつなぐクラウド（通信の失敗を乱数で起こす） ----
 type Net = { failRate: number; pauseLeft: number; r: () => number };
-type Hist = Map<string, Map<number, Record<string, unknown>>>;
+/** 採用された版：フレーズのid → 版番号 → 中身と送った端末 */
+type Hist = Map<string, Map<number, { doc: Record<string, unknown>; device: string }>>;
 
 function sqlRemote(db: pg.Client, user: string, net: Net, hist: Hist, during: { f: (() => Promise<void>) | null }): Remote {
   const call = async <T,>(fn: string, args: Record<string, unknown>, after?: (data: T) => void): Promise<T> => {
@@ -96,7 +97,7 @@ function sqlRemote(db: pg.Client, user: string, net: Net, hist: Hist, during: { 
       const res = await call<PushResult>('jpl_push', { p_op_id: a.op, p_id: a.id, p_base_rev: a.baseRev, p_doc: a.doc, p_device: a.device }, (d) => {
         if (d.status === 'applied') {
           if (!hist.has(a.id)) hist.set(a.id, new Map());
-          hist.get(a.id)!.set(d.rev, structuredClone(a.doc));
+          hist.get(a.id)!.set(d.rev, { doc: structuredClone(a.doc), device: a.device });
         }
       });
       // 送っている最中に、画面でさらに直した（返事を受け取る前）
@@ -141,6 +142,14 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
   let markSeq = 0;
   const ids: string[] = [];
   const devices: Device[] = [];
+  // フレーズのidも乱数の種から作る（同じ番号なら毎回同じ流れになり、落ちたときに再現できる）
+  const seededId = () => {
+    const h = Array.from({ length: 32 }, () => Math.floor(r() * 16).toString(16));
+    h[12] = '4';
+    h[16] = '8';
+    const x = h.join('');
+    return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
+  };
 
   const open = (name: string, dbName = `rs-${++dbSeq}-${name}`): Device => {
     const store = createLocalStore(dbName, { legacy: null });
@@ -173,7 +182,7 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
     const x = r();
     try {
       if (x < 0.12 || ids.length === 0) {
-        const id = crypto.randomUUID();
+        const id = seededId();
         ids.push(id);
         const m = `m${seed}-${++markSeq}`;
         marks.add(m);
@@ -243,10 +252,11 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
     }
     for (const c of await db.conflicts.toArray()) if (typeof c.retireOp === 'string') problems.push(`${d.name}：片付けの知らせが残った`);
   }
-  // 自分が送って採用された版と同じ中身の競合の版（二重送信）
+  // 自分が送って採用された版と同じ中身の競合の版（二重送信）。
+  // 別の端末が同じ中身を送ったのは二重送信ではない（2台が別々に同じフレーズをゴミ箱に入れると、印が増えないので同じ中身になる）
   for (const c of cloud.conflicts) {
     const applied = hist.get(c.phrase_id)?.get(c.server_rev);
-    if (applied && JSON.stringify(tagsOf(applied).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.deleted === c.doc.deleted)
+    if (applied && applied.device === c.device && JSON.stringify(tagsOf(applied.doc).sort()) === JSON.stringify(tagsOf(c.doc).sort()) && applied.doc.deleted === c.doc.deleted)
       problems.push(`二重送信：${c.phrase_id} の競合の版が採用済みの版と同じ`);
   }
   // 同じ端末・同じもとの版の、片付いていない競合の版が2つ以上（古い送りかけを片付けていない）
@@ -266,6 +276,9 @@ async function runScenario(createEngine: typeof CreateEngine, seed: number): Pro
 
 async function runMany(name: string, count: number) {
   const createEngine = await loadEngine(name);
+  // 部品ごとに新しいDB（フレーズのidは種から作るので、同じ種のidが前の部品の行とぶつからないように）
+  await admin?.end();
+  ({ db: admin } = await freshDb('jpl_random_sync'));
   const failed: { seed: number; problems: string[] }[] = [];
   for (let seed = 1; seed <= count; seed++) {
     const problems = await runScenario(createEngine, seed);
@@ -274,9 +287,6 @@ async function runMany(name: string, count: number) {
   return failed;
 }
 
-beforeAll(async () => {
-  ({ db: admin } = await freshDb('jpl_random_sync'));
-}, 60_000);
 afterAll(async () => {
   await admin?.end();
   fs.rmSync(path.join(here, '.tmp'), { recursive: true, force: true });
