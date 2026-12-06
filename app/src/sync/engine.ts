@@ -159,16 +159,24 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
     if (!p || !p.doc) return false;
     const res = await o.remote.push({ op: p.op, id, baseRev: p.rev, doc: p.doc, device: o.device });
     // 自分の送信の後に変わっていなければ、送信待ちを外す（送っている間に直していたら、送信待ちのまま）
-    const finish = async (change: (raw: Raw, s: SyncInfo, same: boolean) => Raw) =>
-      db.transaction('rw', [db.phrases, db.heads, db.outbox, db.conflicts], async () => {
+    const finish = async (change: (raw: Raw, s: SyncInfo, same: boolean) => Raw, also?: () => Promise<void>) =>
+      db.transaction('rw', [db.phrases, db.heads, db.outbox, db.conflicts, db.meta], async () => {
         await db.outbox.delete(p.op);
+        await also?.();
         const raw = await db.phrases.get(id);
         const s = syncOf(raw);
         if (!raw || !s || s.pendingOp !== p.op) return;
         await put(change(raw, s, sameDoc(docOf(raw), p.doc)));
       });
     if (res.status === 'applied') {
-      await finish((raw, s, same) => ({ ...raw, sync: { ...s, rev: res.rev, pendingOp: null, dirty: !same, from: 'me', by: o.device } }));
+      // 同じ番号の送り直し（返事が届かなかった送信）の答えは、そのときの版。待っている間に別の端末が直していても、
+      // 取り込みは送信待ちのこのフレーズを飛ばして先へ進んでいるので、1件だけ読み直して取り戻す。
+      // 読み直しも届かないことがあるので、「読み直す」印を同じ書き込みで残し、読めるまで毎回の同期で試す
+      await finish(
+        (raw, s, same) => ({ ...raw, sync: { ...s, rev: res.rev, pendingOp: null, dirty: !same, from: 'me', by: o.device } }),
+        res.replay ? () => addRecheck(id) : undefined,
+      );
+      if (res.replay) await recheckAll();
     } else if (res.status === 'conflict') {
       // クラウドは送った中身を競合の版として残した。端末にはクラウドの今の版を出し、「競合あり」にする
       // （送っている間にさらに直していたら、その編集は送信待ちのまま残る：次に送ると、また競合の版になる。消えない）
@@ -219,6 +227,27 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
           const { retireOp: _r, ...rest } = now;
           await db.conflicts.put({ ...rest, conflictId: now.conflictId, phraseId: now.phraseId, resolved: true });
         }
+      });
+    }
+  }
+
+  /** 読み直す印（meta の recheck：フレーズのidの一覧）。トランザクションの中で呼ぶ */
+  async function addRecheck(id: string) {
+    const ids = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+    if (!ids.includes(id)) await db.meta.put({ key: 'recheck', value: [...ids, id] });
+  }
+  /** 印のあるフレーズをクラウドから読み直し、端末より進んでいれば取り込む（送信待ちになっていれば上書きしない） */
+  async function recheckAll() {
+    const ids = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+    for (const id of ids) {
+      const row = await o.remote.get(id);
+      if (row) noticeNewer(row.schema);
+      await db.transaction('rw', [db.phrases, db.heads, db.meta], async () => {
+        const raw = await db.phrases.get(id);
+        const s = syncOf(raw);
+        if (row && raw && s && !s.dirty && !s.pendingOp && s.rev < row.rev) await put(fromCloud(row, s.conflict));
+        const now = ((await db.meta.get('recheck'))?.value as string[] | undefined) ?? [];
+        await db.meta.put({ key: 'recheck', value: now.filter((x) => x !== id) });
       });
     }
   }
@@ -308,6 +337,7 @@ export function createSyncEngine(o: SyncEngineOptions): SyncEngine {
           again = false;
           await pushAll();
           await sendRetired();
+          await recheckAll();
           await pull();
         } while (again);
         if (reason !== 'outdated') reason = null;
