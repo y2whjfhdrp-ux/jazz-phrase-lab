@@ -5,7 +5,7 @@ import type { Command } from '../core/edit/commands';
 import { newScore } from '../core/model/new-score';
 import type { Score } from '../core/model/score';
 import { MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
-import type { Phrase, PhraseStore, PhraseSummary } from '../storage/types';
+import { SCHEMA, emptyMeta, newSyncInfo, type Phrase, type PhraseHead, type PhraseStore } from '../storage/types';
 
 export const UNTITLED = '無題のフレーズ';
 
@@ -56,38 +56,36 @@ export function buildScore(o: NewPhraseOptions): Score {
 export async function createPhrase(store: PhraseStore, o: NewPhraseOptions, deps: Deps = {}): Promise<Phrase> {
   const { now, newId } = defaults(deps);
   const t = now().toISOString();
-  const phrase: Phrase = { id: newId(), title: o.title.trim() || UNTITLED, score: buildScore(o), createdAt: t, updatedAt: t };
-  await store.save(phrase);
-  return phrase;
+  const phrase: Phrase = {
+    id: newId(),
+    schema: SCHEMA,
+    title: o.title.trim() || UNTITLED,
+    meta: emptyMeta(),
+    score: buildScore(o),
+    createdAt: t,
+    updatedAt: t,
+    deleted: false,
+    sync: newSyncInfo(),
+  };
+  return store.save(phrase);
 }
 
-/** 「〇〇のコピー」として新しい1件にする（楽譜はそのまま写す） */
+/** 「〇〇のコピー」として新しい1件にする（楽譜・メタデータはそのまま写す。同期の記録は新しく） */
 export async function duplicatePhrase(store: PhraseStore, id: string, deps: Deps = {}): Promise<Phrase> {
   const { now, newId } = defaults(deps);
   const src = await store.get(id);
   if (!src) throw new Error('元のフレーズが見つかりません');
+  if (src.readOnly) throw new Error('新しい版のアプリで保存されたフレーズは複製できません（アプリを更新してください）');
   const t = now().toISOString();
-  const copy: Phrase = { ...src, id: newId(), title: `${src.title}のコピー`, createdAt: t, updatedAt: t };
-  await store.save(copy);
-  return copy;
+  const p = src.phrase;
+  const copy: Phrase = { ...p, id: newId(), title: `${p.title}のコピー`, createdAt: t, updatedAt: t, deleted: false, sync: newSyncInfo() };
+  return store.save(copy);
 }
 
-/** 一覧の1行。読めないデータは problem に理由を入れる（削除だけできるようにする） */
-export interface LibraryItem extends PhraseSummary {
-  problem?: string;
-}
+/** 一覧の1行。読めないデータは problem に理由、新しい版のデータは readOnly */
+export type LibraryItem = PhraseHead;
 
-/** 新しい順の一覧。1件ずつ中身を確かめる（Phase 1は件数が少ないので全部読んでよい） */
+/** 新しい順の一覧（ゴミ箱の中は出さない）。要約（heads）だけを読み、楽譜は読まない（レビュー指摘4） */
 export async function listPhrases(store: PhraseStore): Promise<LibraryItem[]> {
-  const items = await store.list();
-  return Promise.all(
-    items.map(async (it) => {
-      try {
-        await store.get(it.id);
-        return it;
-      } catch (e) {
-        return { ...it, problem: (e as Error).message };
-      }
-    }),
-  );
+  return (await store.heads()).filter((h) => !h.deleted);
 }

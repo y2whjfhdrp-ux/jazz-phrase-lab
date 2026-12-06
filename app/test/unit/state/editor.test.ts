@@ -2,7 +2,9 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Player } from '../../../src/audio/types';
-import { AUTOSAVE_MS, createEditorStore } from '../../../src/state/editor';
+import { AUTOSAVE_MS, READ_ONLY_MESSAGE, createEditorStore } from '../../../src/state/editor';
+import type { PhraseStore } from '../../../src/storage/types';
+import { putRaw } from '../storage/helpers';
 import { createLocalStore } from '../../../src/storage/local';
 import { DEFAULT_NEW, createPhrase } from '../../../src/library/phrases';
 import { P } from '../core/fixtures';
@@ -51,8 +53,8 @@ describe('編集の状態（state/editor）', () => {
     expect(editor.getState().phrase).toBeNull();
     expect(editor.getState().past).toEqual([]);
     const saved = await store.get('p1');
-    expect(saved?.title).toBe('Donna Lee 冒頭');
-    expect(saved?.score.events.some((e) => e.pitch)).toBe(true);
+    expect(saved?.phrase.title).toBe('Donna Lee 冒頭');
+    expect(saved?.phrase.score.events.some((e) => e.pitch)).toBe(true);
     // 空白だけの名前は受け付けない
     await editor.getState().open('p1');
     editor.getState().rename('   ');
@@ -71,7 +73,7 @@ describe('編集の状態（state/editor）', () => {
     await vi.advanceTimersByTimeAsync(200);
     vi.useRealTimers();
     await vi.waitFor(() => expect(editor.getState().status).toBe('saved'));
-    expect((await store.get('p1'))?.score).toEqual(editor.getState().phrase?.score);
+    expect((await store.get('p1'))?.phrase.score).toEqual(editor.getState().phrase?.score);
 
     const again = createEditorStore({ store, player: setup().player });
     await again.getState().open('p1');
@@ -97,5 +99,102 @@ describe('編集の状態（state/editor）', () => {
     editor.getState().togglePlay();
     expect(calls).toEqual(['play', 'stop']);
     expect(editor.getState().playing).toBe(false);
+  });
+});
+
+describe('開く・閉じるの順番と失敗（不具合7、Phase 2設計§4.4）', () => {
+  /** get を手で止められる保存の窓口（通信の遅いクラウドの代わり） */
+  function slow(base: PhraseStore) {
+    const waits = new Map<string, () => void>();
+    let failSave = false;
+    const store: PhraseStore = {
+      ...base,
+      async get(id) {
+        await new Promise<void>((r) => waits.set(id, r));
+        return base.get(id);
+      },
+      async save(p) {
+        if (failSave) throw new Error('書き込めません（容量がいっぱい）');
+        return base.save(p);
+      },
+    };
+    return { store, release: (id: string) => waits.get(id)?.(), failSave: (v: boolean) => (failSave = v) };
+  }
+  const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+  const two = async () => {
+    const base = createLocalStore(`order-${++n}`, { legacy: null });
+    await createPhrase(base, { ...DEFAULT_NEW, title: 'A' }, { newId: () => 'a' });
+    await createPhrase(base, { ...DEFAULT_NEW, title: 'B' }, { newId: () => 'b' });
+    const s = slow(base);
+    return { ...s, editor: createEditorStore({ store: s.store, player }) };
+  };
+
+  it('Aを開いている途中でBを開くと、後から読み終わったAは捨ててBが開く', async () => {
+    const { editor, release } = await two();
+    const a = editor.getState().open('a');
+    await new Promise((r) => setTimeout(r, 10));
+    const b = editor.getState().open('b');
+    await new Promise((r) => setTimeout(r, 10));
+    release('b');
+    expect(await b).toBe(true);
+    release('a');
+    expect(await a).toBe(false);
+    expect(editor.getState().phrase?.title).toBe('B');
+  });
+
+  it('開いている途中で閉じる（一覧へ戻る）と、読み終わっても開かない', async () => {
+    const { editor, release } = await two();
+    const a = editor.getState().open('a');
+    await new Promise((r) => setTimeout(r, 10));
+    await editor.getState().close();
+    release('a');
+    expect(await a).toBe(false);
+    expect(editor.getState().phrase).toBeNull();
+  });
+
+  it('前のフレーズの保存に失敗したら、次を開かずに理由を出す。保存できれば次へ進める', async () => {
+    const { editor, release, failSave } = await two();
+    const a = editor.getState().open('a');
+    await new Promise((r) => setTimeout(r, 10));
+    release('a');
+    await a;
+    editor.getState().run({ type: 'note.enter', at: 0, len: 960, pitch: P('C4'), mode: 'overwrite' });
+    failSave(true);
+    expect(await editor.getState().open('b')).toBe(false);
+    expect(editor.getState().phrase?.title).toBe('A');
+    expect(editor.getState().status).toBe('error');
+    expect(editor.getState().message).toContain('もう一度保存');
+    expect(editor.getState().message).toContain('容量がいっぱい');
+    expect(await editor.getState().close()).toBe(false);
+    expect(editor.getState().phrase?.title).toBe('A');
+    // 直ったら、もう一度保存して次へ
+    failSave(false);
+    await editor.getState().save();
+    expect(editor.getState().status).toBe('saved');
+    const b = editor.getState().open('b');
+    await new Promise((r) => setTimeout(r, 10));
+    release('b');
+    expect(await b).toBe(true);
+    expect(editor.getState().phrase?.title).toBe('B');
+  });
+});
+
+describe('読むだけ（新しい版のデータ、Phase 2設計§3.3の①）', () => {
+  it('開けて楽譜は見えるが、編集・名前変更・保存はしない', async () => {
+    const base = createLocalStore(`ro-${++n}`, { legacy: null });
+    const p = await createPhrase(base, DEFAULT_NEW, { newId: () => 'r' });
+    await putRaw(`ro-${n}`, 'phrases', [{ ...p, schema: 3 }]);
+    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+    const editor = createEditorStore({ store: base, player });
+    expect(await editor.getState().open('r')).toBe(true);
+    expect(editor.getState().readOnly).toBe(true);
+    expect(editor.getState().phrase?.score).toEqual(p.score);
+    expect(editor.getState().run({ type: 'note.enter', at: 0, len: 960, pitch: P('C4'), mode: 'overwrite' })).toBe(false);
+    expect(editor.getState().message).toBe(READ_ONLY_MESSAGE);
+    editor.getState().rename('変える');
+    expect(editor.getState().phrase?.title).toBe(p.title);
+    expect(editor.getState().status).toBe('saved');
+    expect(await editor.getState().close()).toBe(true);
+    expect((await base.get('r'))?.phrase.schema).toBe(3);
   });
 });

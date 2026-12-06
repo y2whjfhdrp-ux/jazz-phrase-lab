@@ -1,27 +1,153 @@
-// 保存の約束（設計文書§1の①）。Phase 1は端末内（IndexedDB、S2・D1）、Phase 2でクラウド同期つきに差し替える。
+// 保存の約束（設計文書§1の①、Phase 2設計§3・§7.2）。
+// Phase 2の「版2」：形の版番号・メタデータ・ゴミ箱の印・同期の記録を足した。
+// 画面はこの約束（PhraseStore）だけを使い、中身が端末のDBだけか、クラウド同期つきかを知らない。
+// 形を変えるときの規則は app/docs/Interfaces.md の「保存データの形を変えるとき」。
 import { z } from 'zod';
 import { Score } from '../core/model/score';
 
-/** 保存する1件（フレーズ） */
-export const Phrase = z.strictObject({
+/** このアプリが知っている保存データの版。これより大きい版のデータは「読むだけ」にする（§3.3） */
+export const SCHEMA = 2;
+
+/** 参考音源（URL・開始の秒・ひとことメモ）。開き方はL2 */
+export const Reference = z.looseObject({
+  url: z.string(),
+  /** 何秒から聴くか。なくてもよい */
+  start: z.number().nonnegative().optional(),
+  note: z.string().optional(),
+});
+export type Reference = z.infer<typeof Reference>;
+
+/**
+ * メタデータ（FR-LIB-02）。知らない項目があっても落とさない（looseObject：新しい版のアプリが足した項目をそのまま持ち運ぶ）。
+ * progression（コード進行）は保存のたびに楽譜から自動で作る。
+ */
+export const Meta = z.looseObject({
+  performer: z.string(),
+  song: z.string(),
+  album: z.string(),
+  scales: z.array(z.string()),
+  techniques: z.array(z.string()),
+  tags: z.array(z.string()),
+  references: z.array(Reference),
+  progression: z.string(),
+});
+export type Meta = z.infer<typeof Meta>;
+
+export const emptyMeta = (): Meta => ({
+  performer: '',
+  song: '',
+  album: '',
+  scales: [],
+  techniques: [],
+  tags: [],
+  references: [],
+  progression: '',
+});
+
+/**
+ * 端末だけで使う同期の記録（POC-10の方式）。中身を書くのはF1・G1。
+ * - rev：クラウドの版番号（まだ送っていなければ0）
+ * - dirty：送信待ち（端末で直して、まだクラウドに届いていない）
+ * - pendingOp：送りかけの送信番号（同じ番号で送り直すと重複しない）。なければnull
+ * - conflict：競合あり
+ */
+export const SyncInfo = z.looseObject({
+  rev: z.number().int().nonnegative(),
+  dirty: z.boolean(),
+  pendingOp: z.string().nullable(),
+  conflict: z.boolean(),
+});
+export type SyncInfo = z.infer<typeof SyncInfo>;
+
+export const newSyncInfo = (): SyncInfo => ({ rev: 0, dirty: true, pendingOp: null, conflict: false });
+
+/** 保存する1件（フレーズ）。版2。外側も知らない項目を落とさない */
+export const Phrase = z.looseObject({
   id: z.string().min(1),
+  /** 形の版番号（§3.2）。今は2 */
+  schema: z.number().int().positive(),
   title: z.string(),
+  meta: Meta,
   score: Score,
-  /** ISO 8601の日時 */
+  /** ISO 8601の日時。登録日＝createdAt */
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
+  /** ゴミ箱に入れた印。中身は残す */
+  deleted: z.boolean(),
+  sync: SyncInfo,
 });
 export type Phrase = z.infer<typeof Phrase>;
 
-/** 一覧に出す分だけ */
-export type PhraseSummary = Pick<Phrase, 'id' | 'title' | 'updatedAt'>;
+/** 同期の状態（一覧の行・上のバーに出す。表示はF1・L1） */
+export type SyncState = 'synced' | 'pending' | 'conflict';
+
+/** 一覧用の要約（表 heads）。一覧・検索はこれだけ読む（楽譜は読まない） */
+export interface PhraseHead {
+  id: string;
+  schema: number;
+  title: string;
+  meta: Meta;
+  createdAt: string;
+  updatedAt: string;
+  deleted: boolean;
+  sync: SyncState;
+  /** 自分より新しい版のアプリで保存された：読むだけ（§3.3の①） */
+  readOnly: boolean;
+  /** 開けない理由（知っている版なのに検査に通らない） */
+  problem?: string;
+}
+
+/** get の結果。readOnly なら編集・名前変更・ゴミ箱はできない */
+export interface Loaded {
+  phrase: Phrase;
+  readOnly: boolean;
+}
+
+/** 端末全体の同期の状態と、送れない理由（中身はF1・G1）。F0は「まだクラウドにつないでいない」だけ */
+export type StoreStatus =
+  | { kind: 'local' }
+  | { kind: 'synced' }
+  | { kind: 'pending'; count: number; reason?: 'offline' | 'unreachable' | 'paused' | 'resuming' | 'signed-out' | 'not-allowed' }
+  | { kind: 'conflict'; count: number };
+
+/** 競合の版（中身はG2） */
+export interface ConflictVersion {
+  conflictId: string;
+  phraseId: string;
+  /** どの版をもとに直したか・そのときのクラウドの版 */
+  baseRev: number;
+  serverRev: number;
+  title: string;
+  score: Score;
+  meta: Meta;
+  savedAt: string;
+  device: string;
+}
+
+/** 外からの変更の受け取り先。自分の保存でも呼ばれるので、受け取った側で中身を比べること */
+export type Unsubscribe = () => void;
 
 export interface PhraseStore {
-  /** 新しい順 */
-  list(): Promise<PhraseSummary[]>;
-  /** なければ undefined。読み込んだデータは parseScore で確かめてから返す */
-  get(id: string): Promise<Phrase | undefined>;
-  /** 同じidがあれば上書き */
-  save(phrase: Phrase): Promise<void>;
-  remove(id: string): Promise<void>;
+  /** 一覧用の要約を全部（ゴミ箱の中も含む・新しい順）。楽譜は読まない */
+  heads(): Promise<PhraseHead[]>;
+  /** なければ undefined。読み替え（migrate）と検査を通してから返す。壊れていれば BrokenPhraseError */
+  get(id: string): Promise<Loaded | undefined>;
+  /**
+   * 端末に保存し、送信待ちにする。コード進行は楽譜から作り直す。保存したものを返す。
+   * 新しい版のデータの上書きは ReadOnlyError で断る
+   */
+  save(phrase: Phrase): Promise<Phrase>;
+  /** ゴミ箱に入れる・戻す（削除の印）。中身は消さない */
+  trash(id: string): Promise<void>;
+  restore(id: string): Promise<void>;
+  /**
+   * 外からの変更を受け取る入口（§4.2）。idを渡すとその1件、null なら全体の変化で呼ぶ。
+   * 別のタブ・同期の取り込みでの変更も届く。やめるときは返り値を呼ぶ
+   */
+  subscribe(id: string | null, onChange: () => void): Unsubscribe;
+  /** 同期の状態（F1・G1） */
+  status(): Promise<StoreStatus>;
+  /** 競合の版と、採用（G2） */
+  conflicts(id: string): Promise<ConflictVersion[]>;
+  resolve(conflictId: string, keep: 'current' | 'other', seenRev: number): Promise<void>;
 }

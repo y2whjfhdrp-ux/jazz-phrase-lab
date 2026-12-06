@@ -6,4 +6,6 @@ export async function newPhrase(page: Page) {
   await page.getByTestId('library-new').click();
   await page.getByTestId('new-create').click();
   await expect(page.getByTestId('edit-tab')).toBeVisible();
+  // 編集タブは読み込み中にも出るので、楽譜が描かれる（＝キー入力を受け付け始めた）まで待つ
+  await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }

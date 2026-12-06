@@ -123,7 +123,7 @@ test('C3：一段表示で16小節は楽譜の枠の中で横にスクロール�
   // 16小節のフレーズを、保存場所に直接入れて開き直す
   await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jazz-phrase-lab');
+      const r = indexedDB.open('jpl-device');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });

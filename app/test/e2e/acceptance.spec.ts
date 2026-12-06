@@ -35,7 +35,7 @@ async function savedScore(page: Page): Promise<Score> {
   await expect(page.getByTestId('save-status')).toHaveText('● 保存済み', { timeout: 5000 });
   const raw = await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((ok, ng) => {
-      const r = indexedDB.open('jazz-phrase-lab');
+      const r = indexedDB.open('jpl-device');
       r.onsuccess = () => ok(r.result);
       r.onerror = () => ng(r.error);
     });
@@ -55,7 +55,9 @@ async function savedScore(page: Page): Promise<Score> {
 
 const heads = (page: Page) => page.locator('[data-testid="score"] [data-note-id]:not([data-rest])');
 
-test('NFR-P04：16小節のフレーズに音を48個入れて、どれも100ms以内に画面に出る', async ({ page }) => {
+test('NFR-P04：16小節のフレーズに音を48個入れて、どれも100ms以内に画面に出る', async ({ page, browserName }) => {
+  // 速さの基準はChromium（PC）と実機のiPadで測る。GitHubの仮想マシン上のWebKitは実機より遅く、基準にならない
+  test.skip(browserName === 'webkit', 'WebKit（GitHubの仮想マシン）の速さはiPadの速さの目安にならない');
   const errors = watchErrors(page);
   await create(page, { url: './?perf', measures: '16' });
   await expect(page.getByTestId('perf-meter')).toBeVisible();
@@ -81,7 +83,7 @@ test('?perf を付けないときは、速さの表示は出ない', async ({ pa
 });
 
 for (const time of METERS) {
-  test(`AT-27：${time} で入力 → 描画 → 再生 → 保存 → 再読み込みで同じ`, async ({ page }) => {
+  test(`AT-27：${time} で入力 → 描画 → 再生 → 保存 → 再読み込みで同じ`, async ({ page, browserName }) => {
     const errors = watchErrors(page);
     await create(page, { time });
     // 拍子記号が1つ描かれる
@@ -97,10 +99,13 @@ for (const time of METERS) {
     // 再生：再生位置の線が出て、止められる。鳴る音は5つ
     const tl = buildTimeline(before, { bpm: 120 });
     expect(tl.notes.filter((n) => n.kind === 'note')).toHaveLength(5);
-    await page.getByTestId('play').click();
-    await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
-    await page.getByTestId('play').click();
-    await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+    // WebKit（Linuxの自動テスト）では音源の再生が動かないので、再生の確かめはChromiumと実機のiPadだけ
+    if (browserName !== 'webkit') {
+      await page.getByTestId('play').click();
+      await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
+      await page.getByTestId('play').click();
+      await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+    }
 
     // 再読み込みしても同じ
     await page.reload();

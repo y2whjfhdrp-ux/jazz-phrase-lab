@@ -1,20 +1,21 @@
 // 簡易ライブラリ（D1）。フレーズの一覧（新しい順）・新規作成・開く・複製・削除。
-// 本格版（プレビュー・検索・メタデータ）はPhase 2。見た目の作り込みはMVP前後にまとめて検討する。
+// Phase 2：検索欄（L2）・読込ボタン（X1）・一覧（L1）は screens/library/ の別ファイルに分けた（各作業は自分のファイルだけを書く）。
+// 見た目の作り込みはMVP前後にまとめて検討する。
 import { useCallback, useEffect, useState } from 'react';
 import { METERS, MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
 import { DEFAULT_NEW, createPhrase, duplicatePhrase, listPhrases, type LibraryItem, type NewPhraseOptions } from '../library/phrases';
 import type { PhraseStore } from '../storage/types';
+import { ImportButton } from './library/ImportButton';
+import { PhraseList } from './library/PhraseList';
+import { SearchBox } from './library/SearchBox';
 import { KEY_LABELS, lenLabel, pickupChoices } from './MeasureTools';
-
-const when = (iso: string) =>
-  new Date(iso).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: string): void }) {
   const [items, setItems] = useState<LibraryItem[] | null>(null);
   const [message, setMessage] = useState('');
   const [creating, setCreating] = useState(false);
-  /** 「本当に削除」を出している行 */
-  const [confirming, setConfirming] = useState<string | null>(null);
+  /** 検索・絞り込みの結果（L2）。null なら全部 */
+  const [filtered, setFiltered] = useState<LibraryItem[] | null>(null);
 
   const reload = useCallback(async () => {
     try {
@@ -25,6 +26,8 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
     }
   }, [store]);
   useEffect(() => void reload(), [reload]);
+  // 別のタブ・同期の取り込みで変わったら読み直す
+  useEffect(() => store.subscribe(null, () => void reload()), [store, reload]);
 
   const act = async (f: () => Promise<unknown>, done = '') => {
     try {
@@ -43,7 +46,9 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
         <button type="button" className="primary" data-testid="library-new" onClick={() => setCreating(true)} disabled={creating}>
           ＋ 新規作成
         </button>
+        <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
       </header>
+      {items && <SearchBox items={items} onFilter={setFiltered} />}
 
       {message && (
         <p className="message" role="alert" data-testid="library-message">
@@ -72,44 +77,12 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
           まだフレーズがありません。「＋ 新規作成」から始めましょう。
         </p>
       ) : (
-        <ul className="phrase-list" data-testid="phrase-list">
-          {items.map((it) => (
-            <li key={it.id} data-testid="phrase-row" data-id={it.id} data-broken={it.problem ? 'true' : undefined}>
-              <button type="button" className="open" disabled={!!it.problem} onClick={() => onOpen(it.id)} data-testid="phrase-open">
-                <span className="name">{it.title}</span>
-                <span className="when">{when(it.updatedAt)}</span>
-              </button>
-              {it.problem && <span className="problem">{it.problem}</span>}
-              {!it.problem && (
-                <button type="button" data-testid="phrase-duplicate" onClick={() => act(() => duplicatePhrase(store, it.id), '複製しました')}>
-                  複製
-                </button>
-              )}
-              {confirming === it.id ? (
-                <>
-                  <button
-                    type="button"
-                    className="danger"
-                    data-testid="phrase-delete-confirm"
-                    onClick={() => {
-                      setConfirming(null);
-                      void act(() => store.remove(it.id), `「${it.title}」を削除しました`);
-                    }}
-                  >
-                    本当に削除
-                  </button>
-                  <button type="button" data-testid="phrase-delete-cancel" onClick={() => setConfirming(null)}>
-                    やめる
-                  </button>
-                </>
-              ) : (
-                <button type="button" data-testid="phrase-delete" onClick={() => setConfirming(it.id)}>
-                  削除
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+        <PhraseList
+          items={filtered ?? items}
+          onOpen={onOpen}
+          onDuplicate={(it) => act(() => duplicatePhrase(store, it.id), '複製しました')}
+          onTrash={(it) => act(() => store.trash(it.id), `「${it.title}」をゴミ箱に入れました`)}
+        />
       )}
     </main>
   );
