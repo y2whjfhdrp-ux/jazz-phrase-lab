@@ -56,6 +56,10 @@ export const SyncInfo = z.looseObject({
   dirty: z.boolean(),
   pendingOp: z.string().nullable(),
   conflict: z.boolean(),
+  /** 今の版（rev）をだれが作ったか：me＝この端末が送って採用された・cloud＝取り込んだ（F1。保存のときに使う） */
+  from: z.enum(['me', 'cloud']).optional(),
+  /** クラウドに「古い版のアプリなので上書きできない」と断られた（§3.3の③） */
+  outdated: z.boolean().optional(),
 });
 export type SyncInfo = z.infer<typeof SyncInfo>;
 
@@ -103,11 +107,14 @@ export interface Loaded {
   readOnly: boolean;
 }
 
+/** 送れない理由（POC-10の分け方。outdated＝アプリの更新が必要） */
+export type SyncReason = 'offline' | 'unreachable' | 'paused' | 'resuming' | 'signed-out' | 'not-allowed' | 'outdated';
+
 /** 端末全体の同期の状態と、送れない理由（中身はF1・G1）。F0は「まだクラウドにつないでいない」だけ */
 export type StoreStatus =
   | { kind: 'local' }
   | { kind: 'synced' }
-  | { kind: 'pending'; count: number; reason?: 'offline' | 'unreachable' | 'paused' | 'resuming' | 'signed-out' | 'not-allowed' }
+  | { kind: 'pending'; count: number; reason?: SyncReason }
   | { kind: 'conflict'; count: number };
 
 /** 競合の版（中身はG2） */

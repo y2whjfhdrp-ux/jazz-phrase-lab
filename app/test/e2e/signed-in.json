@@ -1,0 +1,9 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:4173",
+      "localStorage": [{ "name": "jpl.lastUser", "value": "00000000-0000-4000-8000-00000000000a" }]
+    }
+  ]
+}

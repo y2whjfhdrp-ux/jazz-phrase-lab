@@ -11,25 +11,44 @@ import { Login } from './screens/settings/Login';
 import { SelfTest } from './screens/settings/SelfTest';
 import { Settings } from './screens/settings/Settings';
 import { Trash } from './screens/settings/Trash';
+import { boot, watchAuth } from './auth/boot';
 import { createEditorStore } from './state/editor';
-import { createLocalStore } from './storage/local';
+import type { PhraseStore } from './storage/types';
+
+/** 一度もログインしていない端末で、編集の部品に渡す空の保存先（画面はログイン画面だけを出すので使われない） */
+const noStore = (): PhraseStore => {
+  const none = () => Promise.reject(new Error('ログインしていません'));
+  return { heads: async () => [], get: async () => undefined, save: none, trash: none, restore: none, subscribe: () => () => {}, status: async () => ({ kind: 'pending', count: 0, reason: 'signed-out' }), conflicts: async () => [], resolve: none };
+};
 
 /** D1：開くと一覧（#/）。フレーズを開くと編集タブ（#/phrase/<id>）。Phase 2の画面は library/route.ts に全部登録してある */
 export function App() {
-  const { store, player, phrases } = useMemo(() => {
-    const phrases = createLocalStore();
+  const { store, player, phrases, b } = useMemo(() => {
+    const b = boot();
+    const phrases = b.phrases ?? noStore();
     const player = new TonePlayer({
       onStop: () => store.setState({ playing: false }),
       onLoading: (done, all) => store.setState({ message: done < all ? `音源を準備中… ${done}/${all}` : '' }),
     });
     const store = createEditorStore({ store: phrases, player });
-    return { store, player, phrases };
+    return { store, player, phrases, b };
   }, []);
   const route = useRoute();
+  // F1：ログインの変化を受け取り、同期を始める
+  useEffect(() => {
+    const stop = watchAuth(b);
+    b.engine?.start();
+    return () => {
+      stop();
+      b.engine?.stop();
+    };
+  }, [b]);
+  // 一度もログインしていない端末は、どの画面を開いてもログイン画面から始める
+  const signedOut = !b.user;
 
   // 画面が変わったら、フレーズを開く・閉じる（閉じるときは保存してから）。
   // 前のフレーズを保存できずに閉じられなかったら、そのフレーズの画面に戻す（黙って捨てない：不具合7）
-  const id = route.name === 'phrase' ? route.id : null;
+  const id = route.name === 'phrase' && !signedOut ? route.id : null;
   useEffect(() => {
     const stayIfUnsaved = (ok: boolean, wanted: (r: Route) => boolean) => {
       const kept = store.getState().phrase;
@@ -51,7 +70,9 @@ export function App() {
   const builtAt = new Date(buildInfo.builtAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
   return (
     <div className="app" data-testid="app-root">
-      {id ? (
+      {route.name === 'login' || signedOut ? (
+        <Login sb={b.sb} user={b.user} />
+      ) : id ? (
         <EditTab
           store={store}
           phrases={phrases}
@@ -64,14 +85,12 @@ export function App() {
         />
       ) : route.name === 'conflict' ? (
         <Conflict id={route.id} />
-      ) : route.name === 'login' ? (
-        <Login />
       ) : route.name === 'trash' ? (
         <Trash />
       ) : route.name === 'settings' ? (
         <Settings />
       ) : route.name === 'selftest' ? (
-        <SelfTest />
+        <SelfTest sb={b.sb} remote={b.remote} />
       ) : (
         <Library store={phrases} onOpen={(pid) => go({ name: 'phrase', id: pid })} />
       )}

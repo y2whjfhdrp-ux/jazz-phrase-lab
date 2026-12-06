@@ -148,7 +148,7 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | `save(phrase)` | 検査→コード進行を作る→送信待ちで保存。保存したものを返す | G1（送信） |
 | `trash(id)`・`restore(id)` | 削除の印を付ける・外す | L3（ゴミ箱の画面） |
 | `subscribe(id か null, 関数)` | Dexieの `liveQuery`。同じタブ・**別のタブ**の書き込みで呼ぶ（自分の保存でも呼ばれる）。一覧は `null` で受けて読み直している | G2（編集画面が受け取る：§4.2） |
-| `status()` | `{ kind: 'local' }`（まだクラウドにつないでいない） | F1・G1 |
+| `status()` | F1から：同期の部品の状態（`synced`・`pending`〈理由つき〉・`conflict`）。`sync/store.ts` の `withSync` が端末のDBの窓口に同期をかぶせる | G1（理由の細かい分け方） |
 | `conflicts(id)`・`resolve(...)` | 空・「まだ作っていません」 | G2 |
 
 ### 開く・閉じるの順番（不具合7、§4.4）
@@ -174,6 +174,20 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | 競合の帯 | 同 `ConflictBanner` | G2 |
 
 `screens/phrase/slots.tsx` の部品は、1つの作業が中身を大きく書くなら同じフォルダーに自分のファイル（例：`SyncStatus.tsx`）を作り、`slots.tsx` はそこから読み込む1行だけに直す。`EditTab.tsx`・`Library.tsx` はF0の後は書き換えない。
+
+### クラウドと同期（F1で作ったもの）
+
+- **クラウドの表と関数**：`app/supabase/schema.sql`（SupabaseのSQL Editorで実行。何度実行しても同じ）。表 `phrases`（`doc` に1件の中身〈同期の記録 `sync` を除く全部、知らない項目も〉・`schema`・`title`・`deleted`・`rev`〈版〉・`change_seq`〈変更の通し番号〉）、`phrase_conflicts`（競合の版）。関数 `jpl_push`・`jpl_pull`・`jpl_get`・`jpl_resolve`・`jpl_whoami`・`jpl_selftest_cleanup`。許可リストは本番用の `jpl_private.allowed_users`（POC-09のリストから写す）。
+  - `jpl_push` は、保存されている `schema` より小さい版の中身を `{status:'outdated'}` で断る（設計§3.3の③）。競合の版も作らない。
+  - 自己テストの行は中身の `"selftest": true` で見分け、ふつうの取り込み（`jpl_pull` の `p_selftest=false`）には出さない。
+- **検証**：`npm run test:sql`（手元のPostgreSQL。`DATABASE_URL` で接続先を変えられる）。57項目と、わざと壊したSQL 13種を見抜くこと。GitHubの自動テストではPostgreSQLを横に立てて回す。
+- **同期の部品**：`sync/remote.ts`（クラウドとの約束 `Remote`・送れない理由の分け方 `classify`・理由の言葉 `REASON_TEXT`）、`sync/engine.ts`（送る・取り込む。送りかけは `outbox` に中身ごと覚えて同じ送信番号で送り直す。送信待ちのフレーズは取り込みで上書きしない）、`sync/store.ts`（`withSync`：保存の後に送るよう知らせる）。
+  - 送るときに「もとにした版」を付ける。保存（`local.save`）は端末のDBの同期の記録を使う（`mergeSync`）。ただし画面を開いた後に取り込みで版が変わっていたら（`sync.from === 'cloud'`）、画面の古い版をもとにする（送ると競合になり、黙って上書きしない）。
+  - 時機：起動・タブに戻ったとき・通信が戻ったとき・保存の1秒後。失敗したら15秒後にもう一度（**G1**で、間隔を延ばす再試行・30秒ごとの取り込み・送りかけの競合の片付け・2台の乱数試験に置き換える）。
+- **ログインとだれのDBか**：`auth/auth.ts`（Supabaseの接続、ログインの記録のキー `jpl-auth`、最後にログインした人 `jpl.lastUser`）、`auth/boot.ts`（起動のときに本人のDB `jpl-user-<id>` を開いて同期をつなぐ。初めて開くときは `jpl-device`〈F0〉と `jazz-phrase-lab`〈Phase 1〉から写し、全部を送信待ちにする。別の人がログインしたら許可を確かめて読み込み直す）。接続先は `auth/config.ts`（公開してよい値だけ）。
+  - 一度もログインしていない端末は、どの画面を開いてもログイン画面（`App.tsx`）。
+- **画面**：ログイン `screens/settings/Login.tsx`（最小版。L3で作り込む）、自己テスト `screens/settings/SelfTest.tsx`（12項目、結果をコピー）、上のバーの同期の状態 `screens/phrase/SyncStatus.tsx`。
+- **画面の自動確認**：ふだんのテストは「前にログインした人がいて、ログインの記録はない」端末で始まる（`test/e2e/signed-in.json`。端末のDBは `jpl-user-00000000-0000-4000-8000-00000000000a`）。同期のテストは `test/e2e/fake-cloud.ts`：アプリがSupabaseへ送る通信を横取りし、手元のPostgreSQLの本番のSQLにつなぐ（作業者ごとに別のDB）。管理者のSQLは `cloud.query`（アプリの通信と混ざらないよう順番待ち）。
 
 ### 共通の道具の置き場所（同じものを別々に作らない）
 
