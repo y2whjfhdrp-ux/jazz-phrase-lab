@@ -12,9 +12,7 @@ export interface SlotProps {
 export { SyncStatus } from './SyncStatus';
 
 /** 「情報」：メタデータの編集（iPadは下のシート、PCは右パネル）。L2 */
-export function InfoButton(_: SlotProps) {
-  return null;
-}
+export { InfoButton } from './InfoPanel';
 
 /** 「書き出し」：MusicXML（.musicxml・.mxl）。X2 */
 export function ExportButton(_: SlotProps) {

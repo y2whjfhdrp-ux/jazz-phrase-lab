@@ -400,6 +400,16 @@ body {
 .phrase-list .when {
   color: var(--muted);
 }
+/* L2：演奏者・タグ。行の高さは固定なので、はみ出す分は「…」 */
+.phrase-list .sub {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.phrase-list .tags {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
 .phrase-list .sync-pending {
   color: var(--accent);
 }
