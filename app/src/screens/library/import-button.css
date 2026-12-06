@@ -1,0 +1,46 @@
+/* X1 MusicXML読込の知らせの窓（見た目の作り込みはMVP前後にまとめて） */
+.import-notice-back {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 0.35);
+}
+.import-notice {
+  width: min(560px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.25);
+}
+.import-notice h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+.import-notice p {
+  margin: 8px 0;
+}
+.import-notice ul {
+  margin: 8px 0 16px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.import-notice .actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.import-notice .actions button {
+  min-height: 44px;
+  min-width: 96px;
+}

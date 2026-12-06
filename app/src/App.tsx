@@ -14,6 +14,7 @@ import { Settings } from './screens/settings/Settings';
 import { Trash } from './screens/settings/Trash';
 import { boot, watchAuth } from './auth/boot';
 import { createEditorStore } from './state/editor';
+import { demoCount, openDemoStore } from './library/demo';
 import type { PhraseStore } from './storage/types';
 
 /** 一度もログインしていない端末で、編集の部品に渡す空の保存先（画面はログイン画面だけを出すので使われない） */
@@ -24,15 +25,17 @@ const noStore = (): PhraseStore => {
 
 /** D1：開くと一覧（#/）。フレーズを開くと編集タブ（#/phrase/<id>）。Phase 2の画面は library/route.ts に全部登録してある */
 export function App() {
-  const { store, player, phrases, b } = useMemo(() => {
+  const { store, player, phrases, b, demo } = useMemo(() => {
     const b = boot();
-    const phrases = b.phrases ?? noStore();
+    // L1：?demo=5000 なら、同期しない試験用のDBで開く（本人のDB・クラウドには入らない）
+    const demo = demoCount(window.location.search + window.location.hash);
+    const phrases = demo ? openDemoStore(demo) : (b.phrases ?? noStore());
     const player = new TonePlayer({
       onStop: () => store.setState({ playing: false }),
       onLoading: (done, all) => store.setState({ message: done < all ? `音源を準備中… ${done}/${all}` : '' }),
     });
     const store = createEditorStore({ store: phrases, player });
-    return { store, player, phrases, b };
+    return { store, player, phrases, b, demo };
   }, []);
   const route = useRoute();
   // F1：ログインの変化を受け取り、同期を始める
@@ -45,7 +48,7 @@ export function App() {
     };
   }, [b]);
   // 一度もログインしていない端末は、どの画面を開いてもログイン画面から始める
-  const signedOut = !b.user;
+  const signedOut = !b.user && !demo;
 
   // 画面が変わったら、フレーズを開く・閉じる（閉じるときは保存してから）。
   // 前のフレーズを保存できずに閉じられなかったら、そのフレーズの画面に戻す（黙って捨てない：不具合7）
@@ -95,6 +98,11 @@ export function App() {
         <SelfTest sb={b.sb} remote={b.remote} />
       ) : (
         <Library store={phrases} onOpen={(pid) => go({ name: 'phrase', id: pid })} />
+      )}
+      {demo && (
+        <p className="demo-note" data-testid="demo-note">
+          試験データ {demo}件で開いています（この端末だけの試験用のDB。同期しません）
+        </p>
       )}
       {perfOn && <PerfMeter />}
       <p className="build" data-testid="build-info">

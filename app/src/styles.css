@@ -348,30 +348,43 @@ body {
 .edit button:disabled {
   opacity: 0.45;
 }
+/* L1：一覧は見えている行だけを作る（遅延描画）。行は高さをそろえて、上からの位置で置く（PhraseList.tsx の ROW_HEIGHT と合わせる） */
 .phrase-list {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line);
 }
 .phrase-list li {
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
-/* 行の大部分を「開く」ボタンにして、指で押しやすくする */
+/* 行の大部分を「開く」ボタンにして、指で押しやすくする（プレビューを押しても開く） */
 .library .phrase-list button.open {
   flex: 1;
+  min-width: 0;
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  min-height: 52px;
+  padding: 4px 8px;
   text-align: left;
   background: transparent;
   border-color: transparent;
+}
+.phrase-list .info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .phrase-list .name {
   font-size: 18px;
@@ -379,15 +392,37 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.phrase-list .sub {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
 .phrase-list .when {
   color: var(--muted);
-  font-size: 14px;
-  flex: none;
+}
+.phrase-list .sync-pending {
+  color: var(--accent);
+}
+.phrase-list .sync-conflict {
+  color: #ff9f0a;
+}
+/* 楽譜のプレビュー：行の幅の50%（PhraseList.tsx の PREVIEW_SHARE と合わせる） */
+.phrase-list .preview {
+  flex: 0 0 50%;
+  height: 84px;
+  overflow: hidden;
+}
+.phrase-list .preview svg {
+  display: block;
+  height: 100%;
+  width: 100%;
 }
 .phrase-list .problem {
   color: #ff9f0a;
   font-size: 13px;
-  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .empty {
   color: var(--muted);

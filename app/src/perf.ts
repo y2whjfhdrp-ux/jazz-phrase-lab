@@ -1,4 +1,4 @@
-// E2：速さの計測（NFR-P04 入力の反映100ms以内、NFR-P05 16小節の描画1秒以内）。
+// E2：速さの計測（NFR-P04 入力の反映100ms以内、NFR-P05 16小節の描画1秒以内）。L1で一覧の表示（NFR-P02 2秒以内）を足した。
 // URLに「?perf」を付けて開いたときだけ動き、画面の右下に数字を出す（普段は何もしない）。
 //   例：https://jpl-app.y2whjfhdrp.workers.dev/?perf
 // 測り方：
@@ -11,12 +11,14 @@ export interface PerfStats {
   input: number[];
   /** 描画（ms） */
   render: number[];
+  /** 一覧の表示（ms）：ページを開いて（または一覧の画面に来て）から、一覧の行が画面に出るまで（L1、NFR-P02 2秒以内） */
+  list: number[];
 }
 
 /** URLに ?perf があるか（#の後ろに書かれていても受け付ける） */
 export const perfOn = typeof window !== 'undefined' && /[?&]perf\b/.test(window.location.search + window.location.hash);
 
-const stats: PerfStats = { input: [], render: [] };
+const stats: PerfStats = { input: [], render: [], list: [] };
 /** まだ画面に出ていない最後の入力の時刻 */
 let pendingInput: number | null = null;
 const listeners = new Set<() => void>();
@@ -54,6 +56,18 @@ export function recordRender(ms: number) {
   );
 }
 
+/** 一覧の行が画面に出たときに呼ぶ。since は数え始めの時刻（performance.now()） */
+export function recordList(since: number) {
+  if (!perfOn) return;
+  // 次の画面の更新のあとで、画面に出たとみなして測る
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      stats.list.push(performance.now() - since);
+      notify();
+    }, 0),
+  );
+}
+
 export function subscribePerf(f: () => void) {
   listeners.add(f);
   return () => {
@@ -66,5 +80,6 @@ export const perfStats = () => stats;
 export function resetPerf() {
   stats.input.length = 0;
   stats.render.length = 0;
+  stats.list.length = 0;
   notify();
 }
