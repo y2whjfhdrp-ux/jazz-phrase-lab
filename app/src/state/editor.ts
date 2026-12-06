@@ -19,7 +19,7 @@ import type { Score } from '../core/model/score';
 import type { Player } from '../audio/types';
 import type { InputAction } from '../input/types';
 import type { HitMap } from '../render/types';
-import type { Phrase, PhraseStore } from '../storage/types';
+import type { Meta, Phrase, PhraseStore } from '../storage/types';
 import { sameDoc } from '../sync/engine';
 
 /** 編集が止まってから自動保存するまで（設計文書§3.5） */
@@ -69,6 +69,8 @@ export interface EditorState {
   close(): Promise<boolean>;
   /** フレーズ名を変える（自動保存される） */
   rename(title: string): void;
+  /** メタデータ（情報）を変える（L2。自動保存される。Undoの対象にはしない） */
+  setMeta(meta: Meta): void;
   /** 入力部品から来たものを処理する */
   dispatch(action: InputAction): void;
   run(command: Command): boolean;
@@ -293,6 +295,14 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
         scheduleSave();
       },
 
+      setMeta(meta) {
+        if (blocked()) return;
+        const p = get().phrase;
+        if (!p || p.meta === meta) return;
+        set({ phrase: { ...p, meta }, status: 'dirty', message: '' });
+        scheduleSave();
+      },
+
       run(command) {
         const p = get().phrase;
         if (!p || blocked()) return false;
@@ -400,7 +410,7 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
           // 保存中に次の編集が入っていたら「未保存」のまま。別のフレーズに替わっていたら触らない
           const cur = get().phrase;
           if (cur?.id !== p.id) return;
-          if (cur.score === p.score && cur.title === p.title) set({ phrase: { ...cur, updatedAt: stored.updatedAt, meta: stored.meta, sync: stored.sync }, status: 'saved' });
+          if (cur.score === p.score && cur.title === p.title && cur.meta === p.meta) set({ phrase: { ...cur, updatedAt: stored.updatedAt, meta: stored.meta, sync: stored.sync }, status: 'saved' });
           else set({ status: 'dirty' });
         } catch (e) {
           if (get().phrase?.id !== p.id) return;

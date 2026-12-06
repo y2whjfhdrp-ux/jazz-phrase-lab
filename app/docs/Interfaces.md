@@ -111,6 +111,7 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | `meta` | 演奏者・出典曲・アルバム・スケール・技法・タグ・参考音源（URL・開始の秒・メモ）・コード進行。**コード進行（`progression`）は `save` のたびに楽譜から作り直す**（`core/chord/progression.ts`）。手で書いても上書きされる |
 | `deleted` | ゴミ箱の印。中身は消さない |
 | `sync` | 端末だけの同期の記録：`rev`（クラウドの版、未送信は0）・`dirty`（送信待ち）・`pendingOp`（送りかけの送信番号）・`conflict`。`save`・`trash`・`restore` は `dirty: true` にする。それ以外はF1・G1が書く |
+| `origin`（任意） | X1から：MusicXMLから取り込んだときだけ。`kind: 'musicxml'`・ファイル名・元のパート名・書き出したソフト、移調楽器を実音にしたときは `transpose`（記譜→実音）と楽器の呼び名。X2の書き出しで元のパート名と「(in C)」に使う。項目を足しただけなので形の版は2のまま |
 
 - 外側と `meta`・`sync` は **知らない項目を落とさない**（Zodの `looseObject`）。新しい版のアプリが足した項目は、古いアプリで保存し直しても残る。楽譜（`Score`）は今までどおり厳密（`strictObject`）。
 - 見本：`test/fixtures/stored/v1.json`（Phase 1の形）・`v2.json`。
@@ -143,12 +144,12 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 
 | 操作 | F0の中身 | 中身を書く作業 |
 | --- | --- | --- |
-| `heads()` | 要約を全部（ゴミ箱の中も、新しい順）。楽譜は読まない | L1（遅延描画・プレビュー） |
+| `heads()` | 要約を全部（ゴミ箱の中も、新しい順）。楽譜は読まない | L1（遅延描画・プレビュー。済み、下の「一覧とプレビュー」） |
 | `get(id)` | `{ phrase, readOnly }`。壊れていれば `BrokenPhraseError` | — |
 | `save(phrase)` | 検査→コード進行を作る→送信待ちで保存。保存したものを返す | G1（送信） |
 | `trash(id)`・`restore(id)` | 削除の印を付ける・外す | L3（ゴミ箱の画面） |
 | `subscribe(id か null, 関数)` | Dexieの `liveQuery`。同じタブ・**別のタブ**の書き込みで呼ぶ（自分の保存でも呼ばれる）。一覧は `null` で受けて読み直している | G2（編集画面が受け取る：§4.2） |
-| `status()` | F1から：同期の部品の状態（`synced`・`pending`〈理由つき〉・`conflict`）。`sync/store.ts` の `withSync` が端末のDBの窓口に同期をかぶせる | G1（理由の細かい分け方） |
+| `status()` | F1から：同期の部品の状態（`synced`・`pending`〈理由つき〉・`conflict`）。`sync/store.ts` の `withSync` が端末のDBの窓口に同期をかぶせる | G1（理由・次に送り直す時刻・「今すぐ送る」。済み） |
 | `conflicts(id)`・`resolve(...)` | 空・「まだ作っていません」 | G2 |
 
 ### 開く・閉じるの順番（不具合7、§4.4）
@@ -161,11 +162,13 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | URL・場所 | ファイル | 作業 |
 | --- | --- | --- |
 | 画面の登録 | `library/route.ts`・`App.tsx`（F0で全部登録済み。触らない） | — |
+| 全画面の上：新しい版の帯 | `screens/UpdateBanner.tsx`（`App.tsx` に1行。決めた例外） | G1 |
+| `?demo=5000`：試験用のDBで開く | `library/demo.ts`（`App.tsx` で切り替えとお知らせ） | L1 |
 | `#/login` | `screens/settings/Login.tsx` | F1・L3 |
 | `#/selftest` | `screens/settings/SelfTest.tsx` | F1 |
 | `#/trash`・`#/settings` | `screens/settings/Trash.tsx`・`Settings.tsx` | L3 |
 | `#/phrase/<id>/conflict` | `screens/conflict/Conflict.tsx` | G2 |
-| 一覧の行 | `screens/library/PhraseList.tsx` | L1 |
+| 一覧の行 | `screens/library/PhraseList.tsx`（`Library.tsx` は store を渡す1行だけ足した） | L1 |
 | 検索欄・絞り込み・並べ替え | `screens/library/SearchBox.tsx`（`onFilter` で結果を返す） | L2 |
 | 「MusicXMLを読み込む」 | `screens/library/ImportButton.tsx` | X1 |
 | 上のバー：同期の状態 | `screens/phrase/slots.tsx` の `SyncStatus` | F1 |
@@ -183,11 +186,31 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 - **検証**：`npm run test:sql`（手元のPostgreSQL。`DATABASE_URL` で接続先を変えられる）。57項目と、わざと壊したSQL 13種を見抜くこと。GitHubの自動テストではPostgreSQLを横に立てて回す。
 - **同期の部品**：`sync/remote.ts`（クラウドとの約束 `Remote`・送れない理由の分け方 `classify`・理由の言葉 `REASON_TEXT`）、`sync/engine.ts`（送る・取り込む。送りかけは `outbox` に中身ごと覚えて同じ送信番号で送り直す。送信待ちのフレーズは取り込みで上書きしない）、`sync/store.ts`（`withSync`：保存の後に送るよう知らせる）。
   - 送るときに「もとにした版」を付ける。保存（`local.save`）は端末のDBの同期の記録を使う（`mergeSync`）。ただし画面を開いた後に取り込みで版が変わっていたら（`sync.from === 'cloud'`）、画面の古い版をもとにする（送ると競合になり、黙って上書きしない）。
-  - 時機：起動・タブに戻ったとき・通信が戻ったとき・保存の1秒後。失敗したら15秒後にもう一度（**G1**で、間隔を延ばす再試行・30秒ごとの取り込み・送りかけの競合の片付け・2台の乱数試験に置き換える）。
+  - 時機：起動・タブに戻ったとき・通信が戻ったとき・保存の1秒後、それと画面が見えている間は30秒ごとに取り込む（裏のタブでは止める）。
+  - 送り直し（G1）：失敗したら2秒→4秒→…→60秒（`backoff`）。成功・通信の復帰・上のバーの「今すぐ送る」で最初に戻す。ログイン切れ・未許可・アプリの更新が必要（`NO_AUTO_RETRY`）は、何度送っても同じなので自動では送り直さない。上のバーの理由は、送れたと分かるまで消さない。
+  - 送りかけの競合の片付け（G1）：打っている途中に送った版が競合になり、続きを送ってまた競合になったら、古いほうの競合を `jpl_resolve` の `keep='current'` で自動で片付ける（`conflicts` の表に `retireOp` を覚えて、送り直しても同じ番号）。SQLは変えていない。
+  - 新しい版の知らせ（G1、§3.3の④）：組み立てのときに `build-info.json` を書き出し（`vite.config.ts`、`public/_headers` で毎回確かめる）、タブに戻ったときと新しい版のデータを取り込んだとき（`onNewer`）に `sync/app-version.ts` が比べる。違えば `UpdateBanner` の帯。「再読み込み」は編集中のフレーズを保存してから。
 - **ログインとだれのDBか**：`auth/auth.ts`（Supabaseの接続、ログインの記録のキー `jpl-auth`、最後にログインした人 `jpl.lastUser`）、`auth/boot.ts`（起動のときに本人のDB `jpl-user-<id>` を開いて同期をつなぐ。初めて開くときは `jpl-device`〈F0〉と `jazz-phrase-lab`〈Phase 1〉から写し、全部を送信待ちにする。別の人がログインしたら許可を確かめて読み込み直す）。接続先は `auth/config.ts`（公開してよい値だけ）。
   - 一度もログインしていない端末は、どの画面を開いてもログイン画面（`App.tsx`）。
 - **画面**：ログイン `screens/settings/Login.tsx`（最小版。L3で作り込む）、自己テスト `screens/settings/SelfTest.tsx`（12項目、結果をコピー）、上のバーの同期の状態 `screens/phrase/SyncStatus.tsx`。
+- **2台の乱数試験**（G1）：`npm run test:sync`（`vitest.sync.config.ts`・`test/sync/random-sync.test.ts`）。手元のPostgreSQLの本番のSQLに2台をつなぎ、打つ・送る・通信が切れる・取り込むを乱数で500通り。わざと壊した部品4種（取り込みで上書き・新しい番号で送り直し・送信中の編集を送った扱い・古い競合を片付けない）を見抜くこと。GitHubの自動テストでも回る。
 - **画面の自動確認**：ふだんのテストは「前にログインした人がいて、ログインの記録はない」端末で始まる（`test/e2e/signed-in.json`。端末のDBは `jpl-user-00000000-0000-4000-8000-00000000000a`）。同期のテストは `test/e2e/fake-cloud.ts`：アプリがSupabaseへ送る通信を横取りし、手元のPostgreSQLの本番のSQLにつなぐ（作業者ごとに別のDB）。管理者のSQLは `cloud.query`（アプリの通信と混ざらないよう順番待ち）。
+
+### 一覧とプレビュー（L1で作ったもの）
+
+- **遅延描画**：`library/virtual.ts` の `visibleRange`。見えている行と上下6行だけを作る。行の高さは96pxにそろえる（高さの違う行を足すときはここを直す）。
+- **プレビュー**：`library/preview.ts`。幅で2〜4小節（`previewMeasures`）、先頭を切り出して一段で描く（`headOfScore`。切り口に残る終わりのタイの印は外し、楽譜の約束を守る）。描いた絵は `PreviewCache` に「id＋更新日時＋明暗＋小節数」（`previewKey`）で覚える。描くのは1つずつ順番に、見えなくなった行は飛ばす。
+- **行の同期の印**：「↑ 送信待ち」「⚠ 競合あり」「🔒 読むだけ」だけ（同期済みは出さない）。
+- **試験データ**：URLに `?demo=5000` で、同期しない試験用のDB `jpl-demo`（`DEMO_DB`、最大 `DEMO_MAX` 件）に作って開く。本人のDB・クラウドには入らない。`?perf` の「一覧」（起動から一覧の行が出るまで、基準2秒）と合わせて使う。
+- L2（検索・絞り込み・並べ替え）は `SearchBox.tsx` の `onFilter` で結果の並びを返し、`Library.tsx` がその結果を `PhraseList.tsx` に渡して描く（F0で配線済み）。
+
+### MusicXML読込（X1で作ったもの）
+
+- **入口は1つ**：`io/musicxml/import.ts` の `importMusicXml(ファイル名, バイト列)`。答えは「楽譜・名前・警告・`origin`」か「断る理由（J01〜J15）」のどちらか。途中までの楽譜は返さない。保存は `saveImported(store, 結果)`（名前は曲名、なければファイル名。曲名は「出典曲」にも入れる）。
+- **中身**：`read.ts`（POC-04の読み込み）→ `concert.ts`（移調楽器を実音に。POC-05）→ `to-score.ts`（アプリの楽譜にして `parseScore` を通す）。断る理由は `reject.ts` の `ImportReject`。どれもPOCの規則を変えずに移したもの（POCの元のコードと61ファイルで結果が同じことを `test/unit/io/musicxml.test.ts` で確かめている）。
+- **J15**（X1で足した）：ト音・ヘ音以外の音部記号、8va/8vb付きの音部記号、途中の音部記号の変更、楽譜の検査に通らない内容。
+- **比較の道具**：`io/musicxml/compare.ts` の `extract`・`diff`・`silentDrops`（640項目）。X2の書き出しの往復試験はこれを使う（今はPOC-04の書き出しで確かめている）。
+- 画面：`screens/library/ImportButton.tsx`。読み込まなかった記号があるか実音にしたときだけ知らせの窓→「開く」、何もなければすぐ開く。
 
 ### 共通の道具の置き場所（同じものを別々に作らない）
 
@@ -204,6 +227,13 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | 楽譜の検査（外から来たデータは必ず通す） | `core/model/check.ts` の `parseScore` |
 | 保存データの読み替え・版の判定 | `storage/migrate.ts` の `migrate`・`schemaOf` |
 | 新しいフレーズの作成・複製 | `library/phrases.ts` の `createPhrase`・`duplicatePhrase` |
+| MusicXMLの読み込み（外から来た楽譜はここを通す） | `io/musicxml/import.ts` の `importMusicXml` |
+| MusicXML同士の比べ方（往復試験） | `io/musicxml/compare.ts` の `extract`・`diff` |
+| 移調楽器→実音 | `io/musicxml/concert.ts`（12キーへの移調はPhase 3でここに移す） |
+| 楽譜の先頭の切り出し（プレビュー） | `library/preview.ts` の `headOfScore` |
+| 長い一覧の見えている範囲 | `library/virtual.ts` の `visibleRange` |
+| 送り直しの間隔・自動で送り直さない理由 | `sync/engine.ts` の `backoff`・`NO_AUTO_RETRY` |
+| 新しい版のアプリの確認 | `sync/app-version.ts` の `checkForUpdate`・`onUpdate` |
 | 日時の表示（日本時間） | `screens/library/PhraseList.tsx` の `when`（2か所目で使うときに共通の場所へ移す） |
 
 ### 練習の記録を後から足すときの規則（§3.6）
@@ -216,5 +246,7 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 
 - **編集の芯への乱数テスト**：`test/unit/core/fuzz.test.ts`。27種類すべてのコマンドを空の楽譜とX01〜X05に約2万手（約4秒）。例外・約束破り・元の楽譜の書き換え・理由のない断りがないこと。F0で見つけた小さな食い違い2件（音を選んだ選択が分け直しの後に消えた音を指すことがある／楽譜の終わりで挿入するとカーソルが終わりより後ろになる）は、楽譜は壊れないので数えるだけにしてある。
 - **WebKit（Safariのエンジン）**：`PW_WEBKIT=1` のときだけ、iPad横の大きさ（`webkit-ipad-landscape`）で全部の画面テストを回す。GitHubの自動テストでは毎回回る。Claudeの作業場所には入れられないので、WebKitだけで落ちたらGitHubの結果を見て直す。WebKitで回さないもの（理由はテストの中に書いた）：指の操作のまね（CDPはChromiumだけ：`touch*.spec.ts`）、音源の再生（Linuxの自動テストのWebKitでは鳴らない）、速さの基準（仮想マシンのWebKitはiPadの目安にならない）、コード欄の記号・根音ボタンのタップ（デスクトップ版WebKitではタップのclickが届かない。実機では確認済み）。これらはChromiumと実機のiPadで確かめる。
+- **同期の乱数試験**：`npm run test:sync`（上の「クラウドと同期」）。
+- **波1の画面テスト**：`test/e2e/phase2-l1.spec.ts`（5,000件の一覧）・`phase2-x1.spec.ts`（読み込み）・`phase2-g1.spec.ts`（送り直し・30秒の見回り・新しい版の帯）。単体は `test/unit/library/l1.test.ts`・`test/unit/io/musicxml.test.ts`。
 - **保存**：`test/unit/storage/`（読み替え・端末のDB・引っ越し・読むだけ・別のタブの知らせ）、`test/unit/state/editor.test.ts`（開く・閉じるの順番と失敗）、`test/e2e/phase2-f0.spec.ts`（画面のURL・読むだけ・別のタブ）。
 
