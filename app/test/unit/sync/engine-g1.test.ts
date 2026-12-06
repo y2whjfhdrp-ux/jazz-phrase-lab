@@ -242,3 +242,24 @@ describe('新しい版の知らせ（G1、設計§3.3の④）', () => {
     expect(told).toBe(1);
   });
 });
+
+describe('送り直しの後に、待っている間の変更を取り戻す（437番で見つかった件）', () => {
+  it('返事が届かない間に別の端末が直しても、同じ番号で送り直した後は最新の版になる', async () => {
+    const cloud = fakeCloud();
+    const pc = device(cloud.remote(), 'pc');
+    const ipad = device(cloud.remote(), 'ipad');
+    await ipad.store.save(phrase('p1', at(1)));
+    cloud.loseNextAnswer = true;
+    expect((await ipad.engine.syncNow()).ok).toBe(false); // クラウドは版1を保存したが、返事が届かない
+    await pc.engine.syncNow();
+    await pc.store.save({ ...(await pc.store.get('p1'))!.phrase, title: 'PCで直した', updatedAt: at(2) });
+    await pc.engine.syncNow(); // 版2
+    await ipad.engine.pull(); // 送りかけなので飛ばされる（取り込みは先へ進む）
+    expect((await ipad.store.get('p1'))!.phrase.title).toBe('フレーズ p1');
+    expect((await ipad.engine.syncNow()).ok).toBe(true); // 同じ番号で送り直す→「採用済み（版1）」
+    const got = (await ipad.store.get('p1'))!.phrase;
+    expect(got.title).toBe('PCで直した');
+    expect(got.sync).toMatchObject({ rev: 2, dirty: false, pendingOp: null, conflict: false });
+    expect(cloud.conflicts.size).toBe(0);
+  });
+});
