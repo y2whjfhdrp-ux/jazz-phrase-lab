@@ -15,7 +15,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run test && npm run build && npm run e2e",
-    "test:sql": "node test/sql/run-sql.mjs"
+    "test:sql": "node test/sql/run-sql.mjs",
+    "test:sync": "vitest run --config vitest.sync.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

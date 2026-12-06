@@ -1,0 +1,30 @@
+/* G1 新しい版の帯。見た目の作り込みはMVPの前後にまとめて行う */
+.update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--button);
+  color: var(--fg);
+  font-size: 15px;
+}
+.update-banner span {
+  flex: 1 1 280px;
+}
+.update-banner button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.update-banner button[data-testid='update-reload'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

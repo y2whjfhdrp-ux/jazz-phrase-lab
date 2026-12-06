@@ -20,5 +20,6 @@ export function withSync<S extends PhraseStore>(local: S, engine: SyncEngine): S
       engine.schedule();
     },
     status: () => engine.status(),
+    syncNow: () => engine.retryNow(),
   };
 }

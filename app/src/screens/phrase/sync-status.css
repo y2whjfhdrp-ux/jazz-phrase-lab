@@ -1,0 +1,14 @@
+/* G1 上のバーの同期の状態。理由と再試行の秒数で長くなるので、幅を決めて折り返す（名前の欄を押しつぶさない） */
+.sync-status-box {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 17em;
+  line-height: 1.3;
+}
+.sync-status-box .sync-now {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+}

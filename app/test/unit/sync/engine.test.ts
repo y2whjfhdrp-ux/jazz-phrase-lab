@@ -18,7 +18,7 @@ afterEach(() => {
 function device(cloud: ReturnType<typeof fakeCloud>, name: string, opts: { signedIn?: () => boolean; dbName?: string; legacy?: string[] | null; debounceMs?: number } = {}) {
   const local = createLocalStore(opts.dbName ?? `sync-test-${++n}-${name}`, { legacy: opts.legacy ?? null });
   opened.push(local);
-  const engine = createSyncEngine({ local: local.internals, remote: cloud.remote(), device: name, signedIn: async () => (opts.signedIn ? opts.signedIn() : true), debounceMs: opts.debounceMs ?? 60_000, retryMs: 60_000 });
+  const engine = createSyncEngine({ local: local.internals, remote: cloud.remote(), device: name, signedIn: async () => (opts.signedIn ? opts.signedIn() : true), debounceMs: opts.debounceMs ?? 60_000, retryMinMs: 60_000, pollMs: 0 });
   opened.push({ close: () => engine.stop() });
   return { store: withSync(local, engine), engine, local };
 }

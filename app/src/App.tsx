@@ -5,6 +5,7 @@ import { go, parseRoute, useRoute, type Route } from './library/route';
 import { perfOn } from './perf';
 import { EditTab } from './screens/EditTab';
 import { PerfMeter } from './screens/PerfMeter';
+import { UpdateBanner } from './screens/UpdateBanner';
 import { Library } from './screens/Library';
 import { Conflict } from './screens/conflict/Conflict';
 import { Login } from './screens/settings/Login';
@@ -73,6 +74,7 @@ export function App() {
   const builtAt = new Date(buildInfo.builtAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
   return (
     <div className="app" data-testid="app-root">
+      <UpdateBanner onReload={() => store.getState().save()} />
       {route.name === 'login' || signedOut ? (
         <Login sb={b.sb} user={b.user} />
       ) : id ? (
