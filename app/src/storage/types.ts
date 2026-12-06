@@ -65,6 +65,26 @@ export type SyncInfo = z.infer<typeof SyncInfo>;
 
 export const newSyncInfo = (): SyncInfo => ({ rev: 0, dirty: true, pendingOp: null, conflict: false });
 
+/**
+ * MusicXMLから取り込んだフレーズの出どころ（X1）。アプリで作ったフレーズにはない（任意の項目なので版は2のまま）。
+ * X2の書き出しで元のパート名を使い、実音に変換したものは「(in C)」を付ける。
+ */
+export const PhraseOrigin = z.looseObject({
+  kind: z.literal('musicxml'),
+  /** 読み込んだファイルの名前 */
+  fileName: z.string(),
+  /** 元のパート名（part-name）。なければ空 */
+  partName: z.string(),
+  /** 書き出したソフト（MuseScoreなど）。なければ空 */
+  software: z.string(),
+  /** 移調楽器のパートを実音にして取り込んだとき：MusicXMLの transpose（記譜→実音）と「B♭管」などの呼び名 */
+  transpose: z
+    .looseObject({ diatonic: z.number().int(), chromatic: z.number().int(), octaveChange: z.number().int() })
+    .optional(),
+  instrument: z.string().optional(),
+});
+export type PhraseOrigin = z.infer<typeof PhraseOrigin>;
+
 /** 保存する1件（フレーズ）。版2。外側も知らない項目を落とさない */
 export const Phrase = z.looseObject({
   id: z.string().min(1),
@@ -79,6 +99,8 @@ export const Phrase = z.looseObject({
   /** ゴミ箱に入れた印。中身は残す */
   deleted: z.boolean(),
   sync: SyncInfo,
+  /** MusicXMLから取り込んだときだけ（X1） */
+  origin: PhraseOrigin.optional(),
 });
 export type Phrase = z.infer<typeof Phrase>;
 
