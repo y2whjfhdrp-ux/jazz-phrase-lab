@@ -4,8 +4,8 @@ AI（Claude・ChatGPTなど）が作業を始める前に読む正本。`CLAUDE.
 
 ## 今の段階（2026年12月）
 
-- Phase 0（POC）は終了、Phase 1（楽譜エディター）は受入合格（`docs/phase1-acceptance.md`）。
-- いまは Phase 2（ライブラリ・クラウド同期・MusicXML）を `docs/phase2-design.md` の波分けで進めている。
+- Phase 0（POC）は終了、Phase 1（楽譜エディター）・Phase 2（ライブラリ・クラウド同期・MusicXML）は受入合格（`docs/phase1-acceptance.md`・`docs/phase2-acceptance.md`）。
+- いまは Phase 3（基本再生・移調、MVPの締め）を `docs/phase3-design.md` の波分けで進めている。
 - 本体は `app/`。`poc-*/` は過去の検証の記録なので、読むだけにして直さない。本体の作業では参考に必要なときだけ開く。
 - 進み具合と実績時間は `docs/progress.md`、部品の境目と差し込み口は `app/docs/Interfaces.md`。
 - `docs/claude-handoff.md` は Phase 0 の引継ぎで、今の現在地ではない。
