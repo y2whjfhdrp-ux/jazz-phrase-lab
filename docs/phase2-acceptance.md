@@ -10,29 +10,31 @@ Phase 2（ライブラリ・クラウド）が要件の受入基準を満たし�
   - 同期の乱数試験＝`npm run test:sync`（2台・500通り）
   - MuseScoreで開けるか＝`npm run test:musescore`（MuseScore 3）
 - 「実機」は守谷さんの確認。手順書は [app/docs/E3_iPad_Check.md](../app/docs/E3_iPad_Check.md) で、表には手順書の番号を書く。iPadのSafariとPCのChrome・Edgeを使い、クラウドは本物のSupabaseにつなぐ。
-- 確認したコミット：E3のPRの最新（main＝L3 PR #45 の上）。
+- 確認したコミット：E3のPR #47（`798aa3a`、main＝L3 PR #45 の上）。実機の確認は2026-12-07〜08に守谷さんが手順書の1〜8章を行い、すべてOK。
 
 ## 結論
 
-**（実機確認の結果待ち）** 自動で確かめられる項目は、すべて合格しています。実機の確認（手順書の1〜8章）の結果をこの表に書き込んで、判定を決めます。
+**Phase 2は受入基準を満たした（合格）。** 自動で確かめられる項目はすべて合格し、実機の確認（iPad Safari・PC Chrome・Edge、本物のSupabase、MuseScore 4.7.7。手順書の1〜8章）も全項目OKでした。
 
 ## 受入基準ごとの結果
 
 | ID | 受入基準（要約） | 自動（どこで） | 実機 | 判定 |
 |---|---|---|---|---|
-| AT-05（一部） | 5,000件で検索・タグの絞り込みが成立する（習熟度はPhase 5で確かめる） | e2e `phase2-l2.spec.ts`（5,000件の検索・絞り込み・並べ替え、Dm7＝D-7、開いて戻っても条件が残る）、`phase2-acceptance.spec.ts`「通し」（タグで1件に絞る）、単体 `library/l2.test.ts` | 2-4・2-5、7-2 | 実機待ち |
-| AT-11 | 対応範囲の往復で意味の欠落0件。対象外は理由を表示 | 単体 `io/musicxml.test.ts`（X01〜X05・拒否29件）、`io/musicxml-export.test.ts`（往復でScoreが完全一致・640項目一致）。`npm run test:musescore`（MuseScore 3で開ける）。e2e `phase2-x1.spec.ts`・`phase2-x2.spec.ts`、`phase2-acceptance.spec.ts`「通し」（読込→編集→書き出し→読み直して同じ） | 5-1〜5-5、8-2・8-3（MuseScore 4.7.7での見た目） | 実機待ち |
-| AT-13 | 通信切断・再読み込み・競合のどれでも、保存済みと表示したものを失わない | **E3で追加** e2e `phase2-acceptance.spec.ts`「AT-13」（保存済みのあと通信を切って編集→切れたまま再読み込みしても残る→つながると送られ、もう1台に届く）。e2e `phase2-f1.spec.ts`・`phase2-g1.spec.ts`・`phase2-g2.spec.ts`（競合→見比べ→採用、外からの変更、文字入力中は待つ）。`npm run test:sync`（2台・500通り＋わざと壊した部品5種を見抜く）、単体 `sync/engine*.test.ts` | 3-2〜3-5、4-1〜4-6 | 実機待ち |
-| AT-14 | 未認証・他アカウントの取得・追加・更新・削除がすべて拒否される | `npm run test:sql`（本番のSQL、57項目＋わざと壊したSQLを見抜く）。e2e `phase2-f1.spec.ts`（許可されていないアカウントはログアウトして理由を出す）・`phase2-l3.spec.ts` | 8-1（本物のSupabaseで自己テスト）、1-1・1-4・1-5 | 実機待ち |
-| AT-15（一部） | PC Chrome・iPad Safariで、ログイン・同期・一覧・読込・書き出しが成功する（EdgeはChromeと同じエンジンなので1回だけ開く） | e2e 全体をPC幅・iPad横・iPad縦（Chromium）と WebKit のiPad横で実行 | 1〜6章（iPad Safari）、8-4（Edge） | 実機待ち |
+| AT-05（一部） | 5,000件で検索・タグの絞り込みが成立する（習熟度はPhase 5で確かめる） | e2e `phase2-l2.spec.ts`（5,000件の検索・絞り込み・並べ替え、Dm7＝D-7、開いて戻っても条件が残る）、`phase2-acceptance.spec.ts`「通し」（タグで1件に絞る）、単体 `library/l2.test.ts` | 2-4・2-5、7-2 | 合格 |
+| AT-11 | 対応範囲の往復で意味の欠落0件。対象外は理由を表示 | 単体 `io/musicxml.test.ts`（X01〜X05・拒否29件）、`io/musicxml-export.test.ts`（往復でScoreが完全一致・640項目一致）。`npm run test:musescore`（MuseScore 3で開ける）。e2e `phase2-x1.spec.ts`・`phase2-x2.spec.ts`、`phase2-acceptance.spec.ts`「通し」（読込→編集→書き出し→読み直して同じ） | 5-1〜5-5、8-2・8-3（MuseScore 4.7.7での見た目） | 合格 |
+| AT-13 | 通信切断・再読み込み・競合のどれでも、保存済みと表示したものを失わない | **E3で追加** e2e `phase2-acceptance.spec.ts`「AT-13」（保存済みのあと通信を切って編集→切れたまま再読み込みしても残る→つながると送られ、もう1台に届く）。e2e `phase2-f1.spec.ts`・`phase2-g1.spec.ts`・`phase2-g2.spec.ts`（競合→見比べ→採用、外からの変更、文字入力中は待つ）。`npm run test:sync`（2台・500通り＋わざと壊した部品5種を見抜く）、単体 `sync/engine*.test.ts` | 3-2〜3-5、4-1〜4-6 | 合格 |
+| AT-14 | 未認証・他アカウントの取得・追加・更新・削除がすべて拒否される | `npm run test:sql`（本番のSQL、57項目＋わざと壊したSQLを見抜く）。e2e `phase2-f1.spec.ts`（許可されていないアカウントはログアウトして理由を出す）・`phase2-l3.spec.ts` | 8-1（本物のSupabaseで自己テスト）、1-1・1-4・1-5 | 合格 |
+| AT-15（一部） | PC Chrome・iPad Safariで、ログイン・同期・一覧・読込・書き出しが成功する（EdgeはChromeと同じエンジンなので1回だけ開く） | e2e 全体をPC幅・iPad横・iPad縦（Chromium）と WebKit のiPad横で実行 | 1〜6章（iPad Safari）、8-4（Edge） | 合格 |
 
 ## 性能
 
 | ID | 基準 | 自動（PCの計測） | iPad | 判定 |
 |---|---|---|---|---|
-| NFR-P01 | 起動3秒以内 | **E3で追加** e2e `phase2-acceptance.spec.ts`「速さ」：5,000件の状態で開いてから一覧の行が出るまで。PC幅 約0.7〜0.9秒・iPad横 約0.7秒・iPad縦 約0.7〜0.8秒 | 7-1 | 実機待ち |
-| NFR-P02 | 一覧2秒以内（5,000件） | e2e `phase2-l1.spec.ts`（5,000件の一覧・スクロール）、`phase2-acceptance.spec.ts`「速さ」：約0.7〜0.9秒 | 7-1（L1でも確認済み） | 実機待ち |
-| NFR-P03 | 検索0.5秒以内（5,000件） | e2e `phase2-l2.spec.ts`（計算の時間）。**E3で追加** `phase2-acceptance.spec.ts`「速さ」：打った瞬間から結果が画面に出るまで、最大 約0.07〜0.12秒 | 7-2 | 実機待ち |
+| NFR-P01 | 起動3秒以内 | **E3で追加** e2e `phase2-acceptance.spec.ts`「速さ」：5,000件の状態で開いてから一覧の行が出るまで。PC幅 約0.7〜0.9秒・iPad横 約0.7秒・iPad縦 約0.7〜0.8秒 | 7-1 OK | 合格 |
+| NFR-P02 | 一覧2秒以内（5,000件） | e2e `phase2-l1.spec.ts`（5,000件の一覧・スクロール）、`phase2-acceptance.spec.ts`「速さ」：約0.7〜0.9秒 | 7-1 OK（L1でも確認済み） | 合格 |
+| NFR-P03 | 検索0.5秒以内（5,000件） | e2e `phase2-l2.spec.ts`（計算の時間）。**E3で追加** `phase2-acceptance.spec.ts`「速さ」：打った瞬間から結果が画面に出るまで、最大 約0.07〜0.12秒 | 7-2 OK | 合格 |
+
+iPadの速さは、7章で基準の内（OK）と確かめました。数字そのものは記録していません。
 
 ### 速さの表示（`?perf`）について
 
@@ -47,7 +49,7 @@ e2eは、一覧・情報・書き出し・競合の見比べ・ゴミ箱・設�
 
 ## E3で分かったこと
 
-- 編集してから2秒以内（「○ 未保存」の間）にタブを閉じる・再読み込みすると、PCの自動テストでは最後の1手が残りませんでした。受入の基準（保存済みと表示したものは失わない）には反しません。iPadでは画面が隠れたときにすぐ保存する仕組みがあるので、手順書の3-5で実機で残るかを確かめます。
+- 編集してから2秒以内（「○ 未保存」の間）にタブを閉じる・再読み込みすると、PCの自動テストでは最後の1手が残りませんでした。受入の基準（保存済みと表示したものは失わない）には反しません。iPadでは画面が隠れたときにすぐ保存する仕組みがあり、手順書の3-5（入れてすぐホーム画面へ）で残ることを実機で確かめました（OK）。
 
 ## 片付け（受入の後）
 
