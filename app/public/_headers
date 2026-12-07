@@ -1,3 +1,13 @@
+# どのページにも付ける安全のための指定（2026-12-07 監査より）
+# - nosniff：ファイルの種類を勝手に推測させない
+# - Referrer-Policy：外のサイトへ移るとき、アプリのURLの細かい部分を渡さない
+# - X-Frame-Options：ほかのサイトの中に埋め込ませない（なりすまし画面を防ぐ）
+# - Permissions-Policy：使わないカメラ・マイク・位置情報を最初から断る
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 # iPad Safariが古い画面を出し続けないよう、入口のHTMLは毎回確かめさせる
 /
   Cache-Control: no-cache
