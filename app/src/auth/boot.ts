@@ -59,18 +59,25 @@ export function watchAuth(b: Boot): () => void {
       void b.engine?.syncNow();
       return;
     }
+    // 許可を確かめられたときだけ、その人を「最後にログインした人」にする（その人のDBを作り、前の版の端末のフレーズを写すのはその後）。
+    // 確かめられない（通信できない）ときも進めない：ログインしてもらい直す（2026-12-07 監査の直し②）
+    let refusal: string | null = null;
+    let offline = false;
     try {
       const me = await b.remote.whoami();
-      if (!me.allowed) {
-        sessionStorage.setItem(LOGIN_ERROR_KEY, 'このGoogleアカウントは許可されていません（許可リストにありません）。別のアカウントでログインしてください。');
-        await b.sb.auth.signOut();
-        location.hash = '#/login';
-        location.reload();
-        return;
-      }
+      if (!me.allowed) refusal = 'このGoogleアカウントは許可されていません（許可リストにありません）。別のアカウントでログインしてください。';
     } catch (e) {
-      // 確かめられない（通信できない）ときは、いったん進める。送るときにクラウドが本人と許可を確かめる
       console.warn('許可リストを確かめられませんでした', e);
+      offline = true;
+      refusal = 'このアカウントが使えるか確かめられませんでした（通信が切れたかもしれません）。通信を確かめて、もう一度ログインしてください。';
+    }
+    if (refusal) {
+      sessionStorage.setItem(LOGIN_ERROR_KEY, refusal);
+      // 通信できないときはクラウドへのログアウトの知らせも届かないので、この端末の記録だけ消す（global だと消えずに残る）
+      await b.sb.auth.signOut(offline ? { scope: 'local' } : undefined);
+      location.hash = '#/login';
+      location.reload();
+      return;
     }
     setLastUser(id);
     location.replace(location.origin + location.pathname + '#/');
