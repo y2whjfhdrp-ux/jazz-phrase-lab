@@ -1,0 +1,34 @@
+/* Phase 3 H0：フレーズ画面の「編集｜練習」（見た目の作り込みはMVP前後にまとめて） */
+.phrase-tabs {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+/* 指で押しやすい44px以上（POC-03） */
+.phrase-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--button);
+  color: var(--fg);
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.phrase-tab[aria-current='page'] {
+  background: var(--accent);
+  color: #fff;
+}
+.phrase-tabs {
+  flex-shrink: 0;
+}
+/* 上のバーに「編集｜練習」が増えたので、iPad縦など狭いときは2段に折り返す（名前が縦書きのように潰れないように） */
+.edit .topbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.edit .topbar .title {
+  min-width: 8em;
+}

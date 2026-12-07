@@ -2,12 +2,14 @@
 // - テーマは端末ごとに覚える（同期しない）。最初は「端末に合わせる」（theme.ts）
 // - ログアウトしても端末のフレーズは消さない。同じ人がまたログインすれば続きから使え、まだ送っていない分も送られる。
 //   まだ送っていないフレーズがあるときだけ、件数を出して確かめる
-// 既定の練習設定はPhase 3、バックアップ・復元はPhase 5で足す。
+// Phase 3：既定の練習設定（P2）・バックアップ・復元（K1）は、それぞれ PracticeDefaults.tsx・Backup.tsx に書く（H0で枠を置いた）。
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import { signOut } from '../../auth/auth';
-import { buildInfo } from '../../build-info';
+import { buildInfo, dbLabel } from '../../build-info';
 import type { PhraseStore } from '../../storage/types';
+import { Backup } from './Backup';
+import { PracticeDefaults } from './PracticeDefaults';
 import { setThemeChoice, useThemeChoice, type ThemeChoice } from './theme';
 import './settings.css';
 
@@ -110,10 +112,14 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
         <p className="status">ログアウトしても、この端末のフレーズは消えません。</p>
       </section>
 
+      <PracticeDefaults />
+      <Backup />
+
       <section aria-labelledby="settings-version">
         <h2 id="settings-version">アプリの版</h2>
         <p data-testid="settings-version">
           版 {buildInfo.version}・{buildInfo.commit}・{builtAt}
+          {dbLabel()}
         </p>
       </section>
     </main>

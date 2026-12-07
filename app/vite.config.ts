@@ -2,12 +2,15 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import pkg from './package.json' with { type: 'json' };
+import { resolveDbTarget } from './src/auth/db-target';
 
 // 画面に出す版と作った日時（iPadで「新しい版が届いたか」を見分けるため）
 const buildInfo = {
   version: pkg.version,
   builtAt: new Date().toISOString(),
   commit: (process.env.COMMIT_SHA ?? 'local').slice(0, 7),
+  // Phase 3 H0：つながるSupabase。JPL_DB=prod のときだけ本番（GitHubでmainから公開するとき）
+  db: resolveDbTarget(process.env.JPL_DB),
 };
 
 // G1：公開中の版を build-info.json にも書き出す。開いているアプリはタブに戻ったときにこれを読み、
@@ -26,6 +29,7 @@ export default defineConfig({
   plugins: [react(), buildInfoFile],
   define: {
     __BUILD_INFO__: JSON.stringify(buildInfo),
+    __JPL_DB__: JSON.stringify(buildInfo.db),
   },
   build: {
     target: ['es2022', 'safari16'],

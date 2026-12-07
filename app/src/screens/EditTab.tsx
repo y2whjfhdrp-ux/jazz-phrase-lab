@@ -1,7 +1,8 @@
 // 編集タブ。設計文書§2の並び：上のバー → 入力ツールバー → 楽譜（PCは右にパネル）→ 画面鍵盤（→ iPadは下のシート）。
 // 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
 // 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
-// Phase 2：上のバーの差し込み口（同期の状態・情報・書き出し・競合の帯）は screens/phrase/slots.tsx。F0の後はこのファイルを書き換えない。
+// Phase 2：上のバーの差し込み口（同期の状態・情報・書き出し・競合の帯）は screens/phrase/slots.tsx。F0の後はこのファイルを書き換えない
+// （例外：Phase 3 H0で「編集｜練習」の切り替え PhraseTabs を1行足した）。
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
@@ -13,6 +14,7 @@ import type { InputContext } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
 import type { PhraseStore } from '../storage/types';
+import { PhraseTabs } from './phrase/PhraseTabs';
 import { ReadOnlyBanner } from './phrase/ReadOnlyBanner';
 import { ConflictBanner, ExportButton, InfoButton, SyncStatus } from './phrase/slots';
 import { HistoryButtons } from './EditTools';
@@ -103,6 +105,7 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
           ← 一覧
         </button>
         <TitleEditor title={s.phrase.title} onRename={s.rename} />
+        <PhraseTabs id={s.phrase.id} current="edit" />
         <span className={`status status-${s.status}`} data-testid="save-status">
           {s.readOnly ? '🔒 読むだけ' : STATUS_TEXT[s.status]}
         </span>

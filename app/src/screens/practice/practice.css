@@ -1,0 +1,15 @@
+/* Phase 3 練習タブ（H0は枠だけ。見た目の作り込みはMVP前後にまとめて） */
+.practice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.practice-slot h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.practice-slot .status {
+  margin: 0;
+}

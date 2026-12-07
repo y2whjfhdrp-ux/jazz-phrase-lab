@@ -1,5 +1,5 @@
 // 編集の芯への乱数テスト（Phase 1コードレビューで使ったものを常設にした。Phase 2設計§1）。
-// 27種類すべてのコマンドを、でたらめな引数でX01〜X05と空の楽譜に当て続け、次の約束が破られないかを見る。
+// 全種類（Phase 1の27種類＋Phase 3の score.transpose）のコマンドを、でたらめな引数でX01〜X05と空の楽譜に当て続け、次の約束が破られないかを見る。
 //   ・apply は例外を投げない（断るときは ok: false と理由）
 //   ・成功した結果は楽譜の約束（checkScore）に通り、通常小節は16以下
 //   ・元の楽譜は書き換えない（断ったときも成功したときも）
@@ -112,6 +112,9 @@ function randomCommand(s: Score, r: Rng, clip: ReturnType<typeof copyClip> | nul
       const [a, b] = [r.pick(edges), r.pick(edges)].sort((x, y) => x - y);
       return { type, from: a!, to: b!, mode: mode() };
     }
+    case 'score.transpose':
+      // Phase 3 T2（H0では「まだ作っていません」と断る）
+      return { type, interval: { steps: r.int(13) - 6, semitones: r.int(23) - 11 }, octave: r.int(5) - 2 };
     case 'clip.paste':
       // コピーできていればそれを、なければ1音だけのクリップ
       return { type, at: at(), mode: mode(), clip: clip && !('ok' in clip) ? clip : { len: 960, notes: [{ at: 0, len: 960, pitch: pitch() }], chords: [] } };

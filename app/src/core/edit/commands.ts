@@ -7,6 +7,7 @@
 import { z } from 'zod';
 import { Articulation, ChordEvent, GraceNote, KeyName, NoteTypeName, Pitch } from '../model/score';
 import { METERS } from '../model/tick';
+import { Interval, Octave } from '../transpose/types';
 
 const tick = z.number().int().nonnegative();
 const len = z.number().int().positive();
@@ -118,12 +119,26 @@ export const A5_COMMANDS = [
   }),
 ] as const;
 
+/** Phase 3 T2 移調の上書き（一時移調した楽譜を正本にする。設計§4.3）。種類はH0で決め、中身はT2 */
+export const T2_COMMANDS = [
+  /**
+   * 正本を interval（＋octave）だけ移調する。移調した楽譜まるごとではなく音程で持つ（記録が小さく、Undo・同期がそのまま使える）。
+   * respell：一時移調中に手直しした綴り（音符id → 移調後の綴り。鳴る高さは同じ）。§4.5
+   */
+  cmd('score.transpose', {
+    interval: Interval,
+    octave: Octave,
+    respell: z.array(z.strictObject({ id, pitch: Pitch })).optional(),
+  }),
+] as const;
+
 export const Command = z.discriminatedUnion('type', [
   ...A1_COMMANDS,
   ...A2_COMMANDS,
   ...A3_COMMANDS,
   ...A4_COMMANDS,
   ...A5_COMMANDS,
+  ...T2_COMMANDS,
 ]);
 export type Command = z.infer<typeof Command>;
 export type CommandType = Command['type'];
@@ -136,6 +151,7 @@ export type A2Type = TypeOf<typeof A2_COMMANDS>;
 export type A3Type = TypeOf<typeof A3_COMMANDS>;
 export type A4Type = TypeOf<typeof A4_COMMANDS>;
 export type A5Type = TypeOf<typeof A5_COMMANDS>;
+export type T2Type = TypeOf<typeof T2_COMMANDS>;
 
 /** どの作業がどのコマンドの中身を書くか（テストと説明用） */
 export const OWNER = {
@@ -144,4 +160,5 @@ export const OWNER = {
   A3: A3_COMMANDS.map((c) => c.shape.type.value),
   A4: A4_COMMANDS.map((c) => c.shape.type.value),
   A5: A5_COMMANDS.map((c) => c.shape.type.value),
+  T2: T2_COMMANDS.map((c) => c.shape.type.value),
 } as const;

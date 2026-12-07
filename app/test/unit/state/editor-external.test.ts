@@ -18,7 +18,7 @@ async function setup() {
   const store = createLocalStore(dbName, { legacy: null });
   /** 別のタブ（別の端末から取り込んだ同期の部品）の代わり */
   const other = createLocalStore(dbName, { legacy: null });
-  const player: Player = { play: vi.fn(() => Promise.resolve()), stop: vi.fn(), onPosition: () => () => {} };
+  const player: Player = { play: vi.fn(() => Promise.resolve()), stop: vi.fn(), onPosition: () => () => {}, update: () => {}, onSession: () => () => {} };
   let typing = false;
   const editor = createEditorStore({ store, player, isTyping: () => typing });
   await createPhrase(store, DEFAULT_NEW, { newId: () => 'p1' });

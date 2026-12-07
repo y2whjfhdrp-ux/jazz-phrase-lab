@@ -9,7 +9,7 @@
 | 描画 `render` | `src/render/types.ts`（約束・位置の対応表 `HitMap`）・`score-render.ts`（B1）・`hit.ts`（対応表を引く道具）・`marks.ts`（選択・カーソル・再生位置の表示、B2） | B1・B2で完成 |
 | 入力 `InputSource` | `src/input/types.ts`（POC-03の指の数値 `TOUCH` もここ）・`keyboard.ts`・`piano.tsx`（C2）・`touch.ts`・`touch-input.ts`（C1）・`pitch.ts` | C1・C2で完成 |
 | 保存 `PhraseStore` | `src/storage/types.ts`（版2の約束、F0）・`migrate.ts`（読み替え）・`local.ts`（端末のDB）。一覧・新規作成・複製は `src/library/phrases.ts`（D1） | 同期の中身はF1・G1・G2（下の「Phase 2の境目」） |
-| 再生 `Player` | `src/audio/types.ts`・`player.ts`（S2）、時間計算 `src/core/timeline/timeline.ts`（POC-06の移植） | Phase 3 |
+| 再生 `Player` | `src/audio/types.ts`（Phase 3の項目はH0で全部決めた）・`player.ts`（S2）、時間計算 `src/core/timeline/timeline.ts`（POC-06の移植） | Phase 3のP1（下の「Phase 3の境目」） |
 
 ## 楽譜データ
 
@@ -257,7 +257,11 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | 新しいフレーズの作成・複製 | `library/phrases.ts` の `createPhrase`・`duplicatePhrase` |
 | MusicXMLの読み込み（外から来た楽譜はここを通す） | `io/musicxml/import.ts` の `importMusicXml` |
 | MusicXML同士の比べ方（往復試験） | `io/musicxml/compare.ts` の `extract`・`diff` |
-| 移調楽器→実音 | `io/musicxml/concert.ts`（12キーへの移調はPhase 3でここに移す） |
+| 移調楽器→実音 | `io/musicxml/concert.ts`（音程の計算はT1で `core/transpose` を使うように置き換える） |
+| 楽譜の移調・キーの間の音程（Phase 3） | `core/transpose/index.ts` の `transposeScore`・`intervalBetween`・`intervalOfSemitones`・`referenceKeyOf`（中身はT1） |
+| 再生の設定（端末ごと・フレーズごと、Phase 3） | `practice/settings.ts` の `loadPractice`・`savePractice`・`loadDefaults`・`saveDefaults`（中身はP2） |
+| バックアップのファイル名・形（Phase 3） | `backup/format.ts` の `backupFileName`・`BackupFile`（書き出し・戻すはK1） |
+| 版の表示の「試し用DB」 | `build-info.ts` の `dbLabel` |
 | 楽譜の先頭の切り出し（プレビュー） | `library/preview.ts` の `headOfScore` |
 | 長い一覧の見えている範囲 | `library/virtual.ts` の `visibleRange` |
 | 送り直しの間隔・自動で送り直さない理由 | `sync/engine.ts` の `backoff`・`NO_AUTO_RETRY` |
@@ -284,3 +288,49 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 - **波2の画面テスト**：`test/e2e/phase2-l2.spec.ts`（情報・検索、5,000件の検索の速さ）・`phase2-g2.spec.ts`（2つのブラウザーで競合→見比べ→採用、通信は `context.route` で切る）・`phase2-x2.spec.ts`（書き出し）。単体は `test/unit/library/l2.test.ts`・`test/unit/sync/engine-g2.test.ts`・`test/unit/io/musicxml-export.test.ts`。
 - **保存**：`test/unit/storage/`（読み替え・端末のDB・引っ越し・読むだけ・別のタブの知らせ）、`test/unit/state/editor.test.ts`（開く・閉じるの順番と失敗）、`test/e2e/phase2-f0.spec.ts`（画面のURL・読むだけ・別のタブ）。
 
+
+## Phase 3の境目（H0で決めた約束）
+
+設計文書 [Phase 3設計](../../docs/phase3-design.md) の§2〜§7をコードにしたもの。波1（P1・T1・K1）・波2（P2・T2）の作業はここを入口にする。波の途中では、このファイルと `docs/progress.md` を触らない（波の終わりに1本でまとめる）。
+
+### 試し版と本番のSupabase（§6）
+
+| 組み立て | つながる先 | どこで決まるか |
+| --- | --- | --- |
+| `JPL_DB=prod npm run build`（GitHubでmainから本番を公開するときだけ） | 本番 `jazz-phrase-lab` | `src/auth/db-target.ts` の `resolveDbTarget`・`vite.config.ts` |
+| それ以外（PRの試し版・`npm run dev`・自動テスト） | 試し用 `jpl-test` | 同上。書き間違い（`production` など）は組み立てを止める |
+
+- 接続先の値は `src/auth/config.ts` の `SUPABASE_TARGETS`（どちらも公開してよいURLとpublishable keyだけ）。画面の版の表示に、試し用なら「・試し用DB」と出る（`build-info.ts` の `dbLabel`、`build-info.json` の `db`）。
+- GitHubの流れ（`app-ci.yml`）：まず試し用で組み立てて全部のテストを回し、mainのときだけ、その後で本番用に組み立て直して公開する（`build-info.json` の `db` が `prod` か確かめる）。テストが本番のSupabaseを触ることはない。
+- 試し用のSupabaseの作り方・休止からの戻し方は `app/docs/H0_Setup.md`。
+
+### 画面と差し込み口（各作業は自分のファイルだけを書く）
+
+| URL・場所 | ファイル | 作業 |
+| --- | --- | --- |
+| `#/phrase/<id>/practice` | `library/route.ts`（`practice`）・`App.tsx`（H0で登録済み。触らない） | — |
+| 上のバーの「編集｜練習」 | `screens/phrase/PhraseTabs.tsx`（`EditTab.tsx` に1行足した。決めた例外） | — |
+| 練習タブの枠（楽譜は見るだけ、PCは右のパネル・iPadは楽譜の下） | `screens/practice/PracticeTab.tsx`（H0の後は書き換えない） | — |
+| 練習タブ：再生の操作 | `screens/practice/slots.tsx` の `PlayControls`（`PlayControls.tsx`） | P2 |
+| 練習タブ：移調の操作 | 同 `TransposeControls`（`TransposeControls.tsx`） | T2 |
+| 設定：既定の練習設定 | `screens/settings/PracticeDefaults.tsx` | P2 |
+| 設定：バックアップ・復元 | `screens/settings/Backup.tsx` | K1 |
+
+- 編集タブと練習タブは同じフレーズを開いたまま切り替える（`App.tsx` の `id` は両方のURLで同じ）。編集の状態 `state/editor.ts` は共通なので、タブを切り替えても未保存の編集を失わない。
+- 画面（タブ）が変わったら再生を止める（`App.tsx`、AT-22）。
+- 練習タブの部品が受け取るもの（`PracticeSlotProps`）：`editor`（編集の状態）・`phrases`（保存の窓口）・`player`（再生）。
+
+### 約束（型）と中身を書く作業
+
+| 約束 | ファイル | 中身 |
+| --- | --- | --- |
+| 再生の設定 `PlayOptions`（BPM・Swingの比率・メトロノーム・カウントイン・ループ・音色の切り替え）、再生中の変更 `update`（次の小節の頭から）、始まり・終わりの知らせ `onSession`（Phase 5の練習の記録の差し込み口） | `audio/types.ts` | P1が `audio/player.ts` に書く（H0は `onSession` の最小と、何もしない `update`） |
+| 端末ごとの再生の設定 `PracticeSettings`・既定値 `DEFAULT_PRACTICE`（BPM 120・Even・メトロノームあり・カウントイン1小節・ループなし）・覚える場所 `jpl.practice.v1`（直近500件） | `practice/settings.ts` | P2（H0は既定値を返すだけ。覚える関数は「まだ作っていません」と投げる） |
+| 移調の芯 `transposeScore`・`intervalBetween`・`intervalOfSemitones`・`referenceKeyOf`、音程 `Interval`（音名の文字の数と半音の数） | `core/transpose/index.ts`・`types.ts` | T1（H0は「まだ作っていません」と投げる） |
+| 上書きの移調コマンド `score.transpose`（`interval`・`octave`・手直しした綴り `respell`） | `core/edit/commands.ts`（`T2_COMMANDS`）・`handlers/t2.ts` | T2（H0は「まだ作っていません」と断る） |
+| バックアップのファイル `BackupFile`（`format: 1`、同期の記録を除いたフレーズ）・戻す前の件数 `RestorePlan`・読めなかった理由 `BackupReadError`・ファイル名 `backupFileName` | `backup/format.ts` | K1 |
+
+### テスト（H0で足したもの）
+
+- 単体：`test/unit/phase3-h0.test.ts`（接続先の切り替え・練習タブのURL・既定の再生設定・ファイル名・`score.transpose` の担当）。編集の乱数テストに `score.transpose` を足した。
+- 画面：`test/e2e/phase3-h0.spec.ts`（編集｜練習の切り替えで未保存の音が残る・練習タブは見るだけ・再読み込み・設定の枠・「試し用DB」の表示）。
