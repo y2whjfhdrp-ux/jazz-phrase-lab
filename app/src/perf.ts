@@ -1,4 +1,5 @@
 // E2：速さの計測（NFR-P04 入力の反映100ms以内、NFR-P05 16小節の描画1秒以内）。L1で一覧の表示（NFR-P02 2秒以内）を足した。
+// E3で起動（NFR-P01 3秒以内）と検索（NFR-P03 0.5秒以内）を足した。
 // URLに「?perf」を付けて開いたときだけ動き、画面の右下に数字を出す（普段は何もしない）。
 //   例：https://jpl-app.y2whjfhdrp.workers.dev/?perf
 // 測り方：
@@ -13,12 +14,29 @@ export interface PerfStats {
   render: number[];
   /** 一覧の表示（ms）：ページを開いて（または一覧の画面に来て）から、一覧の行が画面に出るまで（L1、NFR-P02 2秒以内） */
   list: number[];
+  /** 起動（ms）：ページを開き始めてから、最初の一覧の行か楽譜が画面に出るまで（1回だけ、NFR-P01 3秒以内） */
+  startup: number[];
+  /** 検索（ms）：検索欄に文字を打った・絞り込みを押した瞬間から、結果の一覧が画面に出るまで（NFR-P03 0.5秒以内） */
+  search: number[];
 }
 
 /** URLに ?perf があるか（#の後ろに書かれていても受け付ける） */
 export const perfOn = typeof window !== 'undefined' && /[?&]perf\b/.test(window.location.search + window.location.hash);
 
-const stats: PerfStats = { input: [], render: [], list: [] };
+const stats: PerfStats = { input: [], render: [], list: [], startup: [], search: [] };
+let started = false;
+
+/** 最初の画面が出たとき（一覧の行・楽譜）に1回だけ、開き始めからの時間を記録する */
+function markStartup() {
+  if (started) return;
+  started = true;
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      stats.startup.push(performance.now());
+      notify();
+    }, 0),
+  );
+}
 /** まだ画面に出ていない最後の入力の時刻 */
 let pendingInput: number | null = null;
 const listeners = new Set<() => void>();
@@ -40,6 +58,7 @@ export function startPerf() {
 /** 楽譜を描いたあとに呼ぶ。ms は描画にかかった時間 */
 export function recordRender(ms: number) {
   if (!perfOn) return;
+  markStartup();
   stats.render.push(ms);
   const from = pendingInput;
   pendingInput = null;
@@ -59,10 +78,22 @@ export function recordRender(ms: number) {
 /** 一覧の行が画面に出たときに呼ぶ。since は数え始めの時刻（performance.now()） */
 export function recordList(since: number) {
   if (!perfOn) return;
+  markStartup();
   // 次の画面の更新のあとで、画面に出たとみなして測る
   requestAnimationFrame(() =>
     setTimeout(() => {
       stats.list.push(performance.now() - since);
+      notify();
+    }, 0),
+  );
+}
+
+/** 検索の結果が決まったときに呼ぶ。since は文字を打った・押した瞬間（イベントの時刻＝performance.now()と同じ物差し） */
+export function recordSearch(since: number) {
+  if (!perfOn) return;
+  requestAnimationFrame(() =>
+    setTimeout(() => {
+      stats.search.push(performance.now() - since);
       notify();
     }, 0),
   );
@@ -81,5 +112,7 @@ export function resetPerf() {
   stats.input.length = 0;
   stats.render.length = 0;
   stats.list.length = 0;
+  stats.search.length = 0;
+  // 起動は1回きりの数字なので、リセットしても残す
   notify();
 }
