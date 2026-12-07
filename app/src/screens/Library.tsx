@@ -8,6 +8,7 @@ import type { PhraseStore } from '../storage/types';
 import { ImportButton } from './library/ImportButton';
 import { PhraseList } from './library/PhraseList';
 import { SearchBox } from './library/SearchBox';
+import { LibraryLinks } from './settings/LibraryLinks';
 import { KEY_LABELS, lenLabel, pickupChoices } from './MeasureTools';
 
 export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: string): void }) {
@@ -47,6 +48,7 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
           ＋ 新規作成
         </button>
         <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
+        <LibraryLinks store={store} />
       </header>
       {items && <SearchBox items={items} onFilter={setFiltered} />}
 
