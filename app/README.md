@@ -20,11 +20,11 @@
 
 部品の版は `package.json` に固定している。Phase 1の途中では足さない（設計文書§6.4）。
 
-## 動かし方（Node.js 22以上）
+## 動かし方（Node.js 22。版はリポジトリ直下の `.nvmrc`）
 
 ```
 cd app
-npm install
+npm ci             # package-lock.json のとおりに部品を入れる（CIと同じ）
 npm run dev        # 開発用のサーバー。表示されたURLを開く
 npm run check      # 型の検査 → Vitest → 組み立て → Playwright を全部
 ```
@@ -35,6 +35,9 @@ npm run check      # 型の検査 → Vitest → 組み立て → Playwright を
 | `npm test` | Vitest |
 | `npm run build` | `dist/` に組み立てる |
 | `npm run e2e` | Playwright（先に `npm run build` が必要）。画面の画像は `test-results/screens/` |
+| `npm run test:sql` | 本番のSQLの検証（手元のPostgreSQLが要る。`DATABASE_URL` で場所を渡す） |
+| `npm run test:sync` | 同期の乱数試験（2台・500通り。同じくPostgreSQLが要る） |
+| `npm run test:musescore` | 書き出したMusicXMLをMuseScore 3で開けるか（MuseScore 3が要る） |
 
 ## 公開
 
