@@ -1,6 +1,7 @@
 // C3 画面の表示設定：折返し／一段・倍率・画面鍵盤の開閉。選んだ値は端末（localStorage）に覚えておく。
 // あわせて、端末の種類（指かマウスか）とライト・ダークを画面の部品から読めるようにする。
 import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useThemeChoice } from './settings/theme';
 
 export type Layout = 'wrap' | 'line';
 /** 倍率の段階（POC-03：指の入力は150%が基本、75%は全体を見る倍率） */
@@ -68,7 +69,12 @@ export function useMedia(query: string): boolean {
 
 /** 指で操作する画面か（iPad） */
 export const useCoarse = () => useMedia('(pointer: coarse)');
-/** 端末のライト・ダークの設定 */
-export const useTheme = (): 'light' | 'dark' => (useMedia('(prefers-color-scheme: dark)') ? 'dark' : 'light');
+/** ライト・ダーク。設定で選んでいればそれ、「端末に合わせる」なら端末の設定（L3） */
+export const useTheme = (): 'light' | 'dark' => {
+  const choice = useThemeChoice();
+  const systemDark = useMedia('(prefers-color-scheme: dark)');
+  if (choice !== 'system') return choice;
+  return systemDark ? 'dark' : 'light';
+};
 /** 楽譜の右にパネルを出せる画面か（マウスで操作する広い画面＝PC） */
 export const useSidePanel = () => useMedia('(hover: hover) and (pointer: fine) and (min-width: 1100px)');

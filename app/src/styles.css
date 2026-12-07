@@ -8,14 +8,26 @@
   --accent: #0a84ff;
   --button: #f2f2f7;
 }
+/* ダークの色。端末がダーク（設定で「ライト」を選んでいないとき）か、設定で「ダーク」を選んだとき（L3：screens/settings/theme.ts） */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #1c1c1e;
     --fg: #f5f5f7;
     --muted: #a1a1a6;
     --line: #3a3a3c;
     --button: #2c2c2e;
   }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1c1c1e;
+  --fg: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #3a3a3c;
+  --button: #2c2c2e;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 html,
 body {

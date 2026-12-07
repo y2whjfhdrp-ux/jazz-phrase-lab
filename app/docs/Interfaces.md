@@ -189,11 +189,14 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
   - 時機：起動・タブに戻ったとき・通信が戻ったとき・保存の1秒後、それと画面が見えている間は30秒ごとに取り込む（裏のタブでは止める）。
   - 送り直し（G1）：失敗したら2秒→4秒→…→60秒（`backoff`）。成功・通信の復帰・上のバーの「今すぐ送る」で最初に戻す。ログイン切れ・未許可・アプリの更新が必要（`NO_AUTO_RETRY`）は、何度送っても同じなので自動では送り直さない。上のバーの理由は、送れたと分かるまで消さない。
   - 送りかけの競合の片付け（G1）：打っている途中に送った版が競合になり、続きを送ってまた競合になったら、古いほうの競合を `jpl_resolve` の `keep='current'` で自動で片付ける（`conflicts` の表に `retireOp` を覚えて、送り直しても同じ番号）。SQLは変えていない。
+  - 中身が同じ競合の自動の片付け（G2）：送った版が競合になっても、保存日時以外がクラウドの今の版と同じなら（2台で同じ操作をしたときなど）、その競合の版は同じ仕組み（`retireOp`）で自動で片付ける。
+  - 送り直しの後の読み直し（PR #43）：同じ送信番号で送り直して「採用済み」（`replay`）と返ったら、待っている間に別の端末が直したかもしれないので、そのフレーズ1件を `jpl_get` でクラウドから読み直す。読み直しも届かないことがあるので、端末のDBの `meta` の `recheck`（フレーズのidの一覧）に同じ書き込みで印を残し、読めるまで毎回の同期で試す。
+  - 競合の採用（G2）：`PhraseStore.resolve` → `sync/engine.ts` の `resolve(競合のid, 'current' | 'other', 見ていた版)`。まず送って取り込み、つながっていて送信待ちがないときだけ `jpl_resolve` で選ぶ。見ている間に今の版が変わっていたら断る。今の版を作った端末名は同期の記録 `sync.by` に覚える。
   - 新しい版の知らせ（G1、§3.3の④）：組み立てのときに `build-info.json` を書き出し（`vite.config.ts`、`public/_headers` で毎回確かめる）、タブに戻ったときと新しい版のデータを取り込んだとき（`onNewer`）に `sync/app-version.ts` が比べる。違えば `UpdateBanner` の帯。「再読み込み」は編集中のフレーズを保存してから。
 - **ログインとだれのDBか**：`auth/auth.ts`（Supabaseの接続、ログインの記録のキー `jpl-auth`、最後にログインした人 `jpl.lastUser`）、`auth/boot.ts`（起動のときに本人のDB `jpl-user-<id>` を開いて同期をつなぐ。初めて開くときは `jpl-device`〈F0〉と `jazz-phrase-lab`〈Phase 1〉から写し、全部を送信待ちにする。別の人がログインしたら許可を確かめて読み込み直す）。接続先は `auth/config.ts`（公開してよい値だけ）。
   - 一度もログインしていない端末は、どの画面を開いてもログイン画面（`App.tsx`）。
 - **画面**：ログイン `screens/settings/Login.tsx`（最小版。L3で作り込む）、自己テスト `screens/settings/SelfTest.tsx`（12項目、結果をコピー）、上のバーの同期の状態 `screens/phrase/SyncStatus.tsx`。
-- **2台の乱数試験**（G1）：`npm run test:sync`（`vitest.sync.config.ts`・`test/sync/random-sync.test.ts`）。手元のPostgreSQLの本番のSQLに2台をつなぎ、打つ・送る・通信が切れる・取り込むを乱数で500通り。わざと壊した部品4種（取り込みで上書き・新しい番号で送り直し・送信中の編集を送った扱い・古い競合を片付けない）を見抜くこと。GitHubの自動テストでも回る。
+- **2台の乱数試験**（G1）：`npm run test:sync`（`vitest.sync.config.ts`・`test/sync/random-sync.test.ts`）。手元のPostgreSQLの本番のSQLに2台をつなぎ、打つ・送る・通信が切れる・取り込むを乱数で500通り。わざと壊した部品5種（取り込みで上書き・新しい番号で送り直し・送信中の編集を送った扱い・古い競合を片付けない・送り直しの後に読み直さない〈PR #43〉）を見抜くこと。フレーズのidは乱数の種から作るので、同じ番号なら毎回同じ流れになり、落ちたら必ず再現できる（PR #43）。「二重送信」の判定は同じ端末が送った版に限る（G2）。GitHubの自動テストでも回る（約2分）。
 - **画面の自動確認**：ふだんのテストは「前にログインした人がいて、ログインの記録はない」端末で始まる（`test/e2e/signed-in.json`。端末のDBは `jpl-user-00000000-0000-4000-8000-00000000000a`）。同期のテストは `test/e2e/fake-cloud.ts`：アプリがSupabaseへ送る通信を横取りし、手元のPostgreSQLの本番のSQLにつなぐ（作業者ごとに別のDB）。管理者のSQLは `cloud.query`（アプリの通信と混ざらないよう順番待ち）。
 
 ### 一覧とプレビュー（L1で作ったもの）
@@ -209,8 +212,33 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 - **入口は1つ**：`io/musicxml/import.ts` の `importMusicXml(ファイル名, バイト列)`。答えは「楽譜・名前・警告・`origin`」か「断る理由（J01〜J15）」のどちらか。途中までの楽譜は返さない。保存は `saveImported(store, 結果)`（名前は曲名、なければファイル名。曲名は「出典曲」にも入れる）。
 - **中身**：`read.ts`（POC-04の読み込み）→ `concert.ts`（移調楽器を実音に。POC-05）→ `to-score.ts`（アプリの楽譜にして `parseScore` を通す）。断る理由は `reject.ts` の `ImportReject`。どれもPOCの規則を変えずに移したもの（POCの元のコードと61ファイルで結果が同じことを `test/unit/io/musicxml.test.ts` で確かめている）。
 - **J15**（X1で足した）：ト音・ヘ音以外の音部記号、8va/8vb付きの音部記号、途中の音部記号の変更、楽譜の検査に通らない内容。
-- **比較の道具**：`io/musicxml/compare.ts` の `extract`・`diff`・`silentDrops`（640項目）。X2の書き出しの往復試験はこれを使う（今はPOC-04の書き出しで確かめている）。
+- **比較の道具**：`io/musicxml/compare.ts` の `extract`・`diff`・`silentDrops`（640項目）。X2の書き出しの往復試験はこれを使う。
 - 画面：`screens/library/ImportButton.tsx`。読み込まなかった記号があるか実音にしたときだけ知らせの窓→「開く」、何もなければすぐ開く。
+
+### 検索とメタデータ（L2で作ったもの）
+
+- **情報（メタデータ）の画面**：`screens/phrase/InfoPanel.tsx`（`slots.tsx` の `InfoButton` は読み込みの1行）。演奏者・出典曲・アルバム・スケール・技法・タグ・参考音源。PCは右のパネル、iPadは下のシート。コード進行は楽譜から自動（表示だけ）。
+  - 変更は欄を離れたときに保存し、Undoの対象にしない。`state/editor.ts` の `setMeta` で入れ、保存後の比べ方に `meta` も入れてある（保存中に情報を変えても消えない）。
+- **参考音源の開始時刻**：`library/references.ts`（`parseStart`・`formatStart`・`openTarget`・`listenLabel`）。「1:23」「83」「1:02:03」「1分23秒」を受け付ける。YouTube（`isYouTube`）は `t=秒` を付け替え、ほかのサイトはURLのまま開く。http/https以外は開かない。
+- **検索・絞り込み・並べ替え**：`library/search.ts`（画面なし）の `search(一覧, 条件)`・`facetValues`。部分一致・空白区切りはすべて含む・全角半角／大小は同じ（`fold`）・ひらがなとカタカナは区別。コードは種類で比べる（`chordKey`：Dm7＝D-7＝Dmi7、Cmaj7＝C△7）。絞り込みはタグ・演奏者・スケール・技法、並べ替えは更新日・登録日・名前・演奏者。条件は同じタブの間残す（sessionStorage）。画面は `screens/library/SearchBox.tsx`。
+- 一覧の行に演奏者・タグ（3つまで）。`?demo=5000` の試験データにタグ・スケール・技法・コード進行が入る（前の試験DBは自動で作り直す）。
+
+### 競合の見比べと外からの変更（G2で作ったもの）
+
+- **外からの変更の取り込み**（`state/editor.ts`）：開いているフレーズの知らせ（`store.subscribe`）を受け取る。
+  - 未保存の編集がない → 入れ替える。選んでいた音が残っていれば選んだまま。Undoの履歴は空にしてお知らせ。
+  - 未保存の編集がある → 入れ替えない（保存して送ると競合になり、どちらも消えない）。
+  - 文字の欄にカーソルがある間は待つ。中身が同じで同期の記録だけ変わったときは、記録だけ直して履歴は残す。
+- **競合の帯**：`screens/phrase/ConflictBanner.tsx`。「⚠ 競合あり」と「見比べる」。競合中も編集できる。
+- **見比べの画面**：`#/phrase/<id>/conflict`（`screens/conflict/Conflict.tsx`）。今の版と別の版の楽譜を並べる（PC・iPad横は左右、iPad縦は上下）。違う小節を番号で（`diff.ts` の `differentMeasures`）、名前・メタデータの違いを表で（`differentFields`）。競合の版が複数なら古い順に1つずつ。選ばなかった版もクラウドに残る。
+- 競合の版の読み出しは `storage/local.ts` の `conflicts(id)`（片付いていないものを古い順に）。採用の中身は上の「クラウドと同期」。SQLは変えていない。
+
+### MusicXML書き出し（X2で作ったもの）
+
+- **入口は1つ**：`io/musicxml/export.ts` の `exportMusicXml(フレーズ, 'mxl' | 'musicxml')` → ファイル名・バイト列。中身は `write.ts`（`writeMusicXml`・`toMxl`。POC-04の書き出しを規則を変えずに移したもの）。
+- **規則**：ファイル名は英数字（日本語などを含むと `phrase-YYYYMMDD-HHMM`、`exportBaseName`）。UTF-8を明記、曲名は `work-title`。パート名は取り込んだフレーズなら元のパート名、アプリで作ったものは空、実音にして取り込んだものは「(in C)」付き（`exportPartName`）。書き出しは実音のまま。複縦線はデータ（`barRight`）にあるときだけ。タグ・メモ・基準キー・分析用調性・連桁のまとめ方などアプリだけの情報は書かない。
+- **画面**：`screens/phrase/ExportButton.tsx`（`slots.tsx` は1行）。`.mxl`（おすすめ）と `.musicxml`。画面に出ている今の楽譜（保存前の直しも含む）を書き出す。iPadは共有シート、それ以外はダウンロード。
+- **往復の約束**：X01〜X05で「読込→書出→読込」の楽譜データが完全一致し、`compare.ts` の640項目も一致すること（除外なし）。
 
 ### 共通の道具の置き場所（同じものを別々に作らない）
 
@@ -234,6 +262,10 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | 長い一覧の見えている範囲 | `library/virtual.ts` の `visibleRange` |
 | 送り直しの間隔・自動で送り直さない理由 | `sync/engine.ts` の `backoff`・`NO_AUTO_RETRY` |
 | 新しい版のアプリの確認 | `sync/app-version.ts` の `checkForUpdate`・`onUpdate` |
+| 検索の文字のそろえ方・コードの種類での比べ方 | `library/search.ts` の `fold`・`chordKey` |
+| 参考音源の開始時刻・開き先 | `library/references.ts` の `parseStart`・`openTarget` |
+| MusicXMLの書き出し（アプリから外へ出す楽譜はここを通す） | `io/musicxml/export.ts` の `exportMusicXml` |
+| 2つの楽譜の違う小節・項目 | `screens/conflict/diff.ts` の `differentMeasures`・`differentFields` |
 | 日時の表示（日本時間） | `screens/library/PhraseList.tsx` の `when`（2か所目で使うときに共通の場所へ移す） |
 
 ### 練習の記録を後から足すときの規則（§3.6）
@@ -248,5 +280,7 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 - **WebKit（Safariのエンジン）**：`PW_WEBKIT=1` のときだけ、iPad横の大きさ（`webkit-ipad-landscape`）で全部の画面テストを回す。GitHubの自動テストでは毎回回る。Claudeの作業場所には入れられないので、WebKitだけで落ちたらGitHubの結果を見て直す。WebKitで回さないもの（理由はテストの中に書いた）：指の操作のまね（CDPはChromiumだけ：`touch*.spec.ts`）、音源の再生（Linuxの自動テストのWebKitでは鳴らない）、速さの基準（仮想マシンのWebKitはiPadの目安にならない）、コード欄の記号・根音ボタンのタップ（デスクトップ版WebKitではタップのclickが届かない。実機では確認済み）。これらはChromiumと実機のiPadで確かめる。
 - **同期の乱数試験**：`npm run test:sync`（上の「クラウドと同期」）。
 - **波1の画面テスト**：`test/e2e/phase2-l1.spec.ts`（5,000件の一覧）・`phase2-x1.spec.ts`（読み込み）・`phase2-g1.spec.ts`（送り直し・30秒の見回り・新しい版の帯）。単体は `test/unit/library/l1.test.ts`・`test/unit/io/musicxml.test.ts`。
+- **MuseScore 3で開けるか**（X2）：`npm run test:musescore`（`vitest.musescore.config.ts`・`test/musescore/x2-musescore.test.ts`）。Ubuntuの `musescore3`（3.2.3）で、7通り×2形式を開いてPNGにでき、MuseScore 3が保存し直したものを読むと同じ楽譜であること。MuseScore 3.2.3はコードの表示文字（sus4の「4」など）を一部書かないので、元のファイルをMuseScore 3に通したものと比べる。`REQUIRE_MUSESCORE=1` のとき（GitHubの自動テスト）は飛ばさない。
+- **波2の画面テスト**：`test/e2e/phase2-l2.spec.ts`（情報・検索、5,000件の検索の速さ）・`phase2-g2.spec.ts`（2つのブラウザーで競合→見比べ→採用、通信は `context.route` で切る）・`phase2-x2.spec.ts`（書き出し）。単体は `test/unit/library/l2.test.ts`・`test/unit/sync/engine-g2.test.ts`・`test/unit/io/musicxml-export.test.ts`。
 - **保存**：`test/unit/storage/`（読み替え・端末のDB・引っ越し・読むだけ・別のタブの知らせ）、`test/unit/state/editor.test.ts`（開く・閉じるの順番と失敗）、`test/e2e/phase2-f0.spec.ts`（画面のURL・読むだけ・別のタブ）。
 

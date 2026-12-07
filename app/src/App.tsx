@@ -91,9 +91,9 @@ export function App() {
       ) : route.name === 'conflict' ? (
         <Conflict id={route.id} phrases={phrases} />
       ) : route.name === 'trash' ? (
-        <Trash />
+        <Trash store={phrases} />
       ) : route.name === 'settings' ? (
-        <Settings />
+        <Settings sb={b.sb} user={b.user} store={phrases} />
       ) : route.name === 'selftest' ? (
         <SelfTest sb={b.sb} remote={b.remote} />
       ) : (
