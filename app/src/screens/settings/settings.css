@@ -1,0 +1,72 @@
+/* L3：ログイン・設定・ゴミ箱（見た目の作り込みはMVP前後にまとめて） */
+.library-links {
+  display: flex;
+  gap: 8px;
+}
+/* ボタンと同じ形のリンク（指で押しやすい44px以上：POC-03） */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--fg);
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.settings section h2 {
+  margin: 8px 0;
+  font-size: 18px;
+}
+.settings .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.settings button[aria-checked='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.settings .confirm {
+  border: 1px solid #ff9f0a;
+  border-radius: 10px;
+  padding: 0 12px;
+}
+.trash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.trash-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.trash-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.trash-title {
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trash-when {
+  color: var(--muted);
+  font-size: 13px;
+}
+.login-problem {
+  max-width: 640px;
+}

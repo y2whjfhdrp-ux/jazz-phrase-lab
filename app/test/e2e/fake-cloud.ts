@@ -36,6 +36,8 @@ export interface FakeCloud {
   offline: boolean;
   /** true の間は「休止から再開した直後」と同じ答え（関数がまだ読み込まれていない：404・PGRST202）。G1 */
   resuming: boolean;
+  /** true の間は「休止中」と同じ答え（HTTP 540）。L3のログイン前の確認 */
+  paused: boolean;
   attach(context: BrowserContext): Promise<void>;
   close(): Promise<void>;
 }
@@ -56,6 +58,7 @@ export async function fakeCloud(name: string): Promise<FakeCloud> {
     calls: [],
     offline: false,
     resuming: false,
+    paused: false,
     async attach(context) {
       await context.route(`${SUPABASE.url}/**`, (route) => handle(route));
     },
@@ -79,6 +82,8 @@ export async function fakeCloud(name: string): Promise<FakeCloud> {
       const status = r.code === '42501' ? (who === 'N' ? 401 : 403) : r.code === 'PGRST202' ? 404 : r.code === 'P0002' ? 404 : 400;
       return json(status, { code: r.code, message: r.message, details: null, hint: null });
     }
+    if (cloud.paused) return route.fulfill({ status: 540, contentType: 'text/plain', body: 'project paused', headers: { 'access-control-allow-origin': '*' } });
+    if (url.pathname === '/auth/v1/health') return json(200, { version: 'fake', name: 'GoTrue', description: 'fake cloud' });
     if (url.pathname === '/auth/v1/logout') return route.fulfill({ status: 204 });
     if (url.pathname === '/auth/v1/user') {
       const sub = subOf(req.headers()['authorization']);
