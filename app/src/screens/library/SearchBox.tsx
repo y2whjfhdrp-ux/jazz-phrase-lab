@@ -1,6 +1,7 @@
 // ライブラリの検索欄・絞り込み・並べ替え（Phase 2 L2、設計§5.2）。計算は library/search.ts。
 // 決まったこと（2026-12-07 了解）：検索条件は、フレーズを開いて一覧に戻っても、同じタブを開いている間は残す（sessionStorage）。
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { recordSearch } from '../../perf';
 import type { LibraryItem } from '../../library/phrases';
 import {
   FACETS,
@@ -62,6 +63,16 @@ export function SearchBox({ items, onFilter }: SearchBoxProps) {
     return { result, ms: performance.now() - t0 };
   }, [items, q]);
   useEffect(() => onFilter(result), [result, onFilter]);
+  // ?perf の「検索」：打った・押した瞬間から、結果が画面に出るまで（2秒より前の操作は数えない）
+  const since = useRef<number | null>(null);
+  const markSince = (e: { timeStamp: number }) => {
+    since.current = e.timeStamp;
+  };
+  useEffect(() => {
+    const t = since.current;
+    since.current = null;
+    if (t !== null && performance.now() - t < 2000) recordSearch(t);
+  }, [result]);
 
   const facets = useMemo(() => Object.fromEntries(FACETS.map((k) => [k, facetValues(items, k)])) as Record<FacetKey, ReturnType<typeof facetValues>>, [items]);
   const chosen = FACETS.reduce((n, k) => n + q.filters[k].length, 0);
@@ -77,7 +88,7 @@ export function SearchBox({ items, onFilter }: SearchBoxProps) {
   if (items.length === 0) return null;
 
   return (
-    <section className="search-box" aria-label="検索" data-testid="search-box">
+    <section className="search-box" aria-label="検索" data-testid="search-box" onChangeCapture={markSince} onClickCapture={markSince}>
       <div className="search-row">
         <input
           type="search"
