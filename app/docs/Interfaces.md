@@ -257,10 +257,14 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 | 新しいフレーズの作成・複製 | `library/phrases.ts` の `createPhrase`・`duplicatePhrase` |
 | MusicXMLの読み込み（外から来た楽譜はここを通す） | `io/musicxml/import.ts` の `importMusicXml` |
 | MusicXML同士の比べ方（往復試験） | `io/musicxml/compare.ts` の `extract`・`diff` |
-| 移調楽器→実音 | `io/musicxml/concert.ts`（音程の計算はT1で `core/transpose` を使うように置き換える） |
-| 楽譜の移調・キーの間の音程（Phase 3） | `core/transpose/index.ts` の `transposeScore`・`intervalBetween`・`intervalOfSemitones`・`referenceKeyOf`（中身はT1） |
+| 移調楽器→実音 | `io/musicxml/concert.ts`（音程の計算は `core/transpose` を使う、T1） |
+| 楽譜の移調・キーの間の音程（Phase 3） | `core/transpose/index.ts` の `transposeScore`・`intervalBetween`・`intervalOfSemitones`・`referenceKeyOf`（T1） |
+| 音名と音程の計算（音程を足す・調号を7個以内に・ダブル♯♭を簡単に・既定の綴り） | `core/transpose/spell.ts`（T1） |
+| 音符の列の移調・臨時記号の表示の付け直し（アプリの楽譜とMusicXML読込の途中の形の両方） | `core/transpose/notes.ts` の `moveNotes`・`refreshAccidentals`（T1） |
+| ファイルを保存させる（PCはダウンロード、iPadは共有シート） | `io/save-file.ts` の `useShareSheet`・`download`（K1でX2から切り出した） |
+| 小節ごとに鳴らす予定（再生中の変更を次の小節から） | `core/timeline/schedule.ts` の `Schedule`（P1） |
 | 再生の設定（端末ごと・フレーズごと、Phase 3） | `practice/settings.ts` の `loadPractice`・`savePractice`・`loadDefaults`・`saveDefaults`（中身はP2） |
-| バックアップのファイル名・形（Phase 3） | `backup/format.ts` の `backupFileName`・`BackupFile`（書き出し・戻すはK1） |
+| バックアップのファイル名・形（Phase 3） | `backup/format.ts` の `backupFileName`・`BackupFile`、書き出し `backup/export.ts`、読み込み・戻す `backup/restore.ts`（K1） |
 | 版の表示の「試し用DB」 | `build-info.ts` の `dbLabel` |
 | 楽譜の先頭の切り出し（プレビュー） | `library/preview.ts` の `headOfScore` |
 | 長い一覧の見えている範囲 | `library/virtual.ts` の `visibleRange` |
@@ -334,3 +338,36 @@ undo：past の最後に戻し、今を future へ　／　redo：その逆。�
 
 - 単体：`test/unit/phase3-h0.test.ts`（接続先の切り替え・練習タブのURL・既定の再生設定・ファイル名・`score.transpose` の担当）。編集の乱数テストに `score.transpose` を足した。
 - 画面：`test/e2e/phase3-h0.spec.ts`（編集｜練習の切り替えで未保存の音が残る・練習タブは見るだけ・再読み込み・設定の枠・「試し用DB」の表示）。
+
+## Phase 3 波1で作ったもの（P1・T1・K1）
+
+H0の約束（上の「Phase 3の境目」）の中身。波2（P2・T2）はここを使う。
+
+### 再生（P1、設計§3）
+
+- **予定係** `core/timeline/schedule.ts` の `Schedule`：カウントイン→1小節ずつ→ループなら頭へ、の順に「鳴らす予定」を作る。BPM・Swing・メトロノームの変更（`LiveChange`）は次の小節の頭から、ループ区間の変更は次の繰り返しから。小節をまたぐ長い音は鳴り始めた小節の速さのまま。
+- **プレーヤー** `audio/player.ts`：予定を0.2秒先まで音源に渡すだけ。音源は `AudioEngine`（本物は `ToneEngine`）で、テストでは偽の音源に差し替える。`Player.update` は予定係に渡す。音色の直し（`PlayOptions.tone`：余韻・強弱の揺れ±2 dB）は既定オフ。
+- `core/timeline/timeline.ts` に `secAt`（Tick→秒）と `repeat`（ループのつなぎ目）を足した。POC-06の照合はそのまま。
+- 測定：URLに `?audiocheck` のときだけ `audio/check.ts`（音の間隔の測定）を読み込む（`main.tsx`）。`?perf` に「再生開始」を記録（`perf.ts`、画面の表示はE5）。実時間の測定は手元で `JPL_REALTIME=1`（WebKitでは起動できないのでCIは速回しだけ）。
+- P2が書くもの：練習タブの `PlayControls.tsx` から `player.play(score, options)`・`player.update(...)` を呼ぶ。設定の保存は `practice/settings.ts`。
+
+### 移調（T1、設計§4.1）
+
+- `core/transpose/index.ts`：`transposeScore`（正本は変えない・音符のidは同じ・楽譜に書けない高さは断る）、`intervalBetween`（増4度・減5度は上へ）、`intervalOfSemitones`、`referenceKeyOf`（基準キーが未設定なら、最初の調号の長調を `fromSignature: true` で返す）。`transposeScore` は、未設定の基準キーは未設定のまま、設定済みなら同じ音程で動かす。
+- 知らせ `TransposeNotice`：分析用調性が遠い・加線4本以上・`key-respelled`（調号を異名同音に直した区間、T1で追加）。
+- `spell.ts`・`notes.ts` は MusicXML読込（`io/musicxml/concert.ts`）と共用。読込の結果はT1の前と同じ。
+- 移調は常に正本から計算する（行きでダブル♯・ダブル♭を簡単にした音は、戻しても元の綴りに戻らないことがあるため）。
+- T2が書くもの：`score.transpose` の処理（`core/edit/handlers/t2.ts`）で `transposeScore` を呼ぶ、練習タブの `TransposeControls.tsx`。
+
+### バックアップ・復元（K1、設計§5）
+
+- 書き出し `backup/export.ts`：`buildBackup`（全フレーズ、ゴミ箱も。同期の記録・競合の版は入れない。競合の件数を返す）・`backupText`・最後に書き出した日 `markBackedUp`・`lastBackupAt`（端末のDBの meta 表、端末ごと）。
+- 戻す `backup/restore.ts`：`readBackup`（壊れた・別の・新しい形のファイルは理由 `BackupReadError`）→ `planRestore`（`RestorePlan`：足す・飛ばす・別名で足す・新しい形で戻さない・読めない1件 `broken`）→ `applyRestore`（端末のDBへ1回の書き込みでまとめて。別名は「（復元）」）。同じ中身は `sameContent`（タイトル・楽譜・メタデータで比べる）。
+- 画面 `screens/settings/Backup.tsx`：戻す前に同期を1回試し、送れていない変更・競合があれば戻さない。iPadは共有シートを押した流れの中で開くため「用意」→「ファイルに保存」の2回押し。
+- 保存の道具は `io/save-file.ts`（X2の書き出しと共用）。
+
+### テスト（波1で足したもの）
+
+- 単体：`test/unit/core/schedule.test.ts`（予定係、POC-06の時間計算と同じ・途中の変更・感度3種）・`test/unit/audio/player.test.ts`（偽の音源でAT-22）・`test/unit/core/transpose.test.ts`（POC-05と11フレーズ×15キーで一致・往復・感度）・`test/unit/backup/k1.test.ts`。
+- 画面：`test/e2e/phase3-p1.spec.ts`（速回しで間隔の誤差・再生開始）・`phase3-k1.spec.ts`（書き出し→戻す→クラウドまで、壊れたファイル、iPadの2回押し）。
+- CI（#53・#54）：画面の自動確認は3台に分けて同時に回し、WebKitは別の1台（下書きPRでは休み、レビュー可にしたときとmainで回る）。組み立ては全部通った後だけ。
