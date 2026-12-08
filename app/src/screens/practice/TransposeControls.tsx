@@ -10,7 +10,7 @@ import type { KeyName, Pitch, Score } from '../../core/model/score';
 import { referenceKeyOf } from '../../core/transpose';
 import { hrefOf } from '../../library/route';
 import { recordTranspose } from '../../perf';
-import { usePracticeSession } from '../../practice/session';
+import { practiceSession, usePracticeSession } from '../../practice/session';
 import {
   copyTitle,
   isIdentity,
@@ -31,6 +31,7 @@ import {
 import type { TransposeSetting } from '../../practice/settings';
 import { pitchName } from '../selection-info';
 import type { PracticeSlotProps } from './slots';
+import './transpose.css';
 
 /** 基準キーに選べるもの（長調15・短調15） */
 const REF_KEYS: KeyName[] = [...targetKeys('major'), ...targetKeys('minor')];
@@ -55,7 +56,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
   // 練習タブの楽譜と再生に渡す（元のままなら null＝正本）
   useEffect(() => {
     if (!view) return;
-    usePracticeSession.getState().setView(view.ok ? view.score : null);
+    practiceSession.getState().setView(view.ok ? view.score : null);
   }, [view]);
   // 別のフレーズになったら、その場の手直しと確認を捨てる
   useEffect(() => {
@@ -73,7 +74,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
     setRespell([]);
     setConfirm(null);
     setNote(null);
-    usePracticeSession.getState().setSettings({ transpose: t });
+    practiceSession.getState().setSettings({ transpose: t });
     recordTranspose(since);
   };
   const chooseKey = (v: string) => {
@@ -108,8 +109,8 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
     const ok = editor.getState().run(overwriteCommand(score, setting, respell));
     if (!ok) return; // 断った理由は editor の message に出る
     setRespell([]);
-    usePracticeSession.getState().setSettings({ transpose: NO_TRANSPOSE });
-    usePracticeSession.getState().setView(null);
+    practiceSession.getState().setSettings({ transpose: NO_TRANSPOSE });
+    practiceSession.getState().setView(null);
     setNote({ text: `正本を ${view.ok ? keyLabel(view.key) : ''} にしました（保存・同期されます）`, undo: true });
   };
   const undo = () => {
