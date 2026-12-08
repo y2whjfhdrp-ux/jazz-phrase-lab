@@ -9,11 +9,10 @@ export const SUPABASE_TARGETS: Record<DbTarget, { url: string; publishableKey: s
     url: 'https://zzfbnzvrrbmnmujxytji.supabase.co',
     publishableKey: 'sb_publishable_WbQH_VZ-sETrnO2ePHPkNA_HnroG6tr',
   },
-  // 守谷さんが試し用のプロジェクトを作ったら値を入れる（app/docs/H0_Setup.md のパートA）。
-  // それまでは、どこにもつながらない名前（.invalid）にしておく：ログイン画面が「つながりません」と出すだけで、本番には触れない
+  // 試し用のプロジェクト jpl-test（2026-12-08に守谷さんが作成。app/docs/H0_Setup.md）
   test: {
-    url: 'https://jpl-test-not-set.invalid',
-    publishableKey: 'sb_publishable_not_set',
+    url: 'https://rusomhhgzauotsyxcfft.supabase.co',
+    publishableKey: 'sb_publishable_ZvCyHBGjKv_N2YHGs9Q8qg_pYPIEYFm',
   },
 };
 
