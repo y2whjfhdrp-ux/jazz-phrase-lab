@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { TonePlayer } from './audio/player';
-import { buildInfo } from './build-info';
+import { buildInfo, dbLabel } from './build-info';
 import { go, parseRoute, useRoute, type Route } from './library/route';
 import { perfOn } from './perf';
 import { EditTab } from './screens/EditTab';
@@ -8,6 +8,7 @@ import { PerfMeter } from './screens/PerfMeter';
 import { UpdateBanner } from './screens/UpdateBanner';
 import { Library } from './screens/Library';
 import { Conflict } from './screens/conflict/Conflict';
+import { PracticeTab } from './screens/practice/PracticeTab';
 import { Login } from './screens/settings/Login';
 import { SelfTest } from './screens/settings/SelfTest';
 import { Settings } from './screens/settings/Settings';
@@ -52,7 +53,8 @@ export function App() {
 
   // 画面が変わったら、フレーズを開く・閉じる（閉じるときは保存してから）。
   // 前のフレーズを保存できずに閉じられなかったら、そのフレーズの画面に戻す（黙って捨てない：不具合7）
-  const id = route.name === 'phrase' && !signedOut ? route.id : null;
+  // 編集タブと練習タブ（Phase 3 H0）は同じフレーズを開いたまま切り替える（未保存の編集を失わない）
+  const id = (route.name === 'phrase' || route.name === 'practice') && !signedOut ? route.id : null;
   useEffect(() => {
     const stayIfUnsaved = (ok: boolean, wanted: (r: Route) => boolean) => {
       const kept = store.getState().phrase;
@@ -61,6 +63,11 @@ export function App() {
     if (id) void store.getState().open(id).then((ok) => stayIfUnsaved(ok, (r) => r.name === 'phrase' && r.id === id));
     else void store.getState().close().then((ok) => stayIfUnsaved(ok, (r) => r.name !== 'phrase'));
   }, [id, store]);
+
+  // 画面（タブ）を切り替えたら再生を止める（AT-22、Phase 3設計§2）
+  useEffect(() => {
+    player.stop();
+  }, [route.name, player]);
 
   useEffect(() => {
     // 閉じる・隠れるときは待たずに保存する（2秒待ちの途中でも消えないように）
@@ -71,23 +78,22 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', flush);
   }, [store]);
 
+  const backToLibrary = async () => {
+    await store.getState().close();
+    // 保存できなかったときはフレーズの画面に残る（理由は画面に出ている）
+    if (!store.getState().phrase) go({ name: 'library' });
+  };
+
   const builtAt = new Date(buildInfo.builtAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
   return (
     <div className="app" data-testid="app-root">
       <UpdateBanner onReload={() => store.getState().save()} />
       {route.name === 'login' || signedOut ? (
         <Login sb={b.sb} user={b.user} />
+      ) : id && route.name === 'practice' ? (
+        <PracticeTab id={id} store={store} phrases={phrases} player={player} onBack={backToLibrary} />
       ) : id ? (
-        <EditTab
-          store={store}
-          phrases={phrases}
-          player={player}
-          onBack={async () => {
-            await store.getState().close();
-            // 保存できなかったときは編集画面に残る（理由は画面に出ている）
-            if (!store.getState().phrase) go({ name: 'library' });
-          }}
-        />
+        <EditTab store={store} phrases={phrases} player={player} onBack={backToLibrary} />
       ) : route.name === 'conflict' ? (
         <Conflict id={route.id} phrases={phrases} />
       ) : route.name === 'trash' ? (
@@ -107,6 +113,7 @@ export function App() {
       {perfOn && <PerfMeter />}
       <p className="build" data-testid="build-info">
         Jazz Phrase Lab 版 {buildInfo.version}・{buildInfo.commit}・{builtAt}
+        {dbLabel()}
       </p>
     </div>
   );

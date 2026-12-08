@@ -9,7 +9,7 @@
 import type { Score } from '../core/model/score';
 import { TPQ } from '../core/model/tick';
 import { buildTimeline, type TimedNote, type Timeline } from '../core/timeline/timeline';
-import type { PlayOptions, Player } from './types';
+import type { LiveOptions, PlayOptions, PlaySession, Player } from './types';
 
 type ToneModule = typeof import('tone');
 
@@ -104,6 +104,7 @@ export class TonePlayer implements Player {
   private raf = 0;
   private session: { stop(at: number): void } | null = null;
   private listeners = new Set<(at: number | null) => void>();
+  private sessionListeners = new Set<(e: PlaySession) => void>();
   /** 再生の通し番号。音源の準備を待つ間に停止・次の再生が来たら、古い方は鳴らさない */
   private gen = 0;
   /** 予約した音の数（テストで「鳴らす予定に入ったか」を見る） */
@@ -154,6 +155,7 @@ export class TonePlayer implements Player {
     });
     const session = this.makeSession(Tone);
     this.session = session;
+    this.sessionListeners.forEach((l) => l({ kind: 'start', options }));
     const t0 = ctx.currentTime + START_DELAY;
     const queue = tl.notes.map((n) => ({ ...n, at: t0 + tl.musicStart + n.time }));
     let lastEnd = t0;
@@ -221,6 +223,8 @@ export class TonePlayer implements Player {
     cancelAnimationFrame(this.raf);
     this.session = null;
     this.listeners.forEach((l) => l(null));
+    // ループはP1で足す。それまでは1回だけ鳴らす
+    this.sessionListeners.forEach((l) => l({ kind: 'stop', why, passes: 1 }));
     this.opts.onStop?.(why);
   }
 
@@ -234,6 +238,14 @@ export class TonePlayer implements Player {
       this.session.stop(rawCtx.currentTime);
       this.finish('stop');
     }
+  }
+
+  /** 再生中の設定の変更（次の小節の頭から）。中身はP1。H0では何もしない */
+  update(_options: Partial<LiveOptions>): void {}
+
+  onSession(listener: (e: PlaySession) => void): () => void {
+    this.sessionListeners.add(listener);
+    return () => this.sessionListeners.delete(listener);
   }
 
   onPosition(listener: (at: number | null) => void): () => void {

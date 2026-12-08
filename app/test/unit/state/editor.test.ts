@@ -20,6 +20,8 @@ function setup() {
     }),
     stop: vi.fn(() => calls.push('stop')),
     onPosition: () => () => {},
+    update: () => {},
+    onSession: () => () => {},
   };
   const editor = createEditorStore({ store, player });
   const load = async () => {
@@ -120,7 +122,7 @@ describe('開く・閉じるの順番と失敗（不具合7、Phase 2設計§4.4
     };
     return { store, release: (id: string) => waits.get(id)?.(), failSave: (v: boolean) => (failSave = v) };
   }
-  const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+  const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {}, update: () => {}, onSession: () => () => {} };
   const two = async () => {
     const base = createLocalStore(`order-${++n}`, { legacy: null });
     await createPhrase(base, { ...DEFAULT_NEW, title: 'A' }, { newId: () => 'a' });
@@ -184,7 +186,7 @@ describe('読むだけ（新しい版のデータ、Phase 2設計§3.3の①）'
     const base = createLocalStore(`ro-${++n}`, { legacy: null });
     const p = await createPhrase(base, DEFAULT_NEW, { newId: () => 'r' });
     await putRaw(`ro-${n}`, 'phrases', [{ ...p, schema: 3 }]);
-    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {}, update: () => {}, onSession: () => () => {} };
     const editor = createEditorStore({ store: base, player });
     expect(await editor.getState().open('r')).toBe(true);
     expect(editor.getState().readOnly).toBe(true);
@@ -236,7 +238,7 @@ describe('情報（メタデータ）の変更（L2）', () => {
     const base = createLocalStore(`ro-${++n}`, { legacy: null });
     const p = await createPhrase(base, DEFAULT_NEW, { newId: () => 'r' });
     await putRaw(`ro-${n}`, 'phrases', [{ ...p, schema: 3 }]);
-    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {} };
+    const player: Player = { play: () => Promise.resolve(), stop: () => {}, onPosition: () => () => {}, update: () => {}, onSession: () => () => {} };
     const editor = createEditorStore({ store: base, player });
     await editor.getState().open('r');
     editor.getState().setMeta({ ...p.meta, performer: 'X' });

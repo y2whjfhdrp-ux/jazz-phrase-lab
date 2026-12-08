@@ -1,5 +1,5 @@
 // 編集の入口：apply(楽譜, コマンド) → 新しい楽譜と次の選択位置。
-// 処理表（handlers/a1〜a5）を1つにまとめるだけのファイル。A1〜A5の作業ではこのファイルを触らない。
+// 処理表（handlers/a1〜a5・t2）を1つにまとめるだけのファイル。A1〜A5・T2の作業ではこのファイルを触らない。
 import { checkScore } from '../model/check';
 import type { Score } from '../model/score';
 import { Command, type CommandType } from './commands';
@@ -8,6 +8,7 @@ import { a2Handlers } from './handlers/a2';
 import { a3Handlers } from './handlers/a3';
 import { a4Handlers } from './handlers/a4';
 import { a5Handlers } from './handlers/a5';
+import { t2Handlers } from './handlers/t2';
 import type { ApplyResult, EditContext, Handler, HandlerTable } from './types';
 
 /** 全コマンドの処理表。種類が1つでも抜けていると、ここで型の検査が失敗する */
@@ -17,6 +18,7 @@ export const handlers: HandlerTable<CommandType> = {
   ...a3Handlers,
   ...a4Handlers,
   ...a5Handlers,
+  ...t2Handlers,
 };
 
 /** 楽譜の中の一番大きい番号の続きからIDを作る（n12 の次は n13） */

@@ -1,7 +1,24 @@
-// Supabaseの接続先（POC-09・POC-10と同じプロジェクト jazz-phrase-lab）。
+// Supabaseの接続先。本番（POC-09からのプロジェクト jazz-phrase-lab）と試し用（Phase 3 H0で作った2つ目 jpl-test）。
+// どちらを使うかは組み立てのときに決まる（db-target.ts、設計§6.2）。PRの試し版・手元・自動テストは試し用。
 // どちらも公開してよい値（publishable key は sb_publishable_ で始まる。データはRLSと許可リストで守る）。
 // secret key（sb_secret_ で始まる）は絶対にここに書かない。
-export const SUPABASE = {
-  url: 'https://zzfbnzvrrbmnmujxytji.supabase.co',
-  publishableKey: 'sb_publishable_WbQH_VZ-sETrnO2ePHPkNA_HnroG6tr',
-} as const;
+import type { DbTarget } from './db-target';
+
+export const SUPABASE_TARGETS: Record<DbTarget, { url: string; publishableKey: string }> = {
+  prod: {
+    url: 'https://zzfbnzvrrbmnmujxytji.supabase.co',
+    publishableKey: 'sb_publishable_WbQH_VZ-sETrnO2ePHPkNA_HnroG6tr',
+  },
+  // 試し用のプロジェクト jpl-test（2026-12-08に守谷さんが作成。app/docs/H0_Setup.md）
+  test: {
+    url: 'https://rusomhhgzauotsyxcfft.supabase.co',
+    publishableKey: 'sb_publishable_ZvCyHBGjKv_N2YHGs9Q8qg_pYPIEYFm',
+  },
+};
+
+declare const __JPL_DB__: DbTarget | undefined;
+
+/** この版がつながる先。Playwrightのテストの側（Node）から読むときは、組み立てと同じ「試し用」 */
+export const DB_TARGET: DbTarget = typeof __JPL_DB__ === 'undefined' ? 'test' : __JPL_DB__;
+
+export const SUPABASE = SUPABASE_TARGETS[DB_TARGET];

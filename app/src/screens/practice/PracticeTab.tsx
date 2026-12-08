@@ -1,0 +1,75 @@
+// 練習タブ（#/phrase/<id>/practice、Phase 3設計§2）。枠はH0、中身はP2（再生の操作）・T2（移調の操作）。
+// - 楽譜は見るだけ。音を直したいときは編集タブに戻る
+// - 開いているフレーズの編集の状態（state/editor.ts）は編集タブと同じものを使うので、タブを切り替えても未保存の編集を失わない
+// - 配置：PCは楽譜の右のパネル、iPadは楽譜の下（Phase 1のC3と同じ規則。iPadの下のシートにするかはP2・T2で決める）
+// H0の後は、このファイルを書き換えない。各作業は screens/practice/slots.tsx の自分の部品のファイルだけを書く。
+import { useStore } from 'zustand';
+import type { Player } from '../../audio/types';
+import type { Selection } from '../../core/edit/types';
+import type { EditorStore } from '../../state/editor';
+import type { PhraseStore } from '../../storage/types';
+import { PhraseTabs } from '../phrase/PhraseTabs';
+import { ScoreView } from '../ScoreView';
+import { useCoarse, useSidePanel, useTheme, useViewSettings } from '../view-settings';
+import { PlayControls, TransposeControls } from './slots';
+import './practice.css';
+
+/** 見るだけなので、何も選ばない */
+const NOTHING: Selection = { kind: 'items', ids: [] };
+const noHits = () => {};
+
+export function PracticeTab({ id, store, phrases, player, onBack }: { id: string; store: EditorStore; phrases: PhraseStore; player: Player; onBack(): void }) {
+  const s = useStore(store);
+  const coarse = useCoarse();
+  const side = useSidePanel();
+  const theme = useTheme();
+  const [view] = useViewSettings(coarse);
+  const slot = { editor: store, phrases, player };
+  // 開き終わるまで（または別のフレーズを開いている間）は楽譜を出さない
+  const phrase = s.phrase?.id === id ? s.phrase : null;
+
+  const controls = (
+    <>
+      <PlayControls {...slot} />
+      <TransposeControls {...slot} />
+    </>
+  );
+
+  return (
+    <main className="edit practice" data-testid="practice-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
+      <header className="topbar">
+        <button type="button" className="back" data-testid="back" onClick={onBack}>
+          ← 一覧
+        </button>
+        <h1 className="title" data-testid="practice-title">
+          {phrase?.title ?? '読み込み中…'}
+        </h1>
+        <PhraseTabs id={id} current="practice" />
+      </header>
+
+      {s.message && (
+        <p className="message" role="alert" data-testid="message">
+          {s.message}
+        </p>
+      )}
+
+      {phrase && (
+        <div className="workspace">
+          <section className="score-area" aria-label="楽譜" data-testid="practice-score">
+            <ScoreView score={phrase.score} selection={NOTHING} player={player} layout={view.layout} zoom={view.zoom} theme={theme} onHits={noHits} />
+          </section>
+          {side && (
+            <aside className="side-panel practice-panel" aria-label="練習の操作" data-testid="practice-panel">
+              {controls}
+            </aside>
+          )}
+        </div>
+      )}
+      {phrase && !side && (
+        <section className="practice-panel" aria-label="練習の操作" data-testid="practice-panel">
+          {controls}
+        </section>
+      )}
+    </main>
+  );
+}

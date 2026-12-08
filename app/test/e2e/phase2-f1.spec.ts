@@ -1,6 +1,7 @@
 // Phase 2 F1：ログイン→保存→同期の一本道。
 // 2つのブラウザー（PC役・iPad役。中身の別々な端末）を同じ「偽のクラウド」（手元のPostgreSQLに読み込んだ本番のSQL）につなぐ。
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { SUPABASE } from '../../src/auth/config';
 import { fakeCloud, signIn, U, type FakeCloud } from './fake-cloud';
 
 function watchErrors(page: Page) {
@@ -122,7 +123,7 @@ test('初めての端末はログイン画面から。「Googleでログイン�
   await fresh.page.goto('./#/phrase/x');
   await expect(fresh.page.getByTestId('screen-login')).toBeVisible();
   await expect(fresh.page.getByTestId('back')).toHaveCount(0);
-  const authorize = fresh.page.waitForRequest((r) => r.url().startsWith(`${new URL('https://zzfbnzvrrbmnmujxytji.supabase.co').origin}/auth/v1/authorize`));
+  const authorize = fresh.page.waitForRequest((r) => r.url().startsWith(`${new URL(SUPABASE.url).origin}/auth/v1/authorize`));
   await fresh.context.route('**/auth/v1/authorize**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>Google</p>' }));
   await fresh.page.getByTestId('login-google').click();
   const url = new URL((await authorize).url());
