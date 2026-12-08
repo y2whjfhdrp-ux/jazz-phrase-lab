@@ -2,14 +2,15 @@
 // ゴミ箱とテーマは、ふだんのテストの端末（前にログインした人がいる・ログインの記録はない）で確かめる。
 // ログアウトとログイン画面は「偽のクラウド」（手元のPostgreSQL）につないで確かめる。PC幅・iPad横・iPad縦の3つで回す。
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { fakeCloud, signIn, tokenFor, U, type FakeCloud } from './fake-cloud';
+import { ABORTED_BY_RELOAD } from './helpers';
+import { fakeCloud, signIn, U, type FakeCloud } from './fake-cloud';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
     // 通信を止めたとき・休止をまねたときの失敗はブラウザーが自分で出すので数えない
-    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED|ERR_FAILED|CORS|health/.test(m.text())) errors.push(m.text());
+    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED|ERR_FAILED|CORS|health/.test(m.text()) && !ABORTED_BY_RELOAD.test(m.text())) errors.push(m.text());
   });
   return errors;
 }
@@ -169,19 +170,9 @@ test.describe('ログアウトとログイン画面（偽のクラウド）', ()
     await page.goto('./#/');
     await expect(page.getByTestId('screen-login')).toBeVisible();
 
-    // 同じ人が入り直す（Googleから戻った後と同じ：ログインの記録を置いて読み込み直す）
+    // 同じ人が入り直す（Googleから戻った後と同じ：読み込み直した一番最初に、ログインの記録がある）
     cloud.offline = false;
-    await page.evaluate(
-      ([user, token]) => {
-        const now = Math.floor(Date.now() / 1000);
-        localStorage.setItem(
-          'jpl-auth',
-          JSON.stringify({ access_token: token, token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, refresh_token: 'fake-refresh', user: { id: user, aud: 'authenticated', role: 'authenticated', email: '0a@example.test', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } }),
-        );
-        localStorage.setItem('jpl.lastUser', user);
-      },
-      [U.O, tokenFor(U.O)] as const,
-    );
+    await signIn(pc.context, U.O, { again: true });
     await page.reload();
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page).first()).toContainText('Unsent Lick');

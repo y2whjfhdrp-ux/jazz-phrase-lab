@@ -95,7 +95,11 @@ export async function fakeCloud(name: string): Promise<FakeCloud> {
 }
 
 /** ログインした状態でアプリを始める（Googleから戻った後と同じ：ログインの記録がある） */
-export async function signIn(context: BrowserContext, user: string, { lastUser = true } = {}) {
+export async function signIn(context: BrowserContext, user: string, { lastUser = true, again = false } = {}) {
+  // again：ログアウトした後の入り直し。次にページを読み込む一番最初に、もう一度だけ記録を置く。
+  // 開いているページに後から記録を置くと、アプリがそれを拾って許可の確認（jpl_whoami）を始め、
+  // 直後の読み込み直しで打ち切られて「確かめられない」扱いになることがある（WebKitで時々起きた）
+  const flag = again ? 'fake-signed-in-again' : 'fake-signed-in';
   const now = Math.floor(Date.now() / 1000);
   const session = {
     access_token: tokenFor(user),
@@ -106,14 +110,14 @@ export async function signIn(context: BrowserContext, user: string, { lastUser =
     user: { id: user, aud: 'authenticated', role: 'authenticated', email: `${user.slice(-2)}@example.test`, app_metadata: { provider: 'google' }, user_metadata: {}, created_at: new Date().toISOString() },
   };
   await context.addInitScript(
-    ([key, value, lastKey, last]) => {
+    ([key, value, lastKey, last, flag]) => {
       // 最初に開いたときだけ置く（後はアプリが書き換えた状態のまま：ログアウト・読み込み直しをまねられるように）
-      if (sessionStorage.getItem('fake-signed-in')) return;
-      sessionStorage.setItem('fake-signed-in', '1');
+      if (sessionStorage.getItem(flag)) return;
+      sessionStorage.setItem(flag, '1');
       localStorage.setItem(key, value);
       if (last) localStorage.setItem(lastKey, last);
       else localStorage.removeItem(lastKey);
     },
-    [AUTH_KEY, JSON.stringify(session), LAST_USER, lastUser ? user : ''] as const,
+    [AUTH_KEY, JSON.stringify(session), LAST_USER, lastUser ? user : '', flag] as const,
   );
 }
