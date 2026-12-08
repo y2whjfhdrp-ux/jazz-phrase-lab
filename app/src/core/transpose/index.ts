@@ -72,6 +72,8 @@ export function transposeScore(score: Score, options: TransposeOptions): Transpo
 function transposeInner(score: Score, options: TransposeOptions): TransposeResult {
   const s = structuredClone(score) as Score;
   const notices: TransposeNotice[] = [];
+  // 音程として書けるもの（Cから動かして重変化記号まで。例：{ steps: 1, semitones: -7 } は2度なのに7半音下で、書けない）だけ
+  if (Math.abs(addTo({ step: 'C', alter: 0 }, toIv(options.interval)).alter) > 2) throw new TransposeError('この音程では移調できません');
   const interval = add(toIv(options.interval), octaves(options.octave ?? 0));
 
   // 調号の区間ごとの音程（8個以上になる区間は減2度を足して直す）

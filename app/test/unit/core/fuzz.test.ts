@@ -113,7 +113,7 @@ function randomCommand(s: Score, r: Rng, clip: ReturnType<typeof copyClip> | nul
       return { type, from: a!, to: b!, mode: mode() };
     }
     case 'score.transpose':
-      // Phase 3 T2（H0では「まだ作っていません」と断る）
+      // Phase 3 T2（でたらめな音程。書けない高さなら断る）
       return { type, interval: { steps: r.int(13) - 6, semitones: r.int(23) - 11 }, octave: r.int(5) - 2 };
     case 'clip.paste':
       // コピーできていればそれを、なければ1音だけのクリップ
