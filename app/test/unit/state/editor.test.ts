@@ -102,6 +102,18 @@ describe('編集の状態（state/editor）', () => {
     expect(calls).toEqual(['play', 'stop']);
     expect(editor.getState().playing).toBe(false);
   });
+
+  it('再生ボタン（P2）：楽譜と設定を渡せば、それで鳴らす（練習タブの一時移調・BPM）。省略ならBPM 120', async () => {
+    const { editor, player, load } = setup();
+    await load();
+    editor.getState().togglePlay();
+    expect(player.play).toHaveBeenLastCalledWith(editor.getState().phrase!.score, { bpm: 120 });
+    editor.getState().togglePlay();
+    const other = structuredClone(editor.getState().phrase!.score);
+    const options = { bpm: 90, swing: 0.67, metronome: true, countIn: 1 as const, loop: { from: 0, to: 3840 } };
+    editor.getState().togglePlay({ score: other, options });
+    expect(player.play).toHaveBeenLastCalledWith(other, options);
+  });
 });
 
 describe('開く・閉じるの順番と失敗（不具合7、Phase 2設計§4.4）', () => {

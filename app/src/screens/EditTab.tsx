@@ -2,7 +2,7 @@
 // 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
 // 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
 // Phase 2：上のバーの差し込み口（同期の状態・情報・書き出し・競合の帯）は screens/phrase/slots.tsx。F0の後はこのファイルを書き換えない
-// （例外：Phase 3 H0で「編集｜練習」の切り替え PhraseTabs を1行足した）。
+// （例外：Phase 3 H0で「編集｜練習」の切り替え PhraseTabs を1行足した。P2で再生ボタンを練習タブと同じ部品 PlayButton にした）。
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
@@ -15,6 +15,7 @@ import type { HitMap } from '../render/types';
 import type { EditorStore, SaveStatus } from '../state/editor';
 import type { PhraseStore } from '../storage/types';
 import { PhraseTabs } from './phrase/PhraseTabs';
+import { PlayButton } from './practice/PlayButton';
 import { ReadOnlyBanner } from './phrase/ReadOnlyBanner';
 import { ConflictBanner, ExportButton, InfoButton, SyncStatus } from './phrase/slots';
 import { HistoryButtons } from './EditTools';
@@ -122,16 +123,8 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
         <InfoButton {...slot} />
         <ExportButton {...slot} />
         <HistoryButtons editor={store} />
-        <button
-          type="button"
-          className="play"
-          data-testid="play"
-          aria-pressed={s.playing}
-          // iPad：押した流れの中で、何も待たずに再生を始める（POC-14）
-          onClick={() => s.togglePlay()}
-        >
-          {s.playing ? '■ 停止' : '▶ 再生'}
-        </button>
+        {/* 再生ボタンは練習タブと同じ部品（P2）。そのフレーズのBPM・Swing・メトロノームで鳴らす */}
+        <PlayButton editor={store} mode="edit" />
       </header>
 
       {s.readOnly && <ReadOnlyBanner />}

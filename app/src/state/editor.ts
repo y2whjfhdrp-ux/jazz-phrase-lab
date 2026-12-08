@@ -16,7 +16,7 @@ import { copyClip, type Clip } from '../core/edit/handlers/a5-clip';
 import { joinSpans, selectionSpan } from '../core/edit/selection';
 import type { Selection } from '../core/edit/types';
 import type { Score } from '../core/model/score';
-import type { Player } from '../audio/types';
+import type { PlayOptions, Player } from '../audio/types';
 import type { InputAction } from '../input/types';
 import type { HitMap } from '../render/types';
 import type { Meta, Phrase, PhraseStore } from '../storage/types';
@@ -76,7 +76,11 @@ export interface EditorState {
   run(command: Command): boolean;
   save(): Promise<void>;
   /** 再生・停止の切り替え。ボタンを押した流れの中で呼ぶこと（iPad） */
-  togglePlay(): void;
+  /**
+   * 再生・停止。score を渡せばその楽譜を（練習タブの一時移調、P2）、options を渡せばその設定で鳴らす。
+   * 省略なら開いている楽譜をBPM 120で。iPad：ボタンを押した流れの中で呼ぶこと
+   */
+  togglePlay(play?: { score?: Score; options?: PlayOptions }): void;
   setHits(hits: HitMap): void;
   undo(): void;
   redo(): void;
@@ -418,7 +422,7 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
         }
       },
 
-      togglePlay() {
+      togglePlay(play) {
         const p = get().phrase;
         if (!p) return;
         if (get().playing) {
@@ -428,7 +432,7 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
         }
         set({ playing: true, message: '' });
         // play の最初の行が同期で音の出口を起こす（awaitより前に呼ぶこと）
-        player.play(p.score, { bpm: DEFAULT_BPM }).catch((e: unknown) => {
+        player.play(play?.score ?? p.score, play?.options ?? { bpm: DEFAULT_BPM }).catch((e: unknown) => {
           set({ playing: false, message: `再生できません：${(e as Error).message}` });
         });
       },
