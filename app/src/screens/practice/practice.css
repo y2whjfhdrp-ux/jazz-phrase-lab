@@ -13,3 +13,39 @@
 .practice-slot .status {
   margin: 0;
 }
+/* P2：再生の操作・既定の練習設定（使いやすさだけ。見た目の作り込みはMVP前後） */
+.practice-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.practice-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.practice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.practice-row button[aria-checked='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.practice-row .bpm-input {
+  width: 4.5em;
+  min-height: 44px;
+  font-size: 18px;
+  text-align: center;
+}
+.practice-row select {
+  min-height: 44px;
+  font-size: 16px;
+}
+.swing-ratio {
+  min-width: 8.5em;
+  text-align: center;
+}
