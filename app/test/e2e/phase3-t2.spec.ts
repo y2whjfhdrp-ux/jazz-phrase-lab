@@ -17,7 +17,10 @@ function watchErrors(page: Page) {
 
 /** n番目の音をタップして、綴り直しの欄に出る音名を読む */
 async function pitchOf(page: Page, n: number) {
-  const box = (await notes(page).nth(n).locator('.vf-notehead').first().boundingBox())!;
+  // 操作の欄が伸びて楽譜が画面の外に出ていることがあるので、見える所へ
+  const head = notes(page).nth(n).locator('.vf-notehead').first();
+  await head.scrollIntoViewIfNeeded();
+  const box = (await head.boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   if (test.info().project.use.hasTouch) await page.touchscreen.tap(x, y);
