@@ -16,7 +16,8 @@ interface CheckResult {
 }
 type Check = { offline(): Promise<CheckResult[]>; realtime(): Promise<CheckResult> };
 
-test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
+// 実時間の測定はボタンを押さずに音を鳴らすので、Chromiumの自動再生の制限を外す（手元で回すときだけ。WebKitはこの指定で起動できない）
+if (process.env.JPL_REALTIME) test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } });
 
 test('速回し：予定どおりの時刻に音が出る（間隔の誤差5 ms以内、抜け・余り0）', async ({ page, browserName }, info) => {
   test.skip(browserName === 'webkit', 'WebKit（Linuxの自動テスト）では音を作れない。iPadのE5で聴いて確かめる');
