@@ -1,6 +1,7 @@
 // 練習の設定の入力（P2）。練習タブの「再生」と、設定画面の「既定の練習設定」で同じ部品を使う。
 // 指で押しやすいよう、ボタンは44px以上（styles.css の button の決まり）。見た目の作り込みはMVPの前後にまとめて。
 import { useEffect, useState } from 'react';
+import './practice.css';
 import { BPM_RANGE, SWING_PRESETS, SWING_RANGE, type PracticeSettings } from '../../practice/settings';
 
 type Change = (change: Partial<PracticeSettings>) => void;
