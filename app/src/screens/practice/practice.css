@@ -36,14 +36,19 @@
   color: #fff;
 }
 .practice-row .bpm-input {
-  width: 4.5em;
+  width: 3.6em;
   min-height: 44px;
   font-size: 18px;
   text-align: center;
 }
 .practice-row select {
+  min-width: 4em;
   min-height: 44px;
   font-size: 16px;
+}
+.practice-row button {
+  padding-left: 10px;
+  padding-right: 10px;
 }
 .swing-ratio {
   min-width: 8.5em;
