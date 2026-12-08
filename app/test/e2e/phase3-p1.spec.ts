@@ -50,7 +50,11 @@ test('再生開始：押してから最初の音まで0.3秒以内（NFR-P07）'
   await newPhrase(page);
   await page.goto(page.url().replace('#', '?perf#'));
   await expect(page.getByTestId('edit-tab')).toBeVisible();
+  // 編集タブは読み込み中にも出るので、楽譜が描かれる（＝キー入力を受け付け始めた）まで待つ（helpers.ts の newPhrase と同じ）
+  await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
   for (const k of ['c', 'd', 'e']) await page.keyboard.press(k);
+  // 音が3つ入ったのを確かめてから鳴らす（休符だけだと音が出ず、測れない）
+  await expect(page.locator('[data-testid="score"] [data-note-id]:not([data-rest])')).toHaveCount(3);
   // 1回目は音源を読み込む（約1 MB）。止めて、2回目を測る
   await page.getByTestId('play').click();
   await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
