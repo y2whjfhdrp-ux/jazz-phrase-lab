@@ -2,6 +2,7 @@
 // 2つのブラウザー（PC役・iPad役。中身の別々な端末）を同じ「偽のクラウド」（手元のPostgreSQLに読み込んだ本番のSQL）につなぐ。
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { SUPABASE } from '../../src/auth/config';
+import { ABORTED_BY_RELOAD } from './helpers';
 import { fakeCloud, signIn, U, type FakeCloud } from './fake-cloud';
 
 function watchErrors(page: Page) {
@@ -9,7 +10,7 @@ function watchErrors(page: Page) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
     // 通信を止めたときの失敗はブラウザーが自分で出すので数えない
-    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(m.text());
+    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(m.text()) && !ABORTED_BY_RELOAD.test(m.text())) errors.push(m.text());
   });
   return errors;
 }

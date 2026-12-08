@@ -12,3 +12,10 @@ export async function newPhrase(page: Page) {
   // 編集タブは読み込み中にも出るので、楽譜が描かれる（＝キー入力を受け付け始めた）まで待つ
   await expect(page.locator('[data-testid="score"] svg')).toBeVisible();
 }
+
+/**
+ * WebKit（Safariのエンジン）は、ページの読み込み直しで打ち切られた通信を console のエラーとして出す
+ * （「Fetch API cannot load … due to access control checks.」）。アプリの誤りではないので、エラーを数えるテストでは数えない。
+ * Chromiumは同じ場面で「Failed to load resource」と出す。本物の通信の誤り（CORSなど）はChromiumの3台で捕まえる
+ */
+export const ABORTED_BY_RELOAD = /Fetch API cannot load .* due to access control checks/;
