@@ -39,6 +39,8 @@ export interface TimelineSettings {
   countIn?: number;
   /** ループ範囲（Tick）。nullなら全体 */
   loop?: { from: number; to: number } | null;
+  /** ループのつなぎ目をまたいで「同じ高さの連続」を切るか。省略なら loop があるとき切る（P1：1回だけ鳴らす範囲指定と分けるため） */
+  repeat?: boolean;
   /** テスト専用 */
   mutate?: readonly Mutant[];
 }
@@ -81,6 +83,8 @@ export interface Timeline {
   swingBars: boolean[];
   meters: Meter[];
   total: number;
+  /** Tick → 範囲の頭からの秒（スウィング込み）。P1：小節ごとに予定を作るときと、再生位置を戻すときに使う */
+  secAt: (tick: number) => number;
 }
 
 interface BarInfo {
@@ -228,7 +232,7 @@ export function buildTimeline(score: Score, settings: TimelineSettings): Timelin
   for (let i = 0; i < notes.length; i++) {
     const a = notes[i]!;
     let nextTime: number | undefined = notes.slice(i + 1).find((b) => b.midi === a.midi && b.time > a.time + EPS)?.time;
-    if (nextTime === undefined && settings.loop) {
+    if (nextTime === undefined && (settings.repeat ?? !!settings.loop)) {
       const firstSame = notes.find((b) => b.midi === a.midi);
       if (firstSame) nextTime = firstSame.time + passLen;
     }
@@ -271,6 +275,7 @@ export function buildTimeline(score: Score, settings: TimelineSettings): Timelin
     swingBars: ms.map((m) => m.swing),
     meters: ms.map((m) => m.time),
     total,
+    secAt: (tick: number) => sec(tick) - T0,
   };
 }
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { TonePlayer } from './audio/player';
 import { buildInfo, dbLabel } from './build-info';
 import { go, parseRoute, useRoute, type Route } from './library/route';
-import { perfOn } from './perf';
+import { perfOn, recordPlayStart } from './perf';
 import { EditTab } from './screens/EditTab';
 import { PerfMeter } from './screens/PerfMeter';
 import { UpdateBanner } from './screens/UpdateBanner';
@@ -34,6 +34,7 @@ export function App() {
     const player = new TonePlayer({
       onStop: () => store.setState({ playing: false }),
       onLoading: (done, all) => store.setState({ message: done < all ? `音源を準備中… ${done}/${all}` : '' }),
+      onFirstSound: recordPlayStart,
     });
     const store = createEditorStore({ store: phrases, player });
     return { store, player, phrases, b, demo };

@@ -18,12 +18,14 @@ export interface PerfStats {
   startup: number[];
   /** 検索（ms）：検索欄に文字を打った・絞り込みを押した瞬間から、結果の一覧が画面に出るまで（NFR-P03 0.5秒以内） */
   search: number[];
+  /** 再生開始（ms）：再生ボタンを押してから最初の音が耳に届くまで（Phase 3 P1、NFR-P07 0.3秒以内） */
+  play: number[];
 }
 
 /** URLに ?perf があるか（#の後ろに書かれていても受け付ける） */
 export const perfOn = typeof window !== 'undefined' && /[?&]perf\b/.test(window.location.search + window.location.hash);
 
-const stats: PerfStats = { input: [], render: [], list: [], startup: [], search: [] };
+const stats: PerfStats = { input: [], render: [], list: [], startup: [], search: [], play: [] };
 let started = false;
 
 /** 最初の画面が出たとき（一覧の行・楽譜）に1回だけ、開き始めからの時間を記録する */
@@ -113,6 +115,14 @@ export function resetPerf() {
   stats.render.length = 0;
   stats.list.length = 0;
   stats.search.length = 0;
+  stats.play.length = 0;
   // 起動は1回きりの数字なので、リセットしても残す
+  notify();
+}
+
+/** 再生を始めたときに呼ぶ。ms はボタンを押してから最初の音が耳に届くまで（P1） */
+export function recordPlayStart(ms: number) {
+  if (!perfOn) return;
+  stats.play.push(ms);
   notify();
 }

@@ -6,10 +6,13 @@
 //  - 消音モード（横のスイッチ）では Web の音が鳴らない。
 //    → navigator.audioSession.type = 'playback'（「音楽の再生」と伝える）。対応していない環境では何もしない。
 // POC-06 から引き継ぐこと：MP3の頭の無音の切りそろえ、停止は10 msのフェード、タブが隠れたら止める、0.2秒先までだけ予約する。
+//
+// P1（Phase 3設計§3）：「いつ何を鳴らすか」は core/timeline/schedule.ts（小節ごとに予定を作る係）が決め、
+// ここは0.2秒先までの予定を音源に渡すだけにした。音源（AudioEngine）は差し替えられる：
+// ふだんは Tone.js のピアノ（ToneEngine）、テストでは「予定を書き留めるだけの偽の音源」。
 import type { Score } from '../core/model/score';
-import { TPQ } from '../core/model/tick';
-import { buildTimeline, type TimedNote, type Timeline } from '../core/timeline/timeline';
-import type { LiveOptions, PlayOptions, PlaySession, Player } from './types';
+import { Schedule, type PlanItem } from '../core/timeline/schedule';
+import type { LiveOptions, PlayOptions, PlaySession, Player, ToneOptions } from './types';
 
 type ToneModule = typeof import('tone');
 
@@ -21,9 +24,9 @@ const nameMidi = (n: string) => {
   const m = /^([A-G])(s?)(\d)$/.exec(n)!;
   return 12 * (Number(m[3]) + 1) + NOTE[m[1]!]! + (m[2] ? 1 : 0);
 };
-const LOOKAHEAD = 0.2;
+export const LOOKAHEAD = 0.2;
 const TICK_MS = 25;
-const START_DELAY = 0.03;
+export const START_DELAY = 0.03;
 const STOP_FADE = 0.01;
 
 interface AudioSessionNavigator {
@@ -86,23 +89,196 @@ async function loadSamples(ctx: AudioContext, base: string, onProgress?: (done: 
   return buffers;
 }
 
+/** 音源の差し替え口（P1）。ふだんは ToneEngine、テストでは偽の音源 */
+export interface AudioEngine {
+  /** 押した瞬間に呼ぶ（同期。iPadの決まり） */
+  unlock(): void;
+  /** 音源の読み込み（2回目からはすぐ終わる） */
+  prepare(onLoading?: (done: number, all: number) => void): Promise<void>;
+  /** 音の時計（秒） */
+  now(): number;
+  /** いま鳴らした音が耳に届くまでの遅れ（秒） */
+  latency(): number;
+  /** 1回の再生の出口を開く（止めるときは stop でまとめて消す） */
+  open(tone: ToneOptions): EngineVoice;
+}
+export interface EngineVoice {
+  note(item: PlanItem, at: number): void;
+  click(item: PlanItem, at: number): void;
+  stop(at: number): void;
+}
+
+/** 音色の直し「余韻」：音の終わりで急に消さず、これだけかけて消す（秒）。なしのときはPOC-06の0.15秒 */
+export const RELEASE = { off: 0.15, on: 0.5 } as const;
+
+/**
+ * 音色の直し「強弱の揺れ」（設計§3.4）：拍の頭は＋1 dB、ほかは−1 dB、そこに±1 dBの揺れ。合わせて±2 dB以内。
+ * rnd は 0〜1 の数を返す関数（テストで結果を決められるように）
+ */
+export function shapeVelocity(vel: number, onBeat: boolean, rnd: () => number): number {
+  const db = (onBeat ? 1 : -1) + (rnd() * 2 - 1);
+  return Math.min(1, vel * 10 ** (db / 20));
+}
+
+/** 種から決まる 0〜1 の数（mulberry32） */
+function seeded(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** メトロノームの短い音（POC-06：強 1600 Hz・弱 1000 Hz、40 ms）と、測定用の短い音（12 ms、最初から最大の大きさ） */
+export function makeClicks(ctx: BaseAudioContext) {
+  const mk = (freq: number, ms: number, decay: number, amp: number) => {
+    const n = Math.round((ctx.sampleRate * ms) / 1000);
+    const b = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) {
+      const t = i / ctx.sampleRate;
+      d[i] = amp * Math.cos(2 * Math.PI * freq * t) * Math.exp(-t / decay);
+    }
+    return b;
+  };
+  return { strong: mk(1600, 40, 0.008, 0.9), weak: mk(1000, 40, 0.006, 0.7), test: mk(1000, 12, 0.0015, 0.8) };
+}
+
+/** Tone.js のピアノ（Salamander）で鳴らす音源 */
+export class ToneEngine implements AudioEngine {
+  private Tone: ToneModule | null = null;
+  private buffers: Record<number, AudioBuffer> | null = null;
+  private clicks: ReturnType<typeof makeClicks> | null = null;
+  private loading: Promise<void> | null = null;
+  private seed = 1;
+
+  constructor(private readonly opts: { samplesBase?: string; sound?: 'piano' | 'test'; tap?: AudioNode } = {}) {}
+
+  /** 読み込んだ音源（測定用のオフライン描画で使う） */
+  get bank() {
+    return this.buffers && this.clicks ? { buffers: this.buffers, clicks: this.clicks } : null;
+  }
+
+  unlock(): void {
+    unlockAudio();
+  }
+
+  now(): number {
+    return rawCtx?.currentTime ?? 0;
+  }
+
+  latency(): number {
+    return rawCtx ? rawCtx.outputLatency || rawCtx.baseLatency || 0 : 0;
+  }
+
+  async prepare(onLoading?: (done: number, all: number) => void): Promise<void> {
+    const ctx = rawCtx ?? unlockAudio();
+    if (!this.loading)
+      this.loading = (async () => {
+        const Tone = await import('tone');
+        Tone.setContext(ctx);
+        this.buffers = await loadSamples(ctx, this.opts.samplesBase ?? `${import.meta.env.BASE_URL}samples/`, onLoading);
+        this.clicks = makeClicks(ctx);
+        this.Tone = Tone;
+      })().catch((e: unknown) => {
+        this.loading = null;
+        throw e;
+      });
+    await this.loading;
+    await this.Tone!.start();
+  }
+
+  open(tone: ToneOptions): EngineVoice {
+    const Tone = this.Tone!;
+    const gain = new Tone.Gain(1).toDestination();
+    if (this.opts.tap) Tone.connect(gain, this.opts.tap);
+    return makeVoice(Tone, rawCtx!, gain, { buffers: this.buffers!, clicks: this.clicks! }, tone, seeded(this.seed++), this.opts.sound ?? 'piano');
+  }
+}
+
+/**
+ * 1回の再生の出口（ToneEngine と、測定用のオフライン描画 audio/check.ts で同じものを使う）。
+ * sound：'piano' がふだん。'test' は測定用（音符も短い音にして、発音の時刻を正確に拾えるようにする。POC-06と同じ）
+ */
+export function makeVoice(
+  Tone: ToneModule,
+  raw: BaseAudioContext,
+  gain: InstanceType<ToneModule['Gain']>,
+  bank: { buffers: Record<number, AudioBuffer>; clicks: ReturnType<typeof makeClicks> },
+  tone: ToneOptions,
+  rnd: () => number,
+  sound: 'piano' | 'test' = 'piano',
+): EngineVoice {
+  const sampler =
+    sound === 'piano'
+      ? new Tone.Sampler({ urls: bank.buffers, release: tone.release ? RELEASE.on : RELEASE.off, context: gain.context }).connect(gain)
+      : null;
+  const playBuf = (buf: AudioBuffer, time: number, vel: number) => {
+    const src = raw.createBufferSource();
+    src.buffer = buf;
+    const g = raw.createGain();
+    g.gain.value = vel;
+    src.connect(g);
+    Tone.connect(g, gain);
+    src.start(time);
+  };
+  return {
+    note(item, time) {
+      const vel = tone.dynamics ? shapeVelocity(item.vel ?? 0.6, !!item.onBeat, rnd) : (item.vel ?? 0.6);
+      if (sampler) sampler.triggerAttackRelease(Tone.Frequency(item.midi!, 'midi').toNote(), Math.max(0.01, item.dur ?? 0.01), time, vel);
+      else playBuf(bank.clicks.test, time, vel / 0.6);
+    },
+    click(item, time) {
+      playBuf(item.strong ? bank.clicks.strong : bank.clicks.weak, time, item.strong ? 0.9 : 0.6);
+    },
+    stop(at) {
+      // 停止は10 msのフェード（プツッという音を防ぐ）
+      gain.gain.cancelScheduledValues(at);
+      gain.gain.setValueAtTime(1, at);
+      gain.gain.linearRampToValueAtTime(0, at + STOP_FADE);
+      setTimeout(() => {
+        try {
+          sampler?.releaseAll();
+          sampler?.dispose();
+          gain.dispose();
+        } catch {
+          /* もう片付いている */
+        }
+      }, (STOP_FADE + 0.3) * 1000);
+    },
+  };
+}
+
 export interface TonePlayerOptions {
   /** 音源のフォルダー（末尾に /） */
   samplesBase?: string;
+  /** 音源の差し替え（テスト）。省略なら Tone.js のピアノ */
+  engine?: AudioEngine;
+  /** ループの回数の上限（テスト・測定用）。省略なら止めるまで */
+  passes?: number;
   /** 準備の進み具合（画面に「音源を準備中…」を出す） */
   onLoading?: (done: number, all: number) => void;
   /** 再生が終わった・止めた */
   onStop?: (why: 'end' | 'stop') => void;
+  /** ボタンを押してから最初の音が耳に届くまで（ms）。?perf の「再生開始」（NFR-P07 0.3秒以内） */
+  onFirstSound?: (ms: number) => void;
 }
 
-/** Tone.js のピアノで鳴らすプレーヤー */
+const frame = (f: () => void): number =>
+  typeof requestAnimationFrame === 'function' ? requestAnimationFrame(f) : (setTimeout(f, 16) as unknown as number);
+const cancelFrame = (id: number) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
+
+/** ピアノで鳴らすプレーヤー */
 export class TonePlayer implements Player {
-  private Tone: ToneModule | null = null;
-  private buffers: Record<number, AudioBuffer> | null = null;
-  private loading: Promise<void> | null = null;
+  private readonly engine: AudioEngine;
   private timer: ReturnType<typeof setInterval> | null = null;
+  private endTimer: ReturnType<typeof setTimeout> | null = null;
   private raf = 0;
-  private session: { stop(at: number): void } | null = null;
+  private voice: EngineVoice | null = null;
+  private schedule: Schedule | null = null;
   private listeners = new Set<(at: number | null) => void>();
   private sessionListeners = new Set<(e: PlaySession) => void>();
   /** 再生の通し番号。音源の準備を待つ間に停止・次の再生が来たら、古い方は鳴らさない */
@@ -111,120 +287,93 @@ export class TonePlayer implements Player {
   scheduled = 0;
 
   constructor(private readonly opts: TonePlayerOptions = {}) {
-    // POC-06：タブが隠れたら止める
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && this.playing) this.stop();
-    });
+    this.engine = opts.engine ?? new ToneEngine(opts.samplesBase !== undefined ? { samplesBase: opts.samplesBase } : {});
+    // POC-06：タブが隠れたら止める（AT-22）
+    if (typeof document !== 'undefined')
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && this.playing) this.stop();
+      });
   }
 
+  /** 鳴っている（音源の準備中は含まない） */
   get playing(): boolean {
-    return this.timer !== null;
+    return this.voice !== null;
   }
 
   /** ボタンを押した流れの中で呼ぶこと（最初の行が同期で音の出口を起こす） */
   play(score: Score, options: PlayOptions): Promise<void> {
-    const ctx = unlockAudio();
+    const pressed = performance.now();
+    this.engine.unlock();
     this.stop();
-    return this.start(ctx, score, options, ++this.gen);
+    return this.start(score, options, ++this.gen, pressed);
   }
 
-  private async prepare(ctx: AudioContext) {
-    if (!this.loading)
-      this.loading = (async () => {
-        const Tone = await import('tone');
-        Tone.setContext(ctx);
-        this.buffers = await loadSamples(ctx, this.opts.samplesBase ?? `${import.meta.env.BASE_URL}samples/`, this.opts.onLoading);
-        this.Tone = Tone;
-      })().catch((e: unknown) => {
-        this.loading = null;
-        throw e;
-      });
-    await this.loading;
-  }
-
-  private async start(ctx: AudioContext, score: Score, options: PlayOptions, gen: number) {
-    await this.prepare(ctx);
-    if (gen !== this.gen) return;
-    const Tone = this.Tone!;
-    await Tone.start();
+  private async start(score: Score, options: PlayOptions, gen: number, pressed: number) {
+    await this.engine.prepare(this.opts.onLoading);
     // 待っている間に停止（または次の再生）が来ていたら、鳴らさない
     if (gen !== this.gen) return;
-    const tl = buildTimeline(score, {
-      bpm: options.bpm,
-      loop: options.from ? { from: options.from, to: score.measures.at(-1)!.at + score.measures.at(-1)!.len } : null,
-    });
-    const session = this.makeSession(Tone);
-    this.session = session;
+    const schedule = new Schedule(
+      score,
+      {
+        bpm: options.bpm,
+        swing: options.swing ?? null,
+        metronome: !!options.metronome,
+        countIn: options.countIn ?? 0,
+        ...(options.from !== undefined ? { from: options.from } : {}),
+        loop: options.loop ?? null,
+        ...(this.opts.passes !== undefined ? { passes: this.opts.passes } : {}),
+      },
+      this.engine.now() + START_DELAY,
+    );
+    const voice = this.engine.open({ release: !!options.tone?.release, dynamics: !!options.tone?.dynamics });
+    this.schedule = schedule;
+    this.voice = voice;
     this.sessionListeners.forEach((l) => l({ kind: 'start', options }));
-    const t0 = ctx.currentTime + START_DELAY;
-    const queue = tl.notes.map((n) => ({ ...n, at: t0 + tl.musicStart + n.time }));
-    let lastEnd = t0;
+    let first = true;
     const run = () => {
-      const horizon = ctx.currentTime + LOOKAHEAD;
-      while (queue.length && queue[0]!.at < horizon) {
-        const it = queue.shift()!;
-        session.note(it, it.at);
+      for (const it of schedule.take(this.engine.now() + LOOKAHEAD)) {
+        if (first) {
+          first = false;
+          this.opts.onFirstSound?.(performance.now() - pressed + (it.time - this.engine.now() + this.engine.latency()) * 1000);
+        }
+        if (it.kind === 'note' || it.kind === 'grace') voice.note(it, it.time);
+        else voice.click(it, it.time);
         this.scheduled++;
-        lastEnd = Math.max(lastEnd, it.at + it.dur);
       }
-      if (!queue.length && this.timer) {
+      if (schedule.finished && this.timer) {
         clearInterval(this.timer);
         this.timer = null;
-        const wait = Math.max(0, (lastEnd - ctx.currentTime) * 1000 + 300);
-        setTimeout(() => {
-          if (!this.playing && this.session === session) this.finish('end');
+        const wait = Math.max(0, (schedule.end - this.engine.now()) * 1000 + 300);
+        this.endTimer = setTimeout(() => {
+          this.endTimer = null;
+          if (this.schedule === schedule) this.finish('end');
         }, wait);
       }
     };
     this.timer = setInterval(run, TICK_MS);
     run();
-    this.followPosition(ctx, tl, t0);
+    this.followPosition(schedule);
   }
 
-  private makeSession(Tone: ToneModule) {
-    const gain = new Tone.Gain(1).toDestination();
-    const sampler = new Tone.Sampler({ urls: this.buffers!, release: 0.15 }).connect(gain);
-    return {
-      note(item: TimedNote, time: number) {
-        sampler.triggerAttackRelease(Tone.Frequency(item.midi, 'midi').toNote(), Math.max(0.01, item.dur), time, item.vel);
-      },
-      stop(at: number) {
-        // 停止は10 msのフェード（プツッという音を防ぐ）
-        gain.gain.cancelScheduledValues(at);
-        gain.gain.setValueAtTime(1, at);
-        gain.gain.linearRampToValueAtTime(0, at + STOP_FADE);
-        setTimeout(() => {
-          try {
-            sampler.releaseAll();
-            sampler.dispose();
-            gain.dispose();
-          } catch {
-            /* もう片付いている */
-          }
-        }, (STOP_FADE + 0.3) * 1000);
-      },
-    };
-  }
-
-  /** 再生位置（Tick）を画面の描き替えに合わせて知らせる。S2はスウィングなしなので比例で戻す */
-  private followPosition(ctx: AudioContext, tl: Timeline, t0: number) {
-    cancelAnimationFrame(this.raf);
+  /** 再生位置（Tick）を画面の描き替えに合わせて知らせる（スウィング・途中の変更込み） */
+  private followPosition(schedule: Schedule) {
+    cancelFrame(this.raf);
     const step = () => {
-      if (!this.session) return;
-      const sec = ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - t0 - tl.musicStart;
-      const at = Math.min(tl.to, tl.from + Math.max(0, (sec / tl.qSec) * TPQ));
-      this.listeners.forEach((l) => l(Math.round(at)));
-      this.raf = requestAnimationFrame(step);
+      if (this.schedule !== schedule) return;
+      const at = schedule.positionAt(this.engine.now() - this.engine.latency());
+      if (at !== null) this.listeners.forEach((l) => l(Math.round(at)));
+      this.raf = frame(step);
     };
-    this.raf = requestAnimationFrame(step);
+    this.raf = frame(step);
   }
 
   private finish(why: 'end' | 'stop') {
-    cancelAnimationFrame(this.raf);
-    this.session = null;
+    cancelFrame(this.raf);
+    const passes = this.schedule?.passes ?? 0;
+    this.schedule = null;
+    this.voice = null;
     this.listeners.forEach((l) => l(null));
-    // ループはP1で足す。それまでは1回だけ鳴らす
-    this.sessionListeners.forEach((l) => l({ kind: 'stop', why, passes: 1 }));
+    this.sessionListeners.forEach((l) => l({ kind: 'stop', why, passes }));
     this.opts.onStop?.(why);
   }
 
@@ -234,14 +383,20 @@ export class TonePlayer implements Player {
       clearInterval(this.timer);
       this.timer = null;
     }
-    if (this.session && rawCtx) {
-      this.session.stop(rawCtx.currentTime);
+    if (this.endTimer) {
+      clearTimeout(this.endTimer);
+      this.endTimer = null;
+    }
+    if (this.voice) {
+      this.voice.stop(this.engine.now());
       this.finish('stop');
     }
   }
 
-  /** 再生中の設定の変更（次の小節の頭から）。中身はP1。H0では何もしない */
-  update(_options: Partial<LiveOptions>): void {}
+  /** 再生中の設定の変更。BPM・Swing・メトロノームは次の小節の頭から、ループ区間は次の繰り返しから（判断点5） */
+  update(options: Partial<LiveOptions>): void {
+    this.schedule?.update(options);
+  }
 
   onSession(listener: (e: PlaySession) => void): () => void {
     this.sessionListeners.add(listener);
