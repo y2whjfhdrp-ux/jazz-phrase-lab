@@ -22,5 +22,6 @@ AI（Claude・ChatGPTなど）が作業を始める前に読む正本。`CLAUDE.
 
 - `main` に直接pushしない。作業用ブランチからPRを出す。
 - PRのCI（型・Vitest・SQL・同期の乱数試験・MuseScore・Playwright）がすべて緑で、利用者の了解があるときだけマージする。CIの再実行だけで失敗を片付けず、原因を確かめる。
+- PRは下書き（Draft）で作る。下書きの間はWebKit（iPad相当）の画面確認を休ませて、GitHubの使用分数を節約している（`.github/workflows/app-ci.yml`）。マージの了解を頼む前に「レビュー可（Ready for review）」に切り替え、`e2e（WebKit）` も緑になったことを確かめる。
 - （非公開リポジトリの無料プランではブランチ保護が使えないので、このルールで代わりにする。）
 - 秘密の鍵（Cloudflare・Supabaseの管理用キーなど）を読まない・書かない・コミットしない。クラウドの管理画面の設定は利用者が行う。

@@ -1,6 +1,10 @@
 # app/（楽譜エディター本体）の自動テストと公開
-# - PRのたび：型の検査 → Vitest → 組み立て → Playwright。通ればCloudflareに試し版を出し、URLをPRにコメントする
-# - mainに入るたび：同じテストのあと、本番（https://jpl-app.<アカウント>.workers.dev）に公開する
+# - PRのたび：checks（型・Vitest・SQL・同期・MuseScore）と e2e（Playwright、Chromiumを3台に分けて同時）を並べて回す。
+#   全部通れば build で組み立て、deploy でCloudflareに試し版を出し、URLをPRにコメントする
+# - WebKit（Safariのエンジン、iPad相当）の画面確認は e2e-webkit の1台。GitHubの使用分数の節約のため、
+#   下書き（Draft）のPRでは休ませ、「レビュー可（Ready for review）」に切り替えた時にWebKitだけを回す。
+#   下書きでないPRへのpushと main では毎回回す。マージの了解を頼む前に必ずレビュー可にしてWebKitの緑を確かめる（AGENTS.md）
+# - mainに入るたび：全部のテスト（WebKitも）のあと、本番（https://jpl-app.<アカウント>.workers.dev）に公開する
 # Cloudflareの鍵（CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が未登録なら、公開だけ飛ばす
 # Phase 3 H0：つながるSupabaseは組み立てのときに決まる（app/src/auth/db-target.ts）。
 #   自動テストとPRの試し版は「試し用」、本番に公開する組み立てだけ JPL_DB=prod で「本番」。
@@ -9,15 +13,20 @@ name: app
 
 on:
   pull_request:
+    # ready_for_review：下書きのPRを「レビュー可」に切り替えた時（WebKitだけを回す）
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ['app/**', '.github/workflows/app-ci.yml']
   push:
     branches: [main]
     paths: ['app/**', '.github/workflows/app-ci.yml']
   workflow_dispatch:
 
+# 同じPRに続けてpushしたら、前の実行は取り消す（使用分数の節約）。
+# mainは取り消さない：本番公開の途中で止まらないよう、前の実行が終わってから次を回す。
+# 「レビュー可」に切り替えた時のWebKitだけの実行は別の組にして、同じコミットのほかの実行を取り消さないようにする
 concurrency:
-  group: app-${{ github.ref }}
-  cancel-in-progress: true
+  group: app-${{ github.ref }}-${{ github.event.action == 'ready_for_review' && 'webkit' || 'all' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -27,11 +36,13 @@ env:
   WRANGLER_SEND_METRICS: 'false'
 
 jobs:
-  test:
+  # 画面を使わない検査（型・Vitest・SQL・同期の乱数試験・MuseScore）。画面の自動確認（e2e）と同時に別の機械で回す
+  checks:
+    # 「レビュー可」に切り替えただけの時は回さない（同じコミットで済んでいる。その時はWebKitだけ）
+    if: github.event.action != 'ready_for_review'
     runs-on: ubuntu-latest
-    # 画面の自動テストが増えて1回21〜25分かかり、mainでは本番用の組み立て直しも入るので25分では時間切れになった（2026-12-09）
-    timeout-minutes: 45
-    # 手元のPostgreSQL（Supabaseの代わり）。本番のSQLの自動検証と、画面の自動確認の「偽のクラウド」が使う（Phase 2 F1）
+    timeout-minutes: 15
+    # 手元のPostgreSQL（Supabaseの代わり）。本番のSQLの自動検証と同期の乱数試験が使う（Phase 2 F1）
     services:
       postgres:
         image: postgres:16
@@ -66,16 +77,127 @@ jobs:
         env:
           # MuseScore 3が見つからないときに黙って飛ばさない
           REQUIRE_MUSESCORE: '1'
+
+  # 画面の自動確認（Playwright）のChromiumの分（PC・iPad横・iPad縦）。GitHubの機械はCPUが2つで1件ずつしか回せず
+  # 約19分かかっていたので、3台に分けて同時に回す（シャーディング、2026-12-09）。
+  # テストの中身と件数は変えない：この3台と下の e2e-webkit の合計が全件になる。
+  # 台数を変えるときは、下の shard の並びと --shard の分母の両方を直す
+  e2e:
+    name: e2e（${{ matrix.shard }}/3）
+    if: github.event.action != 'ready_for_review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # 1台が失敗しても残りは最後まで回す（どのテストが落ちたかを全部見られるように）
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    # 手元のPostgreSQL（Supabaseの代わり）。画面の自動確認の「偽のクラウド」が使う（Phase 2 F1）。機械ごとに1つずつ持つ
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
       - name: 組み立て（Vite、試し用のSupabase）
         run: npm run build
         env:
           # 画面に出すコミット（PRではPRの最新コミット）
           COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           JPL_DB: test
-      - name: ブラウザーを用意（Playwright：ChromiumとSafariのエンジンWebKit）
-        run: npx playwright install --with-deps chromium webkit
-      - name: 画面の自動確認（Playwright）
-        run: npm run e2e
+      # ブラウザー本体は前回の保存（キャッシュ）を使い回す。Playwrightの版が変わったら入れ直す
+      - name: Playwrightの版を調べる
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: ブラウザーの保存を探す
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.pw.outputs.version }}
+      - name: ブラウザーを用意（Chromium、保存がなければ本体も入れる）
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - name: ブラウザーを用意（Chromium、保存があれば動かすのに要る部品だけ）
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - name: 画面の自動確認（Playwright、Chromium、${{ matrix.shard }}/3）
+        # PW_WEBKIT を付けないので、PC・iPad横・iPad縦（Chromium）だけが回る。WebKitは下の e2e-webkit
+        run: npm run e2e -- --shard=${{ matrix.shard }}/3
+        env:
+          CI: 'true'
+      - name: 画面の画像とレポートを保存
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.shard }}
+          path: |
+            app/test-results/
+            app/playwright-report/
+          retention-days: 14
+
+  # 画面の自動確認（Playwright）のWebKitの分（Safariのエンジン、iPad横の大きさ）。
+  # 下書きのPRでは回さない。レビュー可のPR（切り替えた時・その後のpush）と main では必ず回す
+  e2e-webkit:
+    name: e2e（WebKit）
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # 手元のPostgreSQL（Supabaseの代わり）。画面の自動確認の「偽のクラウド」が使う（Phase 2 F1）。機械ごとに1つずつ持つ
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: 組み立て（Vite、試し用のSupabase）
+        run: npm run build
+        env:
+          # 画面に出すコミット（PRではPRの最新コミット）
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          JPL_DB: test
+      # ブラウザー本体は前回の保存（キャッシュ）を使い回す。Playwrightの版が変わったら入れ直す
+      - name: Playwrightの版を調べる
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: ブラウザーの保存を探す
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-webkit-${{ steps.pw.outputs.version }}
+      - name: ブラウザーを用意（WebKit、保存がなければ本体も入れる）
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps webkit
+      - name: ブラウザーを用意（WebKit、保存があれば動かすのに要る部品だけ）
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps webkit
+      - name: 画面の自動確認（Playwright、WebKit）
+        run: npm run e2e -- --project=webkit-ipad-landscape
         env:
           CI: 'true'
           # WebKit（Safariのエンジン）でもiPad横の大きさで回す（Phase 2 F0）
@@ -84,12 +206,44 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright
+          name: playwright-webkit
           path: |
             app/test-results/
             app/playwright-report/
           retention-days: 14
-      - name: 本番用に組み立て直す（mainのときだけ、本番のSupabase）
+
+  # 公開するファイルの組み立て。checks・e2e の3台・e2e-webkit が全部通った後にだけ動く
+  # （1つでも失敗・時間切れなら、ここも deploy も動かない＝公開されない）。
+  # e2e-webkit が「休み」でもよいのは下書きのPR（試し版）だけ。mainでは必ず通っていないと組み立てない。
+  # PRは試し用のSupabase、mainは本番のSupabase。テストはここでは回さないので、テストが本番のSupabaseを触ることはない
+  build:
+    needs: [checks, e2e, e2e-webkit]
+    if: >-
+      !cancelled()
+      && needs.checks.result == 'success'
+      && needs.e2e.result == 'success'
+      && (needs.e2e-webkit.result == 'success'
+          || (needs.e2e-webkit.result == 'skipped' && github.event_name == 'pull_request'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: 試し版用に組み立てる（PRのとき、試し用のSupabase）
+        if: github.event_name == 'pull_request'
+        run: |
+          npm run build
+          # 試し用につながる組み立てになったかを確かめる（PRの試し版が本番のSupabaseにつながらないように）
+          jq -e '.db == "test"' dist/build-info.json
+        env:
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+          JPL_DB: test
+      - name: 本番用に組み立てる（mainのときだけ、本番のSupabase）
         if: github.event_name != 'pull_request'
         run: |
           npm run build
@@ -106,7 +260,10 @@ jobs:
           retention-days: 3
 
   deploy:
-    needs: test
+    needs: build
+    # build が成功した時だけ公開する。こう書かないと、下書きのPRで e2e-webkit が「休み」のとき、
+    # GitHubの決まりで deploy まで休みになり、試し版が出ない（build は全部のテストが通った時しか成功しない）
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
