@@ -9,6 +9,11 @@ import './styles.css';
 applyThemeChoice();
 preventPinchZoom();
 startPerf();
+// P1：?audiocheck のときだけ、音の間隔の測定を読み込む（自動テストが window.__jplAudioCheck を呼ぶ）
+if (/[?&]audiocheck\b/.test(window.location.search + window.location.hash))
+  void import('./audio/check').then((m) => {
+    (window as unknown as { __jplAudioCheck: typeof m }).__jplAudioCheck = m;
+  });
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root が見つかりません');
