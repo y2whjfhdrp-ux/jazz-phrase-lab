@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Browser, type BrowserContext, type Download, type Page } from '@playwright/test';
 import { fakeCloud, signIn, U, type FakeCloud } from './fake-cloud';
-import { newPhrase } from './helpers';
+import { ABORTED_BY_RELOAD, newPhrase } from './helpers';
 
 const repo = fileURLToPath(new URL('../../..', import.meta.url));
 const P4 = join(repo, 'poc-04/fixtures/musescore');
@@ -26,7 +26,8 @@ function watchErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(m.text());
+    // 通信を切った・読み込み直しで打ち切った通信（WebKitだけがエラーとして出す、PR #61）は、アプリの誤りではない
+    if (m.type() === 'error' && !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(m.text()) && !ABORTED_BY_RELOAD.test(m.text())) errors.push(m.text());
   });
   return errors;
 }
