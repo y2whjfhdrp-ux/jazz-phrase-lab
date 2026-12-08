@@ -111,7 +111,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
     setRespell([]);
     practiceSession.getState().setSettings({ transpose: NO_TRANSPOSE });
     practiceSession.getState().setView(null);
-    setNote({ text: `正本を ${view.ok ? keyLabel(view.key) : ''} にしました（保存・同期されます）`, undo: true });
+    setNote({ text: `楽譜を ${view.ok ? keyLabel(view.key) : ''} に書き換えました（保存・同期されます）`, undo: true });
   };
   const undo = () => {
     editor.getState().undo();
@@ -234,7 +234,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
       {confirm?.kind === 'overwrite' && view.ok && (
         <div className="confirm" role="dialog" aria-label="上書きの確認" data-testid="confirm-overwrite">
           <p>
-            正本を {keyLabel(ref.key)} から {keyLabel(view.key)}
+            楽譜そのものを {keyLabel(ref.key)} から {keyLabel(view.key)}
             {setting.octave ? `（オクターブ${signed(setting.octave)}）` : ''} に書き換えます。編集タブの「元に戻す」でも戻せます。
           </p>
           <button type="button" data-testid="confirm-yes" onClick={overwrite}>

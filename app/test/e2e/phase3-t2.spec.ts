@@ -17,7 +17,11 @@ function watchErrors(page: Page) {
 
 /** n番目の音をタップして、綴り直しの欄に出る音名を読む */
 async function pitchOf(page: Page, n: number) {
-  await notes(page).nth(n).click();
+  const box = (await notes(page).nth(n).locator('.vf-notehead').first().boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  if (test.info().project.use.hasTouch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
   const label = page.getByTestId('respell').locator('span').first();
   await expect(label).toContainText('の綴り直し');
   return (await label.textContent())!.replace(/ の綴り直し.*$/, '').trim();
@@ -102,7 +106,7 @@ test('上書き：確認してから正本を移調し、「元に戻す」（Un
   await expect(page.getByTestId('confirm-overwrite')).toContainText('C から D');
   await shot(page, 'confirm-overwrite', info.project.name);
   await page.getByTestId('confirm-yes').click();
-  await expect(page.getByTestId('transpose-note')).toContainText('正本を D にしました');
+  await expect(page.getByTestId('transpose-note')).toContainText('楽譜を D に書き換えました');
   // 正本が D になったので、一時移調は元のまま
   await expect(page.getByTestId('semitones')).toHaveText('0');
   await expect(page.getByTestId('ref-key').locator('option:checked')).toHaveText('D（調号から）');
