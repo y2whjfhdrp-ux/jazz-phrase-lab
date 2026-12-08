@@ -7,8 +7,11 @@ import type { Phrase } from '../storage/types';
 /** ファイルの形の版 */
 export const BACKUP_FORMAT = 1;
 
-/** ファイルに入れる1件：保存データから同期の記録（sync）を除いたもの */
-export type BackupPhrase = Omit<Phrase, 'sync'>;
+/**
+ * ファイルに入れる1件：保存データから同期の記録（sync）を除いたもの。
+ * Phrase は知らない項目も持てる形（looseObject）なので、Omit だと id・title などの名前が消える。名前を残して sync だけ除く
+ */
+export type BackupPhrase = { [K in keyof Phrase as K extends 'sync' ? never : K]: Phrase[K] };
 
 export interface BackupFile {
   /** ファイルの形の版（BACKUP_FORMAT） */
@@ -21,7 +24,15 @@ export interface BackupFile {
   phrases: BackupPhrase[];
 }
 
-/** 戻す前に見せる件数（足す・飛ばす・別名で足す・新しい形なので戻さない） */
+/** ファイルの中の1件が読めない（K1の判断点2：その1件だけ戻さず、件数に出す） */
+export interface BrokenEntry {
+  /** 読めたときだけ */
+  id?: string;
+  title?: string;
+  reason: string;
+}
+
+/** 戻す前に見せる件数（足す・飛ばす・別名で足す・新しい形なので戻さない・読めない） */
 export interface RestorePlan {
   add: BackupPhrase[];
   skip: BackupPhrase[];
@@ -29,6 +40,8 @@ export interface RestorePlan {
   rename: BackupPhrase[];
   /** このアプリより新しい形のデータ：戻さず「アプリを更新してから」と出す */
   tooNew: BackupPhrase[];
+  /** 読めない1件（K1で足した）：戻さず、件数と理由を出す */
+  broken: BrokenEntry[];
 }
 
 /** 読めなかった理由（何も変えずに出す。AT-18と同じ考え方） */

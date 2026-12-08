@@ -113,7 +113,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
       </section>
 
       <PracticeDefaults />
-      <Backup />
+      <Backup store={store} />
 
       <section aria-labelledby="settings-version">
         <h2 id="settings-version">アプリの版</h2>

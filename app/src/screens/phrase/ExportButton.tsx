@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { exportMusicXml, type ExportFormat } from '../../io/musicxml/export';
+import { download, useShareSheet } from '../../io/save-file';
 import type { SlotProps } from './slots';
 import './export-button.css';
 
@@ -65,27 +66,4 @@ export function ExportButton({ editor }: SlotProps) {
       )}
     </span>
   );
-}
-
-/** 指で操作する画面（iPad）で、ファイルの共有ができるときだけ共有シートを使う（PCのChromeの共有の窓は使わない） */
-function useShareSheet(file: File): boolean {
-  if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
-  if (!matchMedia('(pointer: coarse)').matches) return false;
-  try {
-    return navigator.canShare({ files: [file] });
-  } catch {
-    return false;
-  }
-}
-
-function download(file: File) {
-  const url = URL.createObjectURL(file);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = file.name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  // すぐに消すとダウンロードが始まらないブラウザーがあるので、少し待ってから
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

@@ -57,7 +57,7 @@ test('編集｜練習を切り替えても、未保存の音を失わない。�
 test('設定：既定の練習設定・バックアップの枠。版の表示に「試し用DB」', async ({ page }, info) => {
   await page.goto('./#/settings');
   await expect(page.getByTestId('settings-practice')).toContainText('準備中');
-  await expect(page.getByTestId('settings-backup')).toContainText('準備中');
+  await expect(page.getByTestId('settings-backup')).toContainText('書き出す');
   // 自動テストは試し用の組み立て（本番につながるのは JPL_DB=prod の組み立てだけ）
   await expect(page.getByTestId('settings-version')).toContainText('試し用DB');
   await expect(page.getByTestId('build-info')).toContainText('試し用DB');
