@@ -265,6 +265,8 @@ export interface TonePlayerOptions {
   onStop?: (why: 'end' | 'stop') => void;
   /** ボタンを押してから最初の音が耳に届くまで（ms）。?perf の「再生開始」（NFR-P07 0.3秒以内） */
   onFirstSound?: (ms: number) => void;
+  /** 音色の直しの既定（E5、?tone）。再生の指定（PlayOptions.tone）があればそちらを使う */
+  tone?: Partial<ToneOptions>;
 }
 
 const frame = (f: () => void): number =>
@@ -325,7 +327,8 @@ export class TonePlayer implements Player {
       },
       this.engine.now() + START_DELAY,
     );
-    const voice = this.engine.open({ release: !!options.tone?.release, dynamics: !!options.tone?.dynamics });
+    const tone = options.tone ?? this.opts.tone;
+    const voice = this.engine.open({ release: !!tone?.release, dynamics: !!tone?.dynamics });
     this.schedule = schedule;
     this.voice = voice;
     this.sessionListeners.forEach((l) => l({ kind: 'start', options }));
