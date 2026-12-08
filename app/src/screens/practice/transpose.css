@@ -1,0 +1,53 @@
+/* Phase 3 T2 移調の欄（見た目の作り込みはMVP前後にまとめて。ここは使いやすさのための最小限） */
+.practice-slot.transpose {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.practice-slot.transpose .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.practice-slot.transpose button,
+.practice-slot.transpose select {
+  min-height: 44px; /* iPadの指で押しやすい大きさ */
+  min-width: 44px;
+}
+.practice-slot.transpose output {
+  min-width: 2.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.practice-slot.transpose .respell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.practice-slot.transpose .hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.practice-slot.transpose .notices {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 13px;
+}
+.practice-slot.transpose .notice.error {
+  color: #c62828;
+}
+.practice-slot.transpose .confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.practice-slot.transpose .confirm input {
+  width: 100%;
+  min-height: 40px;
+  font-size: 16px; /* iPadで入力欄を押したときに画面が拡大されないように */
+}

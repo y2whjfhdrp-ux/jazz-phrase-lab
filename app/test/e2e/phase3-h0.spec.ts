@@ -22,7 +22,7 @@ test('編集｜練習を切り替えても、未保存の音を失わない。�
   await expect(page.getByTestId('tab-practice')).toHaveAttribute('aria-current', 'page');
   await expect(notes(page)).toHaveCount(1);
   await expect(page.getByTestId('practice-play')).toContainText('BPM');
-  await expect(page.getByTestId('practice-transpose')).toContainText('準備中');
+  await expect(page.getByTestId('practice-transpose')).toContainText('基準キー');
   // PCは右のパネル、iPadは楽譜の下
   const side = info.project.name === 'pc';
   await expect(page.locator('aside[data-testid="practice-panel"]')).toHaveCount(side ? 1 : 0);

@@ -72,11 +72,12 @@ describe('バックアップのファイルの約束（設計§5.2）', () => {
 });
 
 describe('上書きの移調コマンド score.transpose（設計§4.3）', () => {
-  it('担当はT2。中身ができるまでは「まだ作っていません」と断り、楽譜は変えない', () => {
+  it('担当はT2（T2で中身ができた。移調の中身は test/unit/practice/t2.test.ts）', () => {
     expect(OWNER.T2).toEqual(['score.transpose']);
     const s = emptyScore();
     const r = apply(s, { type: 'score.transpose', interval: { steps: 3, semitones: 5 }, octave: 0 });
-    expect(r).toMatchObject({ ok: false, code: 'not-implemented' });
+    expect(r).toMatchObject({ ok: true });
+    if (r.ok) expect(r.score.keys).toEqual([{ measure: 0, fifths: -1 }]);
   });
   it('音程の形が違えば断る', () => {
     const r = apply(emptyScore(), { type: 'score.transpose', interval: { steps: 9, semitones: 5 }, octave: 0 });
