@@ -261,6 +261,9 @@ jobs:
 
   deploy:
     needs: build
+    # build が成功した時だけ公開する。こう書かないと、下書きのPRで e2e-webkit が「休み」のとき、
+    # GitHubの決まりで deploy まで休みになり、試し版が出ない（build は全部のテストが通った時しか成功しない）
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
