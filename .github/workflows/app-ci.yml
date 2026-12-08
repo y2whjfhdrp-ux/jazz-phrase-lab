@@ -1,9 +1,11 @@
 # app/（楽譜エディター本体）の自動テストと公開
-# - PRのたび：checks（型・Vitest・SQL・同期・MuseScore）と e2e（Playwright、Chromiumを3台に分けて同時）を並べて回す。
-#   全部通れば build で組み立て、deploy でCloudflareに試し版を出し、URLをPRにコメントする
-# - WebKit（Safariのエンジン、iPad相当）の画面確認は e2e-webkit の1台。GitHubの使用分数の節約のため、
-#   下書き（Draft）のPRでは休ませ、「レビュー可（Ready for review）」に切り替えた時にWebKitだけを回す。
-#   下書きでないPRへのpushと main では毎回回す。マージの了解を頼む前に必ずレビュー可にしてWebKitの緑を確かめる（AGENTS.md）
+# - checks（型・Vitest・SQL・同期・MuseScore）、e2e（Playwright、Chromiumを3台に分けて同時）、e2e-webkit（WebKit＝Safariのエンジン、iPad相当の1台）。
+#   全部通れば（PRでは休みの係を除いて）build で組み立て、deploy でCloudflareに試し版を出し、URLをPRにコメントする
+# - GitHubの使用分数の節約のため（2026-12-09 守谷さん了解）：
+#   下書き（Draft）のPRへのpush … checks と試し版の公開だけ（画面の自動確認は休み）
+#   「レビュー可（Ready for review）」に切り替えた時 … 画面の自動確認（e2eの3台とWebKit）だけを1回（checks は下書きの時に済んでいる）
+#   下書きでないPRへのpush と main … 全部
+#   マージの了解を頼む前に必ずレビュー可にして、画面の自動確認の緑を確かめる（AGENTS.md）
 # - mainに入るたび：全部のテスト（WebKitも）のあと、本番（https://jpl-app.<アカウント>.workers.dev）に公開する
 # Cloudflareの鍵（CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が未登録なら、公開だけ飛ばす
 # Phase 3 H0：つながるSupabaseは組み立てのときに決まる（app/src/auth/db-target.ts）。
@@ -13,19 +15,20 @@ name: app
 
 on:
   pull_request:
-    # ready_for_review：下書きのPRを「レビュー可」に切り替えた時（WebKitだけを回す）
+    # ready_for_review：下書きのPRを「レビュー可」に切り替えた時（画面の自動確認だけを回す）
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['app/**', '.github/workflows/app-ci.yml']
+    # 文書（app/docs/ と .md）だけの変更では回さない（2026-12-09、使用分数の節約）。後に書いた「!」が除外
+    paths: ['app/**', '!app/docs/**', '!app/**/*.md', '.github/workflows/app-ci.yml']
   push:
     branches: [main]
-    paths: ['app/**', '.github/workflows/app-ci.yml']
+    paths: ['app/**', '!app/docs/**', '!app/**/*.md', '.github/workflows/app-ci.yml']
   workflow_dispatch:
 
 # 同じPRに続けてpushしたら、前の実行は取り消す（使用分数の節約）。
 # mainは取り消さない：本番公開の途中で止まらないよう、前の実行が終わってから次を回す。
-# 「レビュー可」に切り替えた時のWebKitだけの実行は別の組にして、同じコミットのほかの実行を取り消さないようにする
+# 「レビュー可」に切り替えた時の画面の自動確認だけの実行は別の組にして、同じコミットの checks の実行を取り消さないようにする
 concurrency:
-  group: app-${{ github.ref }}-${{ github.event.action == 'ready_for_review' && 'webkit' || 'all' }}
+  group: app-${{ github.ref }}-${{ github.event.action == 'ready_for_review' && 'ready' || 'all' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
@@ -84,7 +87,8 @@ jobs:
   # 台数を変えるときは、下の shard の並びと --shard の分母の両方を直す
   e2e:
     name: e2e（${{ matrix.shard }}/3）
-    if: github.event.action != 'ready_for_review'
+    # 下書きのPRでは回さない（レビュー可に切り替えた時・その後のpush・main で回す）
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -149,7 +153,7 @@ jobs:
           retention-days: 14
 
   # 画面の自動確認（Playwright）のWebKitの分（Safariのエンジン、iPad横の大きさ）。
-  # 下書きのPRでは回さない。レビュー可のPR（切り替えた時・その後のpush）と main では必ず回す
+  # e2e の3台と同じく、下書きのPRでは回さない。レビュー可のPR（切り替えた時・その後のpush）と main では必ず回す
   e2e-webkit:
     name: e2e（WebKit）
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
@@ -214,14 +218,17 @@ jobs:
 
   # 公開するファイルの組み立て。checks・e2e の3台・e2e-webkit が全部通った後にだけ動く
   # （1つでも失敗・時間切れなら、ここも deploy も動かない＝公開されない）。
-  # e2e-webkit が「休み」でもよいのは下書きのPR（試し版）だけ。mainでは必ず通っていないと組み立てない。
+  # 「休み」でもよいのはPRだけ：下書きでは画面の自動確認が休み、レビュー可に切り替えた時は checks が休み（下書きの時に済み）。
+  # mainでは全部が通っていないと組み立てない。
   # PRは試し用のSupabase、mainは本番のSupabase。テストはここでは回さないので、テストが本番のSupabaseを触ることはない
   build:
     needs: [checks, e2e, e2e-webkit]
     if: >-
       !cancelled()
-      && needs.checks.result == 'success'
-      && needs.e2e.result == 'success'
+      && (needs.checks.result == 'success'
+          || (needs.checks.result == 'skipped' && github.event_name == 'pull_request'))
+      && (needs.e2e.result == 'success'
+          || (needs.e2e.result == 'skipped' && github.event_name == 'pull_request'))
       && (needs.e2e-webkit.result == 'success'
           || (needs.e2e-webkit.result == 'skipped' && github.event_name == 'pull_request'))
     runs-on: ubuntu-latest
