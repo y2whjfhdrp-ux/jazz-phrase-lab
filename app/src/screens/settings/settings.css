@@ -70,3 +70,15 @@
 .login-problem {
   max-width: 640px;
 }
+/* K1：バックアップ・復元 */
+.backup .backup-error {
+  color: #ff453a;
+}
+.backup .backup-plan {
+  margin-top: 8px;
+  padding: 4px 12px 12px;
+}
+.backup .backup-plan ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
