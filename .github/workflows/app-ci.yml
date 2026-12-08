@@ -29,7 +29,8 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 画面の自動テストが増えて1回21〜25分かかり、mainでは本番用の組み立て直しも入るので25分では時間切れになった（2026-12-09）
+    timeout-minutes: 45
     # 手元のPostgreSQL（Supabaseの代わり）。本番のSQLの自動検証と、画面の自動確認の「偽のクラウド」が使う（Phase 2 F1）
     services:
       postgres:
