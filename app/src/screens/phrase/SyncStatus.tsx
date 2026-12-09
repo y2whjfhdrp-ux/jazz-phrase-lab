@@ -97,7 +97,7 @@ export function SyncStatus({ editor, phrases }: SlotProps) {
       {reason === 'signed-out' && (
         <>
           {' '}
-          <a href="#/login" data-testid="sync-login">
+          <a className="link-button" href="#/login" data-testid="sync-login">
             ログイン
           </a>
         </>

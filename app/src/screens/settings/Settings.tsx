@@ -87,7 +87,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
           <p data-testid="account-state">ログイン中：{email}</p>
         ) : (
           <p data-testid="account-state">
-            ログインしていません（ログインが切れています）。<a href="#/login">ログインする</a>
+            ログインしていません（ログインが切れています）。<a className="link-button" href="#/login">ログインする</a>
           </p>
         )}
         {confirm !== null ? (
