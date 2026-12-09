@@ -60,7 +60,7 @@ test('再生開始：押してから最初の音まで0.3秒以内（NFR-P07）'
   await page.getByTestId('play').click();
   await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   await expect(page.getByTestId('playhead')).toBeHidden();
   await page.getByTestId('play').click();
   await expect(page.getByTestId('playhead')).toBeVisible();

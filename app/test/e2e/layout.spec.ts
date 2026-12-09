@@ -29,15 +29,16 @@ const selectedFill = (page: Page) =>
 const noteFill = (page: Page) =>
   page.locator('[data-testid="score"] [data-note-id]:not([data-selected]) .vf-notehead path').first().evaluate((p) => getComputedStyle(p).fill);
 
-test('B2：選んだ音は色＋枠、カーソルは▼。C3：PCは右パネル、iPadは下のシート', async ({ page }, info) => {
+test('B2：選んだ音は色＋枠、カーソルはI字（V5）。C3：PCは右パネル、iPadは下のシート', async ({ page }, info) => {
   const errors = watchErrors(page);
   await open(page);
   for (const k of ['c', 'd', 'e']) await page.keyboard.press(k);
 
-  // カーソル：縦線＋▼、音は選んでいない
+  // カーソル：縦線＋上下の短い横棒（I字。V5で再生位置の▼と形を分けた）、音は選んでいない
   const cursor = page.getByTestId('cursor');
   await expect(cursor).toHaveAttribute('data-at', '2880');
-  await expect(cursor.locator('path')).toHaveCount(1);
+  await expect(cursor).toHaveAttribute('data-shape', 'ibeam');
+  await expect(cursor.locator('rect')).toHaveCount(3);
   await expect(page.getByTestId('mark-item')).toHaveCount(0);
   if (isPc(info)) await expect(page.getByTestId('inspector')).toContainText('1小節 4拍');
   else await expect(page.getByTestId('bottom-sheet')).toHaveCount(0);
@@ -46,8 +47,8 @@ test('B2：選んだ音は色＋枠、カーソルは▼。C3：PCは右パネ�
   await page.keyboard.press('ArrowUp');
   await expect(page.getByTestId('mark-item')).toHaveCount(1);
   await expect(page.getByTestId('cursor')).toHaveCount(0);
-  expect(new Set(await selectedFill(page))).toEqual(new Set(['rgb(10, 132, 255)']));
-  expect(await noteFill(page)).toBe('rgb(29, 29, 31)');
+  expect(new Set(await selectedFill(page))).toEqual(new Set(['rgb(43, 76, 126)']));
+  expect(await noteFill(page)).toBe('rgb(35, 32, 27)');
   // 枠が符頭を囲んでいる
   const head = await page.locator('[data-selected] .vf-notehead').first().boundingBox();
   const frame = await page.getByTestId('mark-item').boundingBox();
@@ -183,10 +184,10 @@ test('C3：ダークにすると、開いたまま楽譜の色が切り替わる
   const errors = watchErrors(page);
   await open(page);
   for (const k of ['c', 'd', 'e', 'ArrowUp']) await page.keyboard.press(k);
-  expect(await noteFill(page)).toBe('rgb(29, 29, 31)');
+  expect(await noteFill(page)).toBe('rgb(35, 32, 27)');
   await page.emulateMedia({ colorScheme: 'dark' });
-  await expect.poll(() => noteFill(page)).toBe('rgb(245, 245, 247)');
-  expect(new Set(await selectedFill(page))).toEqual(new Set(['rgb(64, 156, 255)']));
+  await expect.poll(() => noteFill(page)).toBe('rgb(241, 236, 226)');
+  expect(new Set(await selectedFill(page))).toEqual(new Set(['rgb(143, 176, 234)']));
   await shot(page, info, 'c3-dark');
   expect(errors).toEqual([]);
 });

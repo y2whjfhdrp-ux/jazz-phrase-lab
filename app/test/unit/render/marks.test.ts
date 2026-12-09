@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // B2：選択・カーソル・再生位置の層。対応表（HitMap）だけから描くので、作り物の対応表で確かめる
 import { describe, expect, it } from 'vitest';
-import { drawMarks, paintSelected, rangeSpans } from '../../../src/render/marks';
+import { MARK_COLORS, drawMarks, paintSelected, rangeSpans } from '../../../src/render/marks';
+import { COLORS, withAlpha } from '../../../src/ui/tokens';
 import type { HitMap } from '../../../src/render/types';
 
 // 2段：1段目は0〜7680（x 0〜800）、2段目は7680〜15360（x 0〜800）
@@ -48,17 +49,49 @@ describe('選択の層', () => {
     drawMarks(g2, hits, { selection: { kind: 'items', ids: ['g', 'c1'] }, theme: 'dark' });
     expect(q(g2, 'mark-item').map((e) => e.getAttribute('x'))).toEqual(['76', '96']);
   });
-  it('カーソルは▼、再生位置は●（形で見分ける）。音を選んでいる間はカーソルを出さない', () => {
+  it('カーソルはI字（上下に短い横棒）、再生位置は下向きの三角（V5：形で見分ける）。音を選んでいる間はカーソルを出さない', () => {
     const g = layer();
     drawMarks(g, hits, { selection: { kind: 'cursor', at: 3840 }, cursor: 3840, playhead: 7680, theme: 'light' });
     const [cur] = q(g, 'cursor');
     const [ph] = q(g, 'playhead');
     expect(cur!.getAttribute('data-at')).toBe('3840');
-    expect(cur!.querySelector('path')).not.toBeNull();
-    expect(ph!.querySelector('circle')).not.toBeNull();
+    expect(cur!.getAttribute('data-shape')).toBe('ibeam');
+    expect(cur!.querySelectorAll('rect')).toHaveLength(3);
+    expect(cur!.querySelector('path')).toBeNull();
+    expect(ph!.getAttribute('data-shape')).toBe('triangle');
+    expect(ph!.querySelector('path')).not.toBeNull();
+    expect(ph!.querySelector('circle')).toBeNull();
+    // 再生位置の線は4px（カーソルは3px）
+    expect(ph!.querySelector('rect')!.getAttribute('width')).toBe('4');
     const g2 = layer();
     drawMarks(g2, hits, { selection: { kind: 'items', ids: ['a'] }, cursor: 0, theme: 'light' });
     expect(q(g2, 'cursor')).toHaveLength(0);
+  });
+  it('区間は薄い帯＋下線（V5）', () => {
+    const g = layer();
+    drawMarks(g, hits, { selection: { kind: 'range', from: 0, to: 3840 }, theme: 'light' });
+    const [r] = q(g, 'mark-range');
+    const under = r!.querySelector('[data-part="underline"]')!;
+    const band = r!.querySelector('[data-part="band"]')!;
+    expect(Number(under.getAttribute('height'))).toBe(4);
+    // 下線は帯の下の端に付く
+    expect(Number(under.getAttribute('y')) + 4).toBe(Number(band.getAttribute('y')) + Number(band.getAttribute('height')));
+    expect(under.getAttribute('fill')).toBe(COLORS.light.select);
+  });
+  it('選んだ音は太い枠（3px）＋薄い塗り', () => {
+    const g = layer();
+    drawMarks(g, hits, { selection: { kind: 'items', ids: ['a'] }, theme: 'dark' });
+    const [b] = q(g, 'mark-item');
+    expect(b!.getAttribute('stroke-width')).toBe('3');
+    expect(b!.getAttribute('stroke')).toBe(COLORS.dark.select);
+    expect(b!.getAttribute('fill')).toMatch(/^rgba\(/);
+  });
+  it('印の色はデザインの決まり（ui/tokens.ts）から読む', () => {
+    for (const t of ['light', 'dark'] as const) {
+      expect(MARK_COLORS[t].select).toBe(COLORS[t].select);
+      expect(MARK_COLORS[t].playhead).toBe(COLORS[t].playhead);
+      expect(MARK_COLORS[t].band).toBe(withAlpha(COLORS[t].select, t === 'light' ? 0.14 : 0.24));
+    }
   });
   it('倍率で割った単位でも描ける（楽譜のSVGの中）', () => {
     const g = layer();

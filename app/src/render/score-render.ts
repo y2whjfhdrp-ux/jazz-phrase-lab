@@ -30,6 +30,7 @@ import { BEAT_GROUPS, measureLength, writeAs, type NoteType } from '../core/mode
 import { chordText } from './chord-text';
 import { drawChordLabel } from './chord-glyphs';
 import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from './marks';
+import { COLORS } from '../ui/tokens';
 import type { ChordHit, HitMap, NoteHit, RenderOptions, RenderResult, StaffRow, TimeColumn } from './types';
 
 export { locate } from './hit';
@@ -113,7 +114,8 @@ function headWidth(score: Score, b: Bar, first: boolean, bars: Bar[]): number {
 function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult {
   const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, opt.zoom));
   const inner = Math.max(200, opt.width / zoom);
-  const color = opt.theme === 'dark' ? '#f5f5f7' : '#1d1d1f';
+  // 楽譜のインク（白黒のまま。V5でデザインの決まり ui/tokens.ts の ink に）
+  const color = COLORS[opt.theme].ink;
   const bars: Bar[] = score.measures.map((m, i) => {
     const events = score.events.filter((e) => e.at >= m.at && e.at < m.at + m.len);
     const graces = events.reduce((v, e) => v + (e.graces?.length ?? 0), 0);

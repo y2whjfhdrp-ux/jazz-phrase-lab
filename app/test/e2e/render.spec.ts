@@ -337,9 +337,9 @@ test('ダークでも加線・コードが明るい色で描かれる', async ({
   await open(page);
   await show(page, 'X04', { theme: 'dark' });
   const fills = await page.evaluate(() => [...document.querySelectorAll('.chord')].map((t) => t.getAttribute('fill')));
-  expect(new Set(fills)).toEqual(new Set(['#f5f5f7']));
+  expect(new Set(fills)).toEqual(new Set(['#f1ece2']));
   const ledger = await page.evaluate(() =>
-    [...document.querySelectorAll('.vf-stavenote')].every((p) => p.getAttribute('fill') === '#f5f5f7'),
+    [...document.querySelectorAll('.vf-stavenote')].every((p) => p.getAttribute('fill') === '#f1ece2'),
   );
   expect(ledger).toBe(true);
 });

@@ -76,17 +76,17 @@ test('再生：音源22個を読み、再生位置の線が動き、停止で消
     if (/\/samples\/\w+\.mp3$/.test(r.url()) && r.ok()) samples.push(r.url());
   });
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('■ 停止');
+  await expect(page.getByTestId('play')).toHaveText('停止');
   await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
   expect(samples).toHaveLength(22);
   await expect(page.getByTestId('message')).toHaveCount(0);
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   await expect(page.getByTestId('playhead')).toBeHidden();
   // 2回目（音源は読み直さない）。最後まで鳴ると自動で止まる
   await page.getByTestId('play').click();
   await expect(page.getByTestId('playhead')).toBeVisible();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生', { timeout: 15000 });
+  await expect(page.getByTestId('play')).toHaveText('再生', { timeout: 15000 });
   expect(samples).toHaveLength(22);
   expect(errors).toEqual([]);
 });

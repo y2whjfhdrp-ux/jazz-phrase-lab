@@ -1,56 +1,73 @@
-/* Phase 3 練習タブ（H0は枠だけ。見た目の作り込みはMVP前後にまとめて） */
+/* 練習タブ（Phase 3 H0・P2）。V5でデザインの決まり（app/docs/Design.md、ui/tokens.css の変数）に合わせた */
 .practice-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-4);
+}
+/* 「再生」「移調」のまとまりは線で区切る（B 五線紙：影は使わない） */
+.practice-slot + .practice-slot {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
 }
 .practice-slot h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  color: var(--muted);
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-sm);
+  color: var(--color-muted);
   font-weight: 600;
 }
 .practice-slot .status {
   margin: 0;
 }
-/* P2：再生の操作・既定の練習設定（使いやすさだけ。見た目の作り込みはMVP前後） */
+/* P2：再生の操作・既定の練習設定 */
 .practice-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
 }
 .practice-label {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: var(--font-xs);
+  color: var(--color-muted);
 }
 .practice-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
 }
-.practice-row button[aria-checked='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+/* 再生ボタンは横いっぱいの主ボタン（強調の線で囲み、再生中は紺で塗る） */
+.practice-slot .practice-row > .play {
+  flex: 1;
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+.practice-row button[aria-checked='true'],
+.practice-slot .practice-row > .play[aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
 }
 .practice-row .bpm-input {
   width: 3.6em;
-  min-height: 44px;
-  font-size: 18px;
+  min-height: var(--touch);
+  font-size: var(--font-md);
+  font-weight: 600;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .practice-row select {
   min-width: 4em;
-  min-height: 44px;
-  font-size: 16px;
+  min-height: var(--touch);
+  font-size: var(--font-md); /* iPadで入力欄を押したときに画面が拡大されないように（16px以上） */
 }
 .practice-row button {
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
 }
 .swing-ratio {
   min-width: 8.5em;
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
