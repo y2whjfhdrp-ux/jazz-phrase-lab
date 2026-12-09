@@ -1,33 +1,36 @@
-/* Phase 3 H0：フレーズ画面の「編集｜練習」（見た目の作り込みはMVP前後にまとめて） */
+/* Phase 3 H0：フレーズ画面の「編集｜練習」。V4：つながった切り替えの形（ツールバーの切り替えと同じ見た目）を決まりで */
 .phrase-tabs {
   display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 /* 指で押しやすい44px以上（POC-03） */
 .phrase-tab {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  background: var(--button);
-  color: var(--fg);
-  font-size: 16px;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  background: var(--color-button);
+  color: var(--color-fg);
+  font-size: var(--font-sm);
   text-decoration: none;
   white-space: nowrap;
 }
-.phrase-tab[aria-current='page'] {
-  background: var(--accent);
-  color: #fff;
+.phrase-tab + .phrase-tab {
+  border-left: 1px solid var(--color-line);
 }
-.phrase-tabs {
-  flex-shrink: 0;
+/* 今のタブは紺で塗り、太字でも見分ける（色だけに頼らない） */
+.phrase-tab[aria-current='page'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
 }
 /* 上のバーに「編集｜練習」が増えたので、iPad縦など狭いときは2段に折り返す（名前が縦書きのように潰れないように） */
 .edit .topbar {
   flex-wrap: wrap;
-  row-gap: 8px;
+  row-gap: var(--space-2);
 }
 .edit .topbar .title {
   min-width: 8em;

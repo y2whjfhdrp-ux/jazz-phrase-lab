@@ -83,9 +83,9 @@ export function ScoreView({ score, selection, player, layout, zoom, theme, onHit
         }
         const { x } = locate(hits, at);
         line.hidden = false;
-        // いまの再生位置（Tick）。画面テスト（AT-17）が●の位置と鳴っている音を照らすのに使う
+        // いまの再生位置（Tick）。画面テスト（AT-17）が線の位置と鳴っている音を照らすのに使う
         line.dataset.at = String(at);
-        line.style.transform = `translate(${x - 1.5}px, ${row.topLineY - 14}px)`;
+        line.style.transform = `translate(${x - 2}px, ${row.topLineY - 14}px)`;
         line.style.height = `${row.lineGap * 4 + 28}px`;
       }),
     [player],
@@ -99,7 +99,7 @@ export function ScoreView({ score, selection, player, layout, zoom, theme, onHit
         <svg ref={marksSvg} className="marks" xmlns={SVG_NS} data-testid="marks" aria-hidden="true">
           <g ref={marksLayer} />
         </svg>
-        <div ref={playhead} className={`playhead-line playhead-${theme}`} data-testid="playhead" hidden />
+        <div ref={playhead} className="playhead-line" data-testid="playhead" hidden />
       </div>
     </div>
   );

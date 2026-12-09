@@ -215,13 +215,13 @@ export function ChordTools({
       </div>
       <div className="chord-actions">
         <button type="button" data-testid="chord-prev" onClick={() => commit() && setAt(stepBeat(score, at, -1))}>
-          ← 前の拍
+          前の拍
         </button>
         <button type="button" data-testid="chord-ok" disabled={!changed || (parsed && !parsed.ok)} onClick={() => commit()}>
           決定
         </button>
         <button type="button" data-testid="chord-next" onClick={() => commit() && setAt(stepBeat(score, at, 1))}>
-          次の拍 →
+          次の拍
         </button>
         {existing && (
           <button

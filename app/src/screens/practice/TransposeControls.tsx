@@ -32,6 +32,7 @@ import type { TransposeSetting } from '../../practice/settings';
 import { pitchName } from '../selection-info';
 import type { PracticeSlotProps } from './slots';
 import './transpose.css';
+import { Icon } from '../../ui/Icon';
 
 /** 基準キーに選べるもの（長調15・短調15） */
 const REF_KEYS: KeyName[] = [...targetKeys('major'), ...targetKeys('minor')];
@@ -164,22 +165,22 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
       <div className="row" role="group" aria-label="半音">
         <span>半音</span>
         <button type="button" data-testid="semi-down" aria-label="半音下げる" onClick={() => stepSemitones(-1)}>
-          ▼
+          <Icon name="down" />
         </button>
         <output data-testid="semitones">{signed(view.ok ? view.interval.semitones : setting.semitones)}</output>
         <button type="button" data-testid="semi-up" aria-label="半音上げる" onClick={() => stepSemitones(1)}>
-          ▲
+          <Icon name="up" />
         </button>
       </div>
 
       <div className="row" role="group" aria-label="オクターブ">
         <span>オクターブ</span>
         <button type="button" data-testid="octave-down" aria-label="オクターブ下げる" disabled={setting.octave <= OCTAVE_RANGE.min} onClick={() => stepOctave(-1)}>
-          ▼
+          <Icon name="down" />
         </button>
         <output data-testid="octave">{signed(setting.octave)}</output>
         <button type="button" data-testid="octave-up" aria-label="オクターブ上げる" disabled={setting.octave >= OCTAVE_RANGE.max} onClick={() => stepOctave(1)}>
-          ▲
+          <Icon name="up" />
         </button>
       </div>
 

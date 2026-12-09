@@ -116,23 +116,21 @@ a {
   position: absolute;
   left: 0;
   top: 0;
-  width: 3px;
-  background: #ff9f0a;
+  width: 4px;
+  background: var(--color-playhead);
   pointer-events: none;
 }
-/* 再生位置の頭の●（カーソルの▼と形で見分ける。B2） */
+/* 再生位置の頭の下向きの三角（カーソルのI字と形で見分ける。B2・V5） */
 .playhead-line::before {
   content: '';
   position: absolute;
-  left: -3.5px;
-  top: -9px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: inherit;
-}
-.playhead-dark {
-  background: #ffb340;
+  left: -6px;
+  top: -12px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid var(--color-playhead);
 }
 /* 選択・カーソルの層（楽譜の上に重ねる。指やマウスは下の楽譜へ通す） */
 .marks {

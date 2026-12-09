@@ -4,7 +4,7 @@ import { ZOOMS, type ViewSettings } from './view-settings';
 export function ViewControls({ view, onChange }: { view: ViewSettings; onChange(patch: Partial<ViewSettings>): void }) {
   return (
     <div className="view-controls">
-      <div className="group" role="radiogroup" aria-label="楽譜の並べ方" data-testid="layout-switch">
+      <div className="group segmented" role="radiogroup" aria-label="楽譜の並べ方" data-testid="layout-switch">
         {(
           [
             ['wrap', '折返し'],
@@ -16,7 +16,7 @@ export function ViewControls({ view, onChange }: { view: ViewSettings; onChange(
           </button>
         ))}
       </div>
-      <div className="group" role="radiogroup" aria-label="倍率" data-testid="zoom-switch">
+      <div className="group segmented" role="radiogroup" aria-label="倍率" data-testid="zoom-switch">
         {ZOOMS.map((z) => (
           <button key={z} type="button" role="radio" aria-checked={view.zoom === z} onClick={() => onChange({ zoom: z })}>
             {Math.round(z * 100)}%

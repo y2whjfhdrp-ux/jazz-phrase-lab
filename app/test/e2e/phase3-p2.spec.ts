@@ -151,26 +151,26 @@ test('再生：練習タブで鳴らし、鳴らしたままBPMを変えられ�
   await page.getByTestId('practice-loop-all').click();
   const play = page.getByTestId('play');
   await play.click();
-  await expect(play).toHaveText('■ 停止');
+  await expect(play).toHaveText('停止');
   await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 15_000 });
   // 鳴らしたまま変える（次の小節の頭から）
   await page.getByTestId('practice-bpm-up5').click();
   await page.getByTestId('practice-swing-67').click();
   await page.getByTestId('practice-metronome-off').click();
   await page.getByTestId('practice-loop-range').click();
-  await expect(play).toHaveText('■ 停止');
+  await expect(play).toHaveText('停止');
   // ループなので、1回分（4小節・BPM 125で約8秒）待たずに確かめる：まだ鳴っている
   await page.waitForTimeout(500);
-  await expect(play).toHaveText('■ 停止');
+  await expect(play).toHaveText('停止');
   // タブを切り替えると止まる（AT-22）
   await page.getByTestId('tab-edit').click();
   await expect(page.getByTestId('edit-tab')).toBeVisible();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   await expect(page.getByTestId('playhead')).toBeHidden();
   // 編集タブの再生ボタンも同じ部品：押すと鳴り、もう一度で止まる
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('■ 停止');
+  await expect(page.getByTestId('play')).toHaveText('停止');
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   expect(errors).toEqual([]);
 });

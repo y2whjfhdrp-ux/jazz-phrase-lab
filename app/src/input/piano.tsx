@@ -3,6 +3,7 @@
 //   カーソルのとき：その高さの音を入れる（note.enter）
 //   音を選んでいるとき：その音の高さを変える（note.setPitch）
 // 折りたたみ・置き場所はC3（screens）。
+import { Icon } from '../ui/Icon';
 import { useState } from 'react';
 import type { Command } from '../core/edit/commands';
 import type { Pitch } from '../core/model/score';
@@ -70,7 +71,8 @@ export function Piano({ ctx, emit }: { ctx: InputContext; emit: (action: InputAc
           disabled={octave <= 0}
           onClick={() => setOctave((o) => Math.max(0, o - 1))}
         >
-          オクターブ −
+          <Icon name="minus" />
+          オクターブ
         </button>
         <span className="piano-range" data-testid="piano-range">
           C{octave}〜B{octave + PIANO_OCTAVES - 1}
@@ -82,9 +84,10 @@ export function Piano({ ctx, emit }: { ctx: InputContext; emit: (action: InputAc
           disabled={octave + PIANO_OCTAVES - 1 >= 8}
           onClick={() => setOctave((o) => Math.min(8 - PIANO_OCTAVES + 1, o + 1))}
         >
-          オクターブ ＋
+          <Icon name="plus" />
+          オクターブ
         </button>
-        <div className="group" role="radiogroup" aria-label="黒鍵の綴り">
+        <div className="group segmented" role="radiogroup" aria-label="黒鍵の綴り">
           {(['sharp', 'flat'] as const).map((sp) => (
             <button
               key={sp}

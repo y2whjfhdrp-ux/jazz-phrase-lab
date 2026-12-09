@@ -1,13 +1,15 @@
 // B2 選択・カーソル・再生位置の表示。楽譜を描き直さずに、上に重ねた層（オーバーレイ）だけを描き替える。
 // 色だけに頼らず、形でも見分けられるようにする（色の見え方に左右されないため）：
-//  - 選んだ音   … 音符そのものを青く塗る＋角の丸い枠
-//  - 区間       … 五線に薄い帯＋両端の太い縦線
-//  - 入力カーソル … 青い縦線＋上に▼
-//  - 再生位置   … オレンジの縦線＋上に●
+//  - 選んだ音   … 音符そのものを選択の色で塗る＋太い枠（3px）と薄い塗り
+//  - 区間       … 五線に薄い帯＋下線（4px）
+//  - 入力カーソル … 縦線（3px）＋上下に短い横棒（I字）
+//  - 再生位置   … 縦線（4px）＋上に下向きの三角
+// 色はデザインの決まり（ui/tokens.ts の COLORS。V5で旧色から置きかえ）から読む。
 // 座標は対応表（HitMap）と同じCSSピクセル。SVGの中の単位が違うときは unit で割る（楽譜のSVGの中は倍率で割る）。
 import type { Selection } from '../core/edit/types';
 import { locate } from './hit';
 import type { Box, HitMap } from './types';
+import { COLORS, withAlpha, type Theme } from '../ui/tokens';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -18,10 +20,12 @@ export interface MarkColors {
   band: string;
   playhead: string;
 }
-export const MARK_COLORS: Record<'light' | 'dark', MarkColors> = {
-  light: { select: '#0a84ff', band: 'rgba(10, 132, 255, 0.14)', playhead: '#ff9f0a' },
-  dark: { select: '#409cff', band: 'rgba(64, 156, 255, 0.24)', playhead: '#ffb340' },
-};
+const markColors = (t: Theme, bandAlpha: number): MarkColors => ({
+  select: COLORS[t].select,
+  band: withAlpha(COLORS[t].select, bandAlpha),
+  playhead: COLORS[t].playhead,
+});
+export const MARK_COLORS: Record<Theme, MarkColors> = { light: markColors('light', 0.14), dark: markColors('dark', 0.24) };
 
 export interface Marks {
   selection?: Selection;
@@ -70,7 +74,7 @@ export function drawMarks(layer: SVGGElement, hits: HitMap, marks: Marks, unit =
   const u = (v: number) => v / unit;
   const sel = marks.selection;
 
-  // 区間：五線に帯をかけ、両端に縦線
+  // 区間：五線に帯をかけ、下の端に下線
   if (sel?.kind === 'range' && sel.to > sel.from) {
     for (const s of rangeSpans(hits, sel.from, sel.to)) {
       const row = hits.rows[s.row]!;
@@ -78,15 +82,14 @@ export function drawMarks(layer: SVGGElement, hits: HitMap, marks: Marks, unit =
       const h = row.lineGap * 4 + 20;
       const g = el('g', { class: 'mark-range', 'data-testid': 'mark-range', 'data-row': s.row });
       g.append(
-        el('rect', { x: u(s.x0), y: u(y), width: u(s.x1 - s.x0), height: u(h), fill: c.band }),
-        el('rect', { x: u(s.x0 - 1.5), y: u(y), width: u(3), height: u(h), fill: c.select }),
-        el('rect', { x: u(s.x1 - 1.5), y: u(y), width: u(3), height: u(h), fill: c.select }),
+        el('rect', { 'data-part': 'band', x: u(s.x0), y: u(y), width: u(s.x1 - s.x0), height: u(h), fill: c.band }),
+        el('rect', { 'data-part': 'underline', x: u(s.x0), y: u(y + h - 4), width: u(s.x1 - s.x0), height: u(4), fill: c.select }),
       );
       layer.append(g);
     }
   }
 
-  // 選んだ音・コード：角の丸い枠
+  // 選んだ音・コード：角の丸い太い枠＋薄い塗り
   const ids = selectedIds(sel);
   if (ids.length) {
     const boxes: Box[] = [...pickedNotes(hits, ids), ...hits.chords.filter((ch) => ids.includes(ch.id))];
@@ -103,23 +106,28 @@ export function drawMarks(layer: SVGGElement, hits: HitMap, marks: Marks, unit =
           rx: u(5),
           fill: c.band,
           stroke: c.select,
-          'stroke-width': u(1.5),
+          'stroke-width': u(3),
         }),
       );
     }
   }
 
-  // 縦線＋頭の形（カーソルは▼、再生位置は●）
+  // 縦線＋形（カーソルはI字、再生位置は下向きの三角）
   const line = (at: number, cls: 'cursor' | 'playhead', color: string) => {
     const pos = locate(hits, at);
     const row = hits.rows[pos.row];
     if (!row) return;
     const top = row.topLineY - 14;
-    const g = el('g', { class: cls, 'data-testid': cls, 'data-at': at });
-    g.append(el('rect', { x: u(pos.x - 1.5), y: u(top), width: u(3), height: u(row.lineGap * 4 + 28), fill: color }));
+    const h = row.lineGap * 4 + 28;
+    const w = cls === 'cursor' ? 3 : 4;
+    const g = el('g', { class: cls, 'data-testid': cls, 'data-at': at, 'data-shape': cls === 'cursor' ? 'ibeam' : 'triangle' });
+    g.append(el('rect', { x: u(pos.x - w / 2), y: u(top), width: u(w), height: u(h), fill: color }));
     if (cls === 'cursor')
-      g.append(el('path', { d: `M${u(pos.x - 6)} ${u(top - 9)} L${u(pos.x + 6)} ${u(top - 9)} L${u(pos.x)} ${u(top)} Z`, fill: color }));
-    else g.append(el('circle', { cx: u(pos.x), cy: u(top - 4), r: u(5), fill: color }));
+      g.append(
+        el('rect', { x: u(pos.x - 6), y: u(top), width: u(12), height: u(3), fill: color }),
+        el('rect', { x: u(pos.x - 6), y: u(top + h - 3), width: u(12), height: u(3), fill: color }),
+      );
+    else g.append(el('path', { d: `M${u(pos.x - 8)} ${u(top - 12)} L${u(pos.x + 8)} ${u(top - 12)} L${u(pos.x)} ${u(top)} Z`, fill: color }));
     layer.append(g);
   };
   if (marks.cursor !== undefined && sel?.kind !== 'items' && sel?.kind !== 'range') line(marks.cursor, 'cursor', c.select);
