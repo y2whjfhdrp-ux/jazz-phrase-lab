@@ -4,6 +4,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { ABORTED_BY_RELOAD } from './helpers';
 import { fakeCloud, signIn, U, type FakeCloud } from './fake-cloud';
+import { COLORS } from '../../src/ui/tokens';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -17,8 +18,10 @@ function watchErrors(page: Page) {
 const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `test-results/screens/l3-${name}-${project}.png` });
 const rows = (page: Page) => page.getByTestId('phrase-row');
 const bg = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const DARK_BG = 'rgb(28, 28, 30)';
-const LIGHT_BG = 'rgb(255, 255, 255)';
+// 画面の地の色はデザインの決まり（src/ui/tokens.ts、V2）から。#rrggbb → ブラウザーが返す rgb(r, g, b)
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')})`;
+const DARK_BG = rgb(COLORS.dark.bg);
+const LIGHT_BG = rgb(COLORS.light.bg);
 
 async function newPhrase(page: Page, title: string) {
   await page.getByTestId('library-new').click();

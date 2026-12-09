@@ -1,0 +1,92 @@
+/* V2：デザインの決まり（デザイントークン）。案「B 五線紙」（app/docs/Design.md）。
+   値の正本は tokens.ts。ここはその書き写しで、同じかどうかは test/unit/ui/tokens.test.ts が確かめる。
+   画面のCSSは数字や色を直接書かず、ここの名前で呼ぶ（例：color: var(--color-muted)）。
+   ライト・ダークの切り替えは今までどおり（L3：screens/settings/theme.ts の data-theme と、端末の設定）。 */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --color-bg: #f4f0e8;
+  --color-surface: #fffdf8;
+  --color-button: #fffdf8;
+  --color-fg: #23201b;
+  --color-muted: #675f54;
+  --color-line: #d8cfbf;
+  --color-accent: #2b4c7e;
+  --color-on-accent: #ffffff;
+  --color-accent-text: #2b4c7e;
+  --color-danger: #b42318;
+  --color-warning: #8f4a00;
+  --color-success: #2f6b3a;
+  --color-paper: #fffdf8;
+  --color-ink: #23201b;
+  --color-select: #2b4c7e;
+  --color-playhead: #c2410c;
+  --font-xs: 13px;
+  --font-sm: 15px;
+  --font-md: 17px;
+  --font-lg: 20px;
+  --font-xl: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --touch: 44px;
+  --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
+  /* いままでの6つの名前（Phase 1〜3の画面のCSSが使っている）。波2（V3〜V5）で新しい名前に置きかえたら消す */
+  --bg: var(--color-bg);
+  --fg: var(--color-fg);
+  --muted: var(--color-muted);
+  --line: var(--color-line);
+  --accent: var(--color-accent);
+  --button: var(--color-button);
+}
+/* ダーク：端末がダーク（設定で「ライト」を選んでいないとき） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #1a1815;
+    --color-surface: #25221e;
+    --color-button: #25221e;
+    --color-fg: #f1ece2;
+    --color-muted: #ada392;
+    --color-line: #433d35;
+    --color-accent: #4a72b3;
+    --color-on-accent: #ffffff;
+    --color-accent-text: #a9c1ea;
+    --color-danger: #f2867a;
+    --color-warning: #f0b45a;
+    --color-success: #7cc98a;
+    --color-paper: #211f1b;
+    --color-ink: #f1ece2;
+    --color-select: #8fb0ea;
+    --color-playhead: #f08a4b;
+  }
+}
+/* ダーク：設定で「ダーク」を選んだとき */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #1a1815;
+  --color-surface: #25221e;
+  --color-button: #25221e;
+  --color-fg: #f1ece2;
+  --color-muted: #ada392;
+  --color-line: #433d35;
+  --color-accent: #4a72b3;
+  --color-on-accent: #ffffff;
+  --color-accent-text: #a9c1ea;
+  --color-danger: #f2867a;
+  --color-warning: #f0b45a;
+  --color-success: #7cc98a;
+  --color-paper: #211f1b;
+  --color-ink: #f1ece2;
+  --color-select: #8fb0ea;
+  --color-playhead: #f08a4b;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}

@@ -4,6 +4,7 @@ import { App } from './App';
 import { preventPinchZoom } from './no-zoom';
 import { startPerf } from './perf';
 import { applyThemeChoice } from './screens/settings/theme';
+import './ui/tokens.css';
 import './styles.css';
 
 applyThemeChoice();
