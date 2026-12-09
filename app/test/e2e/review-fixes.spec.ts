@@ -23,13 +23,13 @@ test('音源の準備中に停止を押したら、あとから鳴り出さな�
   await newPhrase(page);
   await page.keyboard.press('c');
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('■ 停止');
+  await expect(page.getByTestId('play')).toHaveText('停止');
   await page.getByTestId('play').click();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   // 読み込みが終わるころまで待っても、再生位置の線は出ない
   await page.waitForTimeout(2500);
   await expect(page.getByTestId('playhead')).toBeHidden();
-  await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+  await expect(page.getByTestId('play')).toHaveText('再生');
   // もう一度押せば、ふつうに鳴る
   await page.getByTestId('play').click();
   await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });

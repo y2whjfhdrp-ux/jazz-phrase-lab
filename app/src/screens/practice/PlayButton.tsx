@@ -7,6 +7,7 @@ import { playOptions } from '../../practice/play';
 import { practiceSession } from '../../practice/session';
 import { loadPractice } from '../../practice/settings';
 import type { EditorStore } from '../../state/editor';
+import { Icon } from '../../ui/Icon';
 
 export function PlayButton({ editor, mode }: { editor: EditorStore; mode: 'edit' | 'practice' }) {
   const playing = useStore(editor, (s) => s.playing);
@@ -28,7 +29,9 @@ export function PlayButton({ editor, mode }: { editor: EditorStore; mode: 'edit'
   };
   return (
     <button type="button" className="play" data-testid="play" aria-pressed={playing} onClick={press}>
-      {playing ? '■ 停止' : '▶ 再生'}
+      {/* V5：文字の代用（▶・■）をアイコンに */}
+      <Icon name={playing ? 'stop' : 'play'} />
+      {playing ? '停止' : '再生'}
     </button>
   );
 }

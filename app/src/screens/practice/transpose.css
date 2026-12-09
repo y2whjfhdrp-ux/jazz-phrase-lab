@@ -1,53 +1,58 @@
-/* Phase 3 T2 移調の欄（見た目の作り込みはMVP前後にまとめて。ここは使いやすさのための最小限） */
+/* Phase 3 T2 移調の欄。V5でデザインの決まり（ui/tokens.css の変数）に合わせた */
 .practice-slot.transpose {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .practice-slot.transpose .row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 .practice-slot.transpose button,
 .practice-slot.transpose select {
-  min-height: 44px; /* iPadの指で押しやすい大きさ */
-  min-width: 44px;
+  min-height: var(--touch); /* iPadの指で押しやすい大きさ */
+  min-width: var(--touch);
+}
+.practice-slot.transpose select {
+  font-size: var(--font-md);
 }
 .practice-slot.transpose output {
   min-width: 2.5em;
   text-align: center;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .practice-slot.transpose .respell {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   flex-wrap: wrap;
 }
 .practice-slot.transpose .hint {
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--color-muted);
+  font-size: var(--font-xs);
 }
 .practice-slot.transpose .notices {
   margin: 0;
   padding-left: 1.2em;
-  font-size: 13px;
+  font-size: var(--font-xs);
 }
 .practice-slot.transpose .notice.error {
-  color: #c62828;
+  color: var(--color-danger);
 }
 .practice-slot.transpose .confirm {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 .practice-slot.transpose .confirm input {
   width: 100%;
   min-height: 40px;
-  font-size: 16px; /* iPadで入力欄を押したときに画面が拡大されないように */
+  font-size: var(--font-md); /* iPadで入力欄を押したときに画面が拡大されないように */
 }

@@ -19,6 +19,7 @@ import { ScoreView } from '../ScoreView';
 import { useCoarse, useSidePanel, useTheme, useViewSettings } from '../view-settings';
 import { PlayControls, TransposeControls } from './slots';
 import './practice.css';
+import { Icon } from '../../ui/Icon';
 
 
 export function PracticeTab({ id, store, phrases, player, onBack }: { id: string; store: EditorStore; phrases: PhraseStore; player: Player; onBack(): void }) {
@@ -65,7 +66,8 @@ export function PracticeTab({ id, store, phrases, player, onBack }: { id: string
     <main className="edit practice" data-testid="practice-tab" data-panel={side ? 'side' : 'sheet'} data-theme={theme}>
       <header className="topbar">
         <button type="button" className="back" data-testid="back" onClick={onBack}>
-          ← 一覧
+          <Icon name="back" />
+          一覧
         </button>
         <h1 className="title" data-testid="practice-title">
           {phrase?.title ?? '読み込み中…'}

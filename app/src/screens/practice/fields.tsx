@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import './practice.css';
 import { BPM_RANGE, SWING_PRESETS, SWING_RANGE, type PracticeSettings } from '../../practice/settings';
+import { Icon } from '../../ui/Icon';
 
 type Change = (change: Partial<PracticeSettings>) => void;
 
@@ -93,13 +94,13 @@ export function SwingField({ swing, onChange, prefix }: { swing: number | null; 
       </div>
       <div className="practice-row">
         <button type="button" data-testid={`${prefix}-swing-down`} aria-label="Swingを1弱く" onClick={() => step(-1)}>
-          −
+          <Icon name="minus" />
         </button>
         <span className="swing-ratio" data-testid={`${prefix}-swing-ratio`}>
           {swing === null ? 'Even（50:50）' : `Swing ${pct(swing)}:${100 - pct(swing)}`}
         </span>
         <button type="button" data-testid={`${prefix}-swing-up`} aria-label="Swingを1強く" onClick={() => step(1)}>
-          ＋
+          <Icon name="plus" />
         </button>
       </div>
     </div>

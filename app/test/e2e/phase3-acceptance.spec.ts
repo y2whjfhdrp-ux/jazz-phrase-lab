@@ -150,10 +150,10 @@ test.describe('2台で（偽のクラウド）', () => {
     if (browserName === 'chromium') {
       const play = pc.page.getByTestId('play');
       await play.click();
-      await expect(play).toHaveText('■ 停止');
+      await expect(play).toHaveText('停止');
       await expect(pc.page.getByTestId('playhead')).toBeVisible({ timeout: 15_000 });
       await play.click();
-      await expect(play).toHaveText('▶ 再生');
+      await expect(play).toHaveText('再生');
       await expect(pc.page.getByTestId('playhead')).toBeHidden();
     }
 
@@ -230,7 +230,7 @@ test('AT-29：途中で調号が変わるフレーズ（X02）を半音2つ上�
     await play.click();
     await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 15_000 });
     await play.click();
-    await expect(play).toHaveText('▶ 再生');
+    await expect(play).toHaveText('再生');
   }
 
   // 別名保存して書き出すと、元と同じ音程（長2度上）でそろって動いている
@@ -254,7 +254,7 @@ test('AT-29：途中で調号が変わるフレーズ（X02）を半音2つ上�
   expect(errors).toEqual([]);
 });
 
-test('AT-17：一時移調した楽譜でも、再生位置の●は鳴っている音の所にある', async ({ page, browserName }) => {
+test('AT-17：一時移調した楽譜でも、再生位置の線は鳴っている音の所にある', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'WebKit（Linuxの自動テスト）では音源の再生が動かない。iPadのE5で確かめる');
   test.setTimeout(60_000);
   const errors = watchErrors(page);
@@ -337,7 +337,7 @@ test('速さ（?perf）：移調0.5秒以内・再生開始0.3秒以内が、画
     await play.click();
     await expect(page.getByTestId('perf-play')).toBeVisible({ timeout: 15_000 });
     await play.click();
-    await expect(play).toHaveText('▶ 再生');
+    await expect(play).toHaveText('再生');
     await play.click();
     await expect(page.getByTestId('perf-play')).toContainText('（2回）', { timeout: 15_000 });
     await play.click();

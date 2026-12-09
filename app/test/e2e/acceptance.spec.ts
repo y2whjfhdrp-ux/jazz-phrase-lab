@@ -104,7 +104,7 @@ for (const time of METERS) {
       await page.getByTestId('play').click();
       await expect(page.getByTestId('playhead')).toBeVisible({ timeout: 10000 });
       await page.getByTestId('play').click();
-      await expect(page.getByTestId('play')).toHaveText('▶ 再生');
+      await expect(page.getByTestId('play')).toHaveText('再生');
     }
 
     // 再読み込みしても同じ
