@@ -35,12 +35,15 @@
   align-items: center;
   gap: var(--space-1);
 }
-/* 再生ボタンは横いっぱいの主ボタン（強調の線で囲み、再生中は紺で塗る） */
+/* 再生ボタンは主ボタン（強調の線で囲み、再生中は紺で塗る）。右パネルでは横いっぱい、下に並ぶときは押しやすい幅に */
 .practice-slot .practice-row > .play {
-  flex: 1;
+  min-width: 160px;
   border-color: var(--color-accent);
   color: var(--color-accent-text);
   font-weight: 600;
+}
+.side-panel .practice-slot .practice-row > .play {
+  flex: 1;
 }
 .practice-row button[aria-checked='true'],
 .practice-slot .practice-row > .play[aria-pressed='true'] {
