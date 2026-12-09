@@ -51,7 +51,7 @@ const ALL = [
   'R01', 'R01bass', 'R02', 'R03', 'R04', 'R04after', 'R05', 'R06',
   'R07a', 'R07b', 'R07c', 'R07d', 'R07e', 'R07f', 'R07g', 'R07h', 'R07i', 'R07j',
   'R08before', 'R08', 'R09', 'R10', 'R10F', 'R11x1', 'R11x4', 'R11x8', 'R11x16', 'R12',
-  'X01', 'X02', 'X03', 'X04', 'X05', 'B1tie', 'B1beam',
+  'X01', 'X02', 'X03', 'X04', 'X05', 'B1tie', 'B1beam', 'B1trip',
 ];
 
 test('座標照合：全ケース×2つの表示×2つの幅×3つの倍率で、符頭の中心から同じ音符が返る', async ({ page }) => {
@@ -214,6 +214,12 @@ test('連桁：4/4の16分は1拍ずつ、8分は2拍ずつつなぐ', async ({ 
   await open(page);
   const s = await show(page, 'B1beam');
   expect((await beamSizes(page, s.hits)).map((b) => b.size)).toEqual([4, 4, 4]);
+});
+
+test('連桁：連符を含む半小節は1拍ごとに切る（8分2つ｜3連符）。連符のない半小節は8分4つのまま', async ({ page }) => {
+  await open(page);
+  const s = await show(page, 'B1trip');
+  expect((await beamSizes(page, s.hits)).map((b) => b.size)).toEqual([2, 3, 4, 4, 3, 2]);
 });
 
 test('R09 途中の拍子変更：拍子記号3つ、Dは小節線でタイ、鳴る音は4つのまま、終端13440', async ({ page }) => {
