@@ -83,6 +83,8 @@ export function ScoreView({ score, selection, player, layout, zoom, theme, onHit
         }
         const { x } = locate(hits, at);
         line.hidden = false;
+        // いまの再生位置（Tick）。画面テスト（AT-17）が●の位置と鳴っている音を照らすのに使う
+        line.dataset.at = String(at);
         line.style.transform = `translate(${x - 1.5}px, ${row.topLineY - 14}px)`;
         line.style.height = `${row.lineGap * 4 + 28}px`;
       }),

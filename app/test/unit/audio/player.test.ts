@@ -195,3 +195,38 @@ describe('音色の手軽な直し：強弱の揺れ', () => {
     expect(shapeVelocity(0.6, true, rnd)).toBe(shapeVelocity(0.6, true, rnd));
   });
 });
+
+describe('音色の直しの既定（E5の聴き比べ、?tone）', () => {
+  /** open に渡された音色の指定を書き留める偽の音源 */
+  function toneLog() {
+    const f = fakeEngine();
+    const tones: unknown[] = [];
+    const open = f.engine.open.bind(f.engine);
+    f.engine.open = (tone) => {
+      tones.push(tone);
+      return open(tone);
+    };
+    return { f, tones };
+  }
+  it('プレーヤーの既定（tone）を使い、再生の指定に tone があればそちらが勝つ', async () => {
+    const { f, tones } = toneLog();
+    const p = new TonePlayer({ engine: f.engine, tone: { release: true, dynamics: false } });
+    void p.play(BARS, { bpm: 120 });
+    await f.advance(0.1);
+    p.stop();
+    void p.play(BARS, { bpm: 120, tone: { dynamics: true } });
+    await f.advance(0.1);
+    p.stop();
+    expect(tones).toEqual([
+      { release: true, dynamics: false },
+      { release: false, dynamics: true },
+    ]);
+  });
+  it('どちらも無ければ、どちらもなし', async () => {
+    const { f, tones } = toneLog();
+    const p = new TonePlayer({ engine: f.engine });
+    void p.play(BARS, { bpm: 120 });
+    await f.advance(0.1);
+    expect(tones).toEqual([{ release: false, dynamics: false }]);
+  });
+});

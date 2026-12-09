@@ -472,6 +472,7 @@ function written(e: NoteEvent): { type: NoteType; dots: number } | undefined {
  * 連桁でつなぐ音符の組。小節の拍のまとめ方（measure.beams、なければ拍子の既定 BEAT_GROUPS）の中で、
  * 8分より短い音符が続く所をつなぐ。休符と4分以上の音符で切る。
  * 4/4・2/2などで16分以下を含むまとまりは、4分ごとに分ける（16分は1拍ずつつなぐ書き方）。
+ * 連符を含むまとまりも4分ごとに分ける（8分2つと3連符を1本でつなぐと拍が読めないため。E5、MuseScore 4と同じ見た目）。
  */
 function beamRuns(b: Bar, notes: StaveNote[]): StaveNote[][] {
   const full = measureLength(b.m.time);
@@ -489,7 +490,7 @@ function beamRuns(b: Bar, notes: StaveNote[]): StaveNote[][] {
     const g = groupOf(e);
     if (!isQuarterBased) return `${g}`;
     const inGroup = b.events.filter((x) => groupOf(x) === g);
-    const fine = inGroup.some((x) => !x.rest && !x.tuplet && (written(x) ? TYPE_LEN[written(x)!.type] <= 240 : false));
+    const fine = inGroup.some((x) => !x.rest && (!!x.tuplet || (written(x) ? TYPE_LEN[written(x)!.type] <= 240 : false)));
     return fine ? `${g}:${Math.floor((e.at - b.m.at + offset) / 960)}` : `${g}`;
   });
   const runs: StaveNote[][] = [];

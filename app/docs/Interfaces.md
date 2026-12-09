@@ -371,3 +371,41 @@ H0の約束（上の「Phase 3の境目」）の中身。波2（P2・T2）はこ
 - 単体：`test/unit/core/schedule.test.ts`（予定係、POC-06の時間計算と同じ・途中の変更・感度3種）・`test/unit/audio/player.test.ts`（偽の音源でAT-22）・`test/unit/core/transpose.test.ts`（POC-05と11フレーズ×15キーで一致・往復・感度）・`test/unit/backup/k1.test.ts`。
 - 画面：`test/e2e/phase3-p1.spec.ts`（速回しで間隔の誤差・再生開始）・`phase3-k1.spec.ts`（書き出し→戻す→クラウドまで、壊れたファイル、iPadの2回押し）。
 - CI（#53・#54）：画面の自動確認は3台に分けて同時に回し、WebKitは別の1台（下書きPRでは休み、レビュー可にしたときとmainで回る）。組み立ては全部通った後だけ。
+
+## Phase 3 波2で作ったもの（P2・T2）とE5で足したもの
+
+H0の約束と波1の中身の上に載る、練習タブの画面。Phase 4以降で練習タブに何かを足すときは、ここを入口にする。
+
+### 練習タブの状態（P2、T2と共有）
+
+- `practice/session.ts`（zustand）：`practiceSession`・`usePracticeSession`。開いているフレーズの `phraseId`・練習の設定 `settings`・一時移調した楽譜 `view`・タップで選んだ音 `picked`。書き換えは `setSettings`（端末に覚える）・`setView`・`pick(id | null)`。
+- `screens/practice/PracticeTab.tsx` は決めた例外として2か所だけ変えた：楽譜は `view ?? 正本` を描く、音のタップ（`pointerdown`）で `pick`。見るだけのまま（音は変えない）。
+
+### 再生の画面（P2、設計§2・§3）
+
+| 場所 | ファイル | 中身 |
+| --- | --- | --- |
+| 設定の中身 | `practice/settings.ts` | フレーズごとの「最後に使った設定」（`jpl.practice.v1`、直近500件）と既定の練習設定（`jpl.practiceDefaults.v1`）。壊れた値・範囲外は既定に直し、使えない端末でも投げない |
+| 設定→再生の読み替え | `practice/play.ts` | `playOptions(score, settings, 'practice' \| 'edit')`（編集タブはBPM・Swing・メトロノームだけ）・`loopRange`・`rangeFromSelection`（編集タブで選んだ区間→小節）・拍の単位の名前 |
+| 練習タブの再生の操作 | `screens/practice/PlayControls.tsx`・`fields.tsx`・`practice.css` | BPM・Even／Swing・メトロノーム・カウントイン・ループ。鳴らしたままの変更は `player.update`（次の小節の頭から）、カウントインは次の再生から、一時移調が変わったら止める |
+| 再生ボタン | `screens/practice/PlayButton.tsx` | 編集タブと練習タブで共通。`editor.togglePlay({ score, options })`（`state/editor.ts`、省略なら今までどおり） |
+| 既定の練習設定 | `screens/settings/PracticeDefaults.tsx` | 設定画面の欄 |
+
+### 移調の画面と保存（T2、設計§4.2〜4.5）
+
+| 場所 | ファイル | 中身 |
+| --- | --- | --- |
+| 画面を持たない計算 | `practice/transpose-view.ts` | 設定→練習タブの楽譜（常に正本から）、移調先のキー一覧（基準キーと同じ長短の15キー）、上書きのコマンド、一時の綴り直しの候補、知らせの文、別名保存（名前の候補「元の名前（B♭）」、メタデータ・タグ・参考音源を写す） |
+| 移調の欄 | `screens/practice/TransposeControls.tsx`・`transpose.css` | 基準キー（`score.setReferenceKey`）・移調先キー／半音／オクターブ・「元のキー」・綴り直し・上書き・別名保存→「開く」 |
+| 上書きのコマンド | `core/edit/handlers/t2.ts` | `score.transpose` の中身（`transposeScore` を呼ぶ。書けない移調は断る）。Undoできる |
+
+### E5で足したもの
+
+- 速さの表示：`?perf` の右下に「再生開始」（NFR-P07、音源の準備後の数字で比べる）と「移調」（NFR-P06）を出す（`screens/PerfMeter.tsx`。記録は波1・2の `perf.ts`）。
+- 音色の聴き比べ：URLの `?tone=all|release|dynamics|off` で音色の直しを切り替える（`audio/tone-flag.ts` の `toneFromUrl`、`App.tsx` から `TonePlayer` の既定 `tone` へ）。付けなければ `DEFAULT_TONE`（E5の聴き比べで「余韻＋強弱」に決めた）。再生の指定 `PlayOptions.tone` があればそちらが勝つ。
+- 再生位置の線（`screens/ScoreView.tsx` の `playhead`）に、いまのTickを `data-at` で付けた（画面テストAT-17が鳴っている音と照らすため）。
+
+### テスト（波2・E5で足したもの）
+
+- 単体：`test/unit/practice/`（設定の読み書き・500件・壊れた値・読み替え・区間、`t2.test.ts` の12キー・AT-32・綴り直し・上書き・別名保存）、`test/unit/audio/tone-flag.test.ts`。
+- 画面：`test/e2e/phase3-p2.spec.ts`・`phase3-t2.spec.ts`、受入の通し `phase3-acceptance.spec.ts`（作る→同期→移調→鳴らす→別名保存→書き出し→もう1台→バックアップ、AT-17・AT-29、速さ）。

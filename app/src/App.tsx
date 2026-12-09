@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { TonePlayer } from './audio/player';
+import { toneFromUrl } from './audio/tone-flag';
 import { buildInfo, dbLabel } from './build-info';
 import { go, parseRoute, useRoute, type Route } from './library/route';
 import { perfOn, recordPlayStart } from './perf';
@@ -35,6 +36,8 @@ export function App() {
       onStop: () => store.setState({ playing: false }),
       onLoading: (done, all) => store.setState({ message: done < all ? `音源を準備中… ${done}/${all}` : '' }),
       onFirstSound: recordPlayStart,
+      // E5：?tone=… で音色の直しを聴き比べる
+      tone: toneFromUrl(window.location.search + window.location.hash),
     });
     const store = createEditorStore({ store: phrases, player });
     return { store, player, phrases, b, demo };
