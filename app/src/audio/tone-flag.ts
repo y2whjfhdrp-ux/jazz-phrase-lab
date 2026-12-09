@@ -1,11 +1,11 @@
 // E5：音色の直し（余韻・強弱の揺れ、Phase 3設計§3.4）を聴き比べるための切り替え。
 // URLの最後に ?tone=all・?tone=release・?tone=dynamics・?tone=off を付けて開いたときだけ変わる（設定画面には出さない）。
 //   例：https://jpl-app.y2whjfhdrp.workers.dev/?tone=all
-// 付けていなければ DEFAULT_TONE（聴き比べの結果で決める）。
+// 付けていなければ DEFAULT_TONE（E5の聴き比べで「余韻＋強弱」に決めた）。?tone=off で手直しなしの音も聴ける。
 import type { ToneOptions } from './types';
 
-/** ふだんの音色（?tone を付けないとき） */
-export const DEFAULT_TONE: ToneOptions = { release: false, dynamics: false };
+/** ふだんの音色（?tone を付けないとき）。E5の聴き比べで「余韻＋強弱」に決めた（2026-12-09 守谷さん） */
+export const DEFAULT_TONE: ToneOptions = { release: true, dynamics: true };
 
 const CHOICES: Record<string, ToneOptions> = {
   all: { release: true, dynamics: true },

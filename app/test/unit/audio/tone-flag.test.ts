@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_TONE, toneFromUrl } from '../../../src/audio/tone-flag';
 
 describe('toneFromUrl（?tone の読み取り）', () => {
+  it('ふだんの音は「余韻＋強弱」（E5の聴き比べで決めた）', () => {
+    expect(DEFAULT_TONE).toEqual({ release: true, dynamics: true });
+  });
   it('付いていなければ既定（DEFAULT_TONE）', () => {
     expect(toneFromUrl('')).toEqual(DEFAULT_TONE);
     expect(toneFromUrl('?perf')).toEqual(DEFAULT_TONE);

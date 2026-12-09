@@ -402,7 +402,7 @@ H0の約束と波1の中身の上に載る、練習タブの画面。Phase 4以�
 ### E5で足したもの
 
 - 速さの表示：`?perf` の右下に「再生開始」（NFR-P07、音源の準備後の数字で比べる）と「移調」（NFR-P06）を出す（`screens/PerfMeter.tsx`。記録は波1・2の `perf.ts`）。
-- 音色の聴き比べ：URLの `?tone=all|release|dynamics|off` で音色の直しを切り替える（`audio/tone-flag.ts` の `toneFromUrl`、`App.tsx` から `TonePlayer` の既定 `tone` へ）。付けなければ `DEFAULT_TONE`。再生の指定 `PlayOptions.tone` があればそちらが勝つ。
+- 音色の聴き比べ：URLの `?tone=all|release|dynamics|off` で音色の直しを切り替える（`audio/tone-flag.ts` の `toneFromUrl`、`App.tsx` から `TonePlayer` の既定 `tone` へ）。付けなければ `DEFAULT_TONE`（E5の聴き比べで「余韻＋強弱」に決めた）。再生の指定 `PlayOptions.tone` があればそちらが勝つ。
 - 再生位置の線（`screens/ScoreView.tsx` の `playhead`）に、いまのTickを `data-at` で付けた（画面テストAT-17が鳴っている音と照らすため）。
 
 ### テスト（波2・E5で足したもの）

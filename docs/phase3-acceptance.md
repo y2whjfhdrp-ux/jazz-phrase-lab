@@ -47,7 +47,7 @@ URLの最後に `?perf` を付けて開いたときだけ、画面の右下に�
 
 音の「機械っぽさ」を減らす手直し（余韻・強弱の揺れ）は、P1で作り、既定はオフのままにしてありました。E5では、URLの最後に `?tone=off`・`?tone=release`・`?tone=dynamics`・`?tone=all` を付けたときだけ切り替わるようにし（`app/src/audio/tone-flag.ts`）、手順書2章で聴き比べてもらいます。選んだものをふだんの音（`DEFAULT_TONE`）にします。
 
-- 結果：（実機待ち）
+- 結果：守谷さんがiPadで4つを聴き比べ、**2-4（余韻＋強弱）**をふだんの音に選んだ（2026-12-09）。`DEFAULT_TONE` を `{ release: true, dynamics: true }` にした。`?tone=off` を付ければ、手直しなしの音も聴ける
 
 ## E5で分かったこと
 
