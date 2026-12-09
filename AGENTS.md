@@ -4,8 +4,8 @@ AI（Claude・ChatGPTなど）が作業を始める前に読む正本。`CLAUDE.
 
 ## 今の段階（2026年12月）
 
-- Phase 0（POC）は終了、Phase 1（楽譜エディター）・Phase 2（ライブラリ・クラウド同期・MusicXML）は受入合格（`docs/phase1-acceptance.md`・`docs/phase2-acceptance.md`）。
-- いまは Phase 3（基本再生・移調、MVPの締め）を `docs/phase3-design.md` の波分けで進めている。
+- Phase 0（POC）は終了、Phase 1（楽譜エディター）・Phase 2（ライブラリ・クラウド同期・MusicXML）・Phase 3（基本再生・移調）は受入合格（`docs/phase1-acceptance.md`〜`docs/phase3-acceptance.md`）。2026年12月9日にMVP（Phase 0〜3）がそろい、本番に公開済み。
+- いまは Phase 4（デザインの見直し）を `docs/phase4-design.md` の波分けで進めている。要件§11でPhase 4に置いていたアナライズは後に回した（2026年12月9日の合意）。
 - 本体は `app/`。`poc-*/` は過去の検証の記録なので、読むだけにして直さない。本体の作業では参考に必要なときだけ開く。
 - 進み具合と実績時間は `docs/progress.md`、部品の境目と差し込み口は `app/docs/Interfaces.md`。
 - `docs/claude-handoff.md` は Phase 0 の引継ぎで、今の現在地ではない。
@@ -16,7 +16,7 @@ AI（Claude・ChatGPTなど）が作業を始める前に読む正本。`CLAUDE.
 - 作業は1件ずつ「方針を説明 → 利用者の了解 → 実装とテスト → PCの自動確認 → iPadでしか分からない項目だけ利用者に頼む → PR」の順。ファイルを変える前に、何をなぜ変えるかを説明して了解を取る。
 - テストを先に書く。テストを弱める・飛ばす・消すことで緑にしない。
 - 作業が終わったら `docs/progress.md` の「実績時間」の表に1行足す。ただし並行して進めている作業（同じ波の別スレッド）は `docs/progress.md` と `app/docs/Interfaces.md` を触らず、波の最後に1本のPRでまとめて記録する。
-- 見た目のデザイン（色・余白・アイコン）はMVPの前後にまとめて検討する。それまでは使いやすさに関わる直しだけにする。
+- 見た目のデザイン（色・余白・アイコン）はPhase 4でまとめて見直す（`docs/phase4-design.md`）。決まりができたら（V1・V2）、後の画面もその決まり（`app/docs/Design.md`）に沿って作る。
 
 ## GitHub とマージ
 
