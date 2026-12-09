@@ -18,7 +18,7 @@
 | Playwright | ブラウザーを自動で動かす画面のテスト（`test/e2e/`）。PC幅・iPad横・iPad縦の3つで回す |
 | Wrangler | Cloudflareに公開する（GitHub Actionsから使う） |
 
-部品の版は `package.json` に固定している。Phase 1の途中では足さない（設計文書§6.4）。
+部品の版は `package.json` に固定している。部品を足すのは、設計文書で決めた作業だけ（Phase 4ではV2のアイコン集）。
 
 ## 動かし方（Node.js 22。版はリポジトリ直下の `.nvmrc`）
 
@@ -38,10 +38,11 @@ npm run check      # 型の検査 → Vitest → 組み立て → Playwright を
 | `npm run test:sql` | 本番のSQLの検証（手元のPostgreSQLが要る。`DATABASE_URL` で場所を渡す） |
 | `npm run test:sync` | 同期の乱数試験（2台・500通り。同じくPostgreSQLが要る） |
 | `npm run test:musescore` | 書き出したMusicXMLをMuseScore 3で開けるか（MuseScore 3が要る） |
+| `npm run shots` | 全画面の写真を撮る（Phase 4の見た目の見張り。先に `npm run build` が必要）。PC・iPad横・iPad縦 × ライト・ダークで `shots/` に保存。CIでは回さない |
 
 ## 公開
 
-PRを出すとGitHub Actionsが全部のテストを回し、通ればCloudflareに試し版を出してPRにURLを書く。mainに入ると本番 `https://jpl-app.y2whjfhdrp.workers.dev` を更新する。初回の設定は [docs/Deploy_Setup.md](docs/Deploy_Setup.md)。
+PRを出すとGitHub Actionsがテストを回し、通ればCloudflareに試し版を出してPRにURLを書く（下書きの間は画面の自動確認を休み、レビュー可にすると回る）。mainに入ると、checks（型・Vitest・SQL・同期・MuseScore）が通った後に本番 `https://jpl-app.y2whjfhdrp.workers.dev` を更新する。画面の自動確認はPRで済ませているのでmainでは回さない（マージの直前にPRへmainの最新を取り込むルール、`AGENTS.md`）。初回の設定は [docs/Deploy_Setup.md](docs/Deploy_Setup.md)。
 
 ## フォルダー
 
@@ -56,6 +57,7 @@ src/          画面とロジック（設計文書§4.1）
 public/       そのまま配るファイル（_headers：iPadのキャッシュ対策、samples/：ピアノ音源）
 test/unit/    Vitest
 test/e2e/     Playwright
+test/visual/  全画面の写真を撮る道具（npm run shots。e2eとは別で、CIでは回さない）
 test/fixtures/scores/  POC-04の譜例（共通の検証データ）
 docs/         この app/ 用の手順書。部品の境目は docs/Interfaces.md
 ```

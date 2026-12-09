@@ -4,9 +4,12 @@
 # - GitHubの使用分数の節約のため（2026-12-09 守谷さん了解）：
 #   下書き（Draft）のPRへのpush … checks と試し版の公開だけ（画面の自動確認は休み）
 #   「レビュー可（Ready for review）」に切り替えた時 … 画面の自動確認（e2eの3台とWebKit）だけを1回（checks は下書きの時に済んでいる）
-#   下書きでないPRへのpush と main … 全部
-#   マージの了解を頼む前に必ずレビュー可にして、画面の自動確認の緑を確かめる（AGENTS.md）
-# - mainに入るたび：全部のテスト（WebKitも）のあと、本番（https://jpl-app.<アカウント>.workers.dev）に公開する
+#   下書きでないPRへのpush … 全部
+#   mainへのpush（マージ） … checks と本番の公開だけ（画面の自動確認は休み。Phase 4 W0、2026-12-09 守谷さん了解）
+#   手で動かした時（workflow_dispatch） … 全部
+#   マージの了解を頼む前に必ずレビュー可にして、PRがmainの最新を取り込んでいることと、画面の自動確認の緑を確かめる（AGENTS.md）。
+#   こうするとPRで確かめた中身とmainに入る中身が同じになるので、mainで画面の自動確認をもう一度回さない（1回のマージで約29分の節約）
+# - mainに入るたび：checks が通ったあと、本番（https://jpl-app.<アカウント>.workers.dev）に公開する
 # Cloudflareの鍵（CLOUDFLARE_API_TOKEN・CLOUDFLARE_ACCOUNT_ID）が未登録なら、公開だけ飛ばす
 # Phase 3 H0：つながるSupabaseは組み立てのときに決まる（app/src/auth/db-target.ts）。
 #   自動テストとPRの試し版は「試し用」、本番に公開する組み立てだけ JPL_DB=prod で「本番」。
@@ -87,8 +90,10 @@ jobs:
   # 台数を変えるときは、下の shard の並びと --shard の分母の両方を直す
   e2e:
     name: e2e（${{ matrix.shard }}/3）
-    # 下書きのPRでは回さない（レビュー可に切り替えた時・その後のpush・main で回す）
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    # 下書きのPRとmainへのpushでは回さない（レビュー可に切り替えた時・その後のpush・手で動かした時に回す）
+    if: >-
+      github.event_name != 'push'
+      && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -153,10 +158,12 @@ jobs:
           retention-days: 14
 
   # 画面の自動確認（Playwright）のWebKitの分（Safariのエンジン、iPad横の大きさ）。
-  # e2e の3台と同じく、下書きのPRでは回さない。レビュー可のPR（切り替えた時・その後のpush）と main では必ず回す
+  # e2e の3台と同じく、下書きのPRとmainへのpushでは回さない。レビュー可のPR（切り替えた時・その後のpush）と手で動かした時は必ず回す
   e2e-webkit:
     name: e2e（WebKit）
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    if: >-
+      github.event_name != 'push'
+      && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # 手元のPostgreSQL（Supabaseの代わり）。画面の自動確認の「偽のクラウド」が使う（Phase 2 F1）。機械ごとに1つずつ持つ
@@ -218,8 +225,9 @@ jobs:
 
   # 公開するファイルの組み立て。checks・e2e の3台・e2e-webkit が全部通った後にだけ動く
   # （1つでも失敗・時間切れなら、ここも deploy も動かない＝公開されない）。
-  # 「休み」でもよいのはPRだけ：下書きでは画面の自動確認が休み、レビュー可に切り替えた時は checks が休み（下書きの時に済み）。
-  # mainでは全部が通っていないと組み立てない。
+  # 「休み」でもよいもの：PRの下書きでは画面の自動確認、レビュー可に切り替えた時は checks（下書きの時に済み）、
+  # mainへのpushでは画面の自動確認（PRで済み）。checks はmainでも必ず通っていないと組み立てない。
+  # 手で動かした時（workflow_dispatch）は全部が通っていないと組み立てない。
   # PRは試し用のSupabase、mainは本番のSupabase。テストはここでは回さないので、テストが本番のSupabaseを触ることはない
   build:
     needs: [checks, e2e, e2e-webkit]
@@ -228,9 +236,9 @@ jobs:
       && (needs.checks.result == 'success'
           || (needs.checks.result == 'skipped' && github.event_name == 'pull_request'))
       && (needs.e2e.result == 'success'
-          || (needs.e2e.result == 'skipped' && github.event_name == 'pull_request'))
+          || (needs.e2e.result == 'skipped' && github.event_name != 'workflow_dispatch'))
       && (needs.e2e-webkit.result == 'success'
-          || (needs.e2e-webkit.result == 'skipped' && github.event_name == 'pull_request'))
+          || (needs.e2e-webkit.result == 'skipped' && github.event_name != 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
