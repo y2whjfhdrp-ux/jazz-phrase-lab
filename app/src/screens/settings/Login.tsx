@@ -8,6 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import { CHECK_TEXT, checkCloud, LOGIN_ERROR_KEY, signInWithGoogle } from '../../auth/auth';
 import { SUPABASE } from '../../auth/config';
+import { Icon } from '../../ui/Icon';
 import './settings.css';
 
 type Reason = 'not-allowed' | 'offline' | 'unreachable' | 'paused' | 'google' | 'start';
@@ -75,8 +76,9 @@ export function Login({ sb, user }: { sb: SupabaseClient; user: string | null })
     <main className="library login" data-testid="screen-login">
       <header className="topbar">
         {user && (
-          <a className="back" href="#/" data-testid="back">
-            ← 一覧
+          <a className="back link-button" href="#/" data-testid="back">
+            <Icon name="back" />
+            一覧
           </a>
         )}
         <h1 className="title">Jazz Phrase Lab</h1>
@@ -99,6 +101,7 @@ export function Login({ sb, user }: { sb: SupabaseClient; user: string | null })
           )}
           <p>
             <button type="button" className="primary" data-testid="login-google" disabled={busy !== ''} onClick={() => void login()}>
+              <Icon name="login" />
               {label}
             </button>
           </p>

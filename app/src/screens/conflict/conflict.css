@@ -1,47 +1,87 @@
-/* G2 競合の見比べ。見た目の作り込みはMVP前後にまとめて行うので、並べ方と押しやすさだけ */
+/* G2 競合の見比べ。デザインの決まり（app/docs/Design.md）に沿う（V3）。
+   この画面は一覧（.library）の外なので、ボタンの形もここで決まりどおりに書く */
 .conflict {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: var(--space-3);
+  padding: var(--space-3);
 }
 .conflict-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: var(--space-2) var(--space-4);
 }
 .conflict-head h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--font-xl);
 }
-.conflict button {
-  min-height: 44px;
-  min-width: 44px;
-  font-size: 16px;
+.conflict p {
+  margin: 0;
 }
-.conflict-diff p {
-  margin: 0 0 8px;
+.conflict .conflict-measures {
+  margin-bottom: var(--space-2);
+}
+/* 共通のボタン（Design.md §5）：線で囲む形・44px以上・アイコンと文字を横に並べる */
+.conflict button,
+.conflict-banner button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-button);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: var(--font-sm);
+}
+.conflict button:disabled {
+  opacity: 0.45;
+}
+.conflict-none,
+.conflict-measures {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.conflict-measures {
   padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  display: inline-block;
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  color: var(--color-warning);
+  font-weight: 600;
+}
+.conflict-diff {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .conflict-fields {
   border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: var(--font-sm);
 }
 .conflict-fields th,
 .conflict-fields td {
-  border: 1px solid var(--line);
-  padding: 4px 8px;
+  border: 1px solid var(--color-line);
+  padding: 6px 10px;
   text-align: left;
   vertical-align: top;
+}
+.conflict-fields thead th {
+  color: var(--color-muted);
+  font-size: var(--font-xs);
+  font-weight: 600;
 }
 /* iPad縦・狭い画面は上下、横長の広い画面（PC・iPad横）は左右 */
 .conflict-pair {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: var(--space-4);
 }
 @media (min-width: 900px) and (orientation: landscape) {
   .conflict-pair {
@@ -53,30 +93,39 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
-}
-.conflict-side h2,
-.conflict-side p {
-  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background: var(--color-surface);
 }
 .conflict-side h2 {
-  font-size: 17px;
+  margin: 0;
+  font-size: var(--font-md);
 }
 .conflict-when {
-  opacity: 0.8;
-  font-size: 14px;
+  color: var(--color-muted);
+  font-size: var(--font-xs);
 }
 .conflict-score {
   overflow-x: auto;
   min-height: 80px;
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
 }
 .conflict-side .keep {
   align-self: flex-start;
   min-width: 160px;
 }
-.conflict-banner button {
-  margin-left: 8px;
-  min-height: 44px;
+/* 編集画面の上に出る競合の帯（部品は screens/phrase/ConflictBanner.tsx）：注意の色の線で囲む */
+.conflict-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-warning);
 }

@@ -9,6 +9,7 @@ import type { BackupFile, BackupReadError, RestorePlan } from '../../backup/form
 import { backupFileName } from '../../backup/format';
 import { applyRestore, planRestore, readBackup, type RestoreDone } from '../../backup/restore';
 import { buildInfo } from '../../build-info';
+import { Icon } from '../../ui/Icon';
 import { download, useShareSheet } from '../../io/save-file';
 import type { LocalInternals, Raw } from '../../storage/local';
 import type { PhraseStore } from '../../storage/types';
@@ -178,14 +179,17 @@ export function Backup({ store }: { store: PhraseStore }) {
       </p>
       <div className="choices">
         <button type="button" data-testid="backup-export" disabled={busy !== ''} onClick={() => void startExport()}>
+          <Icon name="export" />
           {busy === 'export' ? '用意しています…' : '書き出す'}
         </button>
         {ready && (
           <button type="button" data-testid="backup-save" onClick={() => save(ready.file, ready.conflicts)}>
+            <Icon name="save" />
             ファイルに保存（{ready.file.name}）
           </button>
         )}
         <button type="button" data-testid="backup-restore" disabled={busy !== ''} onClick={() => input.current?.click()}>
+          <Icon name="upload" />
           {busy === 'read' ? '読んでいます…' : 'ファイルから戻す'}
         </button>
         <input
@@ -239,6 +243,7 @@ export function Backup({ store }: { store: PhraseStore }) {
           <p className="status">今あるフレーズは上書きしません。戻したフレーズはほかの端末にも同期されます。</p>
           <div className="choices">
             <button type="button" data-testid="backup-apply" disabled={busy !== '' || willWrite === 0} onClick={() => void restore()}>
+              <Icon name="restore" />
               {busy === 'restore' ? '戻しています…' : willWrite === 0 ? '戻すものはありません' : `${willWrite}件を戻す`}
             </button>
             <button type="button" data-testid="backup-cancel" disabled={busy === 'restore'} onClick={() => setPending(null)}>

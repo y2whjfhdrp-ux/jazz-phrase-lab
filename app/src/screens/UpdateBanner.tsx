@@ -3,6 +3,7 @@
 // 再読み込みの前に、編集中のフレーズを保存する（onReload）。
 import { useEffect, useState } from 'react';
 import { checkForUpdate, onUpdate, updateAvailable } from '../sync/app-version';
+import { Icon } from '../ui/Icon';
 import './update-banner.css';
 
 export function UpdateBanner({ onReload }: { onReload: () => Promise<void> }) {
@@ -22,8 +23,10 @@ export function UpdateBanner({ onReload }: { onReload: () => Promise<void> }) {
   if (!shown || later) return null;
   return (
     <div className="update-banner" role="status" data-testid="update-banner">
+      <Icon name="info" size={20} />
       <span>新しい版のアプリがあります。再読み込みすると更新されます（編集中のフレーズは保存してから読み込みます）。</span>
       <button type="button" data-testid="update-reload" onClick={() => void onReload().finally(() => location.reload())}>
+        <Icon name="refresh" />
         再読み込み
       </button>
       <button type="button" data-testid="update-later" onClick={() => setLater(true)}>

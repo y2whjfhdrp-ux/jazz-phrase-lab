@@ -16,6 +16,7 @@ import {
   type Query,
   type SortKey,
 } from '../../library/search';
+import { Icon } from '../../ui/Icon';
 import './search-box.css';
 
 export interface SearchBoxProps {
@@ -103,6 +104,7 @@ export function SearchBox({ items, onFilter }: SearchBoxProps) {
           onChange={(e) => setQ((x) => ({ ...x, text: e.target.value }))}
         />
         <button type="button" data-testid="filter-toggle" aria-expanded={showFilters} onClick={() => setShowFilters((s) => !s)}>
+          <Icon name="filter" />
           絞り込み{chosen > 0 ? `（${chosen}）` : ''}
         </button>
         <label className="sort">

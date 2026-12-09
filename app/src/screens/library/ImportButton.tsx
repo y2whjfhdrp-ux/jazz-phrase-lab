@@ -5,6 +5,7 @@
 import { useRef, useState } from 'react';
 import { ACCEPT, importMusicXml, saveImported, type ImportWarning } from '../../io/musicxml/import';
 import type { PhraseStore } from '../../storage/types';
+import { Icon } from '../../ui/Icon';
 import './import-button.css';
 
 export interface ImportButtonProps {
@@ -50,6 +51,7 @@ export function ImportButton({ store, onOpen, onMessage }: ImportButtonProps) {
   return (
     <>
       <button type="button" data-testid="library-import" disabled={busy} onClick={() => input.current?.click()}>
+        <Icon name="import" />
         {busy ? '読み込み中…' : 'MusicXMLを読み込む'}
       </button>
       <input

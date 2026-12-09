@@ -4,6 +4,7 @@
 // 楽譜のプレビューは出さない（軽く表示するため。名前と日時で十分見分けられる）。
 import { useCallback, useEffect, useState } from 'react';
 import type { PhraseHead, PhraseStore } from '../../storage/types';
+import { Icon } from '../../ui/Icon';
 import './settings.css';
 
 const when = (iso: string) =>
@@ -37,8 +38,9 @@ export function Trash({ store }: { store: PhraseStore }) {
   return (
     <main className="library trash" data-testid="screen-trash">
       <header className="topbar">
-        <a className="back" href="#/" data-testid="back">
-          ← 一覧
+        <a className="back link-button" href="#/" data-testid="back">
+          <Icon name="back" />
+          一覧
         </a>
         <h1 className="title">ゴミ箱</h1>
       </header>
@@ -72,6 +74,7 @@ export function Trash({ store }: { store: PhraseStore }) {
                 {h.readOnly && <span className="trash-when">新しい版のアプリで保存されたので、ここでは戻せません（アプリを更新してください）</span>}
               </span>
               <button type="button" data-testid="trash-restore" disabled={busy !== null || h.readOnly} onClick={() => void restore(h)}>
+                <Icon name="restore" />
                 {busy === h.id ? '戻しています…' : '戻す'}
               </button>
             </li>

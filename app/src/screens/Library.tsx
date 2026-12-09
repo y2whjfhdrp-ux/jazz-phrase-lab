@@ -1,6 +1,6 @@
 // 簡易ライブラリ（D1）。フレーズの一覧（新しい順）・新規作成・開く・複製・削除。
 // Phase 2：検索欄（L2）・読込ボタン（X1）・一覧（L1）は screens/library/ の別ファイルに分けた（各作業は自分のファイルだけを書く）。
-// 見た目の作り込みはMVP前後にまとめて検討する。
+// 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
 import { useCallback, useEffect, useState } from 'react';
 import { METERS, MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
 import { DEFAULT_NEW, createPhrase, duplicatePhrase, listPhrases, type LibraryItem, type NewPhraseOptions } from '../library/phrases';
@@ -9,6 +9,7 @@ import { ImportButton } from './library/ImportButton';
 import { PhraseList } from './library/PhraseList';
 import { SearchBox } from './library/SearchBox';
 import { LibraryLinks } from './settings/LibraryLinks';
+import { Icon } from '../ui/Icon';
 import { KEY_LABELS, lenLabel, pickupChoices } from './MeasureTools';
 
 export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: string): void }) {
@@ -45,7 +46,8 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
       <header className="topbar">
         <h1 className="title">フレーズ</h1>
         <button type="button" className="primary" data-testid="library-new" onClick={() => setCreating(true)} disabled={creating}>
-          ＋ 新規作成
+          <Icon name="plus" />
+          新規作成
         </button>
         <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
         <LibraryLinks store={store} />
@@ -76,7 +78,7 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
         <p className="status">読み込み中…</p>
       ) : items.length === 0 ? (
         <p className="empty" data-testid="library-empty">
-          まだフレーズがありません。「＋ 新規作成」から始めましょう。
+          まだフレーズがありません。「新規作成」から始めましょう。
         </p>
       ) : (
         <PhraseList

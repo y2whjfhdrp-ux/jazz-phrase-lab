@@ -2,8 +2,8 @@
 // - 一覧は要約（heads）だけで作る。楽譜は、画面に見えている行のプレビューを描くときだけ読む（レビュー指摘4）。
 // - 5,000件でも、画面に見えている行（と上下に少し）だけを作る（遅延描画。行の高さはそろえる）。
 // - 各行に楽譜の小さなプレビュー（先頭の2〜4小節・一段）。描いた絵は「id＋更新日時」で覚え、変わらなければ描き直さない。
-// - 同期の状態は「↑ 送信待ち」「⚠ 競合あり」「🔒 読むだけ」だけを出す（同期済みは出さない：2026-12-07 了解済みの判断点3）。
-// 見た目の作り込み（色・余白・アイコン）はMVP前後にまとめて検討する。
+// - 同期の状態は「送信待ち」「競合あり」「読むだけ」だけを、アイコン＋文字で出す（同期済みは出さない：2026-12-07 了解済みの判断点3）。
+// 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { headOfScore, previewKey, previewMeasures, PreviewCache } from '../../library/preview';
 import type { LibraryItem } from '../../library/phrases';
@@ -11,7 +11,9 @@ import { visibleRange, type Range } from '../../library/virtual';
 import { recordList } from '../../perf';
 import { renderScore } from '../../render/score-render';
 import type { PhraseStore } from '../../storage/types';
+import { Icon, type IconName } from '../../ui/Icon';
 import { useTheme } from '../view-settings';
+import './phrase-list.css';
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -21,7 +23,8 @@ export const ROW_HEIGHT = 96;
 /** プレビューに使う幅の割合（行の幅に対して。CSSの .phrase-list .preview と合わせる） */
 const PREVIEW_SHARE = 0.5;
 
-const SYNC_LABEL = { pending: '↑ 送信待ち', conflict: '⚠ 競合あり' } as const;
+const SYNC_LABEL = { pending: '送信待ち', conflict: '競合あり' } as const;
+const SYNC_ICON: Record<keyof typeof SYNC_LABEL, IconName> = { pending: 'sync-pending', conflict: 'warning' };
 
 export interface PhraseListProps {
   items: LibraryItem[];
@@ -110,6 +113,7 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
                   )}
                   {sync && (
                     <span className={`sync sync-${sync}`} data-testid="phrase-sync">
+                      <Icon name={SYNC_ICON[sync]} size={14} />
                       {SYNC_LABEL[sync]}
                     </span>
                   )}
@@ -117,7 +121,8 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
                 {it.problem && <span className="problem">{it.problem}</span>}
                 {it.readOnly && (
                   <span className="problem" data-testid="phrase-readonly">
-                    🔒 読むだけ（アプリを更新してください）
+                    <Icon name="info" size={14} />
+                    読むだけ（アプリを更新してください）
                   </span>
                 )}
               </span>
@@ -125,6 +130,7 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
             </button>
             {!it.problem && !it.readOnly && (
               <button type="button" data-testid="phrase-duplicate" onClick={() => onDuplicate(it)}>
+                <Icon name="copy" />
                 複製
               </button>
             )}
@@ -139,6 +145,7 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
                     onTrash(it);
                   }}
                 >
+                  <Icon name="trash" />
                   ゴミ箱に入れる
                 </button>
                 <button type="button" data-testid="phrase-delete-cancel" onClick={() => setConfirming(null)}>
@@ -147,6 +154,7 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
               </>
             ) : (
               <button type="button" data-testid="phrase-delete" onClick={() => setConfirming(it.id)}>
+                <Icon name="trash" />
                 ゴミ箱へ
               </button>
             )}

@@ -11,6 +11,7 @@ import { renderScore } from '../../render/score-render';
 import type { ConflictVersion, Phrase, PhraseStore } from '../../storage/types';
 import { useTheme } from '../view-settings';
 import { differentFields, differentMeasures } from './diff';
+import { Icon } from '../../ui/Icon';
 import './conflict.css';
 
 const when = (iso: string) =>
@@ -77,7 +78,8 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
       <div className="conflict" data-testid="screen-conflict">
         <p>このフレーズは見つかりません。</p>
         <button type="button" data-testid="back" onClick={() => go({ name: 'library' })}>
-          ← 一覧
+          <Icon name="back" />
+          一覧
         </button>
       </div>
     );
@@ -86,8 +88,12 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
   if (!v)
     return (
       <div className="conflict" data-testid="screen-conflict">
-        <p data-testid="conflict-none">✓ このフレーズの競合はもうありません。</p>
+        <p className="conflict-none" data-testid="conflict-none">
+          <Icon name="check" />
+          このフレーズの競合はもうありません。
+        </p>
         <button type="button" data-testid="conflict-back" onClick={back}>
+          <Icon name="back" />
           フレーズに戻る
         </button>
       </div>
@@ -116,7 +122,8 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
     <div className="conflict" data-testid="screen-conflict" data-phrase-id={id}>
       <header className="conflict-head">
         <button type="button" data-testid="conflict-back" onClick={back}>
-          ← フレーズに戻る
+          <Icon name="back" />
+          フレーズに戻る
         </button>
         <h1>競合の見比べ</h1>
         {data.versions.length > 1 && <span data-testid="conflict-count">古い順に 1 / {data.versions.length} 件目</span>}
@@ -124,7 +131,10 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
       <p>同じフレーズを2つの端末で直したので、2つの版ができました。残す方を選んでください。選ばなかった版もクラウドに残ります。</p>
 
       <div className="conflict-diff" data-testid="conflict-diff">
-        <p data-testid="conflict-measures">{measures.length ? `違う小節：${measures.join('・')}` : '楽譜は同じです'}</p>
+        <p className="conflict-measures" data-testid="conflict-measures">
+          <Icon name="conflict" />
+          {measures.length ? `違う小節：${measures.join('・')}` : '楽譜は同じです'}
+        </p>
         {fields.length > 0 && (
           <table className="conflict-fields" data-testid="conflict-fields">
             <thead>
@@ -163,6 +173,7 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
           </p>
           <ScoreImage score={cur.score} testId="conflict-score-current" />
           <button type="button" className="keep" data-testid="keep-current" disabled={busy} onClick={() => void keep('current')}>
+            <Icon name="check" />
             こちらを残す
           </button>
         </section>
@@ -175,6 +186,7 @@ export function Conflict({ id, phrases }: { id: string; phrases: PhraseStore }) 
           </p>
           <ScoreImage score={v.score} testId="conflict-score-other" />
           <button type="button" className="keep" data-testid="keep-other" disabled={busy} onClick={() => void keep('other')}>
+            <Icon name="check" />
             こちらを残す
           </button>
         </section>
