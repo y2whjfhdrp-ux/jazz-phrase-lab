@@ -159,3 +159,4 @@ vite.config.ts.timestamp-*
 # app/ のテスト結果（Playwright）
 app/test-results/
 app/playwright-report/
+app/shots/
