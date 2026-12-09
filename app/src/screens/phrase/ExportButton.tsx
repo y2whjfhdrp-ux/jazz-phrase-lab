@@ -7,6 +7,7 @@ import { useStore } from 'zustand';
 import { exportMusicXml, type ExportFormat } from '../../io/musicxml/export';
 import { download, useShareSheet } from '../../io/save-file';
 import type { SlotProps } from './slots';
+import { Icon } from '../../ui/Icon';
 import './export-button.css';
 
 const CHOICES: { format: ExportFormat; label: string; note: string }[] = [
@@ -50,6 +51,7 @@ export function ExportButton({ editor }: SlotProps) {
   return (
     <span className="export-box">
       <button type="button" data-testid="export" aria-expanded={open} onClick={() => { setOpen(!open); setMessage(''); }}>
+        <Icon name="export" />
         書き出し
       </button>
       {open && (

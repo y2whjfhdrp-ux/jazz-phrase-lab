@@ -85,6 +85,15 @@ export const touchInput: InputSource = {
       const spot = hits && p ? spotAt(hits, ctx.score(), p.x, p.y, ctx.duration(), ctx.mode(), frames, cursor) : undefined;
       const res = gesture.down(e.pointerId, e.clientX, e.clientY, performance.now(), spot);
       handle(res, hits);
+      // V4⑤：マウスは押した要素が離すまで受け取る（pointer capture）。楽譜の外で離しても up が届き、拡大鏡が残らない。
+      // 指は、ブラウザーが最初からこの形で送るので要らない
+      if (res.kind === 'show' && e.pointerType === 'mouse') {
+        try {
+          target.setPointerCapture(e.pointerId);
+        } catch {
+          // 押している間に要素が消えたときなど。取れなくても入力は続けられる
+        }
+      }
       if (res.kind === 'show') {
         timer = setTimeout(() => handle(gesture.hold(), ctx.hits()), TOUCH.tapMs);
       }

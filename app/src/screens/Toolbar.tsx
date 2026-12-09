@@ -1,7 +1,9 @@
 // E1 入力ツールバー（設計文書§3の表「入力ツールバー」）。POC-03のボタン構成：
-//   入力／選択 ｜ 上書き／挿入 ｜ 音価・付点 ｜ 休符・削除 ｜ ▲▼・♯♭♮・綴り ｜ タイ・三連 ｜（右端）表示の切り替え
+//   入力／選択 ｜ 上書き／挿入 ｜ 音価・付点 ｜ 休符・削除 ｜ 半音上下・♯♭♮・綴り ｜ タイ・三連 ｜（右端）表示の切り替え
+// V4：切り替え（radiogroup）はつながった形（segmented）、まとまりの間に区切り線（edit-tab.css）。
 // ボタンは編集コマンドを1つ出すだけ。中身は toolbar-actions.ts、処理は core/edit（A1・A2）。
 // 小節（A3）・コード（A4）・区間とUndo（A5）の操作は、右パネル／下のシートと上のバーに置く。
+import type { ReactNode } from 'react';
 import type { InputAction, InputContext } from '../input/types';
 import type { EditorState } from '../state/editor';
 import {
@@ -15,6 +17,7 @@ import {
   tieAction,
   tripletAction,
 } from './toolbar-actions';
+import { Icon } from '../ui/Icon';
 import { ViewControls } from './ViewControls';
 import type { ViewSettings } from './view-settings';
 
@@ -46,7 +49,7 @@ export function Toolbar({ s, ctx, tool, setTool, setMode, view, setView }: Props
   const dotted = !DURATIONS.some((d) => d.len === s.duration);
   const plain = dotted ? (s.duration * 2) / 3 : s.duration;
 
-  const btn = (id: string, label: string, title: string, onClick: () => void, extra: Record<string, unknown> = {}) => (
+  const btn = (id: string, label: ReactNode, title: string, onClick: () => void, extra: Record<string, unknown> = {}) => (
     <button type="button" data-testid={id} title={title} onClick={onClick} {...extra}>
       {label}
     </button>
@@ -54,21 +57,21 @@ export function Toolbar({ s, ctx, tool, setTool, setMode, view, setView }: Props
 
   return (
     <section className="toolbar" aria-label="入力" data-testid="toolbar">
-      <div className="group" role="radiogroup" aria-label="入力か選択か">
+      <div className="group segmented" role="radiogroup" aria-label="入力か選択か">
         {(['input', 'select'] as const).map((t) => (
           <button key={t} type="button" role="radio" data-testid={`tool-${t}`} aria-checked={tool === t} onClick={() => setTool(t)}>
             {t === 'input' ? '入力' : '選択'}
           </button>
         ))}
       </div>
-      <div className="group" role="radiogroup" aria-label="上書きか挿入か">
+      <div className="group segmented" role="radiogroup" aria-label="上書きか挿入か">
         {(['overwrite', 'insert'] as const).map((m) => (
           <button key={m} type="button" role="radio" data-testid={`mode-${m}`} aria-checked={s.mode === m} onClick={() => setMode(m)}>
             {m === 'overwrite' ? '上書き' : '挿入'}
           </button>
         ))}
       </div>
-      <div className="group" role="radiogroup" aria-label="音価">
+      <div className="group segmented" role="radiogroup" aria-label="音価">
         {DURATIONS.map((d) => (
           <button
             key={d.len}
@@ -89,8 +92,8 @@ export function Toolbar({ s, ctx, tool, setTool, setMode, view, setView }: Props
         {btn('delete', '削除', 'Delete', () => send(deleteAction(ctx)))}
       </div>
       <div className="group" aria-label="音の高さ">
-        {btn('shift-up', '▲', '半音上げ（↑）', () => send(shiftAction(ctx, 1)))}
-        {btn('shift-down', '▼', '半音下げ（↓）', () => send(shiftAction(ctx, -1)))}
+        {btn('shift-up', <Icon name="up" />, '半音上げ（↑）', () => send(shiftAction(ctx, 1)), { 'aria-label': '半音上げ' })}
+        {btn('shift-down', <Icon name="down" />, '半音下げ（↓）', () => send(shiftAction(ctx, -1)), { 'aria-label': '半音下げ' })}
         {btn('acc-sharp', '♯', '♯にする', () => send(accidentalAction(ctx, 1)))}
         {btn('acc-flat', '♭', '♭にする', () => send(accidentalAction(ctx, -1)))}
         {btn('acc-natural', '♮', '♮にする', () => send(accidentalAction(ctx, 0)))}

@@ -1,4 +1,5 @@
-/* タッチ入力（C1）の拡大鏡と仮の符頭。指を置いている間だけ出る */
+/* タッチ入力（C1）の拡大鏡と仮の符頭。指を置いている間だけ出る。
+   V4：色は決まり（ui/tokens.css）で呼ぶ。枠＝選択の紺、調整中＝注意の色、楽譜の外＝赤。影はやめて太い枠で浮かせる（五線紙の案） */
 .touch-loupe {
   position: fixed;
   z-index: 50;
@@ -6,25 +7,25 @@
   height: 250px;
   box-sizing: border-box;
   padding: 6px 2px 2px;
-  border: 2px solid #0a84ff;
-  border-radius: 14px;
-  background: var(--bg, #fff);
-  color: var(--fg, #111);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+  border: 2px solid var(--color-select);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-fg);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
   text-align: center;
 }
 .touch-loupe-name {
+  /* 指の横で一瞬で読む大きさ（POC-03で決めた値。決まりの段の外の例外） */
   font-size: 30px;
   font-weight: 700;
   line-height: 32px;
 }
 .touch-loupe-where {
-  font-size: 15px;
+  font-size: var(--font-sm);
   line-height: 20px;
-  opacity: 0.8;
+  color: var(--color-muted);
 }
 .touch-loupe-lens {
   position: relative;
@@ -32,8 +33,9 @@
   width: 226px;
   height: 186px;
   margin-top: 4px;
-  border-radius: 0 0 12px 12px;
-  background: #fff;
+  border-radius: 0 0 14px 14px;
+  /* 楽譜の紙の色（ダークでは暗い紙。前は白のままで、ダークの白い音符が見えなかった） */
+  background: var(--color-paper);
 }
 .touch-loupe-sheet {
   position: absolute;
@@ -44,18 +46,18 @@
 .touch-loupe-sheet svg {
   display: block;
 }
-/* 調整モード：枠をオレンジに */
+/* 調整モード：枠を注意の色に */
 .touch-loupe.adjusting {
-  border-color: #ff9f0a;
+  border-color: var(--color-warning);
 }
 /* 調整モードで高さが変わった瞬間：音名を反転して目立たせる */
 .touch-loupe.changed .touch-loupe-name {
-  background: #ff9f0a;
-  color: #000;
-  border-radius: 8px;
+  background: var(--color-warning);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
 }
 .touch-loupe.outside {
-  border-color: #ff453a;
+  border-color: var(--color-danger);
 }
 .touch-ghost {
   position: fixed;
@@ -63,7 +65,7 @@
   top: 0;
   z-index: 49;
   border-radius: 50%;
-  background: rgb(10 132 255 / 55%);
+  background: color-mix(in srgb, var(--color-select) 55%, transparent);
   pointer-events: none;
   transform-origin: 0 0;
 }
@@ -71,5 +73,5 @@
   position: absolute;
 }
 .touch-ghost.adjusting {
-  background: rgb(255 159 10 / 70%);
+  background: color-mix(in srgb, var(--color-warning) 70%, transparent);
 }
