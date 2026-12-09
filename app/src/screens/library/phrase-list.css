@@ -1,0 +1,8 @@
+/* V3：一覧の行の中の状態（送信待ち・競合あり・読むだけ）。アイコンと文字を横に並べる。
+   行の形（高さ・プレビュー・ボタン）は共通の styles.css（.phrase-list）にある */
+.phrase-list .sync,
+.phrase-list [data-testid='phrase-readonly'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

@@ -13,7 +13,7 @@ function watchErrors(page: Page) {
 }
 const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `test-results/screens/l1-${name}-${project}.png` });
 
-test('入力したフレーズの行に楽譜のプレビューと「↑ 送信待ち」が出る。直すとプレビューも変わる', async ({ page }) => {
+test('入力したフレーズの行に楽譜のプレビューと「送信待ち」（アイコン＋文字）が出る。直すとプレビューも変わる', async ({ page }) => {
   const errors = watchErrors(page);
   await newPhrase(page);
   await page.keyboard.press('c');
@@ -29,7 +29,7 @@ test('入力したフレーズの行に楽譜のプレビューと「↑ 送信�
   const before = await notes();
   expect(before).toBeGreaterThan(0);
   // ログインの記録がない端末なので送れない＝送信待ち
-  await expect(row.getByTestId('phrase-sync')).toHaveText('↑ 送信待ち');
+  await expect(row.getByTestId('phrase-sync')).toHaveText('送信待ち');
   await expect(row).toHaveAttribute('data-sync', 'pending');
 
   // 開いて1音足して戻ると、描き直される（更新日時が変わる）
@@ -65,8 +65,8 @@ test('5,000件：一覧は2秒以内に出て、作る行は見えている分�
   // 見えている行のプレビューが描かれる
   await expect(rows.first().getByTestId('phrase-preview')).toHaveAttribute('data-ready', 'true', { timeout: 10_000 });
   // 競合あり・送信待ちの行（試験データの4件目・2件目）
-  await expect(page.locator('[data-index="3"]').getByTestId('phrase-sync')).toHaveText('⚠ 競合あり');
-  await expect(page.locator('[data-index="1"]').getByTestId('phrase-sync')).toHaveText('↑ 送信待ち');
+  await expect(page.locator('[data-index="3"]').getByTestId('phrase-sync')).toHaveText('競合あり');
+  await expect(page.locator('[data-index="1"]').getByTestId('phrase-sync')).toHaveText('送信待ち');
   await expect(page.locator('[data-index="0"]').getByTestId('phrase-sync')).toHaveCount(0);
   await shot(page, 'list-5000', info.project.name);
 

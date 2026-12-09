@@ -1,30 +1,43 @@
-/* G1 新しい版の帯。見た目の作り込みはMVPの前後にまとめて行う */
+/* G1 新しい版の帯。デザインの決まり（app/docs/Design.md）に沿う（V3）。
+   全画面の上に出るので、一覧・編集どちらの中でもないものとして、ボタンの形もここで書く */
 .update-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--line);
-  background: var(--button);
-  color: var(--fg);
-  font-size: 15px;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--color-accent);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font-size: var(--font-sm);
+}
+.update-banner > .icon {
+  color: var(--color-accent-text);
 }
 .update-banner span {
   flex: 1 1 280px;
 }
 .update-banner button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-button);
+  color: var(--color-fg);
   font: inherit;
 }
+/* 「再読み込み」が主ボタン（紺で塗る） */
 .update-banner button[data-testid='update-reload'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
 }

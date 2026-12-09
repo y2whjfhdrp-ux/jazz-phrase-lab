@@ -11,6 +11,7 @@ import type { PhraseStore } from '../../storage/types';
 import { Backup } from './Backup';
 import { PracticeDefaults } from './PracticeDefaults';
 import { setThemeChoice, useThemeChoice, type ThemeChoice } from './theme';
+import { Icon } from '../../ui/Icon';
 import './settings.css';
 
 const THEMES: { value: ThemeChoice; label: string }[] = [
@@ -51,8 +52,9 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
   return (
     <main className="library settings" data-testid="screen-settings">
       <header className="topbar">
-        <a className="back" href="#/" data-testid="back">
-          ← 一覧
+        <a className="back link-button" href="#/" data-testid="back">
+          <Icon name="back" />
+          一覧
         </a>
         <h1 className="title">設定</h1>
       </header>
@@ -69,7 +71,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
               data-testid={`theme-${t.value}`}
               onClick={() => setThemeChoice(t.value)}
             >
-              {theme === t.value ? '● ' : '○ '}
+              {theme === t.value && <Icon name="check" />}
               {t.label}
             </button>
           ))}
@@ -95,6 +97,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
             </p>
             <p className="choices">
               <button type="button" className="danger" data-testid="logout-confirm-yes" disabled={busy} onClick={() => void logout(true)}>
+                <Icon name="logout" />
                 ログアウトする
               </button>
               <button type="button" data-testid="logout-confirm-no" disabled={busy} onClick={() => setConfirm(null)}>
@@ -105,6 +108,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
         ) : (
           <p>
             <button type="button" data-testid="logout" disabled={busy || !user} onClick={() => void logout()}>
+              <Icon name="logout" />
               {busy ? 'ログアウト中…' : 'ログアウト'}
             </button>
           </p>

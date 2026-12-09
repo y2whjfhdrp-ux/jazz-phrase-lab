@@ -42,6 +42,8 @@ async function importScore(page: Page, file: string) {
 async function toLibrary(page: Page) {
   await page.goto('./');
   await expect(page.getByTestId('library')).toBeVisible();
+  // 読み込みが終わって一覧（または「まだありません」）が出てから数える（読み込み中に数えると0件で、プレビューを待たずに撮ってしまう）
+  await expect(page.getByTestId('phrase-list').or(page.getByTestId('library-empty'))).toBeVisible();
   // 一覧のプレビュー（小さな楽譜）が描かれるまで待つ
   const previews = page.getByTestId('phrase-preview');
   const n = await previews.count();

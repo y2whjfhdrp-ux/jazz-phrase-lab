@@ -4,6 +4,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useState } from 'react';
 import { buildInfo } from '../../build-info';
+import { Icon } from '../../ui/Icon';
+import './settings.css';
 import { deviceName } from '../../auth/auth';
 import type { PullResult, PushResult, Remote } from '../../sync/remote';
 
@@ -74,7 +76,7 @@ export function SelfTest({ sb, remote }: { sb: SupabaseClient; remote: Remote })
   const report = [
     `自己テスト ${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })}・${deviceName()}・版 ${buildInfo.commit}`,
     `${passed}/${steps.length} 合格`,
-    ...steps.map((s, i) => `${i + 1}. ${s.ok ? '✓' : '✗'} ${s.name}${s.ok ? '' : `：${s.detail}`}`),
+    ...steps.map((s, i) => `${i + 1}. ${s.ok ? '✓' : '✗'} ${s.name}${s.ok ? '' : `：${s.detail}`}`), // 文字のまま（コピーして貼る報告）
   ].join('\n');
 
   const copy = async () => {
@@ -89,8 +91,9 @@ export function SelfTest({ sb, remote }: { sb: SupabaseClient; remote: Remote })
   return (
     <main className="library" data-testid="screen-selftest">
       <header className="topbar">
-        <a className="back" href="#/" data-testid="back">
-          ← 一覧
+        <a className="back link-button" href="#/" data-testid="back">
+          <Icon name="back" />
+          一覧
         </a>
         <h1 className="title">自己テスト（クラウド）</h1>
       </header>
@@ -103,7 +106,9 @@ export function SelfTest({ sb, remote }: { sb: SupabaseClient; remote: Remote })
       <ol data-testid="selftest-steps">
         {steps.map((s, i) => (
           <li key={i} className={s.ok ? '' : 'status-error'}>
-            {s.ok ? '✓' : '✗'} {s.name}
+            <Icon name={s.ok ? 'check' : 'close'} size={16} />
+            <span className="selftest-hidden">{s.ok ? '合格' : '不合格'}</span>
+            {s.name}
             {!s.ok && <small>：{s.detail}</small>}
           </li>
         ))}
@@ -115,6 +120,7 @@ export function SelfTest({ sb, remote }: { sb: SupabaseClient; remote: Remote })
           </p>
           <p>
             <button type="button" data-testid="selftest-copy" onClick={() => void copy()}>
+              <Icon name="copy" />
               結果をコピー
             </button>{' '}
             {copied}
