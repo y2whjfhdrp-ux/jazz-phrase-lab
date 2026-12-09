@@ -1,6 +1,7 @@
 // A3 右パネル（iPadは下のシート）の「小節」の欄。
 // 今選んでいる位置（カーソル・選んだ音・区間の頭）の小節について、拍子・調号・連桁のまとめ方・弱起・音部記号を選び、
 // 小節を足す・消す（A1の measure.add・measure.delete）。選んだら編集コマンドにして run に渡すだけ（楽譜は直接さわらない）。
+import { Icon } from '../ui/Icon';
 import { useEffect, useRef } from 'react';
 import type { Command } from '../core/edit/commands';
 import { selectionStart } from '../core/edit/selection';
@@ -176,7 +177,8 @@ export function MeasureTools({
           data-testid="measure-add"
           onClick={() => exec({ type: 'measure.add', after: index, count: 1 })}
         >
-          ＋ 後ろに小節
+          <Icon name="plus" />
+          後ろに小節
         </button>
         <button type="button" data-testid="measure-delete" onClick={() => exec({ type: 'measure.delete', index }, -m.len)}>
           この小節を削除

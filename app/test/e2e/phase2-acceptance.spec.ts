@@ -97,7 +97,7 @@ test('通し：読込→編集→情報・タグ→検索→書き出し→読�
   const tags = pc.page.getByTestId('info-tags-input');
   await tags.fill('E3通し');
   await tags.press('Enter');
-  await expect(pc.page.getByTestId('info-tags').getByTestId('chip')).toHaveText(['E3通し×']);
+  await expect(pc.page.getByTestId('info-tags').getByTestId('chip')).toHaveText(['E3通し']);
   await tags.press('Tab');
   await pc.page.getByTestId('info-open').first().click();
   await synced(pc.page);

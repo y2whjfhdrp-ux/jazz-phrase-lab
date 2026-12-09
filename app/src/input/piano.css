@@ -1,19 +1,22 @@
-/* 画面鍵盤（C2）。置き場所・折りたたみはC3。白鍵は指で押しやすい幅（44px以上）にする */
+/* 画面鍵盤（C2）。置き場所・折りたたみはC3。白鍵は指で押しやすい幅（44px以上）にする。
+   V4：色は決まりで呼ぶ。鍵盤はライトでもダークでも「明るい白鍵・暗い黒鍵」のまま（本物の鍵盤と同じ見え方）。
+   light-dark(ライトの値, ダークの値) は、今のテーマ（color-scheme）でどちらかを選ぶCSSの関数。
+   使えない古いブラウザーは1行目（紙とインク）だけを使う */
 .piano {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .piano-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .piano-range {
   min-width: 6em;
   text-align: center;
-  color: var(--muted);
+  color: var(--color-muted);
   font-variant-numeric: tabular-nums;
 }
 .piano-keys {
@@ -27,15 +30,16 @@
   top: 0;
   padding: 0;
   margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 0 0 6px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   cursor: pointer;
   touch-action: manipulation;
 }
 .piano .key.white {
   width: calc(100% / var(--whites));
   height: 100%;
-  background: #fff;
+  background: var(--color-paper);
+  background: light-dark(var(--color-paper), var(--color-ink));
   z-index: 1;
   display: flex;
   align-items: flex-end;
@@ -44,19 +48,22 @@
 .piano .key.black {
   width: calc(100% / var(--whites) * 0.6);
   height: 60%;
-  background: #1d1d1f;
-  border-color: #000;
+  background: var(--color-ink);
+  background: light-dark(var(--color-ink), var(--color-bg));
+  border-color: var(--color-ink);
+  border-color: light-dark(var(--color-ink), var(--color-line));
   transform: translateX(-50%);
   z-index: 2;
 }
-.piano .key.white:active {
-  background: #d6e8ff;
-}
+/* 押している間は強調の紺（形はそのまま。音は鳴るので色だけでも困らない） */
+.piano .key.white:active,
 .piano .key.black:active {
-  background: #0a84ff;
+  background: var(--color-accent);
 }
 .piano .key-label {
   margin-bottom: 6px;
-  font-size: 12px;
-  color: #6e6e73;
+  font-size: var(--font-xs);
+  /* 白鍵の上の弱い文字（ライトでもダークでも明るい白鍵の上に乗る） */
+  color: var(--color-muted);
+  color: light-dark(var(--color-muted), var(--color-line));
 }

@@ -1,42 +1,46 @@
-/* X2 書き出しの小さな窓（見た目の作り込みはMVP前後にまとめて） */
+/* X2 書き出しの小さな窓。V4：面の色・線・角は決まりで呼ぶ。影はやめて線で区切る（五線紙の案） */
 .export-box {
   position: relative;
   display: inline-block;
 }
 .export-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + var(--space-2));
   right: 0;
   z-index: 15;
   width: min(320px, 80vw);
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--fg);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line);
 }
 .export-menu .export-head {
-  margin: 2px 4px 8px;
-  font-size: 14px;
-  color: var(--muted);
+  margin: var(--space-1) 0 var(--space-1);
+  font-size: var(--font-xs);
+  color: var(--color-muted);
 }
-.export-menu button {
+/* 形式の名前（太字）と説明を左にそろえて縦に並べる。説明が2行でも切れないよう高さは中身に合わせる */
+.edit .export-menu button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 2px;
   width: 100%;
-  min-height: 44px;
-  margin-top: 6px;
+  min-height: var(--touch);
+  height: auto;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   text-align: left;
 }
 .export-menu button span {
-  font-size: 13px;
-  color: var(--muted);
+  font-size: var(--font-xs);
+  color: var(--color-muted);
+  line-height: 1.4;
 }
 .export-menu .export-error {
-  margin: 8px 4px 2px;
-  font-size: 14px;
-  color: #ff9f0a;
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-xs);
+  color: var(--color-danger);
 }
