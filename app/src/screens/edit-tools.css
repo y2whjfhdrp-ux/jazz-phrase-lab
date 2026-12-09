@@ -1,17 +1,11 @@
-/* A5：↶↷と区間の操作 */
+/* A5：元に戻す・やり直すと区間の操作。V4：アイコンにしたので文字の大きさの指定はやめた。押せないときの薄さは共通（styles.css） */
 .history {
   display: inline-flex;
-  gap: 6px;
-}
-.edit .history button {
-  font-size: 22px;
-}
-.edit button:disabled {
-  opacity: 0.35;
+  gap: var(--space-1);
 }
 .range-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }

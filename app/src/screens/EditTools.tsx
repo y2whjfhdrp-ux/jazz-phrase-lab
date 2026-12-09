@@ -1,22 +1,23 @@
-// A5 の画面部品：上のバーの ↶↷（Undo/Redo）と、右パネル・下のシートの区間の操作。
+// A5 の画面部品：上のバーの元に戻す・やり直す（Undo/Redo。V4でアイコンに）と、右パネル・下のシートの区間の操作。
 // どちらも state/editor.ts の操作を呼ぶだけ（PCキーの Ctrl＋Z・Ctrl＋C・Ctrl＋V と同じ中身）。
 import { useStore } from 'zustand';
 import type { EditorStore } from '../state/editor';
+import { Icon } from '../ui/Icon';
 import './edit-tools.css';
 
 const MOD = typeof navigator !== 'undefined' && /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘' : 'Ctrl＋';
 
-/** 上のバー：↶ 元に戻す・↷ やり直す */
+/** 上のバー：元に戻す・やり直す */
 export function HistoryButtons({ editor }: { editor: EditorStore }) {
   const canUndo = useStore(editor, (s) => s.past.length > 0);
   const canRedo = useStore(editor, (s) => s.future.length > 0);
   return (
     <span className="history" role="group" aria-label="元に戻す・やり直す">
       <button type="button" data-testid="undo" aria-label="元に戻す" title={`元に戻す（${MOD}Z）`} disabled={!canUndo} onClick={() => editor.getState().undo()}>
-        ↶
+        <Icon name="undo" />
       </button>
       <button type="button" data-testid="redo" aria-label="やり直す" title={`やり直す（${MOD}Y）`} disabled={!canRedo} onClick={() => editor.getState().redo()}>
-        ↷
+        <Icon name="redo" />
       </button>
     </span>
   );

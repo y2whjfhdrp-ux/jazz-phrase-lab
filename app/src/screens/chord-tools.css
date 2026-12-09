@@ -1,46 +1,46 @@
-/* A4 コードの入力欄（右パネル・下のシートの中） */
+/* A4 コードの入力欄（右パネル・下のシートの中）。V4：色・文字の大きさ・角は決まりで呼ぶ */
 .chord-tools {
-  margin-top: 12px;
+  margin-top: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .chord-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .chord-label {
-  font-size: 15px;
-  color: var(--muted);
+  font-size: var(--font-sm);
+  color: var(--color-muted);
   font-weight: 600;
 }
 .chord-tools input {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--fg);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-fg);
   /* 16px未満だとiPadが勝手に拡大する */
-  font-size: 20px;
+  font-size: var(--font-lg);
 }
 .chord-tools input[aria-invalid='true'] {
-  border-color: #d70015;
+  border-color: var(--color-danger);
 }
 .chord-where,
 .chord-error {
   margin: 0;
-  font-size: 14px;
-  color: var(--muted);
+  font-size: var(--font-xs);
+  color: var(--color-muted);
 }
 .chord-error {
-  color: #d70015;
+  color: var(--color-danger);
 }
 .chord-preview {
-  color: var(--fg);
+  color: var(--color-fg);
 }
 .chord-buttons,
 .chord-actions {

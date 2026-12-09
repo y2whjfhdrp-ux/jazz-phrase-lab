@@ -3,6 +3,7 @@
 // 決まったこと（2026-12-07 了解）：文字は欄を離れたとき（またはEnter）に決まり、自動保存される。Undoの対象にはしない。
 // スケール・技法・タグ・演奏者は、今までに入れた値を候補に出す。コード進行は楽譜から自動で作るので表示だけ。
 // 参考音源は「URL・開始時刻・メモ」。「▶ 1:23から聴く」で新しいタブに開く（YouTubeは t=秒 を付ける）。
+import { Icon } from '../../ui/Icon';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { facetValues, fold, type FacetKey } from '../../library/search';
@@ -21,6 +22,7 @@ export function InfoButton({ editor, phrases }: SlotProps) {
   return (
     <>
       <button type="button" data-testid="info-open" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <Icon name="info" />
         情報
       </button>
       {open && <InfoPanel key={id} {...{ editor, phrases }} onClose={() => setOpen(false)} />}
@@ -155,7 +157,7 @@ function Datalist({ id, values, exclude = [] }: { id: string; values: string[]; 
   );
 }
 
-/** 複数の値（スケール・技法・タグ）。入れてEnter（または「、」「,」）で1つ足す。×で外す。同じもの（大文字・小文字・全角半角の違い）は重ねない */
+/** 複数の値（スケール・技法・タグ）。入れてEnter（または「、」「,」）で1つ足す。×のボタンで外す。同じもの（大文字・小文字・全角半角の違い）は重ねない */
 function ChipsField({
   label,
   testId,
@@ -193,8 +195,8 @@ function ChipsField({
           <span className="chip" key={v} data-testid="chip">
             {v}
             {!disabled && (
-              <button type="button" aria-label={`${v}を外す`} data-testid="chip-remove" onClick={() => onCommit(values.filter((x) => x !== v))}>
-                ×
+              <button type="button" aria-label={`${v}を外す`} title={`${v}を外す`} data-testid="chip-remove" onClick={() => onCommit(values.filter((x) => x !== v))}>
+                <Icon name="close" size={16} />
               </button>
             )}
           </span>
@@ -337,7 +339,8 @@ function References({ values, disabled, onCommit }: { values: Reference[]; disab
       })}
       {!disabled && (
         <button type="button" className="ref-add" data-testid="ref-add" onClick={() => setRows((rs) => [...rs, { key: ++rowKey, url: '', start: '', note: '', base: null }])}>
-          ＋ 参考音源を足す
+          <Icon name="plus" />
+          参考音源を足す
         </button>
       )}
     </div>

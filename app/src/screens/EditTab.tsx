@@ -2,7 +2,8 @@
 // 骨組みはS2、配置（iPad横・縦、PCの右パネル、下のシート、表示の切り替え、鍵盤の折りたたみ）はC3。
 // 並べ方を書き換えるのはC3だけ（設計文書§6.4）。ほかの作業は、自分の部品を決まった場所（下の各 <section>）に差し込む。
 // Phase 2：上のバーの差し込み口（同期の状態・情報・書き出し・競合の帯）は screens/phrase/slots.tsx。F0の後はこのファイルを書き換えない
-// （例外：Phase 3 H0で「編集｜練習」の切り替え PhraseTabs を1行足した。P2で再生ボタンを練習タブと同じ部品 PlayButton にした）。
+// （例外：Phase 3 H0で「編集｜練習」の切り替え PhraseTabs を1行足した。P2で再生ボタンを練習タブと同じ部品 PlayButton にした。
+//  Phase 4 V4で文字の代用をアイコンにし、上のバーの右側を1つのまとまり topbar-actions で包んだ）。
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import type { Player } from '../audio/types';
@@ -24,6 +25,8 @@ import { BottomSheet, Inspector } from './Inspector';
 import { ScoreView } from './ScoreView';
 import { Toolbar, type Tool } from './Toolbar';
 import { useCoarse, useSidePanel, useTheme, useViewSettings } from './view-settings';
+import { Icon } from '../ui/Icon';
+import './edit-tab.css';
 
 const STATUS_TEXT: Record<SaveStatus, string> = {
   loading: '読み込み中…',
@@ -79,7 +82,8 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
       <main className="edit" data-testid="edit-tab">
         <header className="topbar">
           <button type="button" className="back" data-testid="back" onClick={onBack}>
-            ← 一覧
+            <Icon name="back" />
+            一覧
           </button>
           <p className="status" data-testid="save-status">{STATUS_TEXT[s.status]}</p>
         </header>
@@ -103,10 +107,13 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
       {/* 上のバー：一覧へ戻る・フレーズ名（押すと名前を変える）・保存状態・保存（D1）・Undo/Redo（A5）・再生 */}
       <header className="topbar">
         <button type="button" className="back" data-testid="back" onClick={onBack}>
-          ← 一覧
+          <Icon name="back" />
+          一覧
         </button>
         <TitleEditor title={s.phrase.title} onRename={s.rename} />
         <PhraseTabs id={s.phrase.id} current="edit" />
+        {/* V4：右のまとまり（状態・保存・情報・書き出し・戻す・再生）。狭いときはまとまりごと次の段へ折り返す */}
+        <div className="topbar-actions">
         <span className={`status status-${s.status}`} data-testid="save-status">
           {s.readOnly ? '🔒 読むだけ' : STATUS_TEXT[s.status]}
         </span>
@@ -118,6 +125,7 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
           onClick={() => s.dispatch({ kind: 'save' })}
         >
           {/* 保存に失敗したとき（閉じられなかったときも）は、やり直しを促す（不具合7） */}
+          <Icon name="save" />
           {s.status === 'error' ? 'もう一度保存' : '保存'}
         </button>
         <InfoButton {...slot} />
@@ -125,6 +133,7 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
         <HistoryButtons editor={store} />
         {/* 再生ボタンは練習タブと同じ部品（P2）。そのフレーズのBPM・Swing・メトロノームで鳴らす */}
         <PlayButton editor={store} mode="edit" />
+        </div>
       </header>
 
       {s.readOnly && <ReadOnlyBanner />}
@@ -170,7 +179,8 @@ export function EditTab({ store, phrases, player, onBack }: { store: EditorStore
           aria-expanded={view.pianoOpen}
           onClick={() => setView({ pianoOpen: !view.pianoOpen })}
         >
-          {view.pianoOpen ? '▾ 鍵盤をしまう' : '▸ 鍵盤を出す'}
+          <Icon name={view.pianoOpen ? 'down' : 'next'} />
+          {view.pianoOpen ? '鍵盤をしまう' : '鍵盤を出す'}
         </button>
         {view.pianoOpen && <Piano ctx={ctx} emit={s.dispatch} />}
       </section>

@@ -1,0 +1,68 @@
+/* Phase 4 V4：編集タブの並べ方の見た目（app/docs/Design.md）。共通の styles.css（V2）は触らず、ここで編集タブだけに足す。
+   どれも .edit から始めて、styles.css の共通のボタンより強く効かせる（読み込む順番に左右されないように） */
+
+/* 上のバー：左（戻る・名前・編集｜練習）と右のまとまり（状態・保存・情報・書き出し・戻す・再生）。
+   狭いとき（iPad縦）は右のまとまりごと次の段へ折り返し、右に寄せる */
+.edit .topbar {
+  gap: var(--space-3);
+}
+.edit .topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+.edit .topbar-actions .status {
+  margin: 0 var(--space-1);
+}
+
+/* 入力ツールバー：まとまりの間に細い区切り線 */
+.edit .toolbar {
+  gap: var(--space-3);
+  align-items: center;
+}
+.edit .toolbar > .group + .group {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-line);
+}
+
+/* つながった切り替え（入力｜選択・上書き｜挿入・音価・折返し｜一段・倍率）。「編集｜練習」と同じ形 */
+.edit .group.segmented {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+.edit .group.segmented > button {
+  border-radius: 0;
+}
+.edit .group.segmented > button + button {
+  margin-left: -1px;
+}
+.edit .group.segmented > button:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.edit .group.segmented > [role='radio']:last-of-type {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+/* 音価の後ろの「付点」は切り替えではないので、少し離して角を戻す */
+.edit .group.segmented > [aria-pressed] {
+  margin-left: var(--space-2);
+  border-radius: var(--radius-md);
+}
+/* 選んでいる切り替えは、隣の線より手前に出す（つながった枠が欠けないように） */
+.edit .group.segmented > [aria-checked='true'] {
+  position: relative;
+  z-index: 1;
+}
+
+/* iPadの下のシート：タブと中身の間を空ける */
+.edit .sheet .sheet-head {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* 鍵盤を出す・しまう：文字のリンクの見た目のまま、押せる高さは44px（前は36px） */
+.edit .piano-slot button.piano-toggle {
+  min-height: var(--touch);
+}

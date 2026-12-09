@@ -35,7 +35,7 @@ test('情報：演奏者・タグ・参考音源を入れると保存され、�
   await tags.fill('ビバップ');
   await tags.press('Enter');
   await tags.fill('ii-V、練習中、');
-  await expect(page.getByTestId('info-tags').getByTestId('chip')).toHaveText(['ビバップ×', 'ii-V×', '練習中×']);
+  await expect(page.getByTestId('info-tags').getByTestId('chip')).toHaveText(['ビバップ', 'ii-V', '練習中']);
   // 同じもの（大文字・小文字の違い）は重ねない
   await tags.fill('II-v');
   await tags.press('Enter');

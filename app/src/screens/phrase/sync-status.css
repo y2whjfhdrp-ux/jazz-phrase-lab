@@ -3,12 +3,12 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
-  max-width: 17em;
+  gap: var(--space-1) var(--space-2);
+  max-width: 20em;
   line-height: 1.3;
 }
 .sync-status-box .sync-now {
-  min-width: 44px;
-  min-height: 44px;
-  font-size: 15px;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  font-size: var(--font-sm);
 }
