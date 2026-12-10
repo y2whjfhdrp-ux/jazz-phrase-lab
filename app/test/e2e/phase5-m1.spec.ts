@@ -191,3 +191,44 @@ test('ゴミ箱から戻すと習熟度も戻る（AT-23）', async ({ page }) =
   await expect(rows(page).filter({ hasText: 'Keep me' }).getByTestId('phrase-mastery')).toHaveText('習得済み 1/12');
   expect(errors).toEqual([]);
 });
+
+test('12キー練習の最中は、いま鳴っているキーのボタンを目立たせ、1タップで付けられる', async ({ page, browserName }, info) => {
+  test.skip(browserName === 'webkit', 'WebKit（Linuxの自動テスト）では音源の再生が動かない。iPadのE7で確かめる');
+  const errors = watchErrors(page);
+  await practiceWithNotes(page);
+  // 速く回るように（R2のテストと同じ）：BPM 320、カウントインなし、1小節だけを各キー1回、4度圏、最初から繰り返す
+  await page.getByTestId('practice-bpm').fill('320');
+  await page.getByTestId('practice-bpm').press('Enter');
+  await page.getByTestId('practice-countin-0').click();
+  await page.getByTestId('practice-loop-range').click();
+  await page.getByTestId('practice-loop-to').selectOption({ value: '0' });
+  const tw = page.getByTestId('practice-twelve');
+  await tw.getByTestId('twelve-on').click();
+  await tw.getByTestId('twelve-repeat-down').click();
+  await tw.getByTestId('twelve-end-loop').click();
+  await expect(page.locator('[data-testid="mastery-key"][data-now]')).toHaveCount(0);
+
+  await page.getByTestId('play').click();
+  await expect(tw.getByTestId('twelve-now')).toHaveText('2/12 F', { timeout: 10000 });
+  // 目立たせるのは、いま鳴っているキーの1つだけ（12キーの表示と同じキー）
+  const now = page.locator('[data-testid="mastery-key"][data-now]');
+  await expect(now).toHaveCount(1);
+  // 2つの表示を同じ瞬間に読んで比べる（キーは約0.75秒ごとに進むので）
+  const same = () =>
+    page.evaluate(() => {
+      const shown = document.querySelector('[data-testid="twelve-now"]')?.textContent ?? '';
+      const lit = [...document.querySelectorAll('[data-testid="mastery-key"][data-now]')].map((b) => b.textContent);
+      return lit.length === 1 && shown.replace(/^\d+\/12 /, '').replace(/（.*$/, '') === lit[0];
+    });
+  await expect.poll(same).toBe(true);
+  await shot(page, 'twelve-now', info.project.name);
+  // 鳴らしたまま1タップで付けられる（再生は止まらない）
+  await now.click();
+  await expect(page.locator('[data-testid="mastery-key"][data-level="learning"]')).toHaveCount(1);
+  await expect(page.getByTestId('play')).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByTestId('play').click();
+  await expect(page.getByTestId('play')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-testid="mastery-key"][data-now]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

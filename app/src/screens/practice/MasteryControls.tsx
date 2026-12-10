@@ -12,7 +12,7 @@ import type { PracticeSlotProps } from './slots';
 import './mastery.css';
 
 /** 12キー練習でいま鳴っているキー（R2の twelve。鳴っていなければ null） */
-const nowKey = (s: PracticeSessionState) => (s as PracticeSessionState & { twelve?: { pc: number } | null }).twelve?.pc ?? null;
+const nowKey = (s: PracticeSessionState) => s.twelve?.pc ?? null;
 
 export function MasteryControls({ editor }: PracticeSlotProps) {
   const phrase = useStore(editor, (s) => s.phrase);

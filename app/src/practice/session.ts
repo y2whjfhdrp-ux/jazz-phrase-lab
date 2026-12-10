@@ -7,6 +7,7 @@
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 import type { Score } from '../core/model/score';
+import type { TwelveNow } from './twelve-play';
 import { DEFAULT_PRACTICE, loadPractice, normalizePractice, savePractice, type PracticeSettings, type SettingsStorage } from './settings';
 
 export interface PracticeSessionState {
@@ -17,12 +18,18 @@ export interface PracticeSessionState {
   view: Score | null;
   /** 練習タブの楽譜で選んだ音のid */
   picked: string | null;
+  /**
+   * 12キー練習で今鳴っているキー（Phase 5 R2）。鳴っていなければ null。練習タブはこの楽譜を一番先に描く。
+   * 書くのはR2（practice/twelve-play.ts）だけ。習熟度（M1）は twelve?.pc を読む（2026-12-10 取り決め）
+   */
+  twelve: TwelveNow | null;
   /** 練習タブを開いたときに呼ぶ。設定を端末から読み直し、view・picked を空にする（編集タブで楽譜が変わっているかもしれないので） */
   open(phraseId: string): void;
   /** 設定の一部を変える（範囲の外は端に寄せる）。開いていれば端末に覚える */
   setSettings(change: Partial<PracticeSettings>): void;
   setView(score: Score | null): void;
   pick(id: string | null): void;
+  setTwelve(now: TwelveNow | null): void;
 }
 
 export function createPracticeSession(storage?: SettingsStorage) {
@@ -31,8 +38,9 @@ export function createPracticeSession(storage?: SettingsStorage) {
     settings: structuredClone(DEFAULT_PRACTICE),
     view: null,
     picked: null,
+    twelve: null,
     open(phraseId) {
-      set({ phraseId, settings: loadPractice(phraseId, storage), view: null, picked: null });
+      set({ phraseId, settings: loadPractice(phraseId, storage), view: null, picked: null, twelve: null });
     },
     setSettings(change) {
       const { phraseId, settings } = get();
@@ -45,6 +53,9 @@ export function createPracticeSession(storage?: SettingsStorage) {
     },
     pick(picked) {
       set({ picked });
+    },
+    setTwelve(twelve) {
+      set({ twelve });
     },
   }));
 }

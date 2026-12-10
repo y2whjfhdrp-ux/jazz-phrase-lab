@@ -35,3 +35,43 @@
 .edit .topbar .title {
   min-width: 8em;
 }
+/* Phase 5 C1：コレクションを順に開く「‹ 名前 3/8 › ×」。前後は「編集｜練習」と同じ大きさ（44px以上） */
+.collection-walk {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-button);
+}
+.walk-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  color: var(--color-fg);
+}
+span.walk-step {
+  color: var(--color-muted);
+  opacity: 0.45;
+}
+.walk-place {
+  padding: 0 var(--space-1);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 16em;
+  font-variant-numeric: tabular-nums;
+}
+.walk-name {
+  font-weight: 600;
+}
+.collection-walk button.walk-end {
+  border: none;
+  border-left: 1px solid var(--color-line);
+  border-radius: 0;
+  background: transparent;
+}
