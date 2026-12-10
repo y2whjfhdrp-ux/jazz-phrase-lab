@@ -2,9 +2,11 @@
 // 押すと小さな窓で形式（.mxl・.musicxml）を選ぶ。書き出すのは画面に出ている今の楽譜（保存前の直しも含む）。
 // iPad（指で操作する画面で、ファイルの共有ができるとき）は共有シート（「ファイルに保存」など）を開く。
 // それ以外（PCなど）と、共有シートが使えなかったときはダウンロードにする。
+// Phase 5 D1：同じ窓に「PDFにする」を足した。今の楽譜を保存してから印刷用ページ（#/print）を開く。
 import { useState } from 'react';
 import { useStore } from 'zustand';
 import { exportMusicXml, type ExportFormat } from '../../io/musicxml/export';
+import { go, hrefOf } from '../../library/route';
 import { download, useShareSheet } from '../../io/save-file';
 import type { SlotProps } from './slots';
 import { Icon } from '../../ui/Icon';
@@ -48,6 +50,12 @@ export function ExportButton({ editor }: SlotProps) {
     setOpen(false);
   };
 
+  // 保存してから開く（印刷用ページは保存したものを読む）。保存できなければ理由は画面の上に出る
+  const toPdf = async () => {
+    await editor.getState().save();
+    go({ name: 'print', ids: [phrase.id], opts: { from: hrefOf({ name: 'phrase', id: phrase.id }) } });
+  };
+
   return (
     <span className="export-box">
       <button type="button" data-testid="export" aria-expanded={open} onClick={() => { setOpen(!open); setMessage(''); }}>
@@ -63,6 +71,11 @@ export function ExportButton({ editor }: SlotProps) {
               <span>{c.note}</span>
             </button>
           ))}
+          <p className="export-head">PDF（楽譜のみ）</p>
+          <button type="button" role="menuitem" data-testid="export-pdf" onClick={() => void toPdf()}>
+            <strong>PDFにする</strong>
+            <span>A4縦・1段4小節の見本を開きます。そこから「PDFに保存」</span>
+          </button>
           {message && <p className="export-error" role="alert" data-testid="export-error">{message}</p>}
         </div>
       )}

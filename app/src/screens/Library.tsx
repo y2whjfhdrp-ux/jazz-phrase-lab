@@ -2,8 +2,10 @@
 // Phase 2：検索欄（L2）・読込ボタン（X1）・一覧（L1）は screens/library/ の別ファイルに分けた（各作業は自分のファイルだけを書く）。
 // 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
 // Phase 5 Q0：一覧の見せ方の切り替え（すべて｜コレクション｜まとめて見る）の差し込み口を足した。中身は screens/library/slots.tsx（C1・C2）。
+// Phase 5 D1：「選んでPDF」。行を押した順に選び、印刷用ページ（#/print）を開く。
 import { useCallback, useEffect, useState } from 'react';
 import { METERS, MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
+import { go } from '../library/route';
 import { DEFAULT_NEW, createPhrase, duplicatePhrase, listPhrases, type LibraryItem, type NewPhraseOptions } from '../library/phrases';
 import type { PhraseStore } from '../storage/types';
 import { ImportButton } from './library/ImportButton';
@@ -22,6 +24,9 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
   const [filtered, setFiltered] = useState<LibraryItem[] | null>(null);
   /** 一覧の見せ方（Phase 5 C1・C2） */
   const [view, setView] = useState<LibraryView>('all');
+  /** PDFにするフレーズを選んでいるあいだ、選んだid（押した順）。null なら選んでいない（D1） */
+  const [picked, setPicked] = useState<string[] | null>(null);
+  const togglePick = (id: string) => setPicked((p) => (p ? (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]) : p));
 
   const reload = useCallback(async () => {
     try {
@@ -54,10 +59,29 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
           新規作成
         </button>
         <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
+        {view === 'all' && !!items?.length && (
+          <button type="button" data-testid="library-pick" aria-pressed={picked !== null} onClick={() => setPicked(picked ? null : [])}>
+            <Icon name="select" />
+            選んでPDF
+          </button>
+        )}
         <LibraryLinks store={store} />
       </header>
       <LibraryViewSwitch view={view} onChange={setView} />
       {items && view === 'all' && <SearchBox items={items} onFilter={setFiltered} />}
+
+      {picked && view === 'all' && (
+        <div className="pick-bar" role="region" aria-label="PDFにするフレーズを選ぶ" data-testid="pick-bar">
+          <span data-testid="pick-count">{picked.length ? `${picked.length}件を選びました（押した順に並べます）` : 'PDFにするフレーズを押して選んでください'}</span>
+          <button type="button" data-testid="pick-pdf" disabled={!picked.length} onClick={() => go({ name: 'print', ids: picked, opts: {} })}>
+            <Icon name="pdf" />
+            PDFにする
+          </button>
+          <button type="button" data-testid="pick-cancel" onClick={() => setPicked(null)}>
+            やめる
+          </button>
+        </div>
+      )}
 
       {message && (
         <p className="message" role="alert" data-testid="library-message">
@@ -94,6 +118,8 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
           items={filtered ?? items}
           store={store}
           onOpen={onOpen}
+          picked={view === 'all' ? picked : null}
+          onPick={togglePick}
           onDuplicate={(it) => act(() => duplicatePhrase(store, it.id), '複製しました')}
           onTrash={(it) => act(() => store.trash(it.id), `「${it.title}」をゴミ箱に入れました`)}
         />

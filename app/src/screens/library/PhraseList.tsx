@@ -5,6 +5,7 @@
 // - 同期の状態は「送信待ち」「競合あり」「読むだけ」だけを、アイコン＋文字で出す（同期済みは出さない：2026-12-07 了解済みの判断点3）。
 // 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
 // Phase 5 Q0：各行の小さな表示（習熟度など、M1）の差し込み口 RowBadges を足した。
+// Phase 5 D1：PDFにするフレーズを選ぶあいだ（picked が null でない）は、行を押すと開かずに選ぶ。複製・ゴミ箱は隠す。
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { headOfScore, previewKey, previewMeasures, PreviewCache } from '../../library/preview';
 import type { LibraryItem } from '../../library/phrases';
@@ -36,12 +37,15 @@ export interface PhraseListProps {
   onDuplicate(item: LibraryItem): void;
   /** ゴミ箱に入れる（中身は残る。戻すのはゴミ箱の画面：L3） */
   onTrash(item: LibraryItem): void;
+  /** PDFにするフレーズを選んでいるあいだ、選んだid（D1）。null・なしなら選んでいない */
+  picked?: string[] | null;
+  onPick?(id: string): void;
 }
 
 /** ページを開いてから最初に一覧を出したか（速さの表示は最初の1回だけ測る：起動から一覧まで） */
 let listShown = false;
 
-export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: PhraseListProps) {
+export function PhraseList({ items, store, onOpen, onDuplicate, onTrash, picked, onPick }: PhraseListProps) {
   /** 「本当にゴミ箱へ」を出している行 */
   const [confirming, setConfirming] = useState<string | null>(null);
   const ref = useRef<HTMLUListElement>(null);
@@ -96,7 +100,20 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
             data-readonly={it.readOnly ? 'true' : undefined}
             style={{ top: i * ROW_HEIGHT, height: ROW_HEIGHT }}
           >
-            <button type="button" className="open" disabled={!!it.problem} onClick={() => onOpen(it.id)} data-testid="phrase-open">
+            <button
+              type="button"
+              className="open"
+              disabled={!!it.problem}
+              onClick={() => (picked ? onPick?.(it.id) : onOpen(it.id))}
+              aria-pressed={picked ? picked.includes(it.id) : undefined}
+              data-testid="phrase-open"
+            >
+              {picked && (
+                <span className="pick" data-testid="phrase-pick">
+                  <Icon name={picked.includes(it.id) ? 'checked' : 'unchecked'} />
+                  {picked.includes(it.id) && <span className="pick-no">{picked.indexOf(it.id) + 1}</span>}
+                </span>
+              )}
               <span className="info">
                 <span className="name">{it.title}</span>
                 <span className="sub">
@@ -131,13 +148,13 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
               </span>
               {!it.problem && <Preview store={store} item={it} theme={theme} count={count} />}
             </button>
-            {!it.problem && !it.readOnly && (
+            {picked ? null : !it.problem && !it.readOnly && (
               <button type="button" data-testid="phrase-duplicate" onClick={() => onDuplicate(it)}>
                 <Icon name="copy" />
                 複製
               </button>
             )}
-            {it.readOnly ? null : confirming === it.id ? (
+            {it.readOnly || picked ? null : confirming === it.id ? (
               <>
                 <button
                   type="button"

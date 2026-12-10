@@ -6,3 +6,38 @@
   align-items: center;
   gap: var(--space-1);
 }
+
+/* Phase 5 D1：PDFにするフレーズを選ぶ。選んだ行は四角に印と順番の数字（色だけに頼らない）、地をうすく塗る */
+.pick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.pick-bar [data-testid='pick-count'] {
+  flex: 1;
+  min-width: 12em;
+}
+.library button[data-testid='library-pick'][aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.phrase-list .pick {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 44px;
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+.library .phrase-list button.open[aria-pressed='true'] {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}

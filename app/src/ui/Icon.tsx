@@ -42,6 +42,10 @@ import {
   IconTrashX,
   IconUpload,
   IconX,
+  IconFileTypePdf,
+  IconListCheck,
+  IconSquare,
+  IconSquareCheck,
   IconZoomIn,
   IconZoomOut,
 } from '@tabler/icons-react';
@@ -88,6 +92,13 @@ const ICONS = {
   logout: IconLogout,
   'zoom-in': IconZoomIn,
   'zoom-out': IconZoomOut,
+  /** PDFにする・PDFに保存（Phase 5 D1） */
+  pdf: IconFileTypePdf,
+  /** 一覧で選ぶ（Phase 5 D1） */
+  select: IconListCheck,
+  /** 選んだ・選んでいない（一覧の行） */
+  checked: IconSquareCheck,
+  unchecked: IconSquare,
 } as const;
 
 export type IconName = keyof typeof ICONS;

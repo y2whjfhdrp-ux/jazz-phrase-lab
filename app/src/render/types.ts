@@ -16,6 +16,10 @@ export interface RenderOptions {
   cursor?: number;
   /** 再生中の位置（Tick） */
   playhead?: number;
+  /** 折り返しのとき、1段に入れる小節の最大の数（印刷用ページ D1。なければ幅だけで決める） */
+  maxPerRow?: number;
+  /** 段に詰めてよい割合（印刷用。render/rows.ts） */
+  squeeze?: number;
 }
 
 /** 画面の四角（CSSピクセル、SVGの左上が0,0） */
