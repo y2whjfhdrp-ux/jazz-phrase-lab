@@ -38,6 +38,7 @@ export function PracticeTab({ id, store, phrases, player, onBack }: { id: string
   }, [id]);
   const ready = usePracticeSession((p) => p.phraseId === id);
   const view = usePracticeSession((p) => p.view);
+  const twelve = usePracticeSession((p) => p.twelve); // Phase 5 R2：12キーで鳴っている間は今のキーの楽譜（判断点1で了解）
   const picked = usePracticeSession((p) => p.picked);
   const selection = useMemo<Selection>(() => ({ kind: 'items', ids: picked ? [picked] : [] }), [picked]);
 
@@ -86,7 +87,7 @@ export function PracticeTab({ id, store, phrases, player, onBack }: { id: string
       {phrase && (
         <div className="workspace">
           <section className="score-area" aria-label="楽譜" data-testid="practice-score" onPointerDown={onPick}>
-            <ScoreView score={view ?? phrase.score} selection={selection} player={player} layout={layout.layout} zoom={layout.zoom} theme={theme} onHits={onHits} />
+            <ScoreView score={twelve?.score ?? view ?? phrase.score} selection={selection} player={player} layout={layout.layout} zoom={layout.zoom} theme={theme} onHits={onHits} />
           </section>
           {side && ready && (
             <aside className="side-panel practice-panel" aria-label="練習の操作" data-testid="practice-panel">
