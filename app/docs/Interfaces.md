@@ -409,3 +409,23 @@ H0の約束と波1の中身の上に載る、練習タブの画面。Phase 4以�
 
 - 単体：`test/unit/practice/`（設定の読み書き・500件・壊れた値・読み替え・区間、`t2.test.ts` の12キー・AT-32・綴り直し・上書き・別名保存）、`test/unit/audio/tone-flag.test.ts`。
 - 画面：`test/e2e/phase3-p2.spec.ts`・`phase3-t2.spec.ts`、受入の通し `phase3-acceptance.spec.ts`（作る→同期→移調→鳴らす→別名保存→書き出し→もう1台→バックアップ、AT-17・AT-29、速さ）。
+
+## Phase 4で作ったもの（デザインの決まり、V1〜V5・E6）
+
+Phase 4は見た目だけを変え、保存データの形・編集コマンド・同期は変えていない。新しい画面（アナライズ・トレーニングなど）を作るときは、決まり `app/docs/Design.md` と下の部品を使う。
+
+| 場所 | ファイル | 中身 |
+| --- | --- | --- |
+| 値の正本 | `src/ui/tokens.ts` | 色 `COLORS.light`／`COLORS.dark`（地・面・文字・線・強調・危険・楽譜の紙とインク・選択・再生位置など）、`FONT`・`SPACE`・`RADIUS`・`TOUCH`（44）、`contrast`（コントラスト比）、`withAlpha` |
+| CSSの変数 | `src/ui/tokens.css` | `var(--color-…)`・`--font-…`・`--space-…`・`--radius-…`・`--touch`。`tokens.ts` と同じ値（単体テストで照らす）。いままでの6つの名前（`--bg` など）はE6で消した |
+| アイコン | `src/ui/Icon.tsx` | `<Icon name="play" />`。Tabler Icons（MIT）から使うものだけを取り込む。足すときはこのファイルに1行。アイコンだけのボタンにはボタンの側に `aria-label` と `title` |
+| 共通の形 | `src/styles.css` | ボタン・入力欄・カード・下のシート・一覧の行（V2） |
+| ボタンの形のリンク | `.link-button`（`screens/settings/settings.css`） | 戻る・ゴミ箱・設定・ログインのリンクを44pxのボタンの形に（V3、E6で上のバーと設定の「ログイン」にも） |
+| 楽譜の印 | `render/marks.ts`・`render/score-render.ts` | 色は `COLORS` から。選択＝3pxの枠＋薄い塗り、区間＝帯＋下線、カーソル＝I字、再生位置＝線＋下向きの三角（V5） |
+| 編集タブの形 | `screens/edit-tab.css` | つながった切り替え・ツールバーの区切り線・上のバーのまとまり（V4）。拡大鏡はマウスでも pointer capture（`input/touch-input.ts`） |
+
+### テスト（Phase 4で足したもの）
+
+- 単体：`test/unit/ui/tokens.test.ts`（コントラスト比・`tokens.css` と `tokens.ts` の一致）・`icon.test.tsx`・`v3-screens`・`v4-edit-style`・`v5-colors`（担当ファイルの直書き）、**E6** `phase4-acceptance.test.ts`（`src/` の全部で、色の直書きは正本と例外2つだけ・旧6色名0）。
+- 画面：`test/e2e/phase4-v3`・`phase4-v4`・`phase4-v5`、**E6** `phase4-acceptance.spec.ts`（iPad横・縦で主な画面の押せる部品が全部44px以上）。
+- 写真：`npm run shots`（`test/visual/`、20場面×PC・iPad横・iPad縦×ライト・ダーク。CIでは回さない）。

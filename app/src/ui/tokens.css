@@ -38,13 +38,6 @@
   --radius-xl: 16px;
   --touch: 44px;
   --shadow-sheet: 0 -6px 24px rgba(0, 0, 0, 0.18);
-  /* いままでの6つの名前（Phase 1〜3の画面のCSSが使っている）。波2（V3〜V5）で新しい名前に置きかえたら消す */
-  --bg: var(--color-bg);
-  --fg: var(--color-fg);
-  --muted: var(--color-muted);
-  --line: var(--color-line);
-  --accent: var(--color-accent);
-  --button: var(--color-button);
 }
 /* ダーク：端末がダーク（設定で「ライト」を選んでいないとき） */
 @media (prefers-color-scheme: dark) {

@@ -81,18 +81,18 @@
 - ♯・♭・♮などの楽譜の記号は音楽の文字なので、アイコンにしない。
 - アイコンは飾りとして読み上げから外す（`aria-hidden`）。**アイコンだけのボタン**には、ボタンに `aria-label`（読み上げの名前）と `title`（マウスを重ねたときの説明）を付ける。文字だけのボタンも残してよい。
 
-## 7. 置き場所と、まだ決まりを使っていない所
+## 7. 置き場所と、色を直接書いてよい例外
 
 - `src/ui/tokens.css`：変数（`main.tsx` で `styles.css` より先に読み込む）
 - `src/ui/tokens.ts`：値の正本、コントラスト比の計算、楽譜の描画が使う色
 - `src/ui/Icon.tsx`：アイコン
 - `src/styles.css`：共通のボタン・入力欄・カード・下のシート・一覧の行（V2でトークンに置きかえ済み）
 
-まだ直書きが残る所（波2で置きかえる。いままでの `--bg` などの名前は `tokens.css` で新しい色に結んであるので、色はもう新しい案になっている）：
+画面のCSSと楽譜の描画は、波2（V3・V4・V5）ですべて決まりに置きかえた。いままでの6つの名前（`--bg`・`--fg`・`--muted`・`--line`・`--accent`・`--button`）もE6で消した。色の値を書いてよいのは `ui/tokens.ts`・`ui/tokens.css` と、次の例外だけ（`test/unit/ui/phase4-acceptance.test.ts` が `src/` の全部のファイルを数えて確かめる）。
 
-| 所 | 担当 |
+| 例外 | 理由 |
 |---|---|
-| `screens/library/*.css`・`settings/*.css`・`conflict/*.css`・`update-banner.css` | V3 |
-| `input/*.css`・`screens/phrase/*.css`・`edit-tools.css`・`chord-tools.css` | V4 |
-| `screens/practice/*.css`、楽譜の色（`render/marks.ts`・`render/score-render.ts`、`styles.css` の再生位置の線） | V5 |
-| `styles.css` の速さの表示（`?perf`、開発用） | 例外として残す |
+| `styles.css` の速さの表示（`.perf-meter`、`?perf` のときだけ） | 開発用。ライトでもダークでも黒地に白で読めるように |
+| `screens/library/import-button.css` の幕（`rgb(0 0 0 / 0.35)`） | 窓の後ろを暗くする幕。決まりに幕の色はなく、ライトもダークも黒の半透明でよい |
+
+新しい画面を作るときも、色は `var(--color-…)`（CSS）か `COLORS`（ts）から取る。例外を足すときは、この表とテストの両方に理由を書く。
