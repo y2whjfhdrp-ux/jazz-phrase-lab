@@ -5,10 +5,11 @@
 import type { Command } from '../core/edit/commands';
 import type { KeyName, Pitch, Score } from '../core/model/score';
 import { intervalBetween, intervalOfSemitones, referenceKeyOf, TransposeError, transposeScore, type Interval, type TransposeNotice } from '../core/transpose';
-import { tonicOf } from '../core/transpose/spell';
+import { centerOf, chooseOctave, pitchesOf, type PitchRange, type RangeNotice } from '../core/transpose/range';
+import { midi, tonicOf } from '../core/transpose/spell';
 import { spellings } from '../input/pitch';
 import { newSyncInfo, type Phrase, type PhraseStore } from '../storage/types';
-import type { TransposeSetting } from './settings';
+import { octaveModeOf, type TransposeSetting } from './settings';
 
 /** 一時の綴り直し（音符id → 移調後の綴り。鳴る高さは同じ）。§4.5 */
 export interface Respell {
@@ -53,35 +54,56 @@ export function intervalOf(score: Score, t: TransposeSetting): Interval {
   return intervalOfSemitones(t.semitones, ref);
 }
 
+/** 練習タブに出す知らせ（移調の知らせと、音域の自動調整の知らせ） */
+export type ViewNotice = TransposeNotice | RangeNotice;
+
 export type TransposeView =
   | {
       ok: true;
       /** 練習タブで見せて鳴らす楽譜。元のまま（移調も綴り直しもなし）なら null */
       score: Score | null;
       interval: Interval;
+      /** 使ったオクターブ（自動のときは音域から選んだもの） */
       octave: number;
+      /** オクターブを音域から自動で選んだか（Phase 5 O1） */
+      auto: boolean;
       /** 移調した後の基準キー */
       key: KeyName;
-      notices: TransposeNotice[];
+      notices: ViewNotice[];
     }
   | { ok: false; message: string };
 
-/** 正本と一時移調の設定・綴り直しから、練習タブの楽譜を作る */
-export function transposeView(score: Score, t: TransposeSetting, respell: readonly Respell[] = []): TransposeView {
+/**
+ * 正本と一時移調の設定・綴り直しから、練習タブの楽譜を作る。
+ * オクターブが自動（octaveMode: 'auto'）で音域 range があれば、音域に収まるオクターブを選ぶ（Phase 5 O1）
+ */
+export function transposeView(score: Score, t: TransposeSetting, respell: readonly Respell[] = [], range?: PitchRange): TransposeView {
   try {
     const interval = intervalOf(score, t);
-    if (isIdentity(t) && !respell.length) return { ok: true, score: null, interval, octave: 0, key: referenceKeyOf(score).key, notices: [] };
-    const r = transposeScore(score, { interval, octave: t.octave, respell });
-    return { ok: true, score: r.score, interval, octave: t.octave, key: referenceKeyOf(r.score).key, notices: r.notices };
+    const auto = !!range && octaveModeOf(t) === 'auto';
+    let octave = t.octave;
+    let rangeNotices: RangeNotice[] = [];
+    if (auto) {
+      // オクターブ0で移調した音から選ぶ（綴り直しは高さを変えないので、ここでは使わない）
+      const base = interval.semitones === 0 && interval.steps === 0 ? score : transposeScore(score, { interval, octave: 0 }).score;
+      const ps = pitchesOf(base);
+      const c = chooseOctave(ps.map(midi), centerOf(score) ?? 0, range, (o) => ps.every((p) => p.octave + o >= 0 && p.octave + o <= 9));
+      octave = c.octave;
+      rangeNotices = c.notices;
+    }
+    const plain = { ...t, octave };
+    if (isIdentity(plain) && !respell.length) return { ok: true, score: null, interval, octave: 0, auto, key: referenceKeyOf(score).key, notices: rangeNotices };
+    const r = transposeScore(score, { interval, octave, respell });
+    return { ok: true, score: r.score, interval, octave, auto, key: referenceKeyOf(r.score).key, notices: [...r.notices, ...rangeNotices] };
   } catch (e) {
     if (e instanceof TransposeError) return { ok: false, message: e.message };
     throw e;
   }
 }
 
-/** 上書きのコマンド（一時移調と綴り直しを正本にする） */
-export function overwriteCommand(score: Score, t: TransposeSetting, respell: readonly Respell[] = []): Command {
-  return { type: 'score.transpose', interval: intervalOf(score, t), octave: t.octave, ...(respell.length && { respell: [...respell] }) };
+/** 上書きのコマンド（一時移調と綴り直しを正本にする）。octave は使ったオクターブ（自動のときは選ばれたもの） */
+export function overwriteCommand(score: Score, t: TransposeSetting, respell: readonly Respell[] = [], octave = t.octave): Command {
+  return { type: 'score.transpose', interval: intervalOf(score, t), octave, ...(respell.length && { respell: [...respell] }) };
 }
 
 /** 一時の綴り直しの候補（同じ高さのほかの書き方。𝄫〜𝄪） */
@@ -94,15 +116,20 @@ export function withRespell(list: readonly Respell[], r: Respell): Respell[] {
   return [...list.filter((x) => x.id !== r.id), r];
 }
 
-/** 知らせの文（画面に出す） */
-export function noticeText(n: TransposeNotice): string {
+/** 知らせの文（画面に出す）。auto はオクターブが自動のとき（▲▼を案内しない） */
+export function noticeText(n: ViewNotice, auto = false): string {
   switch (n.kind) {
     case 'key-respelled':
       return `${n.measure + 1}小節目からの調号が8個以上になるので、異名同音の調（${signLabel(n.to)}）で書きました`;
     case 'analysis-key-far':
       return `${n.measure + 1}小節目からの分析用調性が ${keyLabel(n.key)}（調号8個以上）になりました`;
     case 'ledger-lines':
+      if (auto) return `加線4本以上の音が${n.ids.length}個あります`;
       return `加線4本以上の音が${n.ids.length}個あります。オクターブを${n.dir === 'up' ? '下げられます（▼）' : '上げられます（▲）'}`;
+    case 'range-out':
+      return `設定の音域から${n.count}音はみ出しています`;
+    case 'range-too-wide':
+      return `フレーズの音域（${n.width}半音）が設定の音域（${n.range}半音）より広いので、${n.count}音はみ出しています`;
   }
 }
 const signLabel = (f: number) => (f === 0 ? '調号なし' : f > 0 ? `♯${f}` : `♭${-f}`);

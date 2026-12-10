@@ -4,6 +4,8 @@
 //   設定は練習タブの状態（practice/session.ts、P2）に渡し、端末にフレーズごとに覚える。移調した楽譜は setView で渡す
 // - 一時の綴り直し：楽譜で音をタップ → 候補。その場だけ（覚えない。移調を変えると消える）
 // - 上書き（score.transpose、Undoできる）・別名保存（新しいフレーズ）：確認してから
+// - Phase 5 O1：オクターブの手動｜自動。自動は設定の音域（端末に1つ）に収まるオクターブを選ぶ（practice/transpose-view.ts）。
+//   上書き・別名保存は、自動で選ばれたオクターブで書く
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import type { KeyName, Pitch, Score } from '../../core/model/score';
@@ -28,7 +30,8 @@ import {
   withRespell,
   type Respell,
 } from '../../practice/transpose-view';
-import type { TransposeSetting } from '../../practice/settings';
+import { loadRange, octaveModeOf, type OctaveMode, type TransposeSetting } from '../../practice/settings';
+import { midiName } from '../../core/transpose/range';
 import { pitchName } from '../selection-info';
 import type { PracticeSlotProps } from './slots';
 import './transpose.css';
@@ -52,7 +55,9 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
   const [note, setNote] = useState<{ text: string; undo?: boolean; open?: string } | null>(null);
 
   const score = phrase && sessionId === phrase.id ? phrase.score : null;
-  const view = useMemo(() => (score ? transposeView(score, setting, respell) : null), [score, setting, respell]);
+  // 音域は設定画面で変える。練習タブを開くたびに読み直す
+  const [range] = useState(() => loadRange());
+  const view = useMemo(() => (score ? transposeView(score, setting, respell, range) : null), [score, setting, respell, range]);
 
   // 練習タブの楽譜と再生に渡す（元のままなら null＝正本）
   useEffect(() => {
@@ -68,6 +73,11 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
 
   if (!score || !view) return null;
   const ref = referenceKeyOf(score);
+  const mode = octaveModeOf(setting);
+  /** オクターブの決め方は、キー・半音を変えても、元のキーに戻しても残す */
+  const keepMode = (t: TransposeSetting): TransposeSetting => (setting.octaveMode ? { ...t, octaveMode: setting.octaveMode } : t);
+  /** 使っているオクターブ（自動のときは選ばれたもの） */
+  const octave = view.ok ? view.octave : setting.octave;
 
   /** 一時移調を変える（手直しは消える。移調が変わると綴りの前提が変わるため） */
   const change = (t: TransposeSetting) => {
@@ -80,17 +90,20 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
   };
   const chooseKey = (v: string) => {
     const k = targetKeys(ref.key.mode).find((x) => keyValue(x) === v);
-    if (k) change({ key: k, semitones: 0, octave: setting.octave });
+    if (k) change(keepMode({ key: k, semitones: 0, octave: setting.octave }));
   };
   const stepSemitones = (d: number) => {
     // キーで選んでいたら、そのキーまでの半音数から数え直す
     const cur = setting.key ? (view.ok ? view.interval.semitones : 0) : setting.semitones;
     const next = Math.max(SEMITONE_RANGE.min, Math.min(SEMITONE_RANGE.max, cur + d));
-    change({ key: null, semitones: next, octave: setting.octave });
+    change(keepMode({ key: null, semitones: next, octave: setting.octave }));
   };
   const stepOctave = (d: number) => {
     const next = Math.max(OCTAVE_RANGE.min, Math.min(OCTAVE_RANGE.max, setting.octave + d));
     change({ ...setting, octave: next });
+  };
+  const chooseMode = (m: OctaveMode) => {
+    if (m !== mode) change({ ...setting, octaveMode: m });
   };
   const setRef = (v: string) => {
     editor.getState().run({ type: 'score.setReferenceKey', key: v === '' ? null : parseKey(v) });
@@ -107,10 +120,10 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
 
   const overwrite = () => {
     setConfirm(null);
-    const ok = editor.getState().run(overwriteCommand(score, setting, respell));
+    const ok = editor.getState().run(overwriteCommand(score, setting, respell, octave));
     if (!ok) return; // 断った理由は editor の message に出る
     setRespell([]);
-    practiceSession.getState().setSettings({ transpose: NO_TRANSPOSE });
+    practiceSession.getState().setSettings({ transpose: keepMode(NO_TRANSPOSE) });
     practiceSession.getState().setView(null);
     setNote({ text: `楽譜を ${view.ok ? keyLabel(view.key) : ''} に書き換えました（保存・同期されます）`, undo: true });
   };
@@ -129,7 +142,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
     }
   };
 
-  const moved = !isIdentity(setting) || respell.length > 0;
+  const moved = !isIdentity({ ...setting, octave }) || respell.length > 0;
   const keyChoices = targetKeys(ref.key.mode);
   const currentKey = view.ok ? keyValue(view.key) : '';
 
@@ -175,16 +188,38 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
 
       <div className="row" role="group" aria-label="オクターブ">
         <span>オクターブ</span>
-        <button type="button" data-testid="octave-down" aria-label="オクターブ下げる" disabled={setting.octave <= OCTAVE_RANGE.min} onClick={() => stepOctave(-1)}>
-          <Icon name="down" />
-        </button>
-        <output data-testid="octave">{signed(setting.octave)}</output>
-        <button type="button" data-testid="octave-up" aria-label="オクターブ上げる" disabled={setting.octave >= OCTAVE_RANGE.max} onClick={() => stepOctave(1)}>
-          <Icon name="up" />
-        </button>
+        <span className="practice-row" role="radiogroup" aria-label="オクターブの決め方">
+          <button type="button" role="radio" aria-checked={mode === 'manual'} data-testid="octave-manual" onClick={() => chooseMode('manual')}>
+            手動
+          </button>
+          <button type="button" role="radio" aria-checked={mode === 'auto'} data-testid="octave-auto" onClick={() => chooseMode('auto')}>
+            自動
+          </button>
+        </span>
+        {mode === 'manual' ? (
+          <>
+            <button type="button" data-testid="octave-down" aria-label="オクターブ下げる" disabled={setting.octave <= OCTAVE_RANGE.min} onClick={() => stepOctave(-1)}>
+              <Icon name="down" />
+            </button>
+            <output data-testid="octave">{signed(setting.octave)}</output>
+            <button type="button" data-testid="octave-up" aria-label="オクターブ上げる" disabled={setting.octave >= OCTAVE_RANGE.max} onClick={() => stepOctave(1)}>
+              <Icon name="up" />
+            </button>
+          </>
+        ) : (
+          <output data-testid="octave" aria-label="自動で選んだオクターブ">
+            {signed(octave)}
+          </output>
+        )}
       </div>
+      {mode === 'auto' && (
+        <p className="hint" data-testid="octave-range">
+          音域 {midiName(range.low)}〜{midiName(range.high)} に収まる高さを選びます（
+          <a href={hrefOf({ name: 'settings' })}>設定</a>で変えられます）
+        </p>
+      )}
 
-      <button type="button" data-testid="transpose-reset" disabled={!moved} onClick={() => change(NO_TRANSPOSE)}>
+      <button type="button" data-testid="transpose-reset" disabled={!moved} onClick={() => change(keepMode(NO_TRANSPOSE))}>
         元のキー
       </button>
 
@@ -196,7 +231,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
       {view.ok && view.notices.length > 0 && (
         <ul className="notices" data-testid="transpose-notices">
           {view.notices.map((n, i) => (
-            <li key={i}>{noticeText(n)}</li>
+            <li key={i}>{noticeText(n, view.auto)}</li>
           ))}
         </ul>
       )}
@@ -246,7 +281,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
         <div className="confirm" role="dialog" aria-label="上書きの確認" data-testid="confirm-overwrite">
           <p>
             楽譜そのものを {keyLabel(ref.key)} から {keyLabel(view.key)}
-            {setting.octave ? `（オクターブ${signed(setting.octave)}）` : ''} に書き換えます。編集タブの「元に戻す」でも戻せます。
+            {octave ? `（オクターブ${signed(octave)}）` : ''} に書き換えます。編集タブの「元に戻す」でも戻せます。
           </p>
           <button type="button" data-testid="confirm-yes" onClick={overwrite}>
             上書きする
