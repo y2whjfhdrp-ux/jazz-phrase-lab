@@ -1,0 +1,150 @@
+/* Phase 5 C1：一覧の見せ方の切り替え・コレクションの画面・コレクションに入れる帯。デザインの決まり（app/docs/Design.md）に沿う */
+
+/* 切り替え「すべて｜コレクション」：フレーズ画面の「編集｜練習」と同じつながった形 */
+.view-switch {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.library .view-switch button {
+  border: none;
+  border-radius: 0;
+  padding: 0 var(--space-4);
+}
+.library .view-switch button + button {
+  border-left: 1px solid var(--color-line);
+}
+/* 今の見せ方は紺で塗り、太字でも見分ける（色だけに頼らない） */
+.library .view-switch button[aria-pressed='true'],
+.library .add-choices button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.collections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.collection-list,
+.collection-members {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+.collection-list li,
+.collection-members li {
+  border-bottom: 1px solid var(--color-line);
+}
+/* コレクションの1行：行の全体が押せる */
+.library .collection-row {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+}
+.collection-title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-md);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.collection-count {
+  color: var(--color-muted);
+  font-size: var(--font-sm);
+}
+
+.collection-head,
+.collection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.collection-name {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+.collection-rename,
+.add-to-collection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.collection-rename input,
+.add-to-collection input {
+  min-height: var(--touch);
+  min-width: 12em;
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-fg);
+  font: inherit;
+}
+.add-to-collection label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.add-to-collection {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.add-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* 中のフレーズ1行：番号・名前（押すと開く）・↑・↓・外す */
+.collection-members li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+.member-no {
+  flex: none;
+  min-width: 2em;
+  text-align: right;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.library .member-open {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  text-align: left;
+}
+.member-title {
+  max-width: 100%;
+  font-size: var(--font-md);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.member-sub {
+  color: var(--color-muted);
+  font-size: var(--font-xs);
+}
