@@ -16,6 +16,7 @@ import {
   type Query,
   type SortKey,
 } from '../../library/search';
+import { MASTERY_FILTERS, MASTERY_FILTER_LABEL } from '../../practice/mastery';
 import { Icon } from '../../ui/Icon';
 import './search-box.css';
 
@@ -39,6 +40,7 @@ function loadQuery(): Query {
     return {
       text: typeof q.text === 'string' ? q.text : '',
       sort: q.sort && q.sort in SORT_LABEL ? q.sort : e.sort,
+      mastery: q.mastery && MASTERY_FILTERS.includes(q.mastery) ? q.mastery : null,
       filters: Object.fromEntries(FACETS.map((k) => [k, Array.isArray(q.filters?.[k]) ? q.filters![k].filter((v) => typeof v === 'string') : []])) as Query['filters'],
     };
   } catch {
@@ -48,7 +50,7 @@ function loadQuery(): Query {
 
 export function SearchBox({ items, onFilter }: SearchBoxProps) {
   const [q, setQ] = useState<Query>(loadQuery);
-  const [showFilters, setShowFilters] = useState(() => FACETS.some((k) => q.filters[k].length > 0));
+  const [showFilters, setShowFilters] = useState(() => FACETS.some((k) => q.filters[k].length > 0) || !!q.mastery);
 
   useEffect(() => {
     try {
@@ -76,7 +78,7 @@ export function SearchBox({ items, onFilter }: SearchBoxProps) {
   }, [result]);
 
   const facets = useMemo(() => Object.fromEntries(FACETS.map((k) => [k, facetValues(items, k)])) as Record<FacetKey, ReturnType<typeof facetValues>>, [items]);
-  const chosen = FACETS.reduce((n, k) => n + q.filters[k].length, 0);
+  const chosen = FACETS.reduce((n, k) => n + q.filters[k].length, 0) + (q.mastery ? 1 : 0);
   const active = !isEmptyQuery(q);
 
   const toggle = (k: FacetKey, v: string) =>
@@ -147,6 +149,25 @@ export function SearchBox({ items, onFilter }: SearchBoxProps) {
               </div>
             </div>
           ))}
+          {/* Phase 5 M1：習熟度（1つだけ選ぶ。もう一度押すと外す） */}
+          <div className="facet" data-testid="facet-mastery">
+            <span className="facet-label">習熟度</span>
+            <div className="facet-values">
+              {MASTERY_FILTERS.map((f) => (
+                <button
+                  type="button"
+                  key={f}
+                  className="facet-value"
+                  aria-pressed={q.mastery === f}
+                  data-testid="mastery-filter"
+                  data-value={f}
+                  onClick={() => setQ((x) => ({ ...x, mastery: x.mastery === f ? null : f }))}
+                >
+                  {MASTERY_FILTER_LABEL[f]}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 

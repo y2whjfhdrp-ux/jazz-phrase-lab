@@ -503,11 +503,33 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 
 ### PDF（D1、設計§6）
 
-- 入口：編集タブの「書き出し」→「PDFにする」（`screens/phrase/ExportButton.tsx`。保存してから開く）、練習タブの「移調した楽譜でPDF」（`TransposeControls.tsx`。`opts.view=practice` で練習タブの今の楽譜 `practiceSession.view` を使う）、一覧の「選んでPDF」（`Library.tsx`・`PhraseList.tsx` の `picked`・`onPick`。押した順）。**コレクションから（C1）は `go({ name: 'print', ids, opts: {} })` を呼ぶだけ**。`opts.from` に戻る先（`#/phrase/…`）を入れると「戻る」でそこへ帰る。
+- 入口：編集タブの「書き出し」→「PDFにする」（`screens/phrase/ExportButton.tsx`。保存してから開く）、練習タブの「移調した楽譜でPDF」（`TransposeControls.tsx`。`opts.view=practice` で練習タブの今の楽譜 `practiceSession.view` を使う）、一覧の「選ぶ」（C1で「選んでPDF」から改名。帯に「PDFにする」と「コレクションに入れる」。`Library.tsx`・`PhraseList.tsx` の `picked`・`onPick`。押した順）。**コレクションから（C1）は `go({ name: 'print', ids, opts: {} })` を呼ぶだけ**。`opts.from` に戻る先（`#/phrase/…`）を入れると「戻る」でそこへ帰る。
 - 読み込み `print/load.ts`（ないid・ゴミ箱の中は飛ばして理由を出す）、段ごとの絵 `print/rows.ts`（部品を一番近い段に振り分け、段ごとに別のSVG。コードネームの文字は塗りだけ）、大きさ `print/layout.ts`（幅960・1段に最大4小節・75%まで詰める）。
 - 段の割り方は `render/rows.ts`（`barMins`・`headWidth`・`splitRows`、画面を使わない計算）。`RenderOptions` に `maxPerRow`・`squeeze`（印刷用）を足した。画面の折り返し・一段の結果は今までと同じ。
 - 画面 `screens/print/PrintPage.tsx`・`print.css`：見本を出し、「PDFに保存（印刷）」で `window.print()`。A4縦・余白12 mm、フレーズごとに改ページ、ダークでも紙はライトの紙とインク。保存するPDFの名前（文書の題名）はフレーズ名、複数は「Jazz Phrase Lab N件」。
 - テスト：`test/unit/render/rows.test.ts`（POC-14の11譜面・描画の検証ケース・デモ16譜面）、`test/unit/print/load.test.ts`、`test/e2e/phase5-d1.spec.ts`（本物のPDFを `page.pdf()`＋`pdfjs-dist`〈試験用〉で読む。PC幅のChromiumだけ）。ChromiumのPDFは日本語の一部を部首の文字に、ハイフンを私用の文字（U+E088）にすることがあるので、文字を比べるときはNFKCでそろえ記号を除く。
+
+### 12キーの画面（R2、設計§2.1）
+
+- 部品 `practice/twelve-play.ts`（キーごとの楽譜 `twelveScoreFor`・位置の表示 `twelveLabel`・再生中の変更の扱い `twelveChange`・`startTwelve`・`bindTwelve`）、画面 `screens/practice/TwelveControls.tsx`・`twelve.css`、再生ボタンの分岐 `PlayButton.tsx`。
+- 鳴っている間の今のキー：`practiceSession.twelve`（型 `TwelveNow`：`pc`・`label`・`score`、鳴っていなければ null）。**書くのはR2の部品だけ**、習熟度（M1）は `twelve?.pc` を読むだけ。練習タブの楽譜は `twelve?.score ?? view ?? 正本`（`PracticeTab.tsx` をR2で1行変更）。
+- 12キー中は一時移調のキー・半音・綴り直しを使わない。オクターブの手動／自動（O1）はそのまま。反復・カウントインは次のキーから効き、オン・オフ・順番・開始キー・任意の順・ループを変えたら止める。
+- テスト：`test/unit/practice/r2.test.ts`、`test/e2e/phase5-r2.spec.ts`（WebKitでは音を鳴らすテストを飛ばす。iPadはE7）。
+
+### コレクション（C1、設計§5.1）
+
+- 計算 `library/collections.ts`。データは各フレーズの `meta.collections` だけ（別の表なし）。並べ替えは動かす1件の `order` だけを前後の真ん中に書き換える。名前を変える・まとめるは入っているフレーズを全部書き直す。
+- 画面：一覧の切り替え `screens/library/ViewSwitch.tsx`（`LibraryViewSwitch`）、`CollectionsView.tsx`・`collections.css`、情報パネルの「コレクション」の欄（`InfoPanel.tsx`。書き方だけ違う名前は既にある書き方にそろえる）、順に開く `screens/phrase/CollectionWalk.tsx`（`PhraseTabs.tsx` の横。覚え先はこのタブの sessionStorage）。PDFは `go({ name: 'print', ids, opts: {} })` を並び順で。
+- テスト：`test/unit/library/collections.test.ts`、`test/e2e/phase5-c1.spec.ts`。
+
+### 習熟度（M1、設計§4.1）
+
+- 計算 `practice/mastery.ts`：ボタンの並び `MASTERY_ORDER`（4度圏 C F B♭ … G で固定）、`levelOf`・`cycleLevel`（未習得→練習中→習得済み→未習得）・`withLevel`（未習得はキーを消し、空なら `mastery` ごと消す）・`resetMastery`・`masteryCounts`、一覧の絞り込み `MasteryFilter`（`none` まだない・`learning` 練習中がある・`complete` 12キー全部習得済み）、旋律の変化 `melodyChanged`（高さはMIDIの番号で比べるので異名同音の綴り直しは変化にしない。高さ・長さ・位置・タイ・休符・前打音を比べ、コード・アーティキュレーション・音のidは見ない）。キーは12キー練習の `TwelveSegment.pc` と同じ「楽譜の主音のピッチクラス」。
+- 練習タブ `screens/practice/MasteryControls.tsx`・`mastery.css`：タップで `editor.setMeta`（自動保存・同期。Undoの対象ではない）。状態は形（`mastery-none`・`mastery-learning`・`mastery-mastered` のアイコン）と色。12キー中は今のキーに `data-now`。PCの右パネルは4列×3段、ほかは6列×2段。
+- 一覧：行の「習得済み n/12」は `screens/library/RowBadges.tsx`（1つも付いていなければ出さない）。`library/search.ts` の `Query.mastery`（null＝絞り込まない）と並べ替え `mastered`（多い順、同じなら更新日の新しい順）。画面は `SearchBox.tsx` の絞り込みの「習熟度」。
+- 別名保存：`saveTransposedCopy(..., { mastery: 'keep' | 'reset' })`（既定は引き継ぐ）。練習タブの確認では習熟度があるときだけ選ぶ欄を出す。
+- 旋律を変えたときの確認：`state/editor.ts` の `masteryAsk`・`answerMastery(reset)`。習熟度があるフレーズで、開いてから初めて `melodyChanged` になる編集をしたら一度だけ true（上書き移調 `score.transpose` は数えない。開き直すとまた聞く）。帯は `screens/phrase/MasteryPrompt.tsx`、`phrase/slots.tsx` の `ConflictBanner` に競合の帯と並べて出す（`EditTab.tsx` は変えない）。
+- テスト：`test/unit/practice/mastery.test.ts`・`m1-copy.test.ts`、`test/unit/state/mastery-ask.test.ts`、`test/unit/library/m1-search.test.ts`、`test/e2e/phase5-m1.spec.ts`（WebKitでは12キーを鳴らすテストを飛ばす）。
 
 ### テスト（Q0で足したもの）
 

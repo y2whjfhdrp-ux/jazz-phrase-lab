@@ -5,14 +5,17 @@
 //  - コードは書き方の違いを無視して種類で比べる（Dm7＝D-7＝Dmi7、C△7＝Cmaj7）。A4のコード読み取り（parseChord）を使う
 //  - 絞り込み（タグ・演奏者・スケール・技法）は、複数選ぶと「すべて含む」
 import { parseChord, type ChordBody } from '../core/chord/parse';
+import { masteryCounts, matchesMastery, type MasteryFilter } from '../practice/mastery';
 import type { LibraryItem } from './phrases';
 
-export type SortKey = 'updated' | 'created' | 'title' | 'performer';
+export type SortKey = 'updated' | 'created' | 'title' | 'performer' | 'mastered';
 export const SORT_LABEL: Record<SortKey, string> = {
   updated: '更新日',
   created: '登録日',
   title: '名前',
   performer: '演奏者',
+  /** Phase 5 M1：習得済みのキーの数（多い順） */
+  mastered: '習得済みの数',
 };
 
 /** 絞り込みに使える項目 */
@@ -29,13 +32,15 @@ export interface Query {
   text: string;
   /** 選んだ絞り込み（項目ごとに、選んだ値の並び） */
   filters: Record<FacetKey, string[]>;
+  /** Phase 5 M1：習熟度の絞り込み（null＝絞り込まない） */
+  mastery: MasteryFilter | null;
   sort: SortKey;
 }
 
-export const emptyQuery = (): Query => ({ text: '', filters: { tags: [], performer: [], scales: [], techniques: [] }, sort: 'updated' });
+export const emptyQuery = (): Query => ({ text: '', filters: { tags: [], performer: [], scales: [], techniques: [] }, mastery: null, sort: 'updated' });
 
 /** 条件が何もない（並べ替えだけは数えない） */
-export const isEmptyQuery = (q: Query) => !q.text.trim() && FACETS.every((k) => q.filters[k].length === 0);
+export const isEmptyQuery = (q: Query) => !q.text.trim() && FACETS.every((k) => q.filters[k].length === 0) && !q.mastery;
 
 /** 比べるための形：全角→半角（NFKC）、小文字。ひらがなとカタカナはそのまま */
 export const fold = (s: string) => s.normalize('NFKC').toLowerCase();
@@ -131,6 +136,11 @@ function sorter(sort: SortKey): (a: LibraryItem, b: LibraryItem) => number {
       return (a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : newer(a, b));
     case 'title':
       return (a, b) => collator.compare(a.title, b.title) || newer(a, b);
+    case 'mastered': {
+      // 習得済みの多い順（同じ数なら更新日の新しい順）
+      const count = (x: LibraryItem) => masteryCounts(x.meta.mastery).mastered;
+      return (a, b) => count(b) - count(a) || newer(a, b);
+    }
     case 'performer':
       // 演奏者が空のものは後ろ
       return (a, b) => {
@@ -145,7 +155,10 @@ function sorter(sort: SortKey): (a: LibraryItem, b: LibraryItem) => number {
 /** 条件に当てはまるものを、並べ替えて返す（元の並びは変えない） */
 export function search(items: LibraryItem[], q: Query): LibraryItem[] {
   const ws = words(q.text);
-  const out = isEmptyQuery(q) ? items.slice() : items.filter((it) => matches(prepare(it), ws, q.filters));
+  const m = q.mastery;
+  const out = isEmptyQuery(q)
+    ? items.slice()
+    : items.filter((it) => (!m || matchesMastery(it.meta.mastery, m)) && matches(prepare(it), ws, q.filters));
   return out.sort(sorter(q.sort));
 }
 

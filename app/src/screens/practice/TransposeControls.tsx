@@ -12,6 +12,7 @@ import type { KeyName, Pitch, Score } from '../../core/model/score';
 import { referenceKeyOf } from '../../core/transpose';
 import { go, hrefOf } from '../../library/route';
 import { recordTranspose } from '../../perf';
+import { hasMastery } from '../../practice/mastery';
 import { practiceSession, usePracticeSession } from '../../practice/session';
 import {
   copyTitle,
@@ -42,7 +43,7 @@ const REF_KEYS: KeyName[] = [...targetKeys('major'), ...targetKeys('minor')];
 const parseKey = (v: string): KeyName | null => REF_KEYS.find((k) => keyValue(k) === v) ?? null;
 const signed = (n: number) => (n > 0 ? `＋${n}` : n < 0 ? `−${-n}` : '0');
 
-type Confirm = { kind: 'overwrite' } | { kind: 'copy'; title: string } | null;
+type Confirm = { kind: 'overwrite' } | { kind: 'copy'; title: string; mastery: 'keep' | 'reset' } | null;
 
 export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
   const phrase = useStore(editor, (s) => s.phrase);
@@ -131,11 +132,11 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
     editor.getState().undo();
     setNote({ text: '上書きを元に戻しました' });
   };
-  const saveCopy = async (title: string) => {
+  const saveCopy = async (title: string, mastery: 'keep' | 'reset') => {
     if (!phrase || !view.ok) return;
     setConfirm(null);
     try {
-      const made = await saveTransposedCopy(phrases, phrase, view.score ?? score, title);
+      const made = await saveTransposedCopy(phrases, phrase, view.score ?? score, title, { mastery });
       setNote({ text: `「${made.title}」を作りました（同期されます）`, open: made.id });
     } catch (e) {
       setNote({ text: `別名で保存できませんでした：${(e as Error).message}` });
@@ -261,7 +262,7 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
           type="button"
           data-testid="transpose-copy"
           disabled={!moved || !view.ok || readOnly}
-          onClick={() => view.ok && phrase && setConfirm({ kind: 'copy', title: copyTitle(phrase.title, view.key) })}
+          onClick={() => view.ok && phrase && setConfirm({ kind: 'copy', title: copyTitle(phrase.title, view.key), mastery: 'keep' })}
         >
           別名保存
         </button>
@@ -298,13 +299,25 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
           data-testid="confirm-copy"
           onSubmit={(e) => {
             e.preventDefault();
-            void saveCopy(confirm.title);
+            void saveCopy(confirm.title, confirm.mastery);
           }}
         >
           <label>
             新しいフレーズの名前
-            <input data-testid="copy-title" value={confirm.title} onChange={(e) => setConfirm({ kind: 'copy', title: e.target.value })} />
+            <input data-testid="copy-title" value={confirm.title} onChange={(e) => setConfirm({ ...confirm, title: e.target.value })} />
           </label>
+          {/* Phase 5 M1：習熟度が付いているときだけ、引き継ぐか初期化するかを選ぶ（FR-TR-03、AT-36。初期は引き継ぐ：判断点2） */}
+          {hasMastery(phrase?.meta.mastery) && (
+            <span className="practice-row" role="radiogroup" aria-label="習熟度" data-testid="copy-mastery">
+              <span>習熟度</span>
+              <button type="button" role="radio" aria-checked={confirm.mastery === 'keep'} data-testid="copy-mastery-keep" onClick={() => setConfirm({ ...confirm, mastery: 'keep' })}>
+                引き継ぐ
+              </button>
+              <button type="button" role="radio" aria-checked={confirm.mastery === 'reset'} data-testid="copy-mastery-reset" onClick={() => setConfirm({ ...confirm, mastery: 'reset' })}>
+                初期化する
+              </button>
+            </span>
+          )}
           <button type="submit" data-testid="confirm-yes">
             保存する
           </button>

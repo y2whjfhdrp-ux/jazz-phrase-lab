@@ -1,0 +1,39 @@
+/* 習熟度（Phase 5 M1）。12キーを6列×2段に並べる。状態は形（空の丸・半分・塗り）と色で見せる（Design.md §1 色だけに頼らない） */
+.mastery-keys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.mastery-key {
+  min-height: var(--touch);
+  padding: 0 var(--space-1);
+  gap: var(--space-1);
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.mastery-key .mastery-name {
+  white-space: nowrap;
+}
+.mastery-key[data-level='learning'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+.mastery-key[data-level='mastered'] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  font-weight: 600;
+}
+/* 12キー練習でいま鳴っているキー：太い線（再生位置の色）で囲む */
+.mastery-key[data-now='true'] {
+  outline: 3px solid var(--color-playhead);
+  outline-offset: 1px;
+}
+.mastery-summary {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-xs);
+  color: var(--color-muted);
+}
+/* PCの右パネルは幅が狭いので4列×3段（4度圏の並びのまま、C F B♭ E♭ ／ A♭ D♭ G♭ B ／ E A D G） */
+.side-panel .mastery-keys {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

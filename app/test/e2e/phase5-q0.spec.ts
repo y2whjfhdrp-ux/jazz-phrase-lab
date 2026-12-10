@@ -22,11 +22,13 @@ test('練習タブ・一覧は今までと同じ（中身の入っていない�
   await page.getByTestId('tab-practice').click();
   const panel = page.getByTestId('practice-panel');
   await expect(panel).toBeVisible();
-  // 練習の操作は、再生・12キー（R2で中身が入った）・移調のまとまりだけ。習熟度（M1）はまだ何も出さない
-  await expect(panel.locator(':scope > *')).toHaveCount(3);
-  await expect(panel.locator(':scope > *').nth(0)).toHaveAttribute('data-testid', 'practice-play');
-  await expect(panel.locator(':scope > *').nth(1)).toHaveAttribute('data-testid', 'practice-twelve');
-  await expect(panel.locator(':scope > *').nth(2)).toHaveAttribute('data-testid', 'practice-transpose');
+  // 練習の操作は、再生・12キー（R2）・習熟度（M1）・移調の4つのまとまり（slots の順）
+  const kids = panel.locator(':scope > *');
+  await expect(kids).toHaveCount(4);
+  await expect(kids.nth(0)).toHaveAttribute('data-testid', 'practice-play');
+  await expect(kids.nth(1)).toHaveAttribute('data-testid', 'practice-twelve');
+  await expect(kids.nth(2)).toHaveAttribute('data-testid', 'practice-mastery');
+  await expect(kids.nth(3)).toHaveAttribute('data-testid', 'practice-transpose');
   await page.getByTestId('back').click();
   await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.getByTestId('phrase-row')).toHaveCount(1);

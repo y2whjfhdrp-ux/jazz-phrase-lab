@@ -1,0 +1,7 @@
+/* Phase 5 M1：一覧の行の「習得済み 5/12」。アイコンと文字を横に並べる */
+.phrase-list .mastery-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-variant-numeric: tabular-nums;
+}

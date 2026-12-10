@@ -49,6 +49,9 @@ import {
   IconSquareCheck,
   IconZoomIn,
   IconZoomOut,
+  IconCircle,
+  IconCircleHalf2,
+  IconCircleFilled,
 } from '@tabler/icons-react';
 
 /** 名前 → アイコン。名前はアプリでの役目で付ける（アイコン集の名前ではなく） */
@@ -101,6 +104,10 @@ const ICONS = {
   /** 選んだ・選んでいない（一覧の行） */
   checked: IconSquareCheck,
   unchecked: IconSquare,
+  /** 習熟度：未習得（空の丸）・練習中（半分）・習得済み（塗り）。色だけに頼らず形で分ける（Phase 5 M1） */
+  'mastery-none': IconCircle,
+  'mastery-learning': IconCircleHalf2,
+  'mastery-mastered': IconCircleFilled,
 } as const;
 
 export type IconName = keyof typeof ICONS;
