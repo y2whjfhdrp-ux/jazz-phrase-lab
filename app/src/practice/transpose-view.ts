@@ -164,16 +164,20 @@ export function copyTitle(title: string, key: KeyName): string {
 export interface CopyDeps {
   now?: () => Date;
   newId?: () => string;
+  /** Phase 5 M1：習熟度を引き継ぐ（keep、既定）か初期化する（reset）か（FR-TR-03、AT-36） */
+  mastery?: 'keep' | 'reset';
 }
 
 /**
  * 移調した楽譜で新しいフレーズを作って保存する（§4.3の別名保存）。
- * 音部記号は元のフレーズのまま。メタデータ・タグ・参考音源は写す。同期の記録は新しくする（保存すると送信待ちになり、同期される）
+ * 音部記号は元のフレーズのまま。メタデータ・タグ・参考音源は写す。習熟度は deps.mastery で引き継ぐか初期化するか選ぶ（M1）。同期の記録は新しくする（保存すると送信待ちになり、同期される）
  */
 export async function saveTransposedCopy(store: PhraseStore, src: Phrase, score: Score, title: string, deps: CopyDeps = {}): Promise<Phrase> {
   const t = (deps.now ?? (() => new Date()))().toISOString();
+  const base = structuredClone(src);
+  if (deps.mastery === 'reset') delete base.meta.mastery;
   const copy: Phrase = {
-    ...structuredClone(src),
+    ...base,
     id: (deps.newId ?? (() => crypto.randomUUID()))(),
     title: title.trim() || src.title,
     // 音部記号は元のまま（練習タブで低い音域をヘ音記号で見せていても、保存する記号は変えない）

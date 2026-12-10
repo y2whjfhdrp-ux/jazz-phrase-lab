@@ -22,8 +22,9 @@ test('練習タブ・一覧は今までと同じ（中身の入っていない�
   await page.getByTestId('tab-practice').click();
   const panel = page.getByTestId('practice-panel');
   await expect(panel).toBeVisible();
-  // 練習の操作は、再生と移調の2つのまとまりだけ
-  await expect(panel.locator(':scope > *')).toHaveCount(2);
+  // 練習の操作は、再生・習熟度（M1で中身が入った）・移調の3つのまとまり。12キー（R2）はまだ何も出さない
+  await expect(panel.locator(':scope > *')).toHaveCount(3);
+  await expect(panel.getByTestId('practice-mastery')).toBeVisible();
   await page.getByTestId('back').click();
   await expect(page.getByTestId('library')).toBeVisible();
   await expect(page.getByTestId('phrase-row')).toHaveCount(1);

@@ -19,6 +19,7 @@ import type { Score } from '../core/model/score';
 import type { PlayOptions, Player } from '../audio/types';
 import type { InputAction } from '../input/types';
 import type { HitMap } from '../render/types';
+import { hasMastery, melodyChanged, resetMastery } from '../practice/mastery';
 import type { Meta, Phrase, PhraseStore } from '../storage/types';
 import { sameDoc } from '../sync/engine';
 
@@ -59,6 +60,11 @@ export interface EditorState {
   clip: Clip | null;
   /** iPadの「ここから区間」：区間の始まり。次に選んだ音までを区間にする */
   rangeFrom: number | null;
+  /**
+   * Phase 5 M1：習熟度が付いたフレーズで、開いてから初めて旋律（音符の高さ・長さ・位置・タイ）を変えた。
+   * 画面は「習熟度をそのまま残す／未習得に戻す」を聞き、answerMastery で答える（開き直すまで一度だけ）
+   */
+  masteryAsk: boolean;
 
   /**
    * フレーズを開く（D1：一覧から）。履歴・選択は空から。
@@ -90,6 +96,8 @@ export interface EditorState {
   paste(): void;
   /** iPad：今の選択の頭から区間を始める（次に選んだ音までが区間になる） */
   startRange(): void;
+  /** M1：旋律を変えたときの確認に答える。reset＝未習得に戻す（Undoの対象にはしない。メタデータと同じ） */
+  answerMastery(reset: boolean): void;
 }
 
 export interface EditorDeps {
@@ -147,6 +155,8 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
   /** 外からの変更の知らせをやめる（開いているフレーズの分） */
   let unwatch: (() => void) | undefined;
   let typingTimer: ReturnType<typeof setTimeout> | undefined;
+  /** M1：このフレーズを開いてから、旋律を変えたときの確認をもう聞いたか */
+  let masteryAsked = false;
 
   return createStore<EditorState>()((set, get) => {
     const scheduleSave = () => {
@@ -175,7 +185,8 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
       if (get().status === 'error' && get().phrase) return false;
       clearTimeout(timer);
       stopWatching();
-      set({ phrase: null, readOnly: false, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined });
+      set({ phrase: null, readOnly: false, status: 'loading', message: '', past: [], future: [], rangeFrom: null, hits: undefined, masteryAsk: false });
+      masteryAsked = false;
       return true;
     };
     const stopWatching = () => {
@@ -247,6 +258,7 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
       future: [],
       clip: null,
       rangeFrom: null,
+      masteryAsk: false,
 
       async open(id) {
         const my = ++gen;
@@ -317,7 +329,18 @@ export function createEditorStore({ store, player, now = () => new Date(), isTyp
         }
         set({ past: [...get().past, now_()].slice(-HISTORY_LIMIT), future: [] });
         setScore(r.score, r.selection);
+        // M1：習熟度が付いていて、旋律を変えたら一度だけ聞く（上書き移調は同じ旋律をキーごと動かすだけなので聞かない）
+        if (!masteryAsked && command.type !== 'score.transpose' && hasMastery(p.meta.mastery) && melodyChanged(p.score, r.score)) {
+          masteryAsked = true;
+          set({ masteryAsk: true });
+        }
         return true;
+      },
+
+      answerMastery(reset) {
+        set({ masteryAsk: false });
+        const p = get().phrase;
+        if (reset && p && hasMastery(p.meta.mastery)) get().setMeta(resetMastery(p.meta));
       },
 
       undo() {

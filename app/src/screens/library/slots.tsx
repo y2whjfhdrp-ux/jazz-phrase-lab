@@ -30,6 +30,4 @@ export function GroupsView(_: LibraryViewProps) {
 }
 
 /** 一覧の各行の右側の小さな表示（「習得済み 5/12」など）。M1 */
-export function RowBadges(_: { item: LibraryItem }) {
-  return null;
-}
+export { RowBadges } from './RowBadges';
