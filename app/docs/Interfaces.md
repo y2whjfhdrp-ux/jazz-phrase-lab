@@ -531,6 +531,14 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 - 旋律を変えたときの確認：`state/editor.ts` の `masteryAsk`・`answerMastery(reset)`。習熟度があるフレーズで、開いてから初めて `melodyChanged` になる編集をしたら一度だけ true（上書き移調 `score.transpose` は数えない。開き直すとまた聞く）。帯は `screens/phrase/MasteryPrompt.tsx`、`phrase/slots.tsx` の `ConflictBanner` に競合の帯と並べて出す（`EditTab.tsx` は変えない）。
 - テスト：`test/unit/practice/mastery.test.ts`・`m1-copy.test.ts`、`test/unit/state/mastery-ask.test.ts`、`test/unit/library/m1-search.test.ts`、`test/e2e/phase5-m1.spec.ts`（WebKitでは12キーを鳴らすテストを飛ばす）。
 
+### 練習の記録（M2、設計§4.2）
+
+- 記録を作る `practice/log.ts`：`createPracticeLog`（`arm`＝鳴らす直前の準備・`started`・`segment`・`stopped`・`onWritten`）、アプリに1つの `practiceLog`、Player につなぐ `bindPracticeLog(player, log, segmentOf)`（App.tsx が1回だけ。画面をまたいで受け続けるので、タブの切り替えで止まった分も書く）。`MIN_SECONDS`（5秒）より短い行は捨てる。書くのは止まったとき。
+- 記録するのは練習タブの再生だけ：`PlayButton`（`mode="practice"`、`phrases` を渡す）が鳴らす直前に `practiceLog.arm(...)`。編集タブは `arm(null)`。ふだんの再生は1回1行（キーは見ている楽譜〈一時移調した楽譜か正本〉の基準キー、`plays` は Player の `passes`）。12キーはキーが変わるたびに1行（同じキーの反復はまとめて `plays`、2巡目は別の行、最後まで鳴ったキーは `completed`）。セグメントの中身は `practice/twelve-play.ts` の `twelveSegmentOf(i)`。BPMは鳴らし始めの値。
+- 保存先：`PhraseStore` の任意のメソッド `addPracticeEvent(e)`（形を検査して `add`。同じidは断る）・`practiceEvents(phraseId?)`（古い順。B2のバックアップは引数なしで全部）。`storage/local.ts` が持ち、`withSync` はそのまま通す。持たない保存先では記録しない・表示しない。
+- 表示：`screens/practice/MasteryControls.tsx` の習熟度の下に1行 `mastery-last`（`keySummary`・`lastPracticedText`、日付は日本時間、今年でなければ年も）。キーは12キー中は鳴っているキー、それ以外は見ている楽譜の基準キー。書き終わると `onWritten` で読み直す。
+- テスト：`test/unit/practice/m2.test.ts`、`test/e2e/phase5-m2.spec.ts`（WebKitでは鳴らすテストを飛ばす）。
+
 ### テスト（Q0で足したもの）
 
 - 単体：`test/unit/phase5-q0.test.ts`（2項目の形・端末に保存して戻る・`heads` に入る、練習の記録の形・DBの版2・版1からの引き上げ・古いアプリが開ける、12キー・オクターブの決め方・音域の既定と手直し、バックアップ形式2の型、印刷用ページのURL）。`storage/migrate.test.ts` の「知らない項目は落とさない」の例の名前を `mastery`→`analysis` に替えた（`mastery` が本当の項目になったため。確かめる中身は同じ）。

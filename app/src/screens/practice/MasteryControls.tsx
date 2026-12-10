@@ -3,7 +3,12 @@
 // - 見せ方は色と形（空の丸・半分・塗り）。色だけに頼らない（要件§4.3）
 // - 12キー練習の最中は、いま鳴っているキーのボタンを目立たせる（R2が practice/session.ts に置く twelve.pc を読むだけ）
 // - 変えるとメタデータとして自動保存・同期される（editor.setMeta。Undoの対象ではない）
+// - Phase 5 M2：ボタンの下に「今のキー：最後に練習した日・回数」（練習の記録 practice/log.ts）。
+//   今のキーは、12キー中は鳴っているキー、それ以外は練習タブで見ているキー（一時移調した楽譜か正本の基準キー）
+import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
+import type { PracticeEvent } from '../../practice/events';
+import { keySummary, lastPracticedText, practiceLog } from '../../practice/log';
 import { baseKeyOf } from '../../practice/twelve';
 import { LEVEL_LABEL, MASTERY_ORDER, cycleLevel, levelOf, masteryCounts, masteryLabels, withLevel } from '../../practice/mastery';
 import { usePracticeSession, type PracticeSessionState } from '../../practice/session';
@@ -14,15 +19,18 @@ import './mastery.css';
 /** 12キー練習でいま鳴っているキー（R2の twelve。鳴っていなければ null） */
 const nowKey = (s: PracticeSessionState) => s.twelve?.pc ?? null;
 
-export function MasteryControls({ editor }: PracticeSlotProps) {
+export function MasteryControls({ editor, phrases }: PracticeSlotProps) {
   const phrase = useStore(editor, (s) => s.phrase);
   const readOnly = useStore(editor, (s) => s.readOnly);
   const now = usePracticeSession(nowKey);
+  const view = usePracticeSession((s) => s.view);
+  const events = usePracticeEvents(phrases, phrase?.id ?? null);
   if (!phrase) return null;
 
   const mastery = phrase.meta.mastery;
   const labels = masteryLabels(baseKeyOf(phrase.score).key.mode);
   const counts = masteryCounts(mastery);
+  const shownKey = now ?? baseKeyOf(view ?? phrase.score).pc;
   const tap = (pc: number) => {
     const p = editor.getState().phrase;
     if (!p) return;
@@ -58,6 +66,36 @@ export function MasteryControls({ editor }: PracticeSlotProps) {
       <p className="mastery-summary" data-testid="mastery-summary">
         習得済み {counts.mastered}/12{counts.learning > 0 ? `・練習中 ${counts.learning}` : ''}
       </p>
+      {events && (
+        <p className="mastery-last" data-testid="mastery-last" data-pc={shownKey}>
+          {lastPracticedText(labels[shownKey] ?? '', keySummary(events, shownKey))}
+        </p>
+      )}
     </section>
   );
+}
+
+/** このフレーズの練習の記録（書き終わるたびに読み直す）。記録を持たない保存先では null（1行を出さない） */
+function usePracticeEvents(phrases: PracticeSlotProps['phrases'], id: string | null): PracticeEvent[] | null {
+  const [events, setEvents] = useState<PracticeEvent[] | null>(null);
+  useEffect(() => {
+    const read = phrases.practiceEvents?.bind(phrases);
+    if (!id || !read) {
+      setEvents(null);
+      return;
+    }
+    let live = true;
+    const load = () =>
+      void read(id).then(
+        (rows) => live && setEvents(rows),
+        (e: unknown) => console.warn('練習の記録を読めませんでした', e),
+      );
+    load();
+    const off = practiceLog.onWritten(load);
+    return () => {
+      live = false;
+      off();
+    };
+  }, [phrases, id]);
+  return events;
 }
