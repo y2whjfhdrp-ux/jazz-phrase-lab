@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'zustand';
 import type { KeyName, Pitch, Score } from '../../core/model/score';
 import { referenceKeyOf } from '../../core/transpose';
-import { hrefOf } from '../../library/route';
+import { go, hrefOf } from '../../library/route';
 import { recordTranspose } from '../../perf';
 import { practiceSession, usePracticeSession } from '../../practice/session';
 import {
@@ -264,6 +264,16 @@ export function TransposeControls({ editor, phrases }: PracticeSlotProps) {
           onClick={() => view.ok && phrase && setConfirm({ kind: 'copy', title: copyTitle(phrase.title, view.key) })}
         >
           別名保存
+        </button>
+        {/* Phase 5 D1：移調した楽譜のPDF（バンドで渡す用）。練習タブの今の楽譜（view）を印刷用ページで使う */}
+        <button
+          type="button"
+          data-testid="transpose-pdf"
+          disabled={!moved || !view.ok || !phrase}
+          onClick={() => phrase && go({ name: 'print', ids: [phrase.id], opts: { view: 'practice', from: hrefOf({ name: 'practice', id: phrase.id }) } })}
+        >
+          <Icon name="pdf" />
+          移調した楽譜でPDF
         </button>
       </div>
 

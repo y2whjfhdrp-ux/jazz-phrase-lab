@@ -28,6 +28,7 @@ import { keyAlter } from '../core/model/key';
 import type { ChordEvent, GraceNote as GraceEvent, Measure, NoteEvent, Score } from '../core/model/score';
 import { BEAT_GROUPS, measureLength, writeAs, type NoteType } from '../core/model/tick';
 import { chordText } from './chord-text';
+import { barMins, headWidth, splitRows } from './rows';
 import { drawChordLabel } from './chord-glyphs';
 import { MARK_COLORS, drawMarks, paintSelected, selectedIds } from './marks';
 import { COLORS } from '../ui/tokens';
@@ -100,55 +101,30 @@ export function renderScore(score: Score, options: RenderOptions): RenderResult 
   }
 }
 
-/** 段の頭（音部記号・調号）と途中の拍子・調号の変わり目に要る幅 */
-function headWidth(score: Score, b: Bar, first: boolean, bars: Bar[]): number {
-  const f = fifthsAt(score, b.i);
-  const prev = bars[b.i - 1];
-  let w = 0;
-  if (first) w += 40 + Math.abs(f) * 11;
-  else if (prev && f !== fifthsAt(score, b.i - 1)) w += 14 + Math.abs(f) * 11;
-  if (!prev || prev.m.time !== b.m.time) w += 30;
-  return w;
-}
-
 function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult {
   const zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, opt.zoom));
   const inner = Math.max(200, opt.width / zoom);
   // 楽譜のインク（白黒のまま。V5でデザインの決まり ui/tokens.ts の ink に）
   const color = COLORS[opt.theme].ink;
-  const bars: Bar[] = score.measures.map((m, i) => {
-    const events = score.events.filter((e) => e.at >= m.at && e.at < m.at + m.len);
-    const graces = events.reduce((v, e) => v + (e.graces?.length ?? 0), 0);
-    let min = Math.max(110, 50 + events.length * 30 + graces * 16);
-    // コードネームが重ならないだけの幅（文字幅は1文字9pxの見積もり）
-    const cs = score.chords.filter((c) => !c.hidden && c.at >= m.at && c.at < m.at + m.len);
-    if (cs.length) {
-      const widths = cs.map((c) => chordText(c).length * 9 + 14);
-      min = Math.max(min, 40 + widths.reduce((a, b) => a + b, 0));
-      const last = cs[cs.length - 1]!;
-      min = Math.max(min, 30 + widths[widths.length - 1]! / Math.max(0.15, 1 - (last.at - m.at) / m.len));
-    }
-    return { i, m, events, min, row: 0 };
-  });
+  const mins = barMins(score);
+  const bars: Bar[] = score.measures.map((m, i) => ({
+    i,
+    m,
+    events: score.events.filter((e) => e.at >= m.at && e.at < m.at + m.len),
+    min: mins[i]!,
+    row: 0,
+  }));
 
-  // 段に分ける：折り返しは入るだけ横に並べる。一段は全部を1段に
-  const rows: Bar[][] = [[]];
-  let used = 0;
-  for (const b of bars) {
-    const cur = rows[rows.length - 1]!;
-    const need = b.min + headWidth(score, b, cur.length === 0, bars);
-    if (opt.layout === 'wrap' && cur.length && used + need > inner - 8) {
-      rows.push([]);
-      used = 0;
-    }
-    const row = rows[rows.length - 1]!;
-    b.row = rows.length - 1;
-    used += b.min + headWidth(score, b, row.length === 0, bars);
-    row.push(b);
-  }
+  // 段に分ける：折り返しは入るだけ横に並べる（印刷は1段の小節の数にも上限）。一段は全部を1段に（render/rows.ts）
+  const rows: Bar[][] = splitRows(score, mins, { layout: opt.layout, inner, maxPerRow: opt.maxPerRow, squeeze: opt.squeeze }).map((r, ri) =>
+    r.map((i) => {
+      bars[i]!.row = ri;
+      return bars[i]!;
+    }),
+  );
 
   // 幅：折り返しは段を描ける幅いっぱいに広げる（最後の段は広げすぎない）。一段は少しゆとりを持たせて横に伸ばす
-  const widths = rows.map((row) => row.map((b, j) => ({ b, need: b.min + headWidth(score, b, j === 0, bars) })));
+  const widths = rows.map((row) => row.map((b, j) => ({ b, need: b.min + headWidth(score, b.i, j === 0) })));
   const sums = widths.map((r) => r.reduce((v, x) => v + x.need, 0));
   const total = opt.layout === 'line' ? Math.max(inner, sums[0]! * 1.15 + 8) : inner;
   const fills = sums.map((sum, ri) =>

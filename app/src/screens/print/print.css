@@ -1,0 +1,114 @@
+/* 印刷用ページ（Phase 5 D1、設計§6）。色・余白は決まり（ui/tokens.css）の名前で呼ぶ。
+   紙の色とインクは PrintPage.tsx がライトの値（--print-paper など）を渡す（ダークでも印刷は白地に黒）。 */
+.print-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+/* 共通のボタン（Design.md §5）：線で囲む形・44px以上・アイコンと文字を横に並べる */
+.print-page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-button);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: var(--font-sm);
+}
+.print-page button.primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.print-page button:disabled {
+  opacity: 0.45;
+}
+.print-guide p {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+.print-guide .notice {
+  color: var(--color-warning);
+}
+.print-guide .notice.error {
+  color: var(--color-danger);
+}
+
+/* 見本：A4縦の紙（幅210 mm、左右の余白12 mm）を並べる */
+.print-sheets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.print-phrase {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 210mm;
+  padding: 12mm;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--print-paper);
+  color: var(--print-ink);
+}
+.print-head {
+  margin-bottom: 4mm;
+  break-after: avoid;
+}
+.print-head h2 {
+  margin: 0 0 1mm;
+  font-size: 18pt;
+}
+.print-head p {
+  margin: 0;
+  color: var(--print-muted);
+  font-size: 10pt;
+}
+.print-score svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 段の途中で改ページしない */
+  break-inside: avoid;
+}
+.print-phrase .notice.error {
+  color: var(--color-danger);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  /* 印刷では紙だけ（ボタン・案内・版の表示・帯は出さない） */
+  html,
+  body {
+    background: var(--print-paper, transparent);
+  }
+  .app {
+    padding: 0;
+  }
+  .app > :not(.print-page),
+  .print-hide {
+    display: none !important;
+  }
+  .print-sheets {
+    display: block;
+  }
+  .print-phrase {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  /* フレーズが変わるところで改ページ */
+  .print-phrase + .print-phrase {
+    break-before: page;
+  }
+}

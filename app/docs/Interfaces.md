@@ -474,10 +474,33 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 | コレクションの画面 | 同 `CollectionsView`（`view === 'collections'` のとき一覧の代わりに出る） | C1 |
 | まとめて見る | 同 `GroupsView`（`view === 'groups'`） | C2 |
 | 一覧の各行の小さな表示（「習得済み 5/12」） | 同 `RowBadges`（`PhraseList.tsx` の行の演奏者・タグの後） | M1 |
-| 印刷用ページ `#/print?ids=a,b` | `library/route.ts`（`{ name: 'print', ids, opts }`。ids 以外の項目は `opts` に入る）・`App.tsx`（登録済み。触らない）・`screens/print/PrintPage.tsx`（Q0は「準備中」だけ） | D1 |
+| 印刷用ページ `#/print?ids=a,b` | `library/route.ts`（`{ name: 'print', ids, opts }`。ids 以外の項目は `opts` に入る）・`App.tsx`（登録済み。触らない）・`screens/print/PrintPage.tsx`（中身はD1。下の「PDF（D1）」） | D1 |
 
 - `slots.tsx` の部品は、中身を別のファイルに分けてもよい（`TwelveControls.tsx` と同じ形）。そのときは `slots.tsx` の1行を差し替える。
 - 一覧の `slots.tsx` は、波2でM1（`RowBadges`）とC1（`LibraryViewSwitch`・`CollectionsView`）が両方触る。それぞれ別のファイルに中身を書き、`slots.tsx` は自分の行だけを差し替える。マージはC1→M1の順。
+
+### 12キーの芯（R1、設計§2.2）
+
+- `practice/twelve.ts`：キーの並び `keyOrder`（半音上・半音下・4度圏・5度圏・ランダム〈種を渡せる〉・任意の順）、1キー×1反復の「セグメント」の列 `TwelveRun`（予定係に渡す口 `SegmentSource`）。移調は1キーずつ先回り（最初のキーだけその場で、次のキーは今のキーを予定に入れた直後に裏で用意）。
+- R2が使う口：`twelveRun(score, settings, { scoreFor })`（`scoreFor` でオクターブの自動調整〈O1〉を入れる）、`twelvePlayOptions(score, settings, run)`（ループの小節範囲があればその範囲を各キーで、なければ全体）、`TwelveRun.segment(i)`（「4/12 E♭（2回目）」の表示と練習の記録〈M2〉に使う中身 `TwelveSegment`）。
+- `core/timeline/schedule.ts`：`segments` を受け取り、前のセグメントの最後の小節の次の小節の頭で次を途切れずに始める（カウントインがあればその分後ろ）。`segmentAt(time)`。
+- `audio/types.ts`・`player.ts`：`PlayOptions.segments` と `Player.onSegment(listener)`（いま耳に届いているセグメントの番号、止まったら null）。テストの偽の Player にも `onSegment` がある。
+- テスト：`test/unit/core/schedule-segments.test.ts`・`test/unit/practice/twelve.test.ts`。
+
+### 音域の自動調整（O1、設計§3）
+
+- `core/transpose/range.ts`：`chooseOctave(midis, center, range)`（候補 `AUTO_OCTAVES` は −2〜＋2。全部が音域に収まり、元の真ん中の高さ `centerOf(score)` に一番近いもの、同じ近さなら低い方。収まらなければはみ出しの合計が一番少ないものと知らせ `RangeNotice`）、`pitchesOf`・`spanOf`・`midiName`。12キー練習（R2）は `twelveRun` の `scoreFor` でここを使う。
+- `practice/transpose-view.ts`：`transposeView(score, setting, respell, range)` の第4引数に音域を渡すと、オクターブが自動（`octaveModeOf(setting) === 'auto'`）のときに音域から選び、使ったオクターブを返す。上書きのコマンドは使ったオクターブで書く。
+- 画面：練習タブのオクターブの「手動｜自動」（`TransposeControls.tsx`）、設定画面の音域 `screens/settings/PitchRange.tsx`（`loadRange`・`saveRange`）。
+- テスト：`test/unit/practice/o1.test.ts`、`test/e2e/phase5-o1.spec.ts`。
+
+### PDF（D1、設計§6）
+
+- 入口：編集タブの「書き出し」→「PDFにする」（`screens/phrase/ExportButton.tsx`。保存してから開く）、練習タブの「移調した楽譜でPDF」（`TransposeControls.tsx`。`opts.view=practice` で練習タブの今の楽譜 `practiceSession.view` を使う）、一覧の「選んでPDF」（`Library.tsx`・`PhraseList.tsx` の `picked`・`onPick`。押した順）。**コレクションから（C1）は `go({ name: 'print', ids, opts: {} })` を呼ぶだけ**。`opts.from` に戻る先（`#/phrase/…`）を入れると「戻る」でそこへ帰る。
+- 読み込み `print/load.ts`（ないid・ゴミ箱の中は飛ばして理由を出す）、段ごとの絵 `print/rows.ts`（部品を一番近い段に振り分け、段ごとに別のSVG。コードネームの文字は塗りだけ）、大きさ `print/layout.ts`（幅960・1段に最大4小節・75%まで詰める）。
+- 段の割り方は `render/rows.ts`（`barMins`・`headWidth`・`splitRows`、画面を使わない計算）。`RenderOptions` に `maxPerRow`・`squeeze`（印刷用）を足した。画面の折り返し・一段の結果は今までと同じ。
+- 画面 `screens/print/PrintPage.tsx`・`print.css`：見本を出し、「PDFに保存（印刷）」で `window.print()`。A4縦・余白12 mm、フレーズごとに改ページ、ダークでも紙はライトの紙とインク。保存するPDFの名前（文書の題名）はフレーズ名、複数は「Jazz Phrase Lab N件」。
+- テスト：`test/unit/render/rows.test.ts`（POC-14の11譜面・描画の検証ケース・デモ16譜面）、`test/unit/print/load.test.ts`、`test/e2e/phase5-d1.spec.ts`（本物のPDFを `page.pdf()`＋`pdfjs-dist`〈試験用〉で読む。PC幅のChromiumだけ）。ChromiumのPDFは日本語の一部を部首の文字に、ハイフンを私用の文字（U+E088）にすることがあるので、文字を比べるときはNFKCでそろえ記号を除く。
 
 ### テスト（Q0で足したもの）
 

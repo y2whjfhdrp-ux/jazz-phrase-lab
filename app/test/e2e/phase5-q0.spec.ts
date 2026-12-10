@@ -7,7 +7,9 @@ test('#/print?ids=… で印刷用ページの枠が開き、一覧へ戻れる'
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('./#/print?ids=a,b');
   await expect(page.getByTestId('print-page')).toHaveAttribute('data-count', '2');
-  await expect(page.getByTestId('print-pending')).toContainText('準備中です（2件）');
+  // D1で中身が入った：ないidは理由を出し、PDFにできるものがないと知らせる
+  await expect(page.getByTestId('print-problem')).toHaveCount(2);
+  await expect(page.getByTestId('print-empty')).toBeVisible();
   await page.getByTestId('back').click();
   await expect(page.getByTestId('library')).toBeVisible();
   expect(errors).toEqual([]);

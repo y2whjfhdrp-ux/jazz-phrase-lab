@@ -72,7 +72,7 @@ const TECHNIQUES = ['エンクロージャー', 'クロマチック・アプロ�
 /** 試験データの形が変わったら上げる（前に作った試験用のDBを作り直すため） */
 const DEMO_VERSION = 2;
 /** 試験データで使う楽譜の種類（全部を別々に作ると時間がかかるので、使い回す） */
-const TEMPLATES = 16;
+export const TEMPLATES = 16;
 
 /** 試験データの i 番目（0から）。いくつかは送信待ち・競合ありにして、行の表示も確かめられるようにする */
 export function demoRaw(i: number, scores: Score[], now = Date.UTC(2026, 11, 7)): { raw: Raw; head: PhraseHead } {
