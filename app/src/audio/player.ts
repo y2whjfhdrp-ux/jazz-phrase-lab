@@ -283,6 +283,9 @@ export class TonePlayer implements Player {
   private schedule: Schedule | null = null;
   private listeners = new Set<(at: number | null) => void>();
   private sessionListeners = new Set<(e: PlaySession) => void>();
+  private segmentListeners = new Set<(index: number | null) => void>();
+  private lastSegment: number | null = null;
+  private segments: PlayOptions['segments'] | null = null;
   /** 再生の通し番号。音源の準備を待つ間に停止・次の再生が来たら、古い方は鳴らさない */
   private gen = 0;
   /** 予約した音の数（テストで「鳴らす予定に入ったか」を見る） */
@@ -324,6 +327,7 @@ export class TonePlayer implements Player {
         ...(options.from !== undefined ? { from: options.from } : {}),
         loop: options.loop ?? null,
         ...(this.opts.passes !== undefined ? { passes: this.opts.passes } : {}),
+        ...(options.segments ? { segments: options.segments } : {}),
       },
       this.engine.now() + START_DELAY,
     );
@@ -331,6 +335,7 @@ export class TonePlayer implements Player {
     const voice = this.engine.open({ release: !!tone?.release, dynamics: !!tone?.dynamics });
     this.schedule = schedule;
     this.voice = voice;
+    this.segments = options.segments ?? null;
     this.sessionListeners.forEach((l) => l({ kind: 'start', options }));
     let first = true;
     const run = () => {
@@ -363,7 +368,14 @@ export class TonePlayer implements Player {
     cancelFrame(this.raf);
     const step = () => {
       if (this.schedule !== schedule) return;
-      const at = schedule.positionAt(this.engine.now() - this.engine.latency());
+      const heard = this.engine.now() - this.engine.latency();
+      // セグメントが変わったら先に知らせる（画面が楽譜を切り替えてから、位置を描けるように）
+      const segment = schedule.segmentAt(heard);
+      if (segment !== null && segment !== this.lastSegment) {
+        this.lastSegment = segment;
+        this.segmentListeners.forEach((l) => l(segment));
+      }
+      const at = schedule.positionAt(heard);
       if (at !== null) this.listeners.forEach((l) => l(Math.round(at)));
       this.raf = frame(step);
     };
@@ -373,9 +385,15 @@ export class TonePlayer implements Player {
   private finish(why: 'end' | 'stop') {
     cancelFrame(this.raf);
     const passes = this.schedule?.passes ?? 0;
+    this.segments?.dispose?.();
+    this.segments = null;
     this.schedule = null;
     this.voice = null;
     this.listeners.forEach((l) => l(null));
+    if (this.lastSegment !== null) {
+      this.lastSegment = null;
+      this.segmentListeners.forEach((l) => l(null));
+    }
     this.sessionListeners.forEach((l) => l({ kind: 'stop', why, passes }));
     this.opts.onStop?.(why);
   }
@@ -404,6 +422,11 @@ export class TonePlayer implements Player {
   onSession(listener: (e: PlaySession) => void): () => void {
     this.sessionListeners.add(listener);
     return () => this.sessionListeners.delete(listener);
+  }
+
+  onSegment(listener: (index: number | null) => void): () => void {
+    this.segmentListeners.add(listener);
+    return () => this.segmentListeners.delete(listener);
   }
 
   onPosition(listener: (at: number | null) => void): () => void {
