@@ -2,10 +2,24 @@
 // - 中身は全フレーズ（ゴミ箱も）を保存データの形（版2）のまま。同期の記録・ログインの情報・端末の設定・競合の版は入れない
 // - 戻すとき、同じidで中身が違えば上書きせず「元の名前（復元）」の別のフレーズとして足す（判断点4）
 // - 形を変えたら BACKUP_FORMAT を上げ、古い形のファイルも読めるようにする（Phase 2設計§3.2と同じ規則）
+// Phase 5 Q0：形式2（設定・練習の記録を足す）の型を先に決めた。書き出す形式はB2が中身を入れるまで1のまま。
+import type { PracticeEvent } from '../practice/events';
+import type { PracticeSettings, RangeSetting } from '../practice/settings';
+import type { ThemeChoice } from '../screens/settings/theme';
 import type { Phrase } from '../storage/types';
 
-/** ファイルの形の版 */
+/** ファイルの形の版（書き出す形式。B2で BACKUP_FORMAT_V2 に上げる） */
 export const BACKUP_FORMAT = 1;
+/** 形式2（Phase 5 B2）：settings と practiceEvents を足す。習熟度・コレクションはフレーズの中なので何もしなくても入る */
+export const BACKUP_FORMAT_V2 = 2;
+
+/** 形式2で入れる端末の設定（ログインの情報・端末の名前は入れない：要件§8.3）。戻すのは「設定も戻す」を選んだときだけ */
+export interface BackupSettings {
+  /** 既定の練習設定（BPM・Swing・メトロノーム・カウントイン） */
+  practiceDefaults: PracticeSettings;
+  range: RangeSetting;
+  theme: ThemeChoice;
+}
 
 /**
  * ファイルに入れる1件：保存データから同期の記録（sync）を除いたもの。
@@ -22,6 +36,10 @@ export interface BackupFile {
   /** フレーズの件数（ゴミ箱を含む） */
   count: number;
   phrases: BackupPhrase[];
+  /** 形式2から（B2） */
+  settings?: BackupSettings;
+  /** 形式2から（B2）：練習の記録 */
+  practiceEvents?: PracticeEvent[];
 }
 
 /** ファイルの中の1件が読めない（K1の判断点2：その1件だけ戻さず、件数に出す） */

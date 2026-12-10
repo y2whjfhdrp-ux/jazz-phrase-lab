@@ -4,6 +4,7 @@
 // - 各行に楽譜の小さなプレビュー（先頭の2〜4小節・一段）。描いた絵は「id＋更新日時」で覚え、変わらなければ描き直さない。
 // - 同期の状態は「送信待ち」「競合あり」「読むだけ」だけを、アイコン＋文字で出す（同期済みは出さない：2026-12-07 了解済みの判断点3）。
 // 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
+// Phase 5 Q0：各行の小さな表示（習熟度など、M1）の差し込み口 RowBadges を足した。
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { headOfScore, previewKey, previewMeasures, PreviewCache } from '../../library/preview';
 import type { LibraryItem } from '../../library/phrases';
@@ -13,6 +14,7 @@ import { renderScore } from '../../render/score-render';
 import type { PhraseStore } from '../../storage/types';
 import { Icon, type IconName } from '../../ui/Icon';
 import { useTheme } from '../view-settings';
+import { RowBadges } from './slots';
 import './phrase-list.css';
 
 const when = (iso: string) =>
@@ -111,6 +113,7 @@ export function PhraseList({ items, store, onOpen, onDuplicate, onTrash }: Phras
                       {it.meta.tags.length > 3 ? ' …' : ''}
                     </span>
                   )}
+                  <RowBadges item={it} />
                   {sync && (
                     <span className={`sync sync-${sync}`} data-testid="phrase-sync">
                       <Icon name={SYNC_ICON[sync]} size={14} />

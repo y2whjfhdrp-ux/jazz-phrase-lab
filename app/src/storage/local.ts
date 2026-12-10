@@ -5,6 +5,7 @@
 import Dexie, { liveQuery, type Table } from 'dexie';
 import { parseScore } from '../core/model/check';
 import { progressionOf } from '../core/chord/progression';
+import type { PracticeEvent } from '../practice/events';
 import { migrate, schemaOf } from './migrate';
 import {
   Meta,
@@ -68,15 +69,21 @@ export class DeviceDb extends Dexie {
   outbox!: Table<OutboxRow, string>;
   conflicts!: Table<ConflictRow, string>;
   meta!: Table<MetaRow, string>;
+  /** 練習の記録（Phase 5 Q0。端末だけ・同期しない・足すだけ）。書くのはM2 */
+  practice_events!: Table<PracticeEvent, string>;
   constructor(name: string) {
     super(name);
-    // DBの版1（保存データの形は版2）。索引を足すときはここに version(2) を足す
+    // DBの版（保存データの形の版とは別）。表・索引を足すときは、新しい版を足す（前の版の行は消さない）
     this.version(1).stores({
       phrases: 'id',
       heads: 'id, updatedAt',
       outbox: 'op, id',
       conflicts: 'conflictId, phraseId',
       meta: 'key',
+    });
+    // 版2（Phase 5 Q0）：練習の記録。今ある表はそのまま。古い版のアプリが開いても、知らない表を無視して読める
+    this.version(2).stores({
+      practice_events: 'id, phraseId, startedAt',
     });
   }
 }

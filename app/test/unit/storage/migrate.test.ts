@@ -43,10 +43,11 @@ describe('保存データの読み替え', () => {
 
   it('知らない項目は落とさない（外側もメタデータも）', () => {
     const v2 = loadStored(2);
-    const r = migrate({ ...v2, practice: { count: 3 }, meta: { ...(v2.meta as object), mastery: 2 } });
+    // 例の名前は、まだどの版も使っていない項目にする（Phase 5 Q0で mastery は本当の項目になったので、analysis に替えた）
+    const r = migrate({ ...v2, practice: { count: 3 }, meta: { ...(v2.meta as object), analysis: 2 } });
     if (!r.ok) throw new Error('読めない');
     expect(r.phrase['practice']).toEqual({ count: 3 });
-    expect(r.phrase.meta['mastery']).toBe(2);
+    expect(r.phrase.meta['analysis']).toBe(2);
   });
 
   it('本当に壊れたデータは理由つきで「壊れている」', () => {
