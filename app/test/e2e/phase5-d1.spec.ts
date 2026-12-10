@@ -173,7 +173,7 @@ test('編集タブの「書き出し」→「PDFにする」：保存してか�
   expect(errors).toEqual([]);
 });
 
-test('一覧の「選んでPDF」：押した順に並べて印刷用ページを開く。「やめる」で元の一覧に戻る', async ({ page }) => {
+test('一覧の「選ぶ」→「PDFにする」：押した順に並べて印刷用ページを開く。「やめる」で元の一覧に戻る', async ({ page }) => {
   const errors = watchErrors(page);
   for (const title of ['いち', 'に', 'さん']) {
     await page.goto('./');

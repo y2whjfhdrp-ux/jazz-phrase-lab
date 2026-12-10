@@ -2,11 +2,14 @@
 // PC（幅が広くマウス）は右のパネル、iPadは下から出るシート。中身の部品は同じ。
 // 決まったこと（2026-12-07 了解）：文字は欄を離れたとき（またはEnter）に決まり、自動保存される。Undoの対象にはしない。
 // スケール・技法・タグ・演奏者は、今までに入れた値を候補に出す。コード進行は楽譜から自動で作るので表示だけ。
+// Phase 5 C1：「コレクション」の欄（タグと同じ入れ方。新しく入れたらそのコレクションの最後）。
 // 参考音源は「URL・開始時刻・メモ」。「▶ 1:23から聴く」で新しいタブに開く（YouTubeは t=秒 を付ける）。
 import { Icon } from '../../ui/Icon';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import { facetValues, fold, type FacetKey } from '../../library/search';
+import { collectionsOf, entriesOf, withNames } from '../../library/collections';
+import type { LibraryItem } from '../../library/phrases';
 import { formatStart, listenLabel, openTarget, parseStart, parseUrl } from '../../library/references';
 import type { Meta, Reference } from '../../storage/types';
 import { useSidePanel } from '../view-settings';
@@ -38,6 +41,8 @@ function InfoPanel({ editor, phrases, onClose }: SlotProps & { onClose(): void }
   const meta = useStore(editor, (s) => s.phrase!.meta);
   const readOnly = useStore(editor, (s) => s.readOnly);
   const [cands, setCands] = useState<Candidates>(NO_CANDIDATES);
+  /** 一覧の要約（コレクションの候補と、新しく入れるときの並び順に使う：C1） */
+  const [heads, setHeads] = useState<LibraryItem[]>([]);
   // PCの右パネルは上のバーの下から出す（保存・再生のボタンを隠さない）
   const [top, setTop] = useState(0);
   useLayoutEffect(() => {
@@ -52,6 +57,7 @@ function InfoPanel({ editor, phrases, onClose }: SlotProps & { onClose(): void }
     void phrases.heads().then((hs) => {
       if (!alive) return;
       const items = hs.filter((h) => !h.deleted);
+      setHeads(items);
       setCands({
         tags: facetValues(items, 'tags').map((v) => v.value),
         performer: facetValues(items, 'performer').map((v) => v.value),
@@ -86,6 +92,18 @@ function InfoPanel({ editor, phrases, onClose }: SlotProps & { onClose(): void }
       <ChipsField label="スケール" testId="info-scales" values={meta.scales} list={cands.scales} disabled={readOnly} onCommit={(v) => change({ scales: v })} />
       <ChipsField label="技法" testId="info-techniques" values={meta.techniques} list={cands.techniques} disabled={readOnly} onCommit={(v) => change({ techniques: v })} />
       <ChipsField label="タグ" testId="info-tags" values={meta.tags} list={cands.tags} disabled={readOnly} onCommit={(v) => change({ tags: v })} />
+      <ChipsField
+        label="コレクション"
+        testId="info-collections"
+        values={entriesOf(meta).map((e) => e.name)}
+        list={collectionsOf(heads).map((c) => c.name)}
+        disabled={readOnly}
+        onCommit={(v) => {
+          const next = withNames(entriesOf(meta), v, heads, editor.getState().phrase!.id);
+          const { collections: _, ...rest } = editor.getState().phrase!.meta;
+          editor.getState().setMeta(next.length ? { ...rest, collections: next } : rest);
+        }}
+      />
       <div className="info-field">
         <span className="info-label">コード進行（楽譜から自動）</span>
         <span className="info-progression" data-testid="info-progression">

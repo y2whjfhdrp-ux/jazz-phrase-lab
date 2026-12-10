@@ -15,14 +15,10 @@ export interface LibraryViewProps {
 }
 
 /** 一覧の上の切り替え「すべて｜コレクション｜まとめて見る」。C1 */
-export function LibraryViewSwitch(_: { view: LibraryView; onChange(v: LibraryView): void }) {
-  return null;
-}
+export { ViewSwitch as LibraryViewSwitch } from './ViewSwitch';
 
 /** コレクションの画面（一覧の代わりに出す）。C1 */
-export function CollectionsView(_: LibraryViewProps) {
-  return null;
-}
+export { CollectionsView } from './CollectionsView';
 
 /** まとめて見る（コード進行の形・演奏者・出典曲）。C2 */
 export function GroupsView(_: LibraryViewProps) {
