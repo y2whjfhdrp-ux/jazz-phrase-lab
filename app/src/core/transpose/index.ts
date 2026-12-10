@@ -64,6 +64,34 @@ const spellErr = <X>(fn: () => X): X => {
 /** 加線4本以上：ト音記号は G6 以上・D3 以下、ヘ音記号は B4 以上・F1 以下（音名の位置で数える） */
 const LEDGER: Record<Score['clef'], { up: number; down: number }> = { treble: { up: 46, down: 22 }, bass: { up: 34, down: 10 } };
 
+/** 音符と前打音の id と高さ（楽譜の順） */
+function pitchList(score: Score): { id: string; pitch: Pitch }[] {
+  const out: { id: string; pitch: Pitch }[] = [];
+  for (const e of score.events) {
+    for (const g of e.graces ?? []) out.push({ id: g.id, pitch: g.pitch });
+    if (e.pitch) out.push({ id: e.id, pitch: e.pitch });
+  }
+  return out;
+}
+
+/**
+ * 加線4本以上の音の知らせ。楽譜の音部記号（score.clef）で数える。
+ * 練習タブで低い音域をヘ音記号で見せるときは、見せる記号の楽譜で数え直す（practice/transpose-view.ts）
+ */
+export function ledgerNotices(score: Score): TransposeNotice[] {
+  const ledger = LEDGER[score.clef];
+  const up: string[] = [], down: string[] = [];
+  for (const { id, pitch } of pitchList(score)) {
+    const pos = li(pitch.step) + 7 * pitch.octave;
+    if (pos >= ledger.up) up.push(id);
+    else if (pos <= ledger.down) down.push(id);
+  }
+  const out: TransposeNotice[] = [];
+  if (up.length) out.push({ kind: 'ledger-lines', ids: up, dir: 'up' });
+  if (down.length) out.push({ kind: 'ledger-lines', ids: down, dir: 'down' });
+  return out;
+}
+
 /** 楽譜全体を移調する（正本は書き換えない） */
 export function transposeScore(score: Score, options: TransposeOptions): TransposeResult {
   return spellErr(() => transposeInner(score, options));
@@ -139,20 +167,10 @@ function transposeInner(score: Score, options: TransposeOptions): TransposeResul
   }
 
   // 楽譜に書ける高さか（オクターブ0〜9）・加線の知らせ
-  const ledger = LEDGER[score.clef];
-  const up: string[] = [], down: string[] = [];
-  const check = (id: string, p: Pitch) => {
-    if (p.octave < 0 || p.octave > 9) throw new TransposeError('楽譜に書けない高さになります。オクターブを動かしてください');
-    const pos = li(p.step) + 7 * p.octave;
-    if (pos >= ledger.up) up.push(id);
-    else if (pos <= ledger.down) down.push(id);
-  };
-  for (const e of s.events) {
-    for (const g of e.graces ?? []) check(g.id, g.pitch);
-    if (e.pitch) check(e.id, e.pitch);
+  for (const p of pitchList(s)) {
+    if (p.pitch.octave < 0 || p.pitch.octave > 9) throw new TransposeError('楽譜に書けない高さになります。オクターブを動かしてください');
   }
-  if (up.length) notices.push({ kind: 'ledger-lines', ids: up, dir: 'up' });
-  if (down.length) notices.push({ kind: 'ledger-lines', ids: down, dir: 'down' });
+  notices.push(...ledgerNotices(s));
 
   const bars = score.measures.map((m, i) => ({ at: m.at, len: m.len, fifths: secOf(i).fifths }));
   refreshAccidentals(s.events as Ev[], score.events as Ev[], bars);

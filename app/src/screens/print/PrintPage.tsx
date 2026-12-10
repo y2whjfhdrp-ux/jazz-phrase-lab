@@ -137,7 +137,7 @@ function PrintPhrase({ item }: { item: PrintItem }) {
 
   const sub = [item.performer && `演奏：${item.performer}`, item.song && `曲：${item.song}`, `キー：${item.key}${item.transposed ? '（移調）' : ''}`].filter(Boolean);
   return (
-    <section className="print-phrase" data-testid="print-phrase" data-id={item.id} data-measure-count={item.score.measures.length} data-rows={rows ?? undefined}>
+    <section className="print-phrase" data-testid="print-phrase" data-id={item.id} data-measure-count={item.score.measures.length} data-clef={item.score.clef} data-rows={rows ?? undefined}>
       <header className="print-head">
         <h2 data-testid="print-title">{item.title}</h2>
         <p data-testid="print-sub">{sub.join('　')}</p>

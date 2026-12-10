@@ -90,8 +90,9 @@ describe('練習タブの楽譜（自動のとき、AT-19・35）', () => {
     expect(v.octave).toBe(-2);
     expect(v.auto).toBe(true);
     expect(midis(v.score)).toEqual([48, 52, 55, 60]);
-    // 音域の知らせはない（ト音記号のままなので、加線の知らせは出る）
-    expect(v.notices.map((n) => n.kind)).toEqual(['ledger-lines']);
+    // 音域の知らせはない。C3〜C4 は C4 より低いのでヘ音記号で見せ、加線の知らせも出ない（2026-12-10 ヘ音記号の追加で変更）
+    expect(v.score.clef).toBe('bass');
+    expect(v.notices).toEqual([]);
     expect(s).toEqual(before);
   });
 
