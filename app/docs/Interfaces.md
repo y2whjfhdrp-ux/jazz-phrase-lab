@@ -487,6 +487,13 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 - `audio/types.ts`・`player.ts`：`PlayOptions.segments` と `Player.onSegment(listener)`（いま耳に届いているセグメントの番号、止まったら null）。テストの偽の Player にも `onSegment` がある。
 - テスト：`test/unit/core/schedule-segments.test.ts`・`test/unit/practice/twelve.test.ts`。
 
+### 音域の自動調整（O1、設計§3）
+
+- `core/transpose/range.ts`：`chooseOctave(midis, center, range)`（候補 `AUTO_OCTAVES` は −2〜＋2。全部が音域に収まり、元の真ん中の高さ `centerOf(score)` に一番近いもの、同じ近さなら低い方。収まらなければはみ出しの合計が一番少ないものと知らせ `RangeNotice`）、`pitchesOf`・`spanOf`・`midiName`。12キー練習（R2）は `twelveRun` の `scoreFor` でここを使う。
+- `practice/transpose-view.ts`：`transposeView(score, setting, respell, range)` の第4引数に音域を渡すと、オクターブが自動（`octaveModeOf(setting) === 'auto'`）のときに音域から選び、使ったオクターブを返す。上書きのコマンドは使ったオクターブで書く。
+- 画面：練習タブのオクターブの「手動｜自動」（`TransposeControls.tsx`）、設定画面の音域 `screens/settings/PitchRange.tsx`（`loadRange`・`saveRange`）。
+- テスト：`test/unit/practice/o1.test.ts`、`test/e2e/phase5-o1.spec.ts`。
+
 ### PDF（D1、設計§6）
 
 - 入口：編集タブの「書き出し」→「PDFにする」（`screens/phrase/ExportButton.tsx`。保存してから開く）、練習タブの「移調した楽譜でPDF」（`TransposeControls.tsx`。`opts.view=practice` で練習タブの今の楽譜 `practiceSession.view` を使う）、一覧の「選んでPDF」（`Library.tsx`・`PhraseList.tsx` の `picked`・`onPick`。押した順）。**コレクションから（C1）は `go({ name: 'print', ids, opts: {} })` を呼ぶだけ**。`opts.from` に戻る先（`#/phrase/…`）を入れると「戻る」でそこへ帰る。
