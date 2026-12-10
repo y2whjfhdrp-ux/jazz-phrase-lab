@@ -1,0 +1,29 @@
+// Phase 5 Q0：印刷用ページのURL（中身はD1）と、空の差し込み口が画面に何も出さないこと（Q0の判断B）。
+import { expect, test } from '@playwright/test';
+import { newPhrase } from './helpers';
+
+test('#/print?ids=… で印刷用ページの枠が開き、一覧へ戻れる', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./#/print?ids=a,b');
+  await expect(page.getByTestId('print-page')).toHaveAttribute('data-count', '2');
+  await expect(page.getByTestId('print-pending')).toContainText('準備中です（2件）');
+  await page.getByTestId('back').click();
+  await expect(page.getByTestId('library')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('練習タブ・一覧は今までと同じ（中身の入っていない差し込み口は何も出さない）', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await newPhrase(page);
+  await page.getByTestId('tab-practice').click();
+  const panel = page.getByTestId('practice-panel');
+  await expect(panel).toBeVisible();
+  // 練習の操作は、再生と移調の2つのまとまりだけ
+  await expect(panel.locator(':scope > *')).toHaveCount(2);
+  await page.getByTestId('back').click();
+  await expect(page.getByTestId('library')).toBeVisible();
+  await expect(page.getByTestId('phrase-row')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

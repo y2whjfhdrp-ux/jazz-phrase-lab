@@ -10,6 +10,7 @@ import { UpdateBanner } from './screens/UpdateBanner';
 import { Library } from './screens/Library';
 import { Conflict } from './screens/conflict/Conflict';
 import { PracticeTab } from './screens/practice/PracticeTab';
+import { PrintPage } from './screens/print/PrintPage';
 import { Login } from './screens/settings/Login';
 import { SelfTest } from './screens/settings/SelfTest';
 import { Settings } from './screens/settings/Settings';
@@ -104,6 +105,8 @@ export function App() {
         <Trash store={phrases} />
       ) : route.name === 'settings' ? (
         <Settings sb={b.sb} user={b.user} store={phrases} />
+      ) : route.name === 'print' ? (
+        <PrintPage ids={route.ids} opts={route.opts} store={phrases} onBack={() => go({ name: 'library' })} />
       ) : route.name === 'selftest' ? (
         <SelfTest sb={b.sb} remote={b.remote} />
       ) : (

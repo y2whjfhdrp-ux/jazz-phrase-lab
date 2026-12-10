@@ -429,3 +429,57 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 - 単体：`test/unit/ui/tokens.test.ts`（コントラスト比・`tokens.css` と `tokens.ts` の一致）・`icon.test.tsx`・`v3-screens`・`v4-edit-style`・`v5-colors`（担当ファイルの直書き）、**E6** `phase4-acceptance.test.ts`（`src/` の全部で、色の直書きは正本と例外2つだけ・旧6色名0）。
 - 画面：`test/e2e/phase4-v3`・`phase4-v4`・`phase4-v5`、**E6** `phase4-acceptance.spec.ts`（iPad横・縦で主な画面の押せる部品が全部44px以上）。
 - 写真：`npm run shots`（`test/visual/`、20場面×PC・iPad横・iPad縦×ライト・ダーク。CIでは回さない）。
+
+## Phase 5の境目（Q0で決めた約束）
+
+設計文書 [Phase 5設計](../../docs/phase5-design.md) の§1（データの形）と§8.2（差し込み口）をコードにしたもの。波1（R1・O1・D1）から後の作業はここを入口にする。波の途中では、このファイルと `docs/progress.md` を触らない（波の終わりに1本でまとめる）。形（型）を変えたくなったら、そのスレッドがコーディネーターに知らせる。
+
+### 保存データに足した任意の2項目（同期する、版は2のまま）
+
+| 項目 | 形（`storage/types.ts`） | 中身を書く作業 |
+| --- | --- | --- |
+| `meta.mastery` | `Mastery`：キーは主音のピッチクラスを文字にしたもの `"0"`〜`"11"`（Cが0。`PITCH_CLASSES`）、値は `learning`／`mastered`。書いていないキーは未習得 | M1 |
+| `meta.collections` | `CollectionEntry[]`：`{ name（空でない）, order（小数も可。小さい順） }`。1つのフレーズが複数のコレクションに入れる。コレクションの表は作らない | C1 |
+
+- どちらもなくてよい（`emptyMeta()` には入れない）。今の本番の版のアプリも、知らない項目を落とさずに持ち運ぶ（`looseObject`）。一覧用の要約 `heads` の `meta` にもそのまま入るので、一覧・検索は楽譜を読まずに使える。
+- 値の形を破ったデータは「壊れている」扱いになる。M1・C1は、保存の前に `Meta` の検査を通る値だけを書く。
+
+### 端末だけに置くもの（同期しない）
+
+| もの | ファイル | 中身を書く作業 |
+| --- | --- | --- |
+| 練習の記録 1行 `PracticeEvent`（id・フレーズのid・始めた日時・秒・`play`／`twelve`・キー0〜11・BPM・回数・最後まで鳴ったか・端末の名前） | `practice/events.ts` | M2 |
+| 表 `practice_events`（索引：`id`・`phraseId`・`startedAt`）。端末のDBの版を1→2に上げた（今ある表・行はそのまま。版1の古いアプリが開いても読める） | `storage/local.ts` の `DeviceDb` | M2（足すだけ。直さない・消さない） |
+| 12キー練習の設定 `TwelveSetting`（`PracticeSettings.twelve`、フレーズごと・端末ごと）。既定 `DEFAULT_TWELVE`：オフ・4度圏・開始は基準キー（`start: null`）・任意の順は半音上がる順・各キー2回（1〜8）・カウントインは最初だけ・終わったら止める | `practice/settings.ts` | R1・R2 |
+| オクターブの決め方 `TransposeSetting.octaveMode`（`manual`／`auto`） | 同上 | O1 |
+| 音域 `RangeSetting`（実音のMIDIの番号、C4＝60）。端末に1つ `jpl.range.v1`、既定 `DEFAULT_RANGE` は E2〜B♭4（40〜70）。`loadRange`・`saveRange`・`normalizeRange`（逆なら入れ替え・鍵盤21〜108の外は端へ） | 同上 | O1 |
+
+- `twelve` と `octaveMode` は任意の項目（今までに覚えた設定にはない）。読むときは必ず `twelveOf(settings)`・`octaveModeOf(settings.transpose)` を使う（既定を補い、壊れた値は項目ごとに既定へ戻す）。覚える場所 `jpl.practice.v1` はそのまま。
+
+### バックアップ（形式2の型）
+
+- `backup/format.ts`：`BACKUP_FORMAT_V2 = 2`、`BackupFile` に `settings?: BackupSettings`（既定の練習設定・音域・テーマ。ログインの情報・端末の名前は入れない）と `practiceEvents?: PracticeEvent[]`。
+- **書き出す形式（`BACKUP_FORMAT`）はB2が中身を入れるまで1のまま**（中身の足りない形式2のファイルを作らないため。Q0の判断A）。B2が `BACKUP_FORMAT` を2に上げ、形式1のファイルも今までどおり戻せるようにする。
+
+### 画面と差し込み口（各作業は自分のファイルだけを書く）
+
+中身が入るまでは、どの差し込み口も画面に何も出さない（本番に押しても何も起きない枠を見せない。Q0の判断B）。
+
+| URL・場所 | ファイル | 作業 |
+| --- | --- | --- |
+| 練習タブ：12キー（再生の操作の下） | `screens/practice/slots.tsx` の `TwelveControls`（`TwelveControls.tsx`） | R2 |
+| 練習タブ：習熟度 | 同 `MasteryControls`（`MasteryControls.tsx`） | M1 |
+| 練習タブの枠 | `screens/practice/PracticeTab.tsx`（Q0で2つ足した。Q0の後は書き換えない） | — |
+| 一覧の上の切り替え「すべて｜コレクション｜まとめて見る」 | `screens/library/slots.tsx` の `LibraryViewSwitch`（`Library.tsx` が `view` を持つ。`all` のときだけ検索欄と一覧） | C1 |
+| コレクションの画面 | 同 `CollectionsView`（`view === 'collections'` のとき一覧の代わりに出る） | C1 |
+| まとめて見る | 同 `GroupsView`（`view === 'groups'`） | C2 |
+| 一覧の各行の小さな表示（「習得済み 5/12」） | 同 `RowBadges`（`PhraseList.tsx` の行の演奏者・タグの後） | M1 |
+| 印刷用ページ `#/print?ids=a,b` | `library/route.ts`（`{ name: 'print', ids, opts }`。ids 以外の項目は `opts` に入る）・`App.tsx`（登録済み。触らない）・`screens/print/PrintPage.tsx`（Q0は「準備中」だけ） | D1 |
+
+- `slots.tsx` の部品は、中身を別のファイルに分けてもよい（`TwelveControls.tsx` と同じ形）。そのときは `slots.tsx` の1行を差し替える。
+- 一覧の `slots.tsx` は、波2でM1（`RowBadges`）とC1（`LibraryViewSwitch`・`CollectionsView`）が両方触る。それぞれ別のファイルに中身を書き、`slots.tsx` は自分の行だけを差し替える。マージはC1→M1の順。
+
+### テスト（Q0で足したもの）
+
+- 単体：`test/unit/phase5-q0.test.ts`（2項目の形・端末に保存して戻る・`heads` に入る、練習の記録の形・DBの版2・版1からの引き上げ・古いアプリが開ける、12キー・オクターブの決め方・音域の既定と手直し、バックアップ形式2の型、印刷用ページのURL）。`storage/migrate.test.ts` の「知らない項目は落とさない」の例の名前を `mastery`→`analysis` に替えた（`mastery` が本当の項目になったため。確かめる中身は同じ）。
+- 画面：`test/e2e/phase5-q0.spec.ts`（印刷用ページの枠・一覧へ戻る、練習タブの操作は2つのまとまりのまま・一覧も今までどおり）。

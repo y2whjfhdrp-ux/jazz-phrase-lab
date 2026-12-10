@@ -17,6 +17,31 @@ export const Reference = z.looseObject({
 });
 export type Reference = z.infer<typeof Reference>;
 
+/** 主音のピッチクラス（Cが0、C♯/D♭が1 … Bが11）。12キー練習・習熟度のキーの呼び方（Phase 5 Q0） */
+export const PITCH_CLASSES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
+export type PitchClass = (typeof PITCH_CLASSES)[number];
+
+/** 1つのキーの習熟度。書いていないキーは「未習得」（Phase 5設計§1.1） */
+export const MasteryLevel = z.enum(['learning', 'mastered']);
+export type MasteryLevel = z.infer<typeof MasteryLevel>;
+
+/**
+ * 12キー別の習熟度（FR-LIB-06、Phase 5 Q0）。キーは主音のピッチクラスを文字にしたもの（"0"〜"11"）。
+ * 異名同音（F♯とG♭）は同じキー。長調・短調は区別しない（フレーズの基準キーに従う）。中身を書くのはM1
+ */
+export const Mastery = z.record(z.string().regex(/^(?:[0-9]|1[01])$/), MasteryLevel);
+export type Mastery = z.infer<typeof Mastery>;
+
+/**
+ * 入っているコレクション1つ（FR-LIB-03、Phase 5 Q0）。コレクションは別の表を作らず、フレーズの中に持つ。
+ * order はコレクションの中での並び順（小さい順。間に入れるときは前後の平均）。中身を書くのはC1
+ */
+export const CollectionEntry = z.looseObject({
+  name: z.string().min(1),
+  order: z.number().finite(),
+});
+export type CollectionEntry = z.infer<typeof CollectionEntry>;
+
 /**
  * メタデータ（FR-LIB-02）。知らない項目があっても落とさない（looseObject：新しい版のアプリが足した項目をそのまま持ち運ぶ）。
  * progression（コード進行）は保存のたびに楽譜から自動で作る。
@@ -30,6 +55,10 @@ export const Meta = z.looseObject({
   tags: z.array(z.string()),
   references: z.array(Reference),
   progression: z.string(),
+  /** 12キー別の習熟度（Phase 5。任意の項目なので版は2のまま） */
+  mastery: Mastery.optional(),
+  /** 入っているコレクション（Phase 5。任意の項目なので版は2のまま） */
+  collections: z.array(CollectionEntry).optional(),
 });
 export type Meta = z.infer<typeof Meta>;
 

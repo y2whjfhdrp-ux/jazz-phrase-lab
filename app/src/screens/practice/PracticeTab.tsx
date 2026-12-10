@@ -2,7 +2,7 @@
 // - 楽譜は見るだけ。音を直したいときは編集タブに戻る
 // - 開いているフレーズの編集の状態（state/editor.ts）は編集タブと同じものを使うので、タブを切り替えても未保存の編集を失わない
 // - 配置：PCは楽譜の右のパネル、iPadは楽譜の下（Phase 1のC3と同じ規則。iPadの下のシートにするかはP2・T2で決める）
-// H0の後は、このファイルを書き換えない。各作業は screens/practice/slots.tsx の自分の部品のファイルだけを書く。
+// H0の後は、このファイルを書き換えない（Phase 5 Q0で12キー・習熟度の差し込み口を足した。Q0の後も書き換えない）。各作業は screens/practice/slots.tsx の自分の部品のファイルだけを書く。
 // 例外（P2、T2と取り決め）：練習タブの状態 practice/session.ts を開き、楽譜は「一時移調した楽譜（view）か正本」を描く。
 // 楽譜の音をタップすると、その音を選ぶ（picked。T2の一時の綴り直しに使う）。キー入力では何も変わらない（見るだけ）。
 import { useCallback, useLayoutEffect, useMemo, useRef, type PointerEvent } from 'react';
@@ -17,7 +17,7 @@ import type { PhraseStore } from '../../storage/types';
 import { PhraseTabs } from '../phrase/PhraseTabs';
 import { ScoreView } from '../ScoreView';
 import { useCoarse, useSidePanel, useTheme, useViewSettings } from '../view-settings';
-import { PlayControls, TransposeControls } from './slots';
+import { MasteryControls, PlayControls, TransposeControls, TwelveControls } from './slots';
 import './practice.css';
 import { Icon } from '../../ui/Icon';
 
@@ -58,6 +58,8 @@ export function PracticeTab({ id, store, phrases, player, onBack }: { id: string
   const controls = (
     <>
       <PlayControls {...slot} />
+      <TwelveControls {...slot} />
+      <MasteryControls {...slot} />
       <TransposeControls {...slot} />
     </>
   );

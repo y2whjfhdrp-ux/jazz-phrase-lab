@@ -1,6 +1,7 @@
 // 簡易ライブラリ（D1）。フレーズの一覧（新しい順）・新規作成・開く・複製・削除。
 // Phase 2：検索欄（L2）・読込ボタン（X1）・一覧（L1）は screens/library/ の別ファイルに分けた（各作業は自分のファイルだけを書く）。
 // 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
+// Phase 5 Q0：一覧の見せ方の切り替え（すべて｜コレクション｜まとめて見る）の差し込み口を足した。中身は screens/library/slots.tsx（C1・C2）。
 import { useCallback, useEffect, useState } from 'react';
 import { METERS, MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
 import { DEFAULT_NEW, createPhrase, duplicatePhrase, listPhrases, type LibraryItem, type NewPhraseOptions } from '../library/phrases';
@@ -8,6 +9,7 @@ import type { PhraseStore } from '../storage/types';
 import { ImportButton } from './library/ImportButton';
 import { PhraseList } from './library/PhraseList';
 import { SearchBox } from './library/SearchBox';
+import { CollectionsView, GroupsView, LibraryViewSwitch, type LibraryView } from './library/slots';
 import { LibraryLinks } from './settings/LibraryLinks';
 import { Icon } from '../ui/Icon';
 import { KEY_LABELS, lenLabel, pickupChoices } from './MeasureTools';
@@ -18,6 +20,8 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
   const [creating, setCreating] = useState(false);
   /** 検索・絞り込みの結果（L2）。null なら全部 */
   const [filtered, setFiltered] = useState<LibraryItem[] | null>(null);
+  /** 一覧の見せ方（Phase 5 C1・C2） */
+  const [view, setView] = useState<LibraryView>('all');
 
   const reload = useCallback(async () => {
     try {
@@ -52,7 +56,8 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
         <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
         <LibraryLinks store={store} />
       </header>
-      {items && <SearchBox items={items} onFilter={setFiltered} />}
+      <LibraryViewSwitch view={view} onChange={setView} />
+      {items && view === 'all' && <SearchBox items={items} onFilter={setFiltered} />}
 
       {message && (
         <p className="message" role="alert" data-testid="library-message">
@@ -76,6 +81,10 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
 
       {items === null ? (
         <p className="status">読み込み中…</p>
+      ) : view === 'collections' ? (
+        <CollectionsView items={items} store={store} onOpen={onOpen} />
+      ) : view === 'groups' ? (
+        <GroupsView items={items} store={store} onOpen={onOpen} />
       ) : items.length === 0 ? (
         <p className="empty" data-testid="library-empty">
           まだフレーズがありません。「新規作成」から始めましょう。
