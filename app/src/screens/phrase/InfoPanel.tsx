@@ -98,9 +98,13 @@ function InfoPanel({ editor, phrases, onClose }: SlotProps & { onClose(): void }
         values={entriesOf(meta).map((e) => e.name)}
         list={collectionsOf(heads).map((c) => c.name)}
         disabled={readOnly}
-        onCommit={(v) => {
-          const next = withNames(entriesOf(meta), v, heads, editor.getState().phrase!.id);
-          const { collections: _, ...rest } = editor.getState().phrase!.meta;
+        onCommit={async (v) => {
+          // 書き方そろえと並び順は、その時の一覧の要約で決める（パネルを開いた直後で候補がまだ読めていなくても正しく）
+          const items = (await phrases.heads()).filter((h) => !h.deleted);
+          const p = editor.getState().phrase;
+          if (!p) return;
+          const next = withNames(entriesOf(p.meta), v, items, p.id);
+          const { collections: _, ...rest } = p.meta;
           editor.getState().setMeta(next.length ? { ...rest, collections: next } : rest);
         }}
       />
