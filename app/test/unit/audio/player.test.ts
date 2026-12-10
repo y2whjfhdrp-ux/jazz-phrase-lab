@@ -230,3 +230,65 @@ describe('音色の直しの既定（E5の聴き比べ、?tone）', () => {
     expect(tones).toEqual([{ release: false, dynamics: false }]);
   });
 });
+
+describe('12キー練習（Phase 5 R1：セグメントの列）', () => {
+  /** 2キー（C・F）×1回。120 BPM では1キー4秒 */
+  const twoKeys = (log: number[] = []) => {
+    const up5 = { ...BARS, events: BARS.events.map((e) => (e.pitch ? { ...e, pitch: { ...e.pitch, alter: e.pitch.alter + 5 } } : e)) };
+    const list = [BARS, up5];
+    return {
+      at: (i: number) => {
+        log.push(i);
+        return list[i] ? { score: list[i]!, countIn: 0 as const, joinNext: false } : null;
+      },
+      disposed: 0,
+      dispose() {
+        this.disposed++;
+      },
+    };
+  };
+
+  it('2つのキーを途切れずに鳴らし、セグメントが変わるたび・止まったときに知らせる', async () => {
+    const f = fakeEngine();
+    const p = new TonePlayer({ engine: f.engine });
+    const segs: (number | null)[] = [];
+    const events: PlaySession[] = [];
+    p.onSegment((i) => segs.push(i));
+    p.onSession((e) => events.push(e));
+    const src = twoKeys();
+    void p.play(BARS, { bpm: 120, segments: src });
+    await f.advance(10);
+    expect(f.log.notes.map((n) => n.item.midi)).toEqual([60, 62, 64, 65, 67, 69, 71, 72, 65, 67, 69, 70, 72, 74, 76, 77]);
+    const t = f.log.notes.map((n) => n.at);
+    expect(t[8]! - t[7]!).toBeCloseTo(0.5, 6); // キーの切れ目も四分1つ分（途切れない）
+    expect(segs).toEqual([0, 1, null]);
+    expect(events.at(-1)).toEqual({ kind: 'stop', why: 'end', passes: 2 });
+    expect(src.disposed).toBe(1);
+  });
+
+  it('止めたら、次のセグメントを受け取らず、片付けを頼む', async () => {
+    const f = fakeEngine();
+    const p = new TonePlayer({ engine: f.engine });
+    const asked: number[] = [];
+    const segs: (number | null)[] = [];
+    p.onSegment((i) => segs.push(i));
+    const src = twoKeys(asked);
+    void p.play(BARS, { bpm: 120, segments: src });
+    await f.advance(2);
+    p.stop();
+    await f.advance(6);
+    expect(asked).toEqual([0]);
+    expect(segs).toEqual([0, null]);
+    expect(src.disposed).toBe(1);
+  });
+
+  it('ふだんの再生でも、ループの回が変わると知らせる', async () => {
+    const f = fakeEngine();
+    const p = new TonePlayer({ engine: f.engine, passes: 2 });
+    const segs: (number | null)[] = [];
+    p.onSegment((i) => segs.push(i));
+    void p.play(BARS, { bpm: 240, loop: { from: 0, to: 8 * TPQ } });
+    await f.advance(6);
+    expect(segs).toEqual([0, 1, null]);
+  });
+});

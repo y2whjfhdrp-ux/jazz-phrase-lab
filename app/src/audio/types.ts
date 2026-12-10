@@ -1,6 +1,10 @@
 // 再生の約束（Phase 1設計§1の①、Phase 3設計§3）。中身はS2（POC-06の timeline.js と audio.js から）、Phase 3の項目はP1。
 // 項目はH0で全部決めた。P1は player.ts の中身だけを書く（このファイルは触らない）。
+// Phase 5 R1で、12キー練習のための segments と onSegment を足した（設計§2.2）。
 import type { Score } from '../core/model/score';
+import type { SegmentSource } from '../core/timeline/schedule';
+
+export type { ScheduleSegment, SegmentSource } from '../core/timeline/schedule';
 
 /** ループの範囲（Tick、[from, to)）。null・省略ならループしない */
 export interface LoopRange {
@@ -31,6 +35,11 @@ export interface PlayOptions {
   loop?: LoopRange | null;
   /** 音色の手直し。省略ならどちらもなし */
   tone?: Partial<ToneOptions>;
+  /**
+   * セグメントの列（Phase 5 R1：12キー練習。practice/twelve.ts の TwelveRun）。あるときは各セグメントの楽譜を途切れずに続けて鳴らし、
+   * play に渡した楽譜は小節の区切りにだけ使う。countIn・from は使わず（カウントインはセグメントごと）、loop は各セグメントで鳴らす範囲になる
+   */
+  segments?: SegmentSource;
 }
 
 /** 再生中に変えられる設定。BPM・Swing・メトロノームは次の小節の頭から、ループ区間は次の繰り返しから（判断点5） */
@@ -53,4 +62,9 @@ export interface Player {
   onPosition(listener: (at: number | null) => void): () => void;
   /** 再生の始まり・終わりを知らせる */
   onSession(listener: (e: PlaySession) => void): () => void;
+  /**
+   * いま何番目のセグメント（12キー練習。ふだんの再生ではループの何回目か）が耳に届いているかを、変わったときに知らせる（Phase 5 R1）。
+   * カウントインはその後のセグメントに入る。止まったら null
+   */
+  onSegment(listener: (index: number | null) => void): () => void;
 }

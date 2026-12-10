@@ -15,7 +15,7 @@ import { FIXTURE_NAMES, P, loadFixture } from '../core/fixtures';
 let n = 0;
 async function setup(score?: Score) {
   const store = createLocalStore(`history-${++n}`);
-  const player: Player = { play: vi.fn(() => Promise.resolve()), stop: vi.fn(), onPosition: () => () => {}, update: () => {}, onSession: () => () => {} };
+  const player: Player = { play: vi.fn(() => Promise.resolve()), stop: vi.fn(), onPosition: () => () => {}, update: () => {}, onSession: () => () => {}, onSegment: () => () => {} };
   const editor = createEditorStore({ store, player });
   const p = await createPhrase(store, DEFAULT_NEW, { newId: () => `p${n}` });
   await editor.getState().open(p.id);
