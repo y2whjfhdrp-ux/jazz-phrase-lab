@@ -5,7 +5,7 @@ AI（Claude・ChatGPTなど）が作業を始める前に読む正本。`CLAUDE.
 ## 今の段階（2026年12月）
 
 - Phase 0（POC）は終了、Phase 1（楽譜エディター）・Phase 2（ライブラリ・クラウド同期・MusicXML）・Phase 3（基本再生・移調）・Phase 4（デザインの見直し）は受入合格（`docs/phase1-acceptance.md`〜`docs/phase4-acceptance.md`）。2026年12月9日にMVP（Phase 0〜3）がそろい、本番に公開済み。
-- 2026年12月10日にPhase 4（デザインの見直し、`docs/phase4-design.md`）が受入合格。次の作業は未定（候補：後に回したアナライズ、トレーニング `docs/trainer-design.md`、要件§11のPhase 5）。決めたらここを書き換える。
+- 2026年12月10日にPhase 4（デザインの見直し、`docs/phase4-design.md`）が受入合格。次は **Phase 5（高度な練習・管理：12キー連続再生・音域の自動調整・習熟度・コレクションと自動分類・PDF・バックアップの残り）**。設計は `docs/phase5-design.md`、波0のQ0（境目）から始める。アナライズとトレーニング（`docs/trainer-design.md`）はPhase 5の後。
 - 画面の見た目は `app/docs/Design.md` の決まり（案B 五線紙）に沿う。色は `var(--color-…)`／`ui/tokens.ts` の `COLORS`、アイコンは `ui/Icon.tsx` から取り、色を直接書かない（`test/unit/ui/phase4-acceptance.test.ts` が数える）。
 - 本体は `app/`。`poc-*/` は過去の検証の記録なので、読むだけにして直さない。本体の作業では参考に必要なときだけ開く。
 - 進み具合と実績時間は `docs/progress.md`、部品の境目と差し込み口は `app/docs/Interfaces.md`。
