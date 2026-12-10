@@ -3,6 +3,8 @@
 // 見た目はデザインの決まり（app/docs/Design.md、Phase 4 V3）に沿う。
 // Phase 5 Q0：一覧の見せ方の切り替え（すべて｜コレクション｜まとめて見る）の差し込み口を足した。中身は screens/library/slots.tsx（C1・C2）。
 // Phase 5 D1：「選んでPDF」。行を押した順に選び、印刷用ページ（#/print）を開く。
+// Phase 5 C1：「選んでPDF」を「選ぶ」にし、選んだ後の帯に「PDFにする」と「コレクションに入れる」を並べた。
+//   一覧の見せ方（すべて｜コレクション）はこのタブの中で覚え、戻ったときに前の見せ方に戻す。「すべて」から開いたら「順に開く」を終える。
 import { useCallback, useEffect, useState } from 'react';
 import { METERS, MAX_NORMAL_MEASURES, type Meter } from '../core/model/tick';
 import { go } from '../library/route';
@@ -12,6 +14,8 @@ import { ImportButton } from './library/ImportButton';
 import { PhraseList } from './library/PhraseList';
 import { SearchBox } from './library/SearchBox';
 import { CollectionsView, GroupsView, LibraryViewSwitch, type LibraryView } from './library/slots';
+import { AddToCollection } from './library/CollectionsView';
+import { loadPlace, savePlace, saveWalk } from '../library/collections';
 import { LibraryLinks } from './settings/LibraryLinks';
 import { Icon } from '../ui/Icon';
 import { KEY_LABELS, lenLabel, pickupChoices } from './MeasureTools';
@@ -23,7 +27,18 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
   /** 検索・絞り込みの結果（L2）。null なら全部 */
   const [filtered, setFiltered] = useState<LibraryItem[] | null>(null);
   /** 一覧の見せ方（Phase 5 C1・C2） */
-  const [view, setView] = useState<LibraryView>('all');
+  const [view, setViewState] = useState<LibraryView>(() => loadPlace().view);
+  const setView = (v: LibraryView) => {
+    setViewState(v);
+    savePlace({ ...loadPlace(), view: v });
+  };
+  /** 選んだフレーズをコレクションに入れる欄を出しているか（C1） */
+  const [adding, setAdding] = useState(false);
+  /** 「すべて」の一覧・新規作成から開くときは「順に開く」を終える（C1） */
+  const openPlain = (id: string) => {
+    saveWalk(null);
+    onOpen(id);
+  };
   /** PDFにするフレーズを選んでいるあいだ、選んだid（押した順）。null なら選んでいない（D1） */
   const [picked, setPicked] = useState<string[] | null>(null);
   const togglePick = (id: string) => setPicked((p) => (p ? (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]) : p));
@@ -60,9 +75,17 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
         </button>
         <ImportButton store={store} onOpen={onOpen} onMessage={setMessage} />
         {view === 'all' && !!items?.length && (
-          <button type="button" data-testid="library-pick" aria-pressed={picked !== null} onClick={() => setPicked(picked ? null : [])}>
+          <button
+            type="button"
+            data-testid="library-pick"
+            aria-pressed={picked !== null}
+            onClick={() => {
+              setPicked(picked ? null : []);
+              setAdding(false);
+            }}
+          >
             <Icon name="select" />
-            選んでPDF
+            選ぶ
           </button>
         )}
         <LibraryLinks store={store} />
@@ -72,14 +95,38 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
 
       {picked && view === 'all' && (
         <div className="pick-bar" role="region" aria-label="PDFにするフレーズを選ぶ" data-testid="pick-bar">
-          <span data-testid="pick-count">{picked.length ? `${picked.length}件を選びました（押した順に並べます）` : 'PDFにするフレーズを押して選んでください'}</span>
+          <span data-testid="pick-count">{picked.length ? `${picked.length}件を選びました（押した順に並べます）` : 'フレーズを押して選んでください（PDFにする・コレクションに入れる）'}</span>
           <button type="button" data-testid="pick-pdf" disabled={!picked.length} onClick={() => go({ name: 'print', ids: picked, opts: {} })}>
             <Icon name="pdf" />
             PDFにする
           </button>
-          <button type="button" data-testid="pick-cancel" onClick={() => setPicked(null)}>
+          <button type="button" data-testid="pick-collection" aria-pressed={adding} disabled={!picked.length} onClick={() => setAdding(!adding)}>
+            <Icon name="plus" />
+            コレクションに入れる
+          </button>
+          <button
+            type="button"
+            data-testid="pick-cancel"
+            onClick={() => {
+              setPicked(null);
+              setAdding(false);
+            }}
+          >
             やめる
           </button>
+          {adding && items && picked.length > 0 && (
+            <AddToCollection
+              items={items}
+              ids={picked}
+              store={store}
+              onCancel={() => setAdding(false)}
+              onDone={(m) => {
+                setMessage(m);
+                setAdding(false);
+                setPicked(null);
+              }}
+            />
+          )}
         </div>
       )}
 
@@ -95,7 +142,7 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
           onCreate={async (o) => {
             try {
               const p = await createPhrase(store, o);
-              onOpen(p.id);
+              openPlain(p.id);
             } catch (e) {
               setMessage(`作れません：${(e as Error).message}`);
             }
@@ -117,7 +164,7 @@ export function Library({ store, onOpen }: { store: PhraseStore; onOpen(id: stri
         <PhraseList
           items={filtered ?? items}
           store={store}
-          onOpen={onOpen}
+          onOpen={openPlain}
           picked={view === 'all' ? picked : null}
           onPick={togglePick}
           onDuplicate={(it) => act(() => duplicatePhrase(store, it.id), '複製しました')}
