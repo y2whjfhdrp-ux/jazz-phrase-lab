@@ -4,7 +4,7 @@
 // - 上書き（score.transpose）のコマンド、別名保存の新しいフレーズもここで作る
 import type { Command } from '../core/edit/commands';
 import type { KeyName, Pitch, Score } from '../core/model/score';
-import { intervalBetween, intervalOfSemitones, referenceKeyOf, TransposeError, transposeScore, type Interval, type TransposeNotice } from '../core/transpose';
+import { intervalBetween, intervalOfSemitones, ledgerNotices, referenceKeyOf, TransposeError, transposeScore, type Interval, type TransposeNotice } from '../core/transpose';
 import { centerOf, chooseOctave, pitchesOf, type PitchRange, type RangeNotice } from '../core/transpose/range';
 import { midi, tonicOf } from '../core/transpose/spell';
 import { spellings } from '../input/pitch';
@@ -94,11 +94,32 @@ export function transposeView(score: Score, t: TransposeSetting, respell: readon
     const plain = { ...t, octave };
     if (isIdentity(plain) && !respell.length) return { ok: true, score: null, interval, octave: 0, auto, key: referenceKeyOf(score).key, notices: rangeNotices };
     const r = transposeScore(score, { interval, octave, respell });
-    return { ok: true, score: r.score, interval, octave, auto, key: referenceKeyOf(r.score).key, notices: [...r.notices, ...rangeNotices] };
+    let notices: TransposeNotice[] = r.notices;
+    // 低い音域はヘ音記号で見せる（見せる楽譜だけ。加線の知らせは見せる記号で数え直す）
+    const clef = displayClef(r.score);
+    if (clef !== r.score.clef) {
+      r.score.clef = clef;
+      notices = [...r.notices.filter((n) => n.kind !== 'ledger-lines'), ...ledgerNotices(r.score)];
+    }
+    return { ok: true, score: r.score, interval, octave, auto, key: referenceKeyOf(r.score).key, notices: [...notices, ...rangeNotices] };
   } catch (e) {
     if (e instanceof TransposeError) return { ok: false, message: e.message };
     throw e;
   }
+}
+
+/** これより低い高さ（一番低い音と一番高い音の真ん中）はヘ音記号で見せる。C4（真ん中のド）。
+ *  ト音記号の真ん中の線 B4（71）とヘ音記号の真ん中の線 D3（50）のほぼ中間 */
+export const BASS_CLEF_BELOW = 60;
+
+/**
+ * 練習タブで見せる音部記号。ト音記号で、楽譜の高さが C4 より低ければヘ音記号（2026-12-10 追加）。
+ * ヘ音記号の楽譜はそのまま（高くてもト音記号にはしない）。正本・上書き・別名保存の記号は変えない
+ */
+export function displayClef(score: Score): Score['clef'] {
+  if (score.clef !== 'treble') return score.clef;
+  const c = centerOf(score);
+  return c !== null && c < BASS_CLEF_BELOW ? 'bass' : 'treble';
 }
 
 /** 上書きのコマンド（一時移調と綴り直しを正本にする）。octave は使ったオクターブ（自動のときは選ばれたもの） */
@@ -147,7 +168,7 @@ export interface CopyDeps {
 
 /**
  * 移調した楽譜で新しいフレーズを作って保存する（§4.3の別名保存）。
- * メタデータ・タグ・参考音源は写す。同期の記録は新しくする（保存すると送信待ちになり、同期される）
+ * 音部記号は元のフレーズのまま。メタデータ・タグ・参考音源は写す。同期の記録は新しくする（保存すると送信待ちになり、同期される）
  */
 export async function saveTransposedCopy(store: PhraseStore, src: Phrase, score: Score, title: string, deps: CopyDeps = {}): Promise<Phrase> {
   const t = (deps.now ?? (() => new Date()))().toISOString();
@@ -155,7 +176,8 @@ export async function saveTransposedCopy(store: PhraseStore, src: Phrase, score:
     ...structuredClone(src),
     id: (deps.newId ?? (() => crypto.randomUUID()))(),
     title: title.trim() || src.title,
-    score: structuredClone(score),
+    // 音部記号は元のまま（練習タブで低い音域をヘ音記号で見せていても、保存する記号は変えない）
+    score: { ...structuredClone(score), clef: src.score.clef },
     createdAt: t,
     updatedAt: t,
     deleted: false,

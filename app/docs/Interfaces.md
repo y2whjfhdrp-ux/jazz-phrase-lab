@@ -494,6 +494,13 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 - 画面：練習タブのオクターブの「手動｜自動」（`TransposeControls.tsx`）、設定画面の音域 `screens/settings/PitchRange.tsx`（`loadRange`・`saveRange`）。
 - テスト：`test/unit/practice/o1.test.ts`、`test/e2e/phase5-o1.spec.ts`。
 
+### 低い音域をヘ音記号で見せる（作業表外の追加、2026-12-10）
+
+- `practice/transpose-view.ts`：`displayClef(score)`。ト音記号の楽譜で、高さ（`centerOf`）が `BASS_CLEF_BELOW`（C4＝60）より低ければ `bass`。`transposeView` が移調・オクターブを動かした楽譜にだけ使う（移調していないときは元の記号）。練習タブの楽譜・再生・「移調した楽譜でPDF」は同じ楽譜なので、みな同じ記号になる。
+- 正本の記号は変えない：上書き `score.transpose` は記号を持たない、別名保存 `saveTransposedCopy` は元のフレーズの記号に戻して保存する。ヘ音→ト音（高い側）はしない。
+- 加線4本以上の知らせ `ledgerNotices(score)`（`core/transpose`）は楽譜の記号で数える。ヘ音記号で見せるときは数え直す。
+- 試験の目印：楽譜のSVGの `data-clef`、印刷のフレーズの `data-clef`。テスト：`test/unit/practice/bass-clef.test.ts`、`test/e2e/bass-clef.spec.ts`。
+
 ### PDF（D1、設計§6）
 
 - 入口：編集タブの「書き出し」→「PDFにする」（`screens/phrase/ExportButton.tsx`。保存してから開く）、練習タブの「移調した楽譜でPDF」（`TransposeControls.tsx`。`opts.view=practice` で練習タブの今の楽譜 `practiceSession.view` を使う）、一覧の「選んでPDF」（`Library.tsx`・`PhraseList.tsx` の `picked`・`onPick`。押した順）。**コレクションから（C1）は `go({ name: 'print', ids, opts: {} })` を呼ぶだけ**。`opts.from` に戻る先（`#/phrase/…`）を入れると「戻る」でそこへ帰る。

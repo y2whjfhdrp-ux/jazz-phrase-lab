@@ -146,6 +146,7 @@ function draw(host: HTMLElement, score: Score, opt: RenderOptions): RenderResult
   svg.setAttribute('xmlns', SVG_NS);
   svg.setAttribute('data-testid', 'score-svg');
   svg.setAttribute('data-layout', opt.layout);
+  svg.setAttribute('data-clef', score.clef);
 
   const glyphs: Glyph[] = [];
   const staffRows: StaffRow[] = [];
