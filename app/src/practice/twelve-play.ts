@@ -90,6 +90,11 @@ export function stopTwelve(): void {
   current = null;
 }
 
+/** 今の12キー練習の i 番目のセグメント（練習の記録 M2 が使う）。12キーで鳴っていなければ undefined */
+export function twelveSegmentOf(i: number): TwelveSegment | undefined {
+  return current?.run.segment(i);
+}
+
 /** 12キーで鳴っているか */
 export function twelvePlaying(): boolean {
   return current !== null;

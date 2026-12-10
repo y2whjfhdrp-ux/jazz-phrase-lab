@@ -37,3 +37,9 @@
 .side-panel .mastery-keys {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+/* M2：今のキーを最後に練習した日・回数 */
+.mastery-last {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-xs);
+  color: var(--color-muted);
+}
