@@ -129,3 +129,20 @@
   margin: var(--space-1) 0;
   padding-left: var(--space-5);
 }
+/* O1：音域（最低音〜最高音の選択と、初期値に戻すボタン） */
+.pitch-range .range-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pitch-range label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.pitch-range select,
+.pitch-range button {
+  min-height: var(--touch);
+  font-size: var(--font-md);
+}

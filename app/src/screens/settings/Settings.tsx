@@ -2,6 +2,7 @@
 // - テーマは端末ごとに覚える（同期しない）。最初は「端末に合わせる」（theme.ts）
 // - ログアウトしても端末のフレーズは消さない。同じ人がまたログインすれば続きから使え、まだ送っていない分も送られる。
 //   まだ送っていないフレーズがあるときだけ、件数を出して確かめる
+// Phase 5 O1：音域は PitchRange.tsx。
 // Phase 3：既定の練習設定（P2）・バックアップ・復元（K1）は、それぞれ PracticeDefaults.tsx・Backup.tsx に書く（H0で枠を置いた）。
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
@@ -9,6 +10,7 @@ import { signOut } from '../../auth/auth';
 import { buildInfo, dbLabel } from '../../build-info';
 import type { PhraseStore } from '../../storage/types';
 import { Backup } from './Backup';
+import { PitchRange } from './PitchRange';
 import { PracticeDefaults } from './PracticeDefaults';
 import { setThemeChoice, useThemeChoice, type ThemeChoice } from './theme';
 import { Icon } from '../../ui/Icon';
@@ -117,6 +119,7 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
       </section>
 
       <PracticeDefaults />
+      <PitchRange />
       <Backup store={store} />
 
       <section aria-labelledby="settings-version">
