@@ -15,7 +15,7 @@ import type { PracticeSlotProps } from './slots';
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-export function PlayControls({ editor, player }: PracticeSlotProps) {
+export function PlayControls({ editor, player, phrases }: PracticeSlotProps) {
   const settings = usePracticeSession((s) => s.settings);
   const view = usePracticeSession((s) => s.view);
   const phraseScore = useStore(editor, (s) => s.phrase?.score);
@@ -62,7 +62,7 @@ export function PlayControls({ editor, player }: PracticeSlotProps) {
     <section className="practice-slot" aria-labelledby="practice-play" data-testid="practice-play">
       <h2 id="practice-play">再生</h2>
       <div className="practice-row">
-        <PlayButton editor={editor} mode="practice" />
+        <PlayButton editor={editor} mode="practice" phrases={phrases} />
       </div>
       <BpmField bpm={settings.bpm} unit={scoreBeatUnit(score)} onChange={set} prefix="practice" />
       <SwingField swing={settings.swing} onChange={set} prefix="practice" />

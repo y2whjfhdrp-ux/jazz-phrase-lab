@@ -4,6 +4,7 @@
 // 形を変えるときの規則は app/docs/Interfaces.md の「保存データの形を変えるとき」。
 import { z } from 'zod';
 import { Score } from '../core/model/score';
+import type { PracticeEvent } from '../practice/events';
 
 /** このアプリが知っている保存データの版。これより大きい版のデータは「読むだけ」にする（§3.3） */
 export const SCHEMA = 2;
@@ -218,4 +219,11 @@ export interface PhraseStore {
    * 選ばなかった版もクラウドに残る（POC-10の決定4）
    */
   resolve(conflictId: string, keep: 'current' | 'other', seenRev: number): Promise<void>;
+  /**
+   * 練習の記録を1行足す（Phase 5 M2）。端末のDBだけ・同期しない・足すだけ（同じidは断る）。形を破る行も断る。
+   * 練習の記録を持たない保存先（試験の偽物など）にはない
+   */
+  addPracticeEvent?(e: PracticeEvent): Promise<void>;
+  /** 練習の記録を古い順に。phraseId を渡すとそのフレーズだけ（M2の表示・B2のバックアップ） */
+  practiceEvents?(phraseId?: string): Promise<PracticeEvent[]>;
 }

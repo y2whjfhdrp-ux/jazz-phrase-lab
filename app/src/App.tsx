@@ -16,6 +16,9 @@ import { SelfTest } from './screens/settings/SelfTest';
 import { Settings } from './screens/settings/Settings';
 import { Trash } from './screens/settings/Trash';
 import { boot, watchAuth } from './auth/boot';
+import { deviceName } from './auth/auth';
+import { bindPracticeLog, practiceLog, setLogDevice } from './practice/log';
+import { twelveSegmentOf } from './practice/twelve-play';
 import { createEditorStore } from './state/editor';
 import { demoCount, openDemoStore } from './library/demo';
 import type { PhraseStore } from './storage/types';
@@ -41,6 +44,9 @@ export function App() {
       tone: toneFromUrl(window.location.search + window.location.hash),
     });
     const store = createEditorStore({ store: phrases, player });
+    // M2：練習タブの再生を練習の記録に書く（Player の始まり・終わりを受ける。画面をまたいで1回だけつなぐ）
+    setLogDevice(deviceName);
+    bindPracticeLog(player, practiceLog, twelveSegmentOf);
     return { store, player, phrases, b, demo };
   }, []);
   const route = useRoute();

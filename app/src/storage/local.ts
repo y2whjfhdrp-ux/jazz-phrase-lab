@@ -5,7 +5,7 @@
 import Dexie, { liveQuery, type Table } from 'dexie';
 import { parseScore } from '../core/model/check';
 import { progressionOf } from '../core/chord/progression';
-import type { PracticeEvent } from '../practice/events';
+import { PracticeEvent } from '../practice/events';
 import { migrate, schemaOf } from './migrate';
 import {
   Meta,
@@ -317,6 +317,17 @@ export function createLocalStore(
     async resolve() {
       // 採用はクラウドで決める（sync/store.ts の withSync が中身を書く）。同期のない保存先では選べない
       throw new Error('ログインしていないので、競合の版を選べません');
+    },
+    async addPracticeEvent(e) {
+      await ok;
+      // add は同じidがあると失敗する（直さない・消さない）
+      await db.practice_events.add(PracticeEvent.parse(e));
+    },
+    async practiceEvents(phraseId) {
+      await ok;
+      return phraseId === undefined
+        ? db.practice_events.orderBy('startedAt').toArray()
+        : db.practice_events.where('phraseId').equals(phraseId).sortBy('startedAt');
     },
     close() {
       db.close();
