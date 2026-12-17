@@ -3,16 +3,18 @@
 //   （共有シートは押した流れの中で、何も待たずに開く決まりがあるため。端末のDBを読む間に待つので2回押す）
 // - 戻す：ファイルを選ぶ→件数を見せる→「戻す」で、まず同期を1回試し、送れていない変更・競合が残っていれば戻さない（判断点1）
 // - 最後に書き出した日を出す（この端末だけに覚える：判断点4）
+// - 形式2（Phase 5 B2）：練習の記録と設定も入る。記録は件数を出して足す。設定は「設定も戻す」を選んだときだけ戻す（既定はオフ）
 import { useEffect, useRef, useState } from 'react';
 import { buildBackup, backupText, lastBackupAt, markBackedUp } from '../../backup/export';
 import type { BackupFile, BackupReadError, RestorePlan } from '../../backup/format';
 import { backupFileName } from '../../backup/format';
-import { applyRestore, planRestore, readBackup, type RestoreDone } from '../../backup/restore';
+import { applyRestore, applySettings, eventIdsOf, planRestore, readBackup, type RestoreDone } from '../../backup/restore';
 import { buildInfo } from '../../build-info';
 import { Icon } from '../../ui/Icon';
 import { download, useShareSheet } from '../../io/save-file';
 import type { LocalInternals, Raw } from '../../storage/local';
 import type { PhraseStore } from '../../storage/types';
+import { setThemeChoice } from './theme';
 
 /** 端末のDBを直接読み書きする入口（createLocalStore と、それを包んだ withSync・試験用DBにある） */
 function localOf(store: PhraseStore): LocalInternals | null {
@@ -41,7 +43,7 @@ interface Pending {
   plan: RestorePlan;
 }
 
-export function Backup({ store }: { store: PhraseStore }) {
+export function Backup({ store, onSettingsRestored }: { store: PhraseStore; onSettingsRestored?: () => void }) {
   const local = localOf(store);
   const input = useRef<HTMLInputElement>(null);
   const [last, setLast] = useState<string | null | undefined>(undefined);
@@ -50,7 +52,8 @@ export function Backup({ store }: { store: PhraseStore }) {
   const [exportNote, setExportNote] = useState('');
   const [pending, setPending] = useState<Pending | null>(null);
   const [error, setError] = useState('');
-  const [done, setDone] = useState<RestoreDone | null>(null);
+  const [done, setDone] = useState<(RestoreDone & { settings: boolean }) | null>(null);
+  const [withSettings, setWithSettings] = useState(false);
 
   useEffect(() => {
     if (local) void lastBackupAt(local.db).then(setLast, () => setLast(null));
@@ -120,6 +123,7 @@ export function Backup({ store }: { store: PhraseStore }) {
     setError('');
     setDone(null);
     setPending(null);
+    setWithSettings(false);
     try {
       const r = readBackup(await f.text());
       if (!r.ok) {
@@ -130,7 +134,8 @@ export function Backup({ store }: { store: PhraseStore }) {
       const rows = await local.db.phrases.bulkGet(ids);
       const existing = new Map<string, Raw>();
       rows.forEach((row) => row && existing.set(row.id, row));
-      setPending({ name: f.name, file: r.file, plan: planRestore(r.file, existing) });
+      const have = new Set((await local.db.practice_events.bulkGet(eventIdsOf(r.file))).flatMap((e) => (e ? [e.id] : [])));
+      setPending({ name: f.name, file: r.file, plan: planRestore(r.file, existing, have) });
     } catch (e) {
       setError(`ファイルを読めません：${(e as Error).message}`);
     } finally {
@@ -155,7 +160,13 @@ export function Backup({ store }: { store: PhraseStore }) {
         return;
       }
       const r = await applyRestore(local, pending.file);
-      setDone(r);
+      // 設定は「設定も戻す」を選んだときだけ（端末の覚え場所に書く。フレーズと記録を書けた後に）
+      const settings = withSettings && !!pending.file.settings;
+      if (settings) {
+        applySettings(pending.file.settings!, { setTheme: setThemeChoice });
+        onSettingsRestored?.();
+      }
+      setDone({ ...r, settings });
       setPending(null);
       // 戻したフレーズは送信待ち。すぐに送る
       void store.syncNow?.().catch(() => {});
@@ -168,11 +179,17 @@ export function Backup({ store }: { store: PhraseStore }) {
 
   const plan = pending?.plan;
   const willWrite = plan ? plan.add.length + plan.rename.length : 0;
+  const events = plan?.events;
+  const hasEvents = !!pending?.file.practiceEvents;
+  const settingsToo = withSettings && !!pending?.file.settings;
+  const canApply = willWrite > 0 || (events?.add.length ?? 0) > 0 || settingsToo;
+  const applyLabel =
+    willWrite > 0 ? `${willWrite}件を戻す` : (events?.add.length ?? 0) > 0 ? `練習の記録${events!.add.length}件を戻す` : settingsToo ? '設定を戻す' : '戻すものはありません';
   return (
     <section aria-labelledby="settings-backup" data-testid="settings-backup" className="backup">
       <h2 id="settings-backup">バックアップ・復元</h2>
       <p className="status">
-        全フレーズ（ゴミ箱の中も）を1つのファイルに書き出します。ときどき書き出して、「ファイル」やPCに残しておいてください。
+        全フレーズ（ゴミ箱の中も。習熟度・コレクションを含む）と、練習の記録・設定（既定の練習設定・音域・テーマ）を1つのファイルに書き出します。ときどき書き出して、「ファイル」やPCに残しておいてください。
       </p>
       <p className="status" data-testid="backup-last">
         {last === undefined ? '' : last ? `最後に書き出した日：${when(last)}` : 'まだ書き出していません'}
@@ -239,12 +256,23 @@ export function Backup({ store }: { store: PhraseStore }) {
                 </ul>
               </li>
             )}
+            {hasEvents && events && (
+              <li data-testid="plan-events">
+                練習の記録：足す{events.add.length}件・飛ばす（もうある）{events.skip}件{events.broken > 0 ? `・戻さない（読めない）${events.broken}件` : ''}
+              </li>
+            )}
           </ul>
-          <p className="status">今あるフレーズは上書きしません。戻したフレーズはほかの端末にも同期されます。</p>
+          {pending.file.settings && (
+            <label className="backup-settings" data-testid="plan-settings">
+              <input type="checkbox" data-testid="backup-with-settings" checked={withSettings} onChange={(e) => setWithSettings(e.target.checked)} />
+              設定も戻す（既定の練習設定・音域・テーマ。今のこの端末の設定を書きかえます）
+            </label>
+          )}
+          <p className="status">今あるフレーズは上書きしません。戻したフレーズはほかの端末にも同期されます。練習の記録はこの端末だけに入ります。</p>
           <div className="choices">
-            <button type="button" data-testid="backup-apply" disabled={busy !== '' || willWrite === 0} onClick={() => void restore()}>
+            <button type="button" data-testid="backup-apply" disabled={busy !== '' || !canApply} onClick={() => void restore()}>
               <Icon name="restore" />
-              {busy === 'restore' ? '戻しています…' : willWrite === 0 ? '戻すものはありません' : `${willWrite}件を戻す`}
+              {busy === 'restore' ? '戻しています…' : applyLabel}
             </button>
             <button type="button" data-testid="backup-cancel" disabled={busy === 'restore'} onClick={() => setPending(null)}>
               やめる
@@ -256,6 +284,9 @@ export function Backup({ store }: { store: PhraseStore }) {
         <p className="status" role="status" data-testid="backup-done">
           戻しました：足した{done.add}件・別名で足した{done.rename}件・飛ばした{done.skip}件
           {done.tooNew + done.broken > 0 ? `・戻さなかった${done.tooNew + done.broken}件` : ''}
+          {done.events + done.eventsSkip + done.eventsBroken > 0 ? `／練習の記録：足した${done.events}件・飛ばした${done.eventsSkip}件` : ''}
+          {done.eventsBroken > 0 ? `・戻さなかった${done.eventsBroken}件` : ''}
+          {done.settings ? '／設定を戻しました' : ''}
         </p>
       )}
     </section>

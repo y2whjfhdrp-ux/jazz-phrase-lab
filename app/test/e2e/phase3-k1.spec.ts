@@ -62,7 +62,7 @@ test.describe('同期している端末で', () => {
 
     const out = await exportFile(page);
     expect(out.name).toMatch(/^jpl-backup-\d{8}-\d{4}\.json$/);
-    expect(out.json).toMatchObject({ format: 1, app: { name: 'jazz-phrase-lab' }, count: 2 });
+    expect(out.json).toMatchObject({ format: 2, app: { name: 'jazz-phrase-lab' }, count: 2 });
     expect(out.json.phrases.map((p: any) => p.id).sort()).toEqual([a, b].sort());
     expect(out.text).not.toContain('"sync"');
     await expect(page.getByTestId('backup-last')).toContainText('最後に書き出した日：');
@@ -180,5 +180,5 @@ test('iPadの共有シート：用意ができたら「ファイルに保存」�
   await expect(page.getByTestId('backup-last')).toContainText('最後に書き出した日：');
   const shared = await page.evaluate(() => (window as any).__shared as { name: string; text: string }[]);
   expect(shared).toHaveLength(1);
-  expect(JSON.parse(shared[0]!.text)).toMatchObject({ format: 1, count: 0, phrases: [] });
+  expect(JSON.parse(shared[0]!.text)).toMatchObject({ format: 2, count: 0, phrases: [] });
 });

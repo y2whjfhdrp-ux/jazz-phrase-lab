@@ -212,8 +212,8 @@ describe('12キー練習・オクターブの自動・音域の設定（設計§
 });
 
 describe('バックアップの形式2の型（設計§1.3・§7）', () => {
-  it('書き出しはB2が中身を入れるまで形式1のまま。形式2の番号と型だけ先に決める', () => {
-    expect(BACKUP_FORMAT).toBe(1);
+  it('形式2の番号と型（Q0で決め、B2で書き出す形式を2に上げた）', () => {
+    expect(BACKUP_FORMAT).toBe(BACKUP_FORMAT_V2);
     expect(BACKUP_FORMAT_V2).toBe(2);
     const f: BackupFile = {
       format: BACKUP_FORMAT_V2,

@@ -129,6 +129,18 @@
   margin: var(--space-1) 0;
   padding-left: var(--space-5);
 }
+/* B2：「設定も戻す」（押しやすいように行全体を押せる高さに） */
+.backup .backup-settings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+}
+.backup .backup-settings input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
 /* O1：音域（最低音〜最高音の選択と、初期値に戻すボタン） */
 .pitch-range .range-row {
   display: flex;
