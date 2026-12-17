@@ -459,7 +459,7 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 ### バックアップ（形式2の型）
 
 - `backup/format.ts`：`BACKUP_FORMAT_V2 = 2`、`BackupFile` に `settings?: BackupSettings`（既定の練習設定・音域・テーマ。ログインの情報・端末の名前は入れない）と `practiceEvents?: PracticeEvent[]`。
-- 書き出す形式（`BACKUP_FORMAT`）はQ0では1のままにし（中身の足りない形式2のファイルを作らないため。Q0の判断A）、**B2で2に上げた**。形式1のファイルも今までどおり戻せる。
+- **書き出す形式（`BACKUP_FORMAT`）はB2が中身を入れるまで1のまま**（中身の足りない形式2のファイルを作らないため。Q0の判断A）。B2が `BACKUP_FORMAT` を2に上げ、形式1のファイルも今までどおり戻せるようにする。
 
 ### 画面と差し込み口（各作業は自分のファイルだけを書く）
 
@@ -538,16 +538,6 @@ Phase 4は見た目だけを変え、保存データの形・編集コマンド�
 - 保存先：`PhraseStore` の任意のメソッド `addPracticeEvent(e)`（形を検査して `add`。同じidは断る）・`practiceEvents(phraseId?)`（古い順。B2のバックアップは引数なしで全部）。`storage/local.ts` が持ち、`withSync` はそのまま通す。持たない保存先では記録しない・表示しない。
 - 表示：`screens/practice/MasteryControls.tsx` の習熟度の下に1行 `mastery-last`（`keySummary`・`lastPracticedText`、日付は日本時間、今年でなければ年も）。キーは12キー中は鳴っているキー、それ以外は見ている楽譜の基準キー。書き終わると `onWritten` で読み直す。
 - テスト：`test/unit/practice/m2.test.ts`、`test/e2e/phase5-m2.spec.ts`（WebKitでは鳴らすテストを飛ばす）。
-
-### バックアップの残り（B2、設計§7）
-
-- 書き出し `backup/export.ts`：`buildBackup(db, app, now, { settings? })` が形式2で、練習の記録（`practice_events` を全部、古い順）と設定 `readSettings(storage?)`（`loadDefaults`・`loadRange`・`readThemeChoice`。覚えていなければ既定）を入れる。ログインの情報・端末の名前は入れない。習熟度・コレクションはフレーズの中なのでそのまま入る。
-- 読み込み `backup/restore.ts` の `readBackup`：形式1はそのまま。形式2は練習の記録が並びでなければ壊れたファイル、設定は使える値に直す（形が違えば「設定なし」）。形式3以上は「アプリを更新してから」。
-- 件数 `planRestore(file, existing, existingEvents?)` の `RestorePlan.events`（`EventsPlan`：足す・飛ばす〈もうある・ファイルの中で2つ目〉・読めない）。端末にあるidは `eventIdsOf(file)` で引く。
-- 戻す `applyRestore`：記録もフレーズと同じ1回の書き込み（`practice_events` を含むトランザクション）。フレーズが「（復元）」の別名で足されても、記録は元のidに付けたまま。`RestoreDone` に `events`・`eventsSkip`・`eventsBroken`。設定は書かない。
-- 設定を戻す `applySettings(settings, { storage?, setTheme })`：画面で「設定も戻す」（`backup-with-settings`、既定はオフ）を選んだときだけ、フレーズと記録を書けた後に呼ぶ。テーマは `setThemeChoice` で画面にも反映。
-- 画面 `screens/settings/Backup.tsx`：件数に `plan-events`（形式2のときだけ）、設定があれば `plan-settings`。フレーズが全部「飛ばす」でも、記録か設定に戻すものがあれば「戻す」を押せる。
-- テスト：`test/unit/backup/b2.test.ts`、`test/e2e/phase5-b2.spec.ts`。`phase3-h0.test.ts`・`phase5-q0.test.ts` の「形式は1」を「2」に直した（B2で上げる約束どおり）。
 
 ### テスト（Q0で足したもの）
 
