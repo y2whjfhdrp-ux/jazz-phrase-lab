@@ -2,16 +2,16 @@
 // - 中身は全フレーズ（ゴミ箱も）を保存データの形（版2）のまま。同期の記録・ログインの情報・端末の設定・競合の版は入れない
 // - 戻すとき、同じidで中身が違えば上書きせず「元の名前（復元）」の別のフレーズとして足す（判断点4）
 // - 形を変えたら BACKUP_FORMAT を上げ、古い形のファイルも読めるようにする（Phase 2設計§3.2と同じ規則）
-// Phase 5 Q0：形式2（設定・練習の記録を足す）の型を先に決めた。書き出す形式はB2が中身を入れるまで1のまま。
+// Phase 5 Q0：形式2（設定・練習の記録を足す）の型を先に決め、B2で書き出す形式を2に上げた。形式1のファイルも今までどおり戻せる。
 import type { PracticeEvent } from '../practice/events';
 import type { PracticeSettings, RangeSetting } from '../practice/settings';
 import type { ThemeChoice } from '../screens/settings/theme';
 import type { Phrase } from '../storage/types';
 
-/** ファイルの形の版（書き出す形式。B2で BACKUP_FORMAT_V2 に上げる） */
-export const BACKUP_FORMAT = 1;
 /** 形式2（Phase 5 B2）：settings と practiceEvents を足す。習熟度・コレクションはフレーズの中なので何もしなくても入る */
 export const BACKUP_FORMAT_V2 = 2;
+/** ファイルの形の版（書き出す形式。B2で2に上げた。これより大きいファイルは「アプリを更新してから」） */
+export const BACKUP_FORMAT = BACKUP_FORMAT_V2;
 
 /** 形式2で入れる端末の設定（ログインの情報・端末の名前は入れない：要件§8.3）。戻すのは「設定も戻す」を選んだときだけ */
 export interface BackupSettings {
@@ -60,6 +60,15 @@ export interface RestorePlan {
   tooNew: BackupPhrase[];
   /** 読めない1件（K1で足した）：戻さず、件数と理由を出す */
   broken: BrokenEntry[];
+  /** 練習の記録（B2）：ないidは足す・あるidは飛ばす・読めない1行は戻さず数える。形式1のファイルは全部0 */
+  events: EventsPlan;
+}
+
+/** 練習の記録の件数（B2）。フレーズが別名で足されても、記録は元のidのフレーズに付けたまま */
+export interface EventsPlan {
+  add: PracticeEvent[];
+  skip: number;
+  broken: number;
 }
 
 /** 読めなかった理由（何も変えずに出す。AT-18と同じ考え方） */

@@ -27,6 +27,8 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [confirm, setConfirm] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  // B2：バックアップから設定を戻したら、既定の練習設定・音域の欄を読み直す（数字を変えて作り直す）
+  const [restored, setRestored] = useState(0);
 
   useEffect(() => {
     void sb.auth.getSession().then(({ data }) => {
@@ -118,9 +120,9 @@ export function Settings({ sb, user, store }: { sb: SupabaseClient; user: string
         <p className="status">ログアウトしても、この端末のフレーズは消えません。</p>
       </section>
 
-      <PracticeDefaults />
-      <PitchRange />
-      <Backup store={store} />
+      <PracticeDefaults key={`defaults-${restored}`} />
+      <PitchRange key={`range-${restored}`} />
+      <Backup store={store} onSettingsRestored={() => setRestored((n) => n + 1)} />
 
       <section aria-labelledby="settings-version">
         <h2 id="settings-version">アプリの版</h2>

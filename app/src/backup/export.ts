@@ -2,8 +2,12 @@
 // - 端末のDBにある全フレーズ（ゴミ箱の中も、読めないものも）を、保存データの形のまま入れる
 // - 同期の記録（sync）は入れない。競合の版・送信待ちの記録・ログインの情報・端末の設定も入れない
 // - 「最後に書き出した日」はこの端末のDB（meta）に覚える（同期しない：判断点4）
+// - 形式2（Phase 5 B2）：練習の記録（端末のDBの表 practice_events を全部、古い順）と設定（既定の練習設定・音域・テーマ）も入れる。
+//   ログインの情報・端末の名前は入れない（要件§8.3）
+import { loadDefaults, loadRange, type SettingsStorage } from '../practice/settings';
+import { readThemeChoice } from '../screens/settings/theme';
 import { docOf, type DeviceDb } from '../storage/local';
-import { BACKUP_FORMAT, type BackupFile, type BackupPhrase } from './format';
+import { BACKUP_FORMAT, type BackupFile, type BackupPhrase, type BackupSettings } from './format';
 
 /** meta の鍵：最後に書き出した日時（ISO 8601） */
 export const LAST_BACKUP_KEY = 'lastBackupAt';
@@ -13,10 +17,22 @@ export interface BackupApp {
   commit: string;
 }
 
+const localStorageOf = (): SettingsStorage | undefined => (typeof localStorage === 'undefined' ? undefined : localStorage);
+
+/** この端末の設定（localStorage）。覚えていない項目は既定の値 */
+export function readSettings(storage: SettingsStorage | undefined = localStorageOf()): BackupSettings {
+  return { practiceDefaults: loadDefaults(storage), range: loadRange(storage), theme: readThemeChoice(storage) };
+}
+
+export interface BuildOptions {
+  /** 入れる設定（テスト用。なければこの端末の localStorage から読む） */
+  settings?: BackupSettings;
+}
+
 /** 書き出す中身を作る。conflicts＝片付いていない競合の版の数（ファイルには入らないので、画面で知らせる） */
-export async function buildBackup(db: DeviceDb, app: BackupApp, now: Date): Promise<{ file: BackupFile; conflicts: number }> {
-  const [rows, open] = await db.transaction('r', [db.phrases, db.conflicts], () =>
-    Promise.all([db.phrases.toArray(), db.conflicts.filter((c) => !c.resolved).count()]),
+export async function buildBackup(db: DeviceDb, app: BackupApp, now: Date, opts: BuildOptions = {}): Promise<{ file: BackupFile; conflicts: number }> {
+  const [rows, open, events] = await db.transaction('r', [db.phrases, db.conflicts, db.practice_events], () =>
+    Promise.all([db.phrases.toArray(), db.conflicts.filter((c) => !c.resolved).count(), db.practice_events.orderBy('startedAt').toArray()]),
   );
   // 新しい順（ファイルを目で見たときに分かりやすく）。並びは戻すときの結果には関係しない
   const phrases = rows
@@ -29,6 +45,8 @@ export async function buildBackup(db: DeviceDb, app: BackupApp, now: Date): Prom
       exportedAt: now.toISOString(),
       count: phrases.length,
       phrases,
+      settings: opts.settings ?? readSettings(),
+      practiceEvents: events,
     },
     conflicts: open,
   };
