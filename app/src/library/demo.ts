@@ -3,6 +3,7 @@
 // 本人のDBにもクラウドにも入らない（2026-12-07 了解済みの判断点4）。中身を変えても、試験用のDBの中だけで終わる。
 //   例：https://jpl-app.y2whjfhdrp.workers.dev/?demo=5000&perf
 import { progressionOf } from '../core/chord/progression';
+import { romanOf } from '../core/chord/roman';
 import { apply } from '../core/edit/apply';
 import type { Pitch, Score } from '../core/model/score';
 import { createLocalStore, type Raw } from '../storage/local';
@@ -70,7 +71,7 @@ const TAGS = ['ビバップ', 'ii-V', 'ブルース', 'バラード', 'ラテン
 const SCALES = ['ドリアン', 'オルタード', 'ビバップ・スケール', 'ブルース・スケール', 'ディミニッシュ'];
 const TECHNIQUES = ['エンクロージャー', 'クロマチック・アプローチ', 'アルペジオ', 'ゴーストノート'];
 /** 試験データの形が変わったら上げる（前に作った試験用のDBを作り直すため） */
-const DEMO_VERSION = 2;
+const DEMO_VERSION = 3;
 /** 試験データで使う楽譜の種類（全部を別々に作ると時間がかかるので、使い回す） */
 export const TEMPLATES = 16;
 
@@ -91,7 +92,7 @@ export function demoRaw(i: number, scores: Score[], now = Date.UTC(2026, 11, 7))
   };
   const title = `試験フレーズ ${i + 1}`;
   const raw: Raw = { id, schema: SCHEMA, title, meta, score, createdAt: t, updatedAt: t, deleted: false, sync };
-  const head: PhraseHead = { id, schema: SCHEMA, title, meta, createdAt: t, updatedAt: t, deleted: false, sync: state, readOnly: false };
+  const head: PhraseHead = { id, schema: SCHEMA, title, meta, createdAt: t, updatedAt: t, deleted: false, sync: state, readOnly: false, roman: romanOf(score) };
   return { raw, head };
 }
 
