@@ -64,8 +64,8 @@ describe('再生の設定の約束（設計§3.2・§3.3）', () => {
 });
 
 describe('バックアップのファイルの約束（設計§5.2）', () => {
-  it('ファイルの形の版は1、名前は英数字の jpl-backup-YYYYMMDD-HHMM.json（日本時間）', () => {
-    expect(BACKUP_FORMAT).toBe(1);
+  it('ファイルの形の版は2（Phase 5 B2で1から上げた）、名前は英数字の jpl-backup-YYYYMMDD-HHMM.json（日本時間）', () => {
+    expect(BACKUP_FORMAT).toBe(2);
     expect(backupFileName(new Date('2026-12-07T16:05:00Z'))).toBe('jpl-backup-20261208-0105.json');
     expect(backupFileName(new Date('2026-01-02T03:04:59Z'))).toBe('jpl-backup-20260102-1204.json');
   });
