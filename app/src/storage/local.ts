@@ -5,6 +5,7 @@
 import Dexie, { liveQuery, type Table } from 'dexie';
 import { parseScore } from '../core/model/check';
 import { progressionOf } from '../core/chord/progression';
+import { romanOf } from '../core/chord/roman';
 import { PracticeEvent } from '../practice/events';
 import { migrate, schemaOf } from './migrate';
 import {
@@ -88,6 +89,12 @@ export class DeviceDb extends Dexie {
   }
 }
 
+/**
+ * 一覧用の要約（heads）の作り方の版。要約に項目を足したら上げる（C2で roman を足して1）。
+ * 端末のDBを開いたとき、印がこれと違えば、全部の要約を phrases から1回作り直す（DBの版は上げない）。
+ */
+export const HEADS_FORMAT = 1;
+
 const str = (v: unknown, d = '') => (typeof v === 'string' ? v : d);
 const syncStateOf = (s: SyncInfo): SyncState => (s.conflict ? 'conflict' : s.dirty ? 'pending' : 'synced');
 
@@ -96,7 +103,7 @@ export function headOf(raw: Raw): PhraseHead {
   const m = migrate(raw);
   if (m.ok) {
     const p = m.phrase;
-    return { id: p.id, schema: p.schema, title: p.title, meta: p.meta, createdAt: p.createdAt, updatedAt: p.updatedAt, deleted: p.deleted, sync: syncStateOf(p.sync), readOnly: false };
+    return { id: p.id, schema: p.schema, title: p.title, meta: p.meta, createdAt: p.createdAt, updatedAt: p.updatedAt, deleted: p.deleted, sync: syncStateOf(p.sync), readOnly: false, roman: romanOf(p.score) };
   }
   const meta = Meta.safeParse(raw.meta);
   const sync = SyncInfo.safeParse(raw.sync);
@@ -211,8 +218,17 @@ export function createLocalStore(
     return rows;
   };
 
-  const ready = (async () => {
-    await db.open();
+  /** 要約の作り方が変わっていたら、全部の要約を作り直す（C2。壊れたデータも headOf が理由つきの要約にする） */
+  const rebuildHeads = async () => {
+    if ((await db.meta.get('headsFormat'))?.value === HEADS_FORMAT) return;
+    await db.transaction('rw', [db.phrases, db.heads, db.meta], async () => {
+      const rows = await db.phrases.toArray();
+      await db.heads.bulkPut(rows.map(headOf));
+      await db.meta.put({ key: 'headsFormat', value: HEADS_FORMAT });
+    });
+  };
+
+  const importLegacy = async () => {
     if (sources.length === 0) return;
     if (await db.meta.get('legacyImported')) return;
     const rows: Raw[] = [];
@@ -240,9 +256,19 @@ export function createLocalStore(
       }
       await db.meta.put({ key: 'legacyImported', value: { from: legacy, at: new Date().toISOString(), count } });
     });
+  };
+
+  const ready = (async () => {
+    await db.open();
+    try {
+      await importLegacy();
+    } finally {
+      // 写すのに失敗しても、要約は作り直す
+      await rebuildHeads();
+    }
   })();
-  // 写すのに失敗しても、新しいDBは使えるようにする（理由はコンソールに出す）
-  const ok = ready.catch((e: unknown) => console.warn('Phase 1のフレーズを写せませんでした', e));
+  // 写す・要約の作り直しに失敗しても、新しいDBは使えるようにする（理由はコンソールに出す）
+  const ok = ready.catch((e: unknown) => console.warn('Phase 1のフレーズの写し、または一覧の要約の作り直しができませんでした', e));
 
   const setDeleted = async (id: string, deleted: boolean) => {
     await ok;

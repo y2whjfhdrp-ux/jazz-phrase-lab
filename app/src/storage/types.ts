@@ -3,6 +3,7 @@
 // 画面はこの約束（PhraseStore）だけを使い、中身が端末のDBだけか、クラウド同期つきかを知らない。
 // 形を変えるときの規則は app/docs/Interfaces.md の「保存データの形を変えるとき」。
 import { z } from 'zod';
+import type { RomanKey } from '../core/chord/roman';
 import { Score } from '../core/model/score';
 import type { PracticeEvent } from '../practice/events';
 
@@ -151,6 +152,8 @@ export interface PhraseHead {
   readOnly: boolean;
   /** 開けない理由（知っている版なのに検査に通らない） */
   problem?: string;
+  /** コード進行のローマ数字の列（C2「まとめて見る」）。楽譜から作る端末だけの要約で、同期しない。古い版のアプリが書いた要約にはない */
+  roman?: RomanKey;
 }
 
 /** get の結果。readOnly なら編集・名前変更・ゴミ箱はできない */

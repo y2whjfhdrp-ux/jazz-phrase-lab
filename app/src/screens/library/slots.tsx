@@ -21,9 +21,7 @@ export { ViewSwitch as LibraryViewSwitch } from './ViewSwitch';
 export { CollectionsView } from './CollectionsView';
 
 /** まとめて見る（コード進行の形・演奏者・出典曲）。C2 */
-export function GroupsView(_: LibraryViewProps) {
-  return null;
-}
+export { GroupsView } from './GroupsView';
 
 /** 一覧の各行の右側の小さな表示（「習得済み 5/12」など）。M1 */
 export { RowBadges } from './RowBadges';
